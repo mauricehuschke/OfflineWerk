@@ -18,9 +18,18 @@ Direkte Quellen benötigen `id`, `title`, `kind`, `provider: "https"`, `url`, `s
 
 Eine direkte Quelle ist an ihren bekannten SHA-256-Inhalt gebunden. Sie verfolgt **nicht automatisch wechselnde Dateien hinter einer `latest`-URL**. Für eine neue Ausgabe werden URL/Digest gemeinsam aktualisiert; bei unpassendem Inhalt bleibt die vorige Fassung aktiv. Provider mit einem vertrauenswürdigen maschinenlesbaren Updatekatalog können künftig als eigener deklarativer Adapter ergänzt werden.
 
-## Karten
+## Vollständiges Weltarchiv
 
-Der eingebaute Kartenweg unterstützt **Raster-MBTiles** mit PNG/JPEG/WebP-Kacheln im üblichen TMS-Schema. Die Datei enthält bereits gerenderte Kacheln und benötigt daher weder Online-Stil, Webfont noch externe Sprites. Das eingeschränkte Format verlangt echte `metadata`- und `tiles`-Tabellen; normalisierte Archive mit Views müssen vorher in diese Form überführt werden. Vektor-MBTiles/PBF, PMTiles, Garmin-IMG, GPS-Routing, Geocoding sowie eine automatische weltweite Kartenbeschaffung sind damit noch nicht implementiert.
+Der primäre Kartenweg ist jetzt der separate CoMaps-Adapter: Er lädt sämtliche
+eindeutigen Dateien eines signierten Regionsmanifests einschließlich Weltbasis
+und Küsten. Die native CoMaps-Anwendung übernimmt Offline-Suche, Routing und
+Topografie entsprechend ihrem Linux-Funktionsumfang. Konfiguration und Grenzen
+stehen in [WORLD_MAPS.md](../docs/WORLD_MAPS.md) und [COMAPS.md](../docs/COMAPS.md).
+Dieser Adapter ist von den folgenden zusätzlichen Rasterkartenquellen getrennt.
+
+## Zusätzliche Rasterkarten
+
+Der zusätzliche Browserbetrachter unterstützt **Raster-MBTiles** mit PNG/JPEG/WebP-Kacheln im üblichen TMS-Schema. Die Datei enthält bereits gerenderte Kacheln und benötigt daher weder Online-Stil, Webfont noch externe Sprites. Das eingeschränkte Format verlangt echte `metadata`- und `tiles`-Tabellen; normalisierte Archive mit Views müssen vorher in diese Form überführt werden. Dieser Rasterbetrachter verarbeitet keine Vektor-MBTiles/PBF, PMTiles oder Garmin-IMG und enthält keine Adresssuche oder Routenberechnung. Das Weltarchiv verwendet stattdessen den oben beschriebenen CoMaps-Weg.
 
 Ein Kartenarchiv ist erst vorhanden, wenn eine reale, passende und lizenzkonform beschaffte Datei erfolgreich geprüft und aktiviert wurde. Ohne installierte Karte darf der Manager keine Offline-Kartenbereitschaft melden. Quellenangaben/Attribution aus den Metadaten müssen im Betrachter dargestellt werden. Kein automatischer Massenabruf öffentlicher OSM-Kachelserver.
 
