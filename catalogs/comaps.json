@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "comaps-world",
+  "title": "CoMaps – vollständiges veröffentlichtes Weltkartenarchiv",
+  "provider": "comaps",
+  "enabled": false,
+  "selection": "all_unique_manifest_files_including_World_and_WorldCoasts",
+  "meta_url": "https://cdn-us-1.comaps.app/meta/maps.json",
+  "download_bases": ["https://cdn-fi-1.comaps.app", "https://mapgen-fi-1.comaps.app"],
+  "compatibility_profile": "/usr/share/offlinewerk/profiles/comaps.json",
+  "installed_receipt": "/var/lib/offlinewerk/comaps-installed.json",
+  "manifest_signature": "Ed25519",
+  "countries_public_key_hex": "91c0a9f6aa182371f047e256ab46489211acc2b51b13197fbe8c94eaa9749c7b",
+  "published_file_digest": "sha1_base64",
+  "additional_local_digest": "sha256",
+  "activation": "complete_verified_snapshot_only",
+  "source_documentation": "https://www.comaps.app/support/how-can-i-host-a-custom-map-server-for-downloads/",
+  "limitations": [
+    "Vollständig bedeutet alle eindeutigen Dateien des signierten Anbieter-Manifests, keine Garantie vollständiger OSM-Erfassung.",
+    "Routing, Höhenlinien und Outdoor-Darstellung entsprechen den Funktionen und regionalen Daten der CoMaps-Ausgabe.",
+    "Kein unabhängiger weltweiter hochauflösender DEM-Datensatz, keine Satellitenbilder und keine garantierte Polabdeckung.",
+    "Routenberechnung und GNSS-Navigation sind auf dem Zielgerät separat offline abzunehmen."
+  ]
+}

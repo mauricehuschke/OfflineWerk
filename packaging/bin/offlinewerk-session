@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+# Login is the explicit start boundary. No user lingering or boot-time daemon.
+if command -v systemctl >/dev/null 2>&1 && systemctl --user show-environment >/dev/null 2>&1; then
+    # GUI programs launched by the user service need this login's display/bus.
+    # Import only known session variables; never copy the entire environment.
+    for session_variable in DISPLAY WAYLAND_DISPLAY XAUTHORITY DBUS_SESSION_BUS_ADDRESS XDG_CURRENT_DESKTOP; do
+        if printenv "$session_variable" >/dev/null 2>&1; then
+            systemctl --user import-environment "$session_variable"
+        fi
+    done
+    systemctl --user daemon-reload
+    systemctl --user enable --now offlinewerk-manager.service offlinewerk-content.timer offlinewerk-cloud.timer offlinewerk-world.timer
+    systemctl --user start offlinewerk-kiwix.service || true
+fi
+exec /usr/bin/offlinewerk open

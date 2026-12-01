@@ -1,0 +1,8 @@
+# Shell scripts must remain executable text when checked out on Windows.
+* text=auto eol=lf
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.ico -text
+*.pdf -text
+*.zip -text

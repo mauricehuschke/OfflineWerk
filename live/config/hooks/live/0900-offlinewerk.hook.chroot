@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+# The installed system receives this deployment together with the live root.
+# The image build fails on missing payloads, wrong architecture or bad signatures.
+/usr/bin/python3 /usr/share/offlinewerk/scripts/install-comaps.py \
+    --profile /usr/share/offlinewerk/profiles/comaps-amd64.json --apply
+# Build-time inventory is part of the installed system and can be copied to HDD.
+install -d -m 0755 /usr/share/offlinewerk/build
+dpkg-query -W -f='${binary:Package}\t${Version}\t${Architecture}\n' > /usr/share/offlinewerk/build/packages.tsv
+cp /etc/os-release /usr/share/offlinewerk/build/os-release
+# Each installation creates its own identity. No credentials or SSH host keys
+# from the build environment are copied into a publicly distributed image.
+rm -f /etc/ssh/ssh_host_* /var/lib/dbus/machine-id
+: > /etc/machine-id
+ln -s /etc/machine-id /var/lib/dbus/machine-id
+# Prefer the installed signed Debian kernel. Do not mask update timers or bypass
+# APT signatures. No user disks, host key material or sample credentials are made.

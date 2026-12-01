@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "wikipedia-de",
+      "title": "Wikipedia Deutsch – vollständige Texte und Bilder",
+      "kind": "zim",
+      "provider": "kiwix",
+      "name": "wikipedia_de_all",
+      "flavour": "maxi",
+      "language": "deu",
+      "enabled": false,
+      "max_bytes": 107374182400,
+      "description": "Vollarchiv. Aktualisierung benötigt Platz für alte und neue Ausgabe."
+    },
+    {
+      "id": "wikipedia-de-text",
+      "title": "Wikipedia Deutsch – vollständige Texte ohne Bilder",
+      "kind": "zim",
+      "provider": "kiwix",
+      "name": "wikipedia_de_all",
+      "flavour": "nopic",
+      "language": "deu",
+      "enabled": false,
+      "max_bytes": 53687091200,
+      "description": "Alternative zur Bildausgabe; nicht beide Ausgaben erforderlich."
+    },
+    {
+      "id": "wikipedia-de-computer",
+      "title": "Wikipedia Deutsch – Computer und Informatik",
+      "kind": "zim",
+      "provider": "kiwix",
+      "name": "wikipedia_de_computer",
+      "flavour": "maxi",
+      "language": "deu",
+      "enabled": false,
+      "max_bytes": 5368709120,
+      "description": "Kleinere technische Auswahl für die erste echte Offline-Abnahme."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "product": "OfflineWerk",
+  "version": "0.1.0",
+  "channel": "development-preview",
+  "distribution": "trixie",
+  "architecture": "amd64",
+  "hardware_target": "64-bit Intel/AMD PC; BIOS or UEFI; external ext4 data volume",
+  "release_approved": false,
+  "target": "pc-amd64"
+}

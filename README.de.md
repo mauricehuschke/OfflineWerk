@@ -1,0 +1,70 @@
+# OfflineWerk
+
+[English](README.md) | Deutsch
+
+**Dein eigener Offline-Computer für Wissen, Weltkarten und persönliche Dateien.**
+
+OfflineWerk ist ein Linux-System auf Debian-Basis, das du auf einem geeigneten eigenen Computer installierst. Solange Internet verfügbar ist, lädst du deine Inhalte herunter. Danach kannst du sie auch ohne Internetverbindung benutzen. Programme liegen auf dem Systemlaufwerk; dein großer Datenbestand bleibt auf einer getrennten externen HDD oder SSD.
+
+## Verfügbarkeit
+
+**OfflineWerk 0.1.0 ist eine Vorabversion. Es gibt derzeit noch kein auf echter Hardware freigegebenes Installationsabbild zum Herunterladen.** Verwende diese Fassung noch nicht als einzige Informations- oder Navigationsquelle für einen Netzausfall.
+
+Ein ZIP-Archiv des Repositorys oder ein als „Source code“ bezeichnetes Downloadarchiv ist kein Installationsmedium. Wenn ein installierbares Abbild freigegeben wird, werden sein Gerätetyp, sein Freigabestand und die zugehörige Prüfsumme ausdrücklich angegeben. Bis dahin steht hier kein Installationsdownload bereit.
+
+## Was du damit machen kannst
+
+| Bereich | Dein Offline-Bestand |
+|---|---|
+| Wissen | Ausgewählte Wissensarchive herunterladen und mit Kiwix lokal lesen und durchsuchen, beispielsweise die deutschsprachige Wikipedia. |
+| Weltkarten | Das vollständige angebotene CoMaps-Weltarchiv vorbereiten und in CoMaps mit Offline-Suche, Routenplanung und topografischen Informationen verwenden. |
+| Zusätzliche Karten | Eigene passende Rasterkarten im Browser betrachten. Dieser Zusatzbetrachter bietet keine Routenberechnung. |
+| Persönliche Dateien | Dokumente auf der Datenplatte ablegen und mit den mitgelieferten Programmen öffnen. |
+| Cloud-Kopien | Dateien aus eingerichteten Cloud-Zugängen auf deine Datenplatte kopieren und dort auch ohne Anmeldung beim Anbieter lesen. |
+| Aktualisierung | Neue Inhalte bei bestehender Internetverbindung laden, ihren Status sehen und bei verwalteten Archiven zu einer aufbewahrten Vorversion zurückkehren. |
+
+Die Programme gehören in das passende OfflineWerk-Installationsabbild. Große Karten- und Wissensbestände werden bei der Ersteinrichtung separat heruntergeladen. Die Auswahl einer Quelle allein macht ihren Inhalt noch nicht offline verfügbar.
+
+## Für welche Geräte ist OfflineWerk vorgesehen?
+
+| Gerät | Vorgesehene Ausgabe | Aktueller Stand |
+|---|---|---|
+| 64-Bit-PC oder Laptop mit Intel- oder AMD-Prozessor | PC-Installationsabbild auf Debian 13 | In Vorbereitung; noch keine allgemeine Hardwarefreigabe. |
+| Raspberry Pi 4 Model B oder Raspberry Pi 5 mit mindestens 4 GB RAM | Eigenes 64-Bit-Abbild auf Raspberry Pi OS 13 | In Vorbereitung; noch kein auf diesen Geräten geprüftes Abbild. |
+
+Das PC-Abbild ist nicht für ARM-Computer bestimmt. Andere Raspberry-Pi-Modelle, beliebige ARM-Geräte und Apple-Silicon-Macs sind durch diese Liste nicht abgedeckt. Prüfe vor dem Installieren immer die Geräteliste der konkreten Veröffentlichung.
+
+Für einen PC sind **8 GB RAM** und **128 GB Systemlaufwerk** ein sinnvoller Ausgangspunkt. Für den Raspberry Pi sind **mindestens 4 GB RAM** und eine **microSD-Karte mit mindestens 32 GB** vorgesehen; empfohlen sind 8 GB RAM und 64 GB microSD. Hinzu kommt jeweils eine **externe Datenplatte**, für einen größeren Bestand beispielsweise mit **2 TB**. Beim Raspberry Pi brauchst du außerdem ein passendes Netzteil sowie Bildschirm, Tastatur und Maus. Diese Ausstattung ist keine Garantie für jedes Gerät oder jede Datensammlung. Für die Ersteinrichtung und neue Inhalte benötigst du Internet.
+
+## So richtest du deinen Offline-Computer ein
+
+Sobald ein passendes freigegebenes Abbild vorliegt:
+
+1. **Geräteausgabe auswählen.** Nimm das Abbild für deinen PC oder dein ausdrücklich unterstütztes Raspberry-Pi-Modell und prüfe seine mitgelieferte Prüfsumme.
+2. **System installieren.** Beim PC startest du vom Installationsstick und wählst das Systemlaufwerk. Beim Raspberry Pi schreibst du dessen eigenes Abbild auf das dafür vorgesehene Systemmedium. Sichere vorhandene Daten vorher; das Schreiben eines Abbilds überschreibt das gewählte Medium.
+3. **Datenplatte verbinden.** Verwende eine separate, beschreibbare externe HDD oder SSD mit ext4. Eine verschlüsselte Platte musst du zuerst entsperren. Der OfflineWerk-Assistent formatiert keine Datenträger.
+4. **OfflineWerk öffnen.** Starte „OfflineWerk“ im Anwendungsmenü und registriere die vorbereitete Datenplatte im Einrichtungsassistenten.
+5. **Bestand herunterladen.** Wähle Wissensarchive, prüfe den Weltkartenplan und richte bei Bedarf deine Cloud-Zugänge ein. Warte auf die tatsächlich bestätigten Downloads.
+6. **Ohne Internet ausprobieren.** Trenne die Netzwerkverbindungen, starte neu und öffne Wissen, Karten und wichtige Dokumente. Plane auch eine Route, die du später wirklich benötigen würdest.
+
+Die [Anleitung zu Installation, Ersteinrichtung und Nutzung](docs/INSTALL.de.md) führt durch diese Schritte. Die [Hinweise zu den Inhaltsquellen](catalogs/README.de.md) erklären, welche Inhalte sich automatisch aktualisieren lassen.
+
+## Was du vor dem ersten großen Download wissen solltest
+
+**Plane Platz für neue und vorherige Ausgaben ein.** Der Weltkartenplan zeigt dir vor dem Laden die aktuelle Dateizahl und Gesamtgröße. Ein Update kann vorübergehend Platz für mehrere vollständige Ausgaben benötigen. Wissensarchive und Cloud-Dateien kommen hinzu. Frühere Fassungen werden nicht automatisch entfernt.
+
+**Cloud-Kopien laufen in eine Richtung.** OfflineWerk lädt vom Anbieter auf deine Datenplatte. Lokale Bearbeitungen werden nicht zurück in die Cloud hochgeladen. Cloud-Dokumente, Notizbücher und Fotodienste können besondere Exporte benötigen; öffne einige wichtige Dateien probeweise ohne Internet.
+
+**Karten haben inhaltliche Grenzen.** Offline-Suche und Routen beruhen auf den gespeicherten Daten. Aktueller Verkehr, neue Sperrungen und eine lückenlose Erfassung jedes Weges oder jeder Adresse sind damit nicht zugesichert. Topografische Informationen ersetzen kein weltweit vollständiges amtliches Kartenwerk. Für eine laufende Standortanzeige benötigt dein Computer einen passenden, tatsächlich offline funktionierenden GPS-/GNSS-Empfänger.
+
+**Eine Datenplatte ist noch keine zweite Sicherung.** Bewahre unersetzliche Dokumente zusätzlich auf einem anderen Datenträger auf. Schließe Programme und wirf die Datenplatte sauber aus, bevor du sie abziehst.
+
+## Im Alltag
+
+Öffne „OfflineWerk“, verbinde deine Datenplatte und sieh in der Übersicht nach, ob sie verfügbar ist. Unter **„Wissen & Karten“** öffnest du die Wissensbibliothek und CoMaps. Unter **„Cloud-Abzüge“** prüfst du deine Kopieraufträge, unter **„Eigene Dateien“** deinen lokalen Bestand.
+
+Automatische Aktualisierungen benötigen ein eingeschaltetes Gerät, eine angemeldete Sitzung, die verfügbare Datenplatte und für neue Downloads Internet. Ein fehlgeschlagener Download wird nicht als neue verfügbare Archivfassung angezeigt. Nutze **„Bereitschaft prüfen“** und wiederhole deinen praktischen Test ohne Netzwerk nach wichtigen Änderungen.
+
+## Lizenz und Quellen
+
+OfflineWerk selbst steht unter der [MIT-Lizenz](LICENSE). Die mitgelieferten Programme sowie Karten, Wissensarchive und andere Inhalte behalten ihre eigenen Lizenzen und Quellenangaben. Diese Hinweise bleiben auch bei einer Weitergabe des Systems oder seiner Inhalte maßgeblich.

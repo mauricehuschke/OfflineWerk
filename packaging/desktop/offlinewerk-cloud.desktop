@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OfflineWerk Cloudzugang
+Comment=Cloudkonto für das Offline-Archiv anmelden
+Exec=offlinewerk rclone-config
+Icon=offlinewerk
+Terminal=true
+Categories=Utility;Network;
+StartupNotify=false

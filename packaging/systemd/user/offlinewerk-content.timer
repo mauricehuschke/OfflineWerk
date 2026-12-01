@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly OfflineWerk knowledge and map checks
+
+[Timer]
+OnCalendar=Sun *-*-* 18:00:00
+RandomizedDelaySec=30m
+Persistent=true
+Unit=offlinewerk-content.service
+
+[Install]
+WantedBy=timers.target

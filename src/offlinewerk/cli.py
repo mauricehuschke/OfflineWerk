@@ -1,0 +1,338 @@
+"""Command line, desktop entry points and unprivileged reader supervision."""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import json
+import os
+from pathlib import Path
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.request
+
+from . import __version__
+from .config import get_storage
+from .content import ContentManager
+from .errors import OfflineError
+from .manager import Manager
+
+
+def application_environment(storage, name):
+    """Only managed launchers get HDD profiles; the operating system stays on SSD."""
+    storage.validate()
+    env = dict(os.environ)
+    paths = {"XDG_CONFIG_HOME": f"config/apps/{name}", "XDG_DATA_HOME": f"state/apps/{name}/data",
+             "XDG_CACHE_HOME": f"state/apps/{name}/cache", "TMPDIR": f"state/apps/{name}/tmp"}
+    for key, relative in paths.items():
+        path = storage.safe_path(relative)
+        path.mkdir(mode=0o700, parents=True, exist_ok=True)
+        env[key] = str(path)
+    return env
+
+
+def stop_process(process):
+    if process is not None:
+        # All managed children use their own group, including D-Bus helper children.
+        with contextlib.suppress(ProcessLookupError):
+            os.killpg(process.pid, signal.SIGTERM)
+        try:
+            process.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            with contextlib.suppress(ProcessLookupError):
+                os.killpg(process.pid, signal.SIGKILL)
+            process.wait(timeout=5)
+
+
+def run_managed(command, storage=None, env=None):
+    process = subprocess.Popen(command, env=env, cwd=str(storage.root) if storage else None, start_new_session=True)
+    try:
+        while process.poll() is None:
+            if storage:
+                storage.validate()
+            time.sleep(0.5)
+        return process.returncode
+    finally:
+        stop_process(process)
+
+
+def active_zim_paths(storage):
+    paths = []
+    for item in ContentManager(storage).inventory()["items"]:
+        if item.get("kind") == "zim" and item.get("active_path"):
+            path = storage.safe_path(item["active_path"])
+            if path.is_file():
+                paths.append(str(path))
+    return sorted(paths)
+
+
+def supervise_kiwix(config_path=None, port=8091):
+    executable = shutil.which("kiwix-serve")
+    if executable is None:
+        raise OfflineError("kiwix-tools ist noch nicht installiert.", "tool_missing")
+    stopped = False
+    def request_stop(*_):
+        nonlocal stopped
+        stopped = True
+    old_handlers = {s: signal.signal(s, request_stop) for s in (signal.SIGTERM, signal.SIGINT)}
+    child, signature, store = None, None, None
+    try:
+        while not stopped:
+            try:
+                # Reload the host binding: a user can choose another still-mounted disk.
+                store = get_storage(config_path)
+                store.validate()
+                paths = active_zim_paths(store)
+                current = (store.volume_id, str(store.root), tuple(paths))
+                if signature != current or child is not None and child.poll() is not None:
+                    stop_process(child)
+                    child = None
+                    signature = current
+                    if paths:
+                        env = application_environment(store, "kiwix")
+                        child = subprocess.Popen([executable, "--address=127.0.0.1", f"--port={port}", *paths],
+                                                 env=env, cwd=store.root, stdout=subprocess.DEVNULL,
+                                                 stderr=subprocess.DEVNULL, start_new_session=True)
+            except (OfflineError, OSError):
+                stop_process(child)
+                child, signature, store = None, None, None
+            # Local reader availability never requires an Internet connection.
+            for _ in range(10):
+                if stopped:
+                    break
+                time.sleep(0.5)
+    finally:
+        stop_process(child)
+        for sig, handler in old_handlers.items():
+            signal.signal(sig, handler)
+    return 0
+
+
+def _read_ui_token(port):
+    from .server import token_path
+    try:
+        token = token_path().read_text().strip()
+        if not 20 <= len(token) <= 128:
+            return None
+        request = urllib.request.Request(f"http://127.0.0.1:{port}/api/status",
+                                         headers={"X-Offlinewerk-Token": token})
+        # Local requests must never inherit an HTTP proxy from the environment.
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(request, timeout=1) as response:
+            if response.status == 200:
+                return token
+    except (OSError, OfflineError, urllib.error.URLError):
+        return None
+    return None
+
+
+def open_interface(config_path=None, port=8090):
+    firefox = shutil.which("firefox-esr") or shutil.which("firefox")
+    if not firefox:
+        raise OfflineError("Firefox ESR fehlt. Bitte das Debian-Paket installieren.", "tool_missing")
+    token = _read_ui_token(port)
+    if token is None:
+        if port == 8090 and config_path is None and shutil.which("systemctl"):
+            subprocess.run(["systemctl", "--user", "start", "offlinewerk-manager.service"],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15, check=False)
+        for _ in range(15):
+            token = _read_ui_token(port)
+            if token:
+                break
+            time.sleep(0.2)
+    if token is None:
+        raise OfflineError("Der lokale Manager läuft noch nicht. Zuerst 'offlinewerk serve' starten.", "manager_unavailable")
+    try:
+        storage = get_storage(config_path)
+    except OfflineError:
+        storage = None
+    ephemeral = None
+    if storage:
+        env = application_environment(storage, "browser")
+        profile = storage.safe_path("config/apps/browser/profile")
+        downloads = storage.safe_path("work/Downloads")
+        profile.mkdir(mode=0o700, parents=True, exist_ok=True)
+        downloads.mkdir(mode=0o700, parents=True, exist_ok=True)
+    else:
+        from .server import token_path
+        ephemeral = tempfile.TemporaryDirectory(prefix="setup-browser-", dir=token_path().parent)
+        profile = Path(ephemeral.name)
+        downloads = profile / "downloads"
+        downloads.mkdir(mode=0o700)
+        env = dict(os.environ)
+        env["XDG_CACHE_HOME"] = str(profile / "cache")
+        env["TMPDIR"] = str(profile)
+    preferences = {
+        "browser.download.folderList": 2, "browser.download.dir": str(downloads),
+        "browser.download.useDownloadDir": True, "browser.shell.checkDefaultBrowser": False,
+        "browser.startup.page": 0, "browser.sessionstore.resume_from_crash": False,
+        "browser.cache.disk.enable": False, "datareporting.healthreport.uploadEnabled": False,
+        "toolkit.telemetry.enabled": False, "browser.aboutwelcome.enabled": False,
+    }
+    (profile / "user.js").write_text("\n".join(f"user_pref({json.dumps(k)}, {json.dumps(v)});" for k, v in preferences.items()) + "\n")
+    try:
+        command = [firefox, "--no-remote", "--profile", str(profile), f"http://127.0.0.1:{port}/#token={token}"]
+        if storage:
+            return run_managed(command, storage, env)
+        process = subprocess.Popen(command, env=env, start_new_session=True)
+        bound = False
+        try:
+            while process.poll() is None:
+                try:
+                    get_storage(config_path)
+                    bound = True
+                    break
+                except OfflineError:
+                    time.sleep(0.5)
+            code = process.poll() or 0
+        finally:
+            stop_process(process)
+        # Setup is complete: move to the persistent HDD profile, discard the temporary one.
+        return open_interface(config_path, port) if bound else code
+    finally:
+        if ephemeral:
+            ephemeral.cleanup()
+
+
+def launch_app(storage, app, extra):
+    if app == "navigation":
+        if extra:
+            raise OfflineError("Der verwaltete Navigationsstarter akzeptiert keine zusätzlichen Optionen.", "invalid_request")
+        from .navigation import launch
+        return launch(storage)
+    programs = {"office": "libreoffice", "maps": "qmapshack", "files": "thunar"}
+    executable = shutil.which(programs[app])
+    if not executable:
+        raise OfflineError(f"{programs[app]} ist nicht installiert.", "tool_missing")
+    env = application_environment(storage, app)
+    command = [executable]
+    if app == "files":
+        dbus = shutil.which("dbus-run-session")
+        if not dbus:
+            raise OfflineError("dbus-run-session fehlt für einen getrennten Dateimanager.", "tool_missing")
+        command = [dbus, "--", executable]
+    if app == "office":
+        profile = storage.safe_path("config/apps/office/profile")
+        profile.mkdir(mode=0o700, parents=True, exist_ok=True)
+        command.append("-env:UserInstallation=" + profile.as_uri())
+    if app == "files" and not extra:
+        command.append(str(storage.safe_path("work")))
+    command.extend(extra)
+    return run_managed(command, storage, env)
+
+
+def configure_rclone(storage):
+    executable = shutil.which("rclone")
+    if not executable:
+        raise OfflineError("rclone ist noch nicht installiert.", "tool_missing")
+    path = storage.safe_path("config/rclone.conf")
+    env = application_environment(storage, "rclone")
+    with storage.lock():
+        if path.exists():
+            os.chmod(path, 0o600)
+        previous_umask = os.umask(0o077)
+        try:
+            code = run_managed([executable, "--config", str(path), "--cache-dir", env["XDG_CACHE_HOME"], "config"], storage, env)
+        finally:
+            os.umask(previous_umask)
+            storage.validate()
+            if path.exists():
+                os.chmod(path, 0o600)
+    return code
+
+
+def parser():
+    root = argparse.ArgumentParser(prog="offlinewerk", description="OfflineWerk – lokale Debian-Offlinesammlung")
+    root.add_argument("--version", action="version", version=__version__)
+    root.add_argument("--config", type=Path, help="Abweichende lokale Hostzuordnung")
+    commands = root.add_subparsers(dest="command", required=True)
+    for name in ("serve", "open"):
+        command = commands.add_parser(name)
+        command.add_argument("--port", type=int, default=8090)
+    reader = commands.add_parser("kiwix")
+    reader.add_argument("--port", type=int, default=8091)
+    for name in ("storage-ready", "status", "doctor", "rclone-config"):
+        commands.add_parser(name)
+    for name in ("update", "cloud-sync"):
+        command = commands.add_parser(name)
+        command.add_argument("ids", nargs="*")
+    attach = commands.add_parser("attach", help="Vorhandene eingehängte ext4-USB-Platte zuordnen; formatiert nichts")
+    attach.add_argument("mount_path")
+    attach.add_argument("filesystem_uuid")
+    rollback = commands.add_parser("rollback")
+    rollback.add_argument("id")
+    importer = commands.add_parser("import-map", help="Raster-MBTiles von der Datenplatte geprüft übernehmen")
+    importer.add_argument("path", type=Path)
+    importer.add_argument("--id", required=True)
+    importer.add_argument("--title", required=True)
+    importer.add_argument("--sha256", required=True)
+    app = commands.add_parser("app", help="Anwendung mit Profil und Cache auf HDD starten")
+    app.add_argument("app", choices=("office", "maps", "files", "navigation"))
+    app.add_argument("arguments", nargs=argparse.REMAINDER)
+    world = commands.add_parser("world", help="Vollständiges CoMaps-Weltarchiv verwalten")
+    world.add_argument("action", choices=("plan", "update", "status", "rollback", "refresh"))
+    return root
+
+
+def main(argv=None):
+    args = parser().parse_args(argv)
+    try:
+        if os.getuid() == 0:
+            raise OfflineError("OfflineWerk als normaler Desktopbenutzer starten, nicht mit sudo.", "root_forbidden")
+        if args.command == "serve":
+            from .server import serve
+            serve(args.config, args.port)
+            return 0
+        if args.command == "open":
+            return open_interface(args.config, args.port)
+        if args.command == "kiwix":
+            return supervise_kiwix(args.config, args.port)
+        manager = Manager(args.config)
+        if args.command == "status":
+            result = manager.status()
+        elif args.command == "doctor":
+            result = manager.health()
+        elif args.command == "attach":
+            result = manager.setup({"mount_path": args.mount_path, "filesystem_uuid": args.filesystem_uuid})
+        elif args.command == "world" and args.action == "status":
+            from .worldmaps import WorldMapManager
+            result = WorldMapManager(manager.storage()).status()
+        elif args.command in ("update", "cloud-sync", "world"):
+            kind = "world-" + args.action if args.command == "world" else "content" if args.command == "update" else "cloud"
+            manager._run_job(manager.storage(), kind, getattr(args, "ids", None) or None)
+            job = manager.status()["job"]
+            result = job["result"] or {"ok": False, "error": job["error"]}
+            if job["error"]:
+                result = {**result, "ok": False, "error": job["error"]}
+        else:
+            storage = manager.storage()
+            if args.command == "storage-ready":
+                return 0
+            if args.command == "rclone-config":
+                return configure_rclone(storage)
+            if args.command == "app":
+                return launch_app(storage, args.app, args.arguments)
+            if args.command == "import-map":
+                result = ContentManager(storage).import_local(args.path, args.id, args.title, args.sha256, kind="map")
+            elif args.command == "rollback":
+                result = ContentManager(storage).rollback(args.id)
+            else:
+                raise OfflineError("Unbekannter Befehl.", "invalid_request")
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        if args.command == "doctor":
+            return 0 if result.get("software_ready") else 1
+        return 0 if result.get("ok", True) else 1
+    except (OfflineError, OSError, subprocess.SubprocessError) as exc:
+        if args.command != "storage-ready":
+            print(f"OfflineWerk: {exc}", file=sys.stderr)
+        return 1
+    except KeyboardInterrupt:
+        return 130
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

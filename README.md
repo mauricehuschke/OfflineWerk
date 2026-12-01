@@ -1,1 +1,70 @@
-# prepBerlin
+# OfflineWerk
+
+English | [Deutsch](README.de.md)
+
+**Your own offline computer for knowledge, world maps, and personal files.**
+
+OfflineWerk is a Debian-based Linux system that you install on a suitable computer of your own. Download your content while an internet connection is available, then use it without one. Applications live on the system drive; your large data collection stays on a separate external HDD or SSD.
+
+## Availability
+
+**OfflineWerk 0.1.0 is a preview release. There is currently no installation image approved through testing on real hardware available to download.** Do not yet rely on this version as your only source of information or navigation during an internet outage.
+
+A ZIP archive of the repository, or a download labelled “Source code”, is not installation media. When an installable image is released, its intended devices, validation status, and checksum will be stated explicitly. Until then, no installation download is available here.
+
+## What you can do with it
+
+| Area | Your offline collection |
+|---|---|
+| Knowledge | Download selected knowledge archives and read and search them locally with Kiwix, such as the German-language Wikipedia. |
+| World maps | Prepare the complete world archive offered by CoMaps and use it in CoMaps with offline search, route planning, and topographic information. |
+| Additional maps | View your own compatible raster maps in the browser. This additional viewer does not calculate routes. |
+| Personal files | Store documents on the data drive and open them with the included applications. |
+| Cloud copies | Copy files from configured cloud accounts to your data drive and read them there without signing in to the provider. |
+| Updates | Download new content while connected to the internet, check its status, and return to a retained previous version of a managed archive. |
+
+The applications belong in the appropriate OfflineWerk installation image. Large map and knowledge collections are downloaded separately during initial setup. Selecting a source does not, by itself, make its content available offline.
+
+## Which devices is OfflineWerk intended for?
+
+| Device | Intended edition | Current status |
+|---|---|---|
+| 64-bit PC or laptop with an Intel or AMD processor | PC installation image based on Debian 13 | In preparation; no general hardware approval yet. |
+| Raspberry Pi 4 Model B or Raspberry Pi 5 with at least 4 GB RAM | Dedicated 64-bit image based on Raspberry Pi OS 13 | In preparation; no image tested on these devices yet. |
+
+The PC image is not intended for ARM computers. Other Raspberry Pi models, arbitrary ARM devices, and Apple Silicon Macs are not covered by this list. Always check the device list for the specific release before installing it.
+
+For a PC, **8 GB RAM** and a **128 GB system drive** are a sensible starting point. For a Raspberry Pi, the intended minimum is **4 GB RAM** and a **microSD card of at least 32 GB**; 8 GB RAM and a 64 GB microSD card are recommended. Each also needs an **external data drive**, for example **2 TB** for a larger collection. A Raspberry Pi also needs a suitable power supply, monitor, keyboard, and mouse. These specifications do not guarantee compatibility with every device or data collection. Initial setup and new downloads require an internet connection.
+
+## How to set up your offline computer
+
+Once a suitable, approved image is available:
+
+1. **Choose the device edition.** Select the image for your PC or your explicitly supported Raspberry Pi model and check the supplied checksum.
+2. **Install the system.** On a PC, boot from the installation USB stick and select the system drive. On a Raspberry Pi, write its dedicated image to the intended system medium. Back up existing data first; writing an image overwrites the selected medium.
+3. **Connect the data drive.** Use a separate, writable external HDD or SSD formatted as ext4. Unlock an encrypted drive first. The OfflineWerk wizard does not format drives.
+4. **Open OfflineWerk.** Launch “OfflineWerk” from the applications menu and register the prepared data drive in the setup wizard.
+5. **Download your collection.** Select knowledge archives, check the world map download plan, and configure cloud accounts if needed. Wait until the downloads are actually confirmed as complete.
+6. **Try it without the internet.** Disconnect the network connections, restart, and open knowledge articles, maps, and important documents. Plan a route that you would actually need later.
+
+The [installation, setup, and usage guide](docs/INSTALL.md) walks you through these steps. The [content sources guide](catalogs/README.md) explains which content can be updated automatically.
+
+## What to know before your first large download
+
+**Allow space for both new and previous versions.** Before downloading, the world map plan shows the current file count and total size. An update may temporarily need space for several complete versions. Knowledge archives and cloud files need additional space. Older versions are not removed automatically.
+
+**Cloud copies run in one direction.** OfflineWerk downloads from the provider to your data drive. Local edits are not uploaded back to the cloud. Cloud documents, notebooks, and photo services may need special exports; try opening some important files without an internet connection.
+
+**Maps have limits.** Offline searches and routes use the stored data. They do not guarantee current traffic information, new closures, or complete coverage of every path and address. Topographic information does not replace a complete set of official maps of the world. To show your current position continuously, your computer needs a suitable GPS/GNSS receiver that actually works offline.
+
+**One data drive is not a second backup.** Keep an additional copy of irreplaceable documents on another storage device. Close applications and safely eject the data drive before disconnecting it.
+
+## Everyday use
+
+Open “OfflineWerk”, connect your data drive, and check the overview to see whether it is available. The interface currently uses German labels: **“Wissen & Karten”** opens the knowledge library and CoMaps, **“Cloud-Abzüge”** shows your cloud copy jobs, and **“Eigene Dateien”** shows your local files.
+
+Automatic updates require the computer to be on, a logged-in session, the data drive to be available, and an internet connection for new downloads. A failed download is not shown as a newly available archive version. Use **“Bereitschaft prüfen”** to check readiness, and repeat your practical test without a network connection after important changes.
+
+## License and sources
+
+OfflineWerk itself is released under the [MIT License](LICENSE). Included applications, maps, knowledge archives, and other content retain their own licenses and attribution requirements. Those notices still apply when you redistribute the system or its content.

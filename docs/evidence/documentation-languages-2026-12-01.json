@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-01",
+  "source_branch": "feat/debian-offline-stack",
+  "documentation": {
+    "default_language": "en",
+    "secondary_language": "de",
+    "existing_guides_translated": 15,
+    "paired_project_instructions": 1,
+    "total_pairs": 16,
+    "german_filename_pattern": "*.de.md",
+    "language_links_checked": true,
+    "local_file_and_heading_links_checked": true,
+    "translation_content_reviewed": true,
+    "automatic_semantic_equivalence_check": false
+  },
+  "python_suite": {
+    "tests_run": 166,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_documentation_tests": 7,
+    "log_sha256": "be82766b17550a748ee7b753b1a55395117fb8fd94f00b577dda4316193e3300",
+    "command": "PATH=<portable-powershell>:$PATH PYTHONPATH=<official-python-markdown-3.7>:src python3 -m unittest discover -s tests -v"
+  },
+  "export": {
+    "markdown_renderer": "Python-Markdown 3.7",
+    "html_pages_per_target": 8,
+    "landing_pages": [
+      "index.html",
+      "index.de.html"
+    ],
+    "html_guides": [
+      "README.html",
+      "README.de.html",
+      "INSTALL.html",
+      "INSTALL.de.html",
+      "CONTENT.html",
+      "CONTENT.de.html"
+    ],
+    "markdown_user_guide_copies": 6,
+    "source_notices": [
+      "SOURCES.md",
+      "SOURCES.de.md"
+    ],
+    "real_html_rendering": true,
+    "local_links_and_html_language_attributes_checked": true,
+    "checksum_export_checked": true,
+    "image_used_by_test": "Explicitly non-bootable sparse format fixture inside a temporary test directory; not an installation download."
+  },
+  "package": {
+    "actual_deb_built_and_extracted": true,
+    "german_and_english_docs_present": true,
+    "repeat_build_byte_identical": true,
+    "source_archives_include_german_readme_and_project_instructions": true
+  },
+  "maintenance": {
+    "instructions": [
+      "AGENTS.md",
+      "AGENTS.de.md"
+    ],
+    "command": "python3 scripts/check-docs.py --check",
+    "review_manifest": "docs/translation-status.json",
+    "detects_unreviewed_content_changes": true,
+    "records_hashes_only_after_explicit_review": true,
+    "manual_ci_invokes_read_only_check": true,
+    "ci_executed": false,
+    "unsupported_link_syntax_rejected": true
+  },
+  "not_executed": [
+    "full ISO or Pi image build",
+    "Docker container build or run",
+    "hardware boot and installation",
+    "Windows PowerShell 5.1 execution",
+    "graphical application acceptance"
+  ],
+  "public_release_ready": false
+}

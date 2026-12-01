@@ -1,0 +1,6 @@
+#!/usr/bin/python3
+"""Debian entry point; system Python avoids external virtualenv coupling."""
+from offlinewerk.cli import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())

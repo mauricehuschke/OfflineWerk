@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OfflineWerk
+Comment=Wissen, Karten und persönliche Dateien offline verwalten
+Exec=offlinewerk open
+Icon=offlinewerk
+Terminal=false
+Categories=Utility;Education;
+StartupNotify=false

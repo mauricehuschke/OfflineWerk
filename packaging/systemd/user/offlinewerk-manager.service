@@ -1,0 +1,21 @@
+[Unit]
+Description=OfflineWerk local administration interface
+Documentation=file:/usr/share/doc/offlinewerk/docs/INSTALL.md
+After=graphical-session-pre.target
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/offlinewerk serve
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+RestrictSUIDSGID=true
+LockPersonality=true
+UMask=0077
+Nice=5
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

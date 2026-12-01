@@ -1,0 +1,24 @@
+# Stable codename, including its security and point-update pockets.
+Package: *
+Pin: release n=trixie
+Pin-Priority: 700
+
+Package: *
+Pin: release n=trixie-security
+Pin-Priority: 700
+
+Package: *
+Pin: release n=trixie-updates
+Pin-Priority: 700
+
+Package: *
+Pin: release a=testing
+Pin-Priority: -1
+
+Package: *
+Pin: release a=unstable
+Pin-Priority: -1
+
+Package: *
+Pin: release n=trixie-backports
+Pin-Priority: -1

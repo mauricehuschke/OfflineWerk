@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OfflineWerk Karten
+Comment=QMapShack mit Einstellungen auf der registrierten Datenplatte
+Exec=offlinewerk app maps
+Icon=applications-science
+Terminal=false
+Categories=Education;Geography;
+StartupNotify=false

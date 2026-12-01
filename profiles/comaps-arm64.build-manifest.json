@@ -1,0 +1,98 @@
+{
+  "id" : "app.comaps.comaps",
+  "runtime" : "org.kde.Platform",
+  "runtime-version" : "6.11",
+  "runtime-commit" : "e25247bfe32e5b02489db8239f16ede5a4c0b4844446ee2270fc315535a7ffc9",
+  "sdk" : "org.kde.Sdk",
+  "sdk-commit" : "e58039f6c1806bee3bf5d66818194ab9f19c481edfc7a6aedbc3cbc51b0851cb",
+  "command" : "CoMaps",
+  "modules" : [
+    {
+      "name" : "optipng",
+      "sources" : [
+        {
+          "url" : "https://prdownloads.sourceforge.net/optipng/optipng-7.9.1.tar.gz",
+          "sha256" : "c2579be58c2c66dae9d63154edcb3d427fef64cb00ec0aff079c9d156ec46f29",
+          "type" : "archive"
+        }
+      ],
+      "cleanup" : [
+        "*"
+      ]
+    },
+    {
+      "name" : "python-protobuf",
+      "buildsystem" : "simple",
+      "sources" : [
+        {
+          "url" : "https://files.pythonhosted.org/packages/55/5b/e3d951e34f8356e5feecacd12a8e3b258a1da6d9a03ad1770f28925f29bc/protobuf-3.20.3.tar.gz",
+          "sha256" : "2e3427429c9cffebf259491be0af70189607f365c2f41c7c3764af6f337105f2",
+          "type" : "archive"
+        }
+      ],
+      "cleanup" : [
+        "*"
+      ],
+      "build-commands" : [
+        "pip3 install --no-index --no-build-isolation --prefix=\"${FLATPAK_DEST}\" ."
+      ]
+    },
+    {
+      "name" : "comaps",
+      "buildsystem" : "cmake-ninja",
+      "builddir" : true,
+      "config-opts" : [
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DSKIP_TESTS=1",
+        "-DSKIP_TOOLS=1"
+      ],
+      "sources" : [
+        {
+          "url" : "https://codeberg.org/comaps/comaps",
+          "commit" : "fd11cc6f2256443d4d69112a3c22299d4e0664ce",
+          "type" : "git"
+        },
+        {
+          "dest" : "data/world_mwm/261105/",
+          "url" : "https://cdn-fi-1.comaps.app/maps/2026.10.27/261105/World.mwm",
+          "sha256" : "bf3c395ed259b9717ff29f949afe6f401ec9d33b31b44b418b72c6aeb46a90db",
+          "type" : "file"
+        },
+        {
+          "dest" : "data/world_mwm/261105/",
+          "url" : "https://cdn-fi-1.comaps.app/maps/2026.10.27/261105/WorldCoasts.mwm",
+          "sha256" : "7230d60959880b86b22047397117d066b7731907238a7cef4acdaa09179b7c8a",
+          "type" : "file"
+        },
+        {
+          "commands" : [
+            "./configure.sh"
+          ],
+          "type" : "shell"
+        }
+      ],
+      "post-install" : [
+        "mkdir -p \"${FLATPAK_DEST}/share/comaps/data/world_mwm/261105\"",
+        "install -Dm644 \"../data/world_mwm/261105/WorldCoasts.mwm\" \"${FLATPAK_DEST}/share/comaps/data/world_mwm/261105/\"",
+        "install -Dm644 \"../data/world_mwm/261105/World.mwm\" \"${FLATPAK_DEST}/share/comaps/data/world_mwm/261105/\"",
+        "install -Dm644 \"../qt/res/logo.png\" \"${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png\"",
+        "install -Dm644 \"../qt/res/logo-scalable.svg\" \"${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg\"",
+        "install -Dm644 \"../data/categories_brands.txt\" \"${FLATPAK_DEST}/share/comaps/data/\"",
+        "desktop-file-edit \"${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop\" --set-icon=${FLATPAK_ID}"
+      ]
+    }
+  ],
+  "cleanup" : [
+    "*.a",
+    "/include"
+  ],
+  "finish-args" : [
+    "--share=network",
+    "--share=ipc",
+    "--socket=fallback-x11",
+    "--socket=wayland",
+    "--device=dri",
+    "--system-talk-name=org.freedesktop.GeoClue2.*"
+  ],
+  "source-date-epoch" : 1321009871
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-01",
+  "source_branch": "feat/debian-offline-stack",
+  "environment": {
+    "os": "Debian 13 (trixie)",
+    "architecture": "amd64",
+    "docker_engine_available": false
+  },
+  "python_suite": {
+    "command": "PYTHONPATH=<official-python-markdown-3.7>:src python3 -m unittest discover -s tests -v",
+    "tests_run": 159,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "4b6f53322f9636c2bfb24c6b9a974907135f6efd2289e4a628ad62bfb34e622f",
+    "includes_docker_builder_tests": 10,
+    "includes_bash_launcher_tests": 12,
+    "includes_powershell_launcher_tests": 4,
+    "includes_loop_allocator_tests": 6
+  },
+  "compose": {
+    "version": "v2.39.4",
+    "source": "https://github.com/docker/compose/releases/download/v2.39.4/docker-compose-linux-x86_64",
+    "hash_source": "https://github.com/docker/compose/releases/download/v2.39.4/docker-compose-linux-x86_64.sha256",
+    "sha256": "7af95166a730b87e172d4fc9aefea8725d3c6c7327d59149267b452114ddb7d4",
+    "published_hash_verified": true,
+    "command": "docker-compose --project-name offlinewerk-build --project-directory <checkout> --file <checkout>/docker-compose.build.yml config --format json",
+    "validated": [
+      "pc-amd64 / linux/amd64",
+      "raspberrypi-arm64 / linux/arm64",
+      "explicit local builder image SHA256 ID"
+    ],
+    "checked_properties": [
+      "target-specific build arguments and native platform",
+      "resolved local source and output binds",
+      "read-only source mount",
+      "persistent target-specific work volume",
+      "privileged container and private cgroup namespace",
+      "init enabled",
+      "no socket or host root bind",
+      "no host PID/network namespace or published ports"
+    ],
+    "daemon_contacted": false
+  },
+  "powershell": {
+    "tag": "v7.6.10",
+    "file": "powershell-7.6.10-linux-x64.tar.gz",
+    "bytes": 73423947,
+    "sha256": "e261cabc91c78a9afe8d1e5f24731ab0d38204735ab2ec94b0af55102652e10d",
+    "published_sha256_verified": true,
+    "source": "https://github.com/PowerShell/PowerShell/releases/tag/v7.6.10",
+    "hash_manifest": "https://github.com/PowerShell/PowerShell/releases/download/v7.6.10/hashes.sha256",
+    "executed_version": "7.6.10",
+    "execution_platform": "Linux x64 / Debian 13",
+    "launcher_tests": 4,
+    "launcher_tests_passed": true,
+    "real_checkout_plan_exit_code": 0,
+    "windows_powershell_5_1_tested": false,
+    "docker_desktop_windows_tested": false
+  },
+  "test_boundaries": {
+    "launcher_docker_calls": "A purpose-built executable captures argv/environment and simulates Docker responses; it does not start containers.",
+    "loop_operations": "Mocked Linux UAPI/sysfs checks, no real device allocation or formatting.",
+    "entrypoint": "Temporary source/output trees and injected prerequisite/build operations; real child-process exit handling is exercised."
+  },
+  "not_executed": [
+    "Docker builder image construction",
+    "privileged container prerequisite probe",
+    "full PC ISO build",
+    "full native arm64 Pi image build",
+    "Windows PowerShell 5.1 execution",
+    "Docker Desktop / WSL 2 container execution",
+    "hardware boot, installation and offline acceptance"
+  ],
+  "release_ready": false
+}

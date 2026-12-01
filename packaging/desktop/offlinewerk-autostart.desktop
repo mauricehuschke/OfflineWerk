@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OfflineWerk starten
+Comment=Lokale Dienste und Aktualisierungszeitpläne nach Anmeldung starten
+Exec=offlinewerk-session
+Icon=offlinewerk
+Terminal=false
+StartupNotify=false
+X-GNOME-Autostart-enabled=true
