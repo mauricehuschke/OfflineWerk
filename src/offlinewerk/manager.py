@@ -1,0 +1,224 @@
+"""Local orchestration; this process never runs as root."""
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import threading
+from datetime import datetime, timezone
+
+from . import __version__
+from .config import get_storage, load_config, save_config
+from .errors import OfflineError
+from .storage import list_volumes, register_volume
+from .content import ContentManager, read_json
+from .cloud import CloudManager
+
+TOOLS = (("kiwix", "Kiwix Server", "kiwix-serve"), ("zimcheck", "ZIM-Prüfung", "zimcheck"),
+         ("rclone", "Cloud-Dateien", "rclone"), ("restic", "Versionierte Sicherung", "restic"),
+         ("qmapshack", "QMapShack", "qmapshack"), ("libreoffice", "LibreOffice", "libreoffice"))
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def last_job(store):
+    value = read_json(store.safe_path("state/last-job.json"), {})
+    if not isinstance(value, dict):
+        raise OfflineError("Die letzte Aufgabenmeldung ist beschädigt.", "state_corrupt")
+    return value
+
+
+class Manager:
+    def __init__(self, config_path=None, *, storage_factory=None, registrar=None, volumes=None):
+        self.config_path = config_path
+        self.storage_factory = storage_factory or (lambda: get_storage(config_path))
+        self.registrar = registrar or register_volume
+        self.volume_probe = volumes or list_volumes
+        self._guard = threading.Lock()
+        self._job = {"running": False, "kind": None, "started_at": None, "result": None, "error": None}
+        self._navigation_process = None
+
+    def storage(self):
+        store = self.storage_factory()
+        store.validate()
+        return store
+
+    def status(self):
+        from .navigation import runtime_status
+        try:
+            config = load_config(self.config_path)
+            cfg_error = None
+        except OfflineError as exc:
+            config, cfg_error = None, str(exc)
+        storage_info = {"available": False, "mount_path": (config or {}).get("mount_path"),
+                        "filesystem_uuid": (config or {}).get("filesystem_uuid"), "error": cfg_error}
+        last_update = None
+        try:
+            store = self.storage()
+            storage_info.update(store.validate())
+            storage_info.update(available=True, error=None)
+            previous = last_job(store)
+            last_update = previous.get("finished_at") if previous.get("success") else previous.get("last_success")
+            storage_info["data_path"] = str(store.root)
+        except (OfflineError, OSError) as exc:
+            storage_info["error"] = str(exc)
+        with self._guard:
+            job = copy.deepcopy(self._job)
+        navigation = runtime_status()
+        navigation["running"] = self._navigation_process is not None and self._navigation_process.poll() is None
+        if self._navigation_process is not None and self._navigation_process.poll() not in (None, 0):
+            navigation["launch_error"] = "Der letzte Navigationsstart ist fehlgeschlagen. Details stehen auf der HDD in state/navigation.log."
+            navigation["reason"] += " " + navigation["launch_error"]
+        return {"version": __version__, "configured": bool(config), "storage": storage_info,
+                "job": job, "last_update": last_update,
+                "navigation": navigation,
+                "tools": [{"id": key, "name": name, "available": bool(shutil.which(executable))}
+                          for key, name, executable in TOOLS]}
+
+    def setup(self, body):
+        if not isinstance(body, dict) or set(body) - {"mount_path", "filesystem_uuid"}:
+            raise OfflineError("Ungültige Einrichtungsdaten.", "invalid_request")
+        mount, fs_uuid = body.get("mount_path"), body.get("filesystem_uuid")
+        if not isinstance(mount, str) or not isinstance(fs_uuid, str) or len(mount) > 1024 or len(fs_uuid) > 128:
+            raise OfflineError("Bitte eine vorhandene externe Festplatte auswählen.", "invalid_request")
+        with self._guard:
+            if self._job["running"]:
+                raise OfflineError("Während einer Aufgabe kann die Datenplatte nicht gewechselt werden.", "busy")
+            store = self.registrar(mount, fs_uuid)
+            binding = save_config(store, self.config_path)
+        return {"ok": True, **binding, "data_path": str(store.root)}
+
+    def start_job(self, kind, ids=None):
+        if ids is not None and (not isinstance(ids, list) or len(ids) > 100 or any(not isinstance(i, str) for i in ids)):
+            raise OfflineError("Ungültige Quellenliste.", "invalid_request")
+        store = self.storage()
+        with self._guard:
+            if self._job["running"]:
+                raise OfflineError("Eine Aufgabe läuft bereits.", "busy")
+            self._job = {"running": True, "kind": kind, "started_at": now(), "result": None, "error": None}
+        threading.Thread(target=self._run_job, args=(store, kind, ids), daemon=True, name="offlinewerk-job").start()
+        return {"accepted": True}
+
+    def _run_job(self, store, kind, ids):
+        result, error = None, None
+        try:
+            if kind == "content":
+                result = ContentManager(store).update(ids)
+            elif kind == "cloud":
+                result = CloudManager(store).run(ids)
+            elif kind in ("world-plan", "world-update", "world-rollback", "world-refresh"):
+                from .worldmaps import WorldMapManager
+                world = WorldMapManager(store)
+                if kind == "world-plan":
+                    result = {"ok": True, **world.plan()}
+                elif kind == "world-rollback":
+                    result = world.rollback()
+                elif kind == "world-refresh":
+                    if world.status().get("active_path"):
+                        world.plan()
+                        result = world.update()
+                    else:
+                        result = {"ok": True, "status": "skipped", "summary": "Die Erstbefüllung des Weltarchivs wurde noch nicht gestartet."}
+                else:
+                    result = world.update()
+            else:
+                raise OfflineError("Unbekannte Aufgabe.", "invalid_request")
+        except (OfflineError, OSError, ValueError) as exc:
+            error = str(exc)
+        except Exception:
+            error = "Die Aufgabe ist unerwartet fehlgeschlagen; der letzte bestätigte Bestand bleibt maßgeblich."
+        finished = now()
+        success = error is None and isinstance(result, dict) and result.get("ok", False)
+        try:
+            with store.lock():
+                previous = last_job(store)
+                store.atomic_json(store.safe_path("state/last-job.json"), {
+                    "kind": kind, "finished_at": finished, "success": success,
+                    "last_success": finished if success else previous.get("last_success"),
+                    "error": error, "result": result})
+        except (OfflineError, OSError):
+            if error is None:
+                error = "Ergebnis konnte nicht auf der Datenplatte protokolliert werden. Bitte Platte prüfen."
+        with self._guard:
+            self._job.update(running=False, result=result, error=error, finished_at=finished)
+
+    def rollback(self, source_id):
+        with self._guard:
+            if self._job["running"]:
+                raise OfflineError("Eine Aufgabe läuft bereits.", "busy")
+        return ContentManager(self.storage()).rollback(source_id)
+
+    def open_navigation(self):
+        from .worldmaps import WorldMapManager
+        store = self.storage()
+        status = WorldMapManager(store).status()
+        if not status.get("ready"):
+            raise OfflineError("CoMaps und das vollständige kompatible Weltarchiv müssen zuerst eingerichtet sein.", "world_incomplete")
+        with self._guard:
+            if self._navigation_process is not None and self._navigation_process.poll() is None:
+                raise OfflineError("Die Navigation läuft bereits.", "busy")
+            command = [sys.executable, "-m", "offlinewerk"]
+            if self.config_path:
+                command.extend(["--config", str(self.config_path)])
+            command.extend(["app", "navigation"])
+            log = store.safe_path("state/navigation.log")
+            store.validate()
+            with log.open("ab") as output:
+                self._navigation_process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=output,
+                                                            stderr=output, start_new_session=True)
+        return {"accepted": True, "message": "CoMaps wird mit der geprüften Weltgeneration geöffnet."}
+
+    def files(self, relative="work"):
+        store = self.storage()
+        path = self.public_path(relative)
+        if not path.is_dir():
+            raise OfflineError("Ordner nicht gefunden.", "not_found")
+        entries = []
+        count = 0
+        for item in sorted(path.iterdir(), key=lambda p: (not p.is_dir(), p.name.casefold())):
+            if item.is_symlink():
+                continue
+            count += 1
+            if count > 1000:
+                break
+            entries.append({"name": item.name, "path": str(item.relative_to(store.root)),
+                            "is_dir": item.is_dir(), "size_bytes": 0 if item.is_dir() else item.stat().st_size})
+        return {"path": relative, "entries": entries, "truncated": count > 1000}
+
+    def public_path(self, relative):
+        store = self.storage()
+        if not isinstance(relative, str) or not relative or Path(relative).parts[0] not in {"knowledge", "maps", "cloud", "work"}:
+            raise OfflineError("Dieser Datenbereich wird nicht über den Browser freigegeben.", "forbidden")
+        return store.safe_path(relative)
+
+    def health(self):
+        status = self.status()
+        checks = [{"id": "storage", "name": "Externe Datenplatte", "ok": status["storage"]["available"],
+                   "message": status["storage"].get("error") or "Identität und Einbindung geprüft."}]
+        for tool in status["tools"]:
+            checks.append({"id": tool["id"], "name": tool["name"], "ok": tool["available"],
+                           "message": "Installiert" if tool["available"] else "Noch nicht installiert"})
+        checks.append({"id": "navigation", "name": "CoMaps und Laufzeiten", "ok": status["navigation"]["compatible"],
+                       "message": status["navigation"]["reason"]})
+        if status["storage"]["available"]:
+            store = self.storage()
+            inv = ContentManager(store).inventory()
+            items = inv.get("items", [])
+            for kind, label in (("zim", "Wissensarchiv"),):
+                installed = [i for i in items if i.get("kind") == kind and i.get("active_path")]
+                checks.append({"id": kind, "name": label, "ok": bool(installed),
+                               "message": f"{len(installed)} aktive Archive" if installed else "Noch kein geprüftes Archiv installiert."})
+            from .worldmaps import WorldMapManager
+            world = WorldMapManager(store).status()
+            checks.append({"id": "world", "name": "Vollständiges Weltkartenarchiv", "ok": world.get("ready", False),
+                           "message": f"{world.get('count', 0)} von {world.get('file_count', 0)} Dateien aktiv; "
+                                      f"{world.get('missing_count', 0)} fehlen. " + (world.get("compatibility_reason") or "")})
+            checks.append({"id": "offline_acceptance", "name": "Abnahme ohne Netzwerk", "ok": False,
+                           "message": "Kaltstart und reale Nutzung am Zielgerät müssen separat durchgeführt werden."})
+        return {"ready": False, "software_ready": all(c["ok"] for c in checks if c["id"] != "offline_acceptance"), "checks": checks,
+                "summary": "Technische Bestandsprüfung. Eine Hardware- und Offline-Abnahme wird nicht automatisch behauptet."}

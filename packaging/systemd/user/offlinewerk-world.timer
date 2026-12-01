@@ -1,0 +1,11 @@
+[Unit]
+Description=PrepBerlin monthly refresh of an existing world-map collection
+
+[Timer]
+OnCalendar=*-*-01 20:00:00
+RandomizedDelaySec=1h
+Persistent=true
+Unit=offlinewerk-world.service
+
+[Install]
+WantedBy=timers.target

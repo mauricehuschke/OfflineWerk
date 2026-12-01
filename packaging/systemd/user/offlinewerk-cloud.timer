@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily OfflineWerk cloud-copy check
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=20m
+Persistent=true
+Unit=offlinewerk-cloud.service
+
+[Install]
+WantedBy=timers.target

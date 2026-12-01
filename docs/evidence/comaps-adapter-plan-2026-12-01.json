@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "series": "2026.10.27",
+  "version": 261122,
+  "file_count": 1161,
+  "total_bytes": 100024241944,
+  "manifest_sha256": "b066572f0fd8ad9caa93d8930935c113f4d46cb470a3974d73be327ccb948c56",
+  "signature_verified": true,
+  "manifest_url": "https://cdn-fi-1.comaps.app/maps/2026.10.27/261122/countries.txt",
+  "compatible": false,
+  "scope": "Only signed metadata downloaded; no MWM archive transferred"
+}

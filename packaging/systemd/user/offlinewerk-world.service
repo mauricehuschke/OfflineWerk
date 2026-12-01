@@ -1,0 +1,16 @@
+[Unit]
+Description=PrepBerlin verified world-map refresh
+Documentation=file:/usr/share/doc/offlinewerk/COMAPS.md
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/bin/offlinewerk storage-ready
+ExecStart=/usr/bin/offlinewerk world refresh
+NoNewPrivileges=true
+RestrictSUIDSGID=true
+LockPersonality=true
+UMask=0077
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=infinity
+TimeoutStopSec=60

@@ -1,0 +1,9 @@
+{
+  "product": "PrepBerlin",
+  "version": "0.1.0",
+  "channel": "development-preview",
+  "distribution": "trixie",
+  "architecture": "amd64",
+  "hardware_target": "ThinkPad X270 / 8 GB RAM / internal SSD / external ext4 volume",
+  "release_approved": false
+}

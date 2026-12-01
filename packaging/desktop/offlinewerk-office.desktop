@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=PrepBerlin Dokumente
+Comment=LibreOffice mit persönlichem Profil auf der registrierten Datenplatte
+Exec=offlinewerk app office
+Icon=x-office-document
+Terminal=false
+Categories=Office;
+StartupNotify=false

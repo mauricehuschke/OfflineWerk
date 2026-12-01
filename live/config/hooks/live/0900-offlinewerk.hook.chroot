@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+# Build-time inventory is part of the installed system and can be copied to HDD.
+install -d -m 0755 /usr/share/offlinewerk/build
+dpkg-query -W -f='${binary:Package}\t${Version}\t${Architecture}\n' > /usr/share/offlinewerk/build/packages.tsv
+cp /etc/os-release /usr/share/offlinewerk/build/os-release
+# Prefer the installed signed Debian kernel. Do not mask update timers or bypass
+# APT signatures. No user disks, host key material or sample credentials are made.

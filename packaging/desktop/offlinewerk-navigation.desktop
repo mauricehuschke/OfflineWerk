@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=PrepBerlin Navigation
+Comment=Geprüfte CoMaps-Weltkarten mit Suche und Routenplanung offline öffnen
+Exec=offlinewerk app navigation
+Icon=applications-science
+Terminal=false
+Categories=Education;Geography;
+StartupNotify=false

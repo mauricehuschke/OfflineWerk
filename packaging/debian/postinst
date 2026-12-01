@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+case "$1" in
+    configure)
+        if command -v py3compile >/dev/null 2>&1; then
+            py3compile -p offlinewerk
+        fi
+        # A session launcher starts the user services after graphical login.
+        # Never start a privileged web service or modify attached data volumes.
+        ;;
+esac
+exit 0

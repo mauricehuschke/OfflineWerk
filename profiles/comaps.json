@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "app_id": "app.comaps.comaps",
+  "ref": "app/app.comaps.comaps/x86_64/stable",
+  "ostree_commit": "e5bb4ce694618aa10dec9bafcf48f33736238045c60354dd0d96cf1ce63e981f",
+  "runtime_ref": "runtime/org.kde.Platform/x86_64/6.11",
+  "runtime_commit": "2c059c881e5059ea801dc963cc970b83d775de03b98e9f570b31790e1f92ab5d",
+  "runtime_components": [
+    {
+      "ref": "runtime/org.kde.Platform/x86_64/6.11",
+      "ostree_commit": "2c059c881e5059ea801dc963cc970b83d775de03b98e9f570b31790e1f92ab5d"
+    },
+    {
+      "ref": "runtime/org.freedesktop.Platform.GL.default/x86_64/25.08",
+      "ostree_commit": "faea141e54b9c74e75d571e3b001d6a80f2b6757221fd8f29b937ff2486ee2b9"
+    },
+    {
+      "ref": "runtime/org.kde.Platform.Locale/x86_64/6.11",
+      "ostree_commit": "b8bf5b5bf2c90301a7067862a74daee53682e8cb25b64a1106ec92645b55290a"
+    }
+  ],
+  "source_git_commit": "fd11cc6f2256443d4d69112a3c22299d4e0664ce",
+  "source_tag": "v2026.11.07-16",
+  "app_version": "2026.11.07",
+  "map_series": "2026.10.27",
+  "flatpak_remote": "prepberlin-flathub",
+  "repository_url": "https://dl.flathub.org/repo/",
+  "repository_descriptor": "flathub.flatpakrepo",
+  "repository_descriptor_sha256": "3371dd250e61d9e1633630073fefda153cd4426f72f4afa0c3373ae2e8fea03a",
+  "gpg_key_sha256": "8bdc20abc4e19c0796460beb5bfe0e7aa4138716999e19c6f2dbdd78cc41aeaa",
+  "gpg_primary_fingerprint": "6E5C05D979C76DAF93C081354184DD4D907A7CAE",
+  "installed_receipt": "/var/lib/offlinewerk/comaps-installed.json",
+  "observed_at": "2026-12-01",
+  "manual_install_only": true,
+  "hardware_validated": false,
+  "evidence": {
+    "download": "https://www.comaps.app/download/",
+    "flathub_metadata": "https://flathub.org/api/v2/appstream/app.comaps.comaps",
+    "flathub_manifest": "https://github.com/flathub/app.comaps.comaps/blob/master/app.comaps.comaps.yml",
+    "source": "https://codeberg.org/comaps/comaps/src/tag/v2026.11.07-16",
+    "source_license": "Apache-2.0",
+    "map_license": "ODbL-1.0; additional data attributions in upstream copyright.html"
+  },
+  "countries_public_key_hex": "91c0a9f6aa182371f047e256ab46489211acc2b51b13197fbe8c94eaa9749c7b",
+  "base_map_version": 261105
+}

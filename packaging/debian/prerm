@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+case "$1" in
+    remove|deconfigure)
+        if command -v py3clean >/dev/null 2>&1; then
+            py3clean -p offlinewerk
+        fi
+        ;;
+esac
+exit 0

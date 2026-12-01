@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=PrepBerlin Dateien
+Comment=Arbeitsordner auf der registrierten Datenplatte öffnen
+Exec=offlinewerk app files
+Icon=system-file-manager
+Terminal=false
+Categories=Utility;FileManager;
+StartupNotify=false

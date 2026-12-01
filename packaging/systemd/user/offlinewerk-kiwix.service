@@ -1,0 +1,22 @@
+[Unit]
+Description=OfflineWerk local Kiwix reader
+Documentation=file:/usr/share/doc/offlinewerk/INSTALL.md
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+# The supervisor waits safely for configuration/HDD and restarts the reader
+# after active archives change. It must also start before the first setup.
+ExecStart=/usr/bin/offlinewerk kiwix
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+RestrictSUIDSGID=true
+LockPersonality=true
+UMask=0077
+Nice=5
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

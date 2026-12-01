@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offlinekarten · PrepBerlin</title>
+  <link rel="stylesheet" href="/map.css">
+  <script src="/map.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">PREP<span>BERLIN</span></a>
+    <div class="heading"><h1>Offlinekarten</h1><p>Gespeichertes Kartenmaterial · vollständig lokal</p></div>
+    <a class="back" href="/">Zur Übersicht</a>
+  </header>
+  <main>
+    <section class="toolbar" aria-label="Kartensteuerung">
+      <label for="map-source">Kartenbestand</label>
+      <select id="map-source" disabled><option>Bestand wird geprüft …</option></select>
+      <button id="fit" type="button" disabled>Gesamter Ausschnitt</button>
+      <button id="reload" type="button">Neu prüfen</button>
+    </section>
+    <div class="map-area">
+      <canvas id="map" tabindex="0" aria-label="Offlinekarte. Mit der Maus ziehen, mit dem Mausrad oder Plus und Minus zoomen. Pfeiltasten verschieben den Ausschnitt."></canvas>
+      <div class="zoom-controls" aria-label="Vergrößerung">
+        <button id="zoom-in" type="button" aria-label="Vergrößern" disabled>+</button>
+        <button id="zoom-out" type="button" aria-label="Verkleinern" disabled>−</button>
+      </div>
+      <div id="empty" class="empty" role="status">
+        <span class="eyebrow">DEINE LOKALE SAMMLUNG</span>
+        <h2 id="empty-title">Kartenbestand wird geprüft</h2>
+        <p id="empty-message">Es werden ausschließlich Dateien von deiner registrierten Datenplatte verwendet.</p>
+      </div>
+    </div>
+    <footer>
+      <p id="position">Noch keine Karte geladen</p>
+      <p id="status" role="status">Keine externen Kartenserver, Schriftdateien oder Suchdienste.</p>
+      <p id="attribution"></p>
+    </footer>
+  </main>
+</body>
+</html>

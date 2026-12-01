@@ -1,0 +1,16 @@
+[Unit]
+Description=OfflineWerk verified knowledge and map update
+Documentation=file:/usr/share/doc/offlinewerk/INSTALL.md
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/bin/offlinewerk storage-ready
+ExecStart=/usr/bin/offlinewerk update
+NoNewPrivileges=true
+RestrictSUIDSGID=true
+LockPersonality=true
+UMask=0077
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=infinity
+TimeoutStopSec=60
