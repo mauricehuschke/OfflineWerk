@@ -331,6 +331,8 @@ GUIDES = (
     ("docs/INSTALL.de.md", "INSTALL.de.html", "de"),
     ("docs/DASHBOARD.md", "DASHBOARD.html", "en"),
     ("docs/DASHBOARD.de.md", "DASHBOARD.de.html", "de"),
+    ("docs/STORAGE_LIFECYCLE.md", "STORAGE_LIFECYCLE.html", "en"),
+    ("docs/STORAGE_LIFECYCLE.de.md", "STORAGE_LIFECYCLE.de.html", "de"),
     ("catalogs/README.md", "CONTENT.html", "en"),
     ("catalogs/README.de.md", "CONTENT.de.html", "de"),
 )

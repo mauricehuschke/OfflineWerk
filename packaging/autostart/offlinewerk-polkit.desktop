@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OfflineWerk authorization agent
+Name[de]=OfflineWerk-Rechteautorisierung
+Exec=/usr/libexec/polkit-mate-authentication-agent-1
+TryExec=/usr/libexec/polkit-mate-authentication-agent-1
+OnlyShowIn=XFCE;
+NoDisplay=true
+Terminal=false

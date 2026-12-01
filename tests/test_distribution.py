@@ -256,7 +256,7 @@ class DistributionTests(unittest.TestCase):
         builder.export_download("pc-amd64", result, self.base, output, source)
         builder.checksums(output)
         guides = list((output / "guide").glob("*.html"))
-        self.assertEqual(len(guides), 8)
+        self.assertEqual(len(guides), len(builder.GUIDES))
         pages = [*guides, output / "index.html", output / "index.de.html"]
         for page in pages:
             parser = Links()

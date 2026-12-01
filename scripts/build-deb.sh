@@ -28,6 +28,7 @@ mapping = {
     'packaging/systemd/user': 'usr/lib/systemd/user',
     'packaging/icons': 'usr/share/icons/hicolor/scalable/apps',
     'packaging/branding': 'usr/share/offlinewerk/branding',
+    'packaging/autostart': 'etc/xdg/autostart',
 }
 for source, target in mapping.items():
     shutil.copytree(repo/source, stage/target, dirs_exist_ok=True)
@@ -40,7 +41,7 @@ for desktop in sorted((repo/'packaging/desktop').glob('*.desktop')):
     if desktop.name != 'offlinewerk-autostart.desktop':
         shutil.copy2(desktop, applications/desktop.name)
 autostart = stage/'etc/xdg/autostart'
-autostart.mkdir(parents=True)
+autostart.mkdir(parents=True, exist_ok=True)
 shutil.copy2(repo/'packaging/desktop/offlinewerk-autostart.desktop', autostart/'offlinewerk.desktop')
 catalogs = stage/'usr/share/offlinewerk/catalogs'
 if (repo/'catalogs').exists():

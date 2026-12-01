@@ -13,8 +13,8 @@
     {
       "english": "README.md",
       "german": "README.de.md",
-      "english_sha256": "29eebe76197b2c3b45dace443d06d00540d299c0bb08d88541b630a534c93876",
-      "german_sha256": "24f3bc175ae7995b502881c1992546899826d4dc3b7d1831b13b0e9509ccdaaf"
+      "english_sha256": "4ec92ded99b2694ec34a10da2b06daa387b67ef41a62c258b730e403fe8681f0",
+      "german_sha256": "6179bee2bf4dab4475f7fe33be5640b49ee16b2eb0555aaadc3d07dcebc3572f"
     },
     {
       "english": "catalogs/README.md",
@@ -37,26 +37,32 @@
     {
       "english": "docs/CONTRACT.md",
       "german": "docs/CONTRACT.de.md",
-      "english_sha256": "3f2175b20934193901b9bf9d1aef427429fc94767083b641d1055a89de3a778b",
-      "german_sha256": "17cea1d42bbf1ebf1713fbc3f198b33ae997c97bff3096b78c1e6fba79fdcd7d"
+      "english_sha256": "0835f262bd1a1e6e982847d8f5437cad50909c1f8119d0371a7788b21ae64a06",
+      "german_sha256": "7486cdc7c57a5b444b4296b41876ad415fd4ab43fb18dc48c7b8dc80732ab93a"
     },
     {
       "english": "docs/DASHBOARD.md",
       "german": "docs/DASHBOARD.de.md",
-      "english_sha256": "eb8583953d9526b65b45b5ac9fbfc1f955cb41616aa58c2a3f1668bdf03eb481",
-      "german_sha256": "b15cd60c4636bb42331c019db526345ce5df48470f5ba5f3df675ecf331ba72e"
+      "english_sha256": "89f7679d4791eb71685cb12ae3cc67c41dbc53977ff1a4afaca02fb08295d6ff",
+      "german_sha256": "da468412ede03629e9658b25e0b95a16fdb93e77daaccc764ee45a63a5e8bd55"
     },
     {
       "english": "docs/INSTALL.md",
       "german": "docs/INSTALL.de.md",
-      "english_sha256": "bffb84cb59d61defa58e487959d1f237570add1fd31ca1826263cc333b1aee90",
-      "german_sha256": "bbe5387e078e25750e6313785748292a07a3b6f5aabfcedb2051b36cf274270e"
+      "english_sha256": "b723e33d6bf704354bc81034f0de63cebe5d1086434f1e912040d4f1c3ae30ec",
+      "german_sha256": "49e281520c4900766a5f2442f6b9303b65bc95e3e353881e2121a522260094a7"
     },
     {
       "english": "docs/RELEASE_GATES.md",
       "german": "docs/RELEASE_GATES.de.md",
       "english_sha256": "aa8d81bd7d5437a16fcd3d3481d9a812bb5f2ad4f60a0877e8fe77a980dcdc06",
       "german_sha256": "f291b825455156b946036ff0a8f1cfd419b3d9481ae78149c7e57194681a6e48"
+    },
+    {
+      "english": "docs/STORAGE_LIFECYCLE.md",
+      "german": "docs/STORAGE_LIFECYCLE.de.md",
+      "english_sha256": "57418f9aa37aa9348ffeb98ca5520e3e9d1373a698a0b7d31aad40dd068a5d21",
+      "german_sha256": "f2fca3eaa987d8235a57e5b5d76d1078d29ad2e3a53d5ec3aae13345662a39ed"
     },
     {
       "english": "docs/VALIDATION.md",
@@ -121,8 +127,8 @@
     {
       "english": "docs/maintainers/PLATFORM_CONTRACT.md",
       "german": "docs/maintainers/PLATFORM_CONTRACT.de.md",
-      "english_sha256": "ab41ced8c2db95d9c1df2b3f20c9a2115ba87d9c25b204f3d386a551bc1f6bf3",
-      "german_sha256": "874a5f7bfc5ebc13c35e9abf84366bb5b10ab6a5acd04220bf427b8b5e2f27f2"
+      "english_sha256": "8825bbc08bccdea5f71a856eb2d04fdf301ed7ccc6882d3f60b5d4a6746a49da",
+      "german_sha256": "eafca00f6da950b959f46bec40add1cacf7d3dba9abe8b0bfe5034aa996323b2"
     },
     {
       "english": "docs/maintainers/RASPBERRY_PI.md",

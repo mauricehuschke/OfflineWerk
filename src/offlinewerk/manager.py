@@ -43,6 +43,61 @@ class Manager:
         self._guard = threading.Lock()
         self._job = {"running": False, "kind": None, "started_at": None, "result": None, "error": None}
         self._navigation_process = None
+        self._provisioner = None
+        self._vault = None
+        self._vault_guard = threading.RLock()
+
+    def provisioner(self):
+        from .provisioning import DiskProvisioner
+        with self._guard:
+            if self._provisioner is None:
+                self._provisioner = DiskProvisioner()
+            return self._provisioner
+
+    def vault(self):
+        from .vault import CredentialVault
+        with self._vault_guard:
+            try:
+                store = self.storage()
+            except (OfflineError, OSError):
+                self.lock_vault()
+                raise
+            old = self._vault.storage if self._vault else None
+            if old is None or (old.root, old.filesystem_uuid, old.volume_id) != (store.root, store.filesystem_uuid, store.volume_id):
+                self.lock_vault()
+                self._vault = CredentialVault(store)
+            return self._vault
+
+    def lock_vault(self):
+        with self._vault_guard:
+            if self._vault is not None:
+                self._vault.lock()
+            self._vault = None
+        return {"ok": True, "unlocked": False}
+
+    def start_action(self, kind, callback):
+        """Run a fixed server-selected operation without blocking the dashboard.
+
+        Destructive plans remain RAM-only and are never retried at startup.
+        The callback is package code, never a request-supplied command.
+        """
+        with self._guard:
+            if self._job["running"]:
+                raise OfflineError("Eine Aufgabe läuft bereits.", "busy")
+            self._job = {"running": True, "kind": kind, "started_at": now(), "result": None, "error": None}
+        def run():
+            result, error, code = None, None, None
+            try:
+                result = callback()
+            except (OfflineError, OSError, ValueError) as exc:
+                error = str(exc)
+                code = getattr(exc, "code", "io_error")
+            except Exception:
+                error, code = "Die Aufgabe ist unerwartet fehlgeschlagen.", "operation_failed"
+            with self._guard:
+                self._job.update(running=False, result=result, error=error, error_code=code, finished_at=now())
+        threading.Thread(target=run, daemon=True, name="offlinewerk-"+kind).start()
+        return {"accepted": True, "kind": kind}
 
     def storage(self):
         store = self.storage_factory()
@@ -68,6 +123,7 @@ class Manager:
             storage_info["data_path"] = str(store.root)
         except (OfflineError, OSError) as exc:
             storage_info["error"] = str(exc)
+            self.lock_vault()
         with self._guard:
             job = copy.deepcopy(self._job)
         navigation = runtime_status()
@@ -92,6 +148,7 @@ class Manager:
                 raise OfflineError("Während einer Aufgabe kann die Datenplatte nicht gewechselt werden.", "busy")
             store = self.registrar(mount, fs_uuid)
             binding = save_config(store, self.config_path)
+            self.lock_vault()
         return {"ok": True, **binding, "data_path": str(store.root)}
 
     def start_job(self, kind, ids=None):

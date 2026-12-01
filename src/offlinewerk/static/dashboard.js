@@ -46,4 +46,6 @@ async function initialize(){const fragment=new URLSearchParams(location.hash.sli
   translateShell();document.querySelector('#language').addEventListener('change',async e=>{ctx.language=e.target.value;translateShell();try{await refreshStatus();await render();}catch(error){showError(error);}});window.addEventListener('hashchange',()=>render());
   if(!ctx.token){await render();return;}try{await refreshStatus();await render();}catch(error){document.querySelector('#connection').textContent=t('disconnected');showError(error);}
 }
+const kit={ctx,t,local,el,button,field,card,notice,showError,bytes,date,api,badge,navigate,refreshStatus,render,register};
+const storageFeature=await import('/storage-view.js');storageFeature.default(kit);
 await initialize();

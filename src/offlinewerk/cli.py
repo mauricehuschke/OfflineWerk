@@ -146,56 +146,32 @@ def open_interface(config_path=None, port=8090):
             time.sleep(0.2)
     if token is None:
         raise OfflineError("Der lokale Manager läuft noch nicht. Zuerst 'offlinewerk serve' starten.", "manager_unavailable")
-    try:
-        storage = get_storage(config_path)
-    except OfflineError:
-        storage = None
-    ephemeral = None
-    if storage:
-        env = application_environment(storage, "browser")
-        profile = storage.safe_path("config/apps/browser/profile")
-        downloads = storage.safe_path("work/Downloads")
-        profile.mkdir(mode=0o700, parents=True, exist_ok=True)
-        downloads.mkdir(mode=0o700, parents=True, exist_ok=True)
-    else:
-        from .server import token_path
-        ephemeral = tempfile.TemporaryDirectory(prefix="setup-browser-", dir=token_path().parent)
-        profile = Path(ephemeral.name)
+    # The dashboard profile is a volatile cache. Keeping its cwd/profile on the
+    # data drive would prevent that drive from being safely unmounted in the UI.
+    from .vault import _runtime_root
+    with tempfile.TemporaryDirectory(prefix="offlinewerk-browser-", dir=_runtime_root()) as temporary:
+        profile = Path(temporary)
         downloads = profile / "downloads"
         downloads.mkdir(mode=0o700)
         env = dict(os.environ)
-        env["XDG_CACHE_HOME"] = str(profile / "cache")
-        env["TMPDIR"] = str(profile)
-    preferences = {
-        "browser.download.folderList": 2, "browser.download.dir": str(downloads),
-        "browser.download.useDownloadDir": True, "browser.shell.checkDefaultBrowser": False,
-        "browser.startup.page": 0, "browser.sessionstore.resume_from_crash": False,
-        "browser.cache.disk.enable": False, "datareporting.healthreport.uploadEnabled": False,
-        "toolkit.telemetry.enabled": False, "browser.aboutwelcome.enabled": False,
-    }
-    (profile / "user.js").write_text("\n".join(f"user_pref({json.dumps(k)}, {json.dumps(v)});" for k, v in preferences.items()) + "\n")
-    try:
+        for name, child in (("XDG_CONFIG_HOME", "config"), ("XDG_DATA_HOME", "data"),
+                            ("XDG_CACHE_HOME", "cache"), ("TMPDIR", "tmp")):
+            path = profile / child
+            path.mkdir(mode=0o700)
+            env[name] = str(path)
+        preferences = {
+            "browser.download.folderList": 2, "browser.download.dir": str(downloads),
+            "browser.download.useDownloadDir": True, "browser.shell.checkDefaultBrowser": False,
+            "browser.startup.page": 0, "browser.sessionstore.resume_from_crash": False,
+            "browser.cache.disk.enable": False, "datareporting.healthreport.uploadEnabled": False,
+            "toolkit.telemetry.enabled": False, "browser.aboutwelcome.enabled": False,
+            "signon.rememberSignons": False, "browser.formfill.enable": False,
+        }
+        (profile / "user.js").write_text("\n".join(f"user_pref({json.dumps(k)}, {json.dumps(v)});" for k, v in preferences.items()) + "\n")
         command = [firefox, "--no-remote", "--profile", str(profile), f"http://127.0.0.1:{port}/#token={token}"]
-        if storage:
-            return run_managed(command, storage, env)
-        process = subprocess.Popen(command, env=env, start_new_session=True)
-        bound = False
-        try:
-            while process.poll() is None:
-                try:
-                    get_storage(config_path)
-                    bound = True
-                    break
-                except OfflineError:
-                    time.sleep(0.5)
-            code = process.poll() or 0
-        finally:
-            stop_process(process)
-        # Setup is complete: move to the persistent HDD profile, discard the temporary one.
-        return open_interface(config_path, port) if bound else code
-    finally:
-        if ephemeral:
-            ephemeral.cleanup()
+        # The authenticated API enforces the HDD boundary for each operation.
+        # The shell remains usable when that drive is absent or safely ejected.
+        return run_managed(command, storage=None, env=env)
 
 
 def launch_app(storage, app, extra):

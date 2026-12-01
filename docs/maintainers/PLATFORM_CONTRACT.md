@@ -161,11 +161,13 @@ needs its own service-account, mounting and credential design. An interactive
 dashboard must not wait for synchronization before displaying available local
 functions. Unknown counts and untested features remain visible as unknown.
 
-Formatting is still prohibited by the current contract. A later provisioning
-helper requires a read-only preview, device-bound explicit confirmation,
-privilege authorization and immediate identity/ancestry revalidation. It must
-reject system devices and ambiguous or busy storage. It must expose specific
-operations rather than a root shell or arbitrary command execution.
+Drive provisioning now implements a read-only preview, device-bound explicit
+confirmation, UDisks/polkit authorization and immediate identity/ancestry
+revalidation. It rejects system devices and ambiguous or busy storage. Its
+adapter exposes fixed operations, never a root shell or arbitrary commands.
+The portable encrypted vault, verified import, independent backup/restore and
+nonforced unmount are implemented; [drive setup](../STORAGE_LIFECYCLE.md)
+states their limits and outstanding hardware acceptance.
 
 The shared UI and future Three.js resources must work without remote fonts,
 scripts, models, license lookups or decoders. Essential functions retain an

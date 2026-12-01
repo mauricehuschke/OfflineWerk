@@ -24,6 +24,20 @@ Versuch wird fortgesetzt. Wenn sich bestehende JSON-Konfigurationen inzwischen
 geändert haben, bewahre den alten Wiederherstellungsstand auf und starte die
 Migration ausdrücklich über die dokumentierte Wartungs-API neu.
 
+## Plattenvorbereitung, Tresor und Wiederherstellung
+
+**Datenplatte** bietet außerdem **Physische Datenträger prüfen**, eine
+gerätegebundene Löschvorschau, geprüfte Verzeichnisimporte, den portablen
+Zugangstresor, unabhängige Sicherung/Wiederherstellung und sicheres Aushängen.
+Vorschau und Abbruch formatieren keine Platte. Lies vor Löschen oder
+Wiederherstellen [Datenträgereinrichtung und Wiederherstellung](STORAGE_LIFECYCLE.de.md).
+Eine neue Sicherung benötigt eine zweite physische ext4-USB-Platte.
+
+Das Browserprofil des Dashboards und kleine Browserdownloads sind temporäre
+RAM-Dateien. Sie verschwinden beim Schließen dieses Browsers. Speichere bleibende
+Dateien mit den verwalteten Dateiwerkzeugen auf der Datenplatte. Dadurch kann das
+Dashboard geöffnet bleiben, während du diese Platte sicher aushängst.
+
 ## Bereitschaft und persönliche Einträge
 
 Eine Anwendungskarte zeigt ihre aktuelle Bereitschaft. Ein installiertes Programm
