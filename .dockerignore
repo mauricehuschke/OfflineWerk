@@ -1,0 +1,12 @@
+# Only toolchain inputs enter the Docker image. Project code is mounted read-only
+# at runtime and copied to a native Linux work volume by the entrypoint.
+**
+!.dockerignore
+!docker/
+!docker/builder/
+!docker/builder/Dockerfile
+!docker/builder/install-toolchain.py
+!docker/builder/entrypoint.py
+!docker/builder/probe.py
+!scripts/
+!scripts/build-distribution.py

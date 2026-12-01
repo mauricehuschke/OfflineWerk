@@ -8,7 +8,10 @@ network, package installation, disk image, or supplied output directories.
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 from datetime import datetime, timezone
+import errno
+import fcntl
 import hashlib
 import json
 import os
@@ -18,6 +21,7 @@ import shlex
 import shutil
 import signal
 import stat
+import struct
 import subprocess
 import sys
 import time
@@ -28,6 +32,229 @@ DEFAULT_PROFILE = ROOT / "profiles/raspberrypi-arm64.json"
 TOOLS = ("curl", "xz", "losetup", "sfdisk", "e2fsck", "resize2fs", "mount", "umount",
          "systemd-nspawn", "dpkg-deb", "dpkg", "tar", "unshare", "findmnt")
 GIB = 1024**3
+SYSFS = Path("/sys")
+DEVICE_ROOT = Path("/dev")
+# Linux UAPI, include/uapi/linux/loop.h. LOOP_CONFIGURE atomically binds an
+# unused loop device; the older SET_FD/SET_STATUS sequence is deliberately not
+# used. Debian-13 build kernels support this interface (available since 5.8).
+LOOP_CTL_GET_FREE = 0x4C82
+LOOP_CONFIGURE = 0x4C0A
+LOOP_GET_STATUS64 = 0x4C05
+LOOP_CLR_FD = 0x4C01
+LO_FLAGS_AUTOCLEAR = 4
+LO_FLAGS_PARTSCAN = 8
+LOOP_INFO64 = struct.Struct("=QQQQQIIII64s64s32sQQ")
+
+
+def sysfs_device_number(directory):
+    value = (directory / "dev").read_text(encoding="ascii").strip()
+    if not re.fullmatch(r"[0-9]+:[0-9]+", value):
+        raise ValueError("Ungültige Gerätekennung aus sysfs")
+    major, minor = (int(part) for part in value.split(":"))
+    return os.makedev(major, minor)
+
+
+def checked_device_node(path, kind, device_number, created):
+    """Use or create one exact node; never replace/chmod an existing inode."""
+    made = False
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        try:
+            os.mknod(path, kind | 0o600, device_number)
+            made = True
+        except FileExistsError:
+            # udev, if present, may have won the race. Validate its node too.
+            pass
+        info = path.lstat()
+    if stat.S_IFMT(info.st_mode) != kind or info.st_rdev != device_number:
+        raise ValueError(f"Unerwarteter oder umgeleiteter Geräteknoten: {path}")
+    if made:
+        created.append((path, info.st_dev, info.st_ino, kind, device_number))
+
+
+def remove_created_device_nodes(created):
+    for path, filesystem, inode, kind, number in reversed(created):
+        try:
+            info = path.lstat()
+        except FileNotFoundError:
+            continue
+        if (info.st_dev, info.st_ino, stat.S_IFMT(info.st_mode), info.st_rdev) == (filesystem, inode, kind, number):
+            path.unlink()
+
+
+def loop_sysfs_directory(name):
+    if not re.fullmatch(r"loop[0-9]+", name):
+        raise ValueError("Ungültiger Loopgerätename")
+    actual = (SYSFS / "class/block" / name).resolve(strict=True)
+    expected = SYSFS / "devices/virtual/block" / name
+    if actual != expected.resolve(strict=True):
+        raise ValueError("Loopgerät ist nicht das erwartete virtuelle Kernelgerät")
+    return actual
+
+
+def kernel_encoded_device(device):
+    # LOOP_GET_STATUS64 uses huge_encode_dev(), the kernel's 32-bit encoding.
+    major, minor = os.major(device), os.minor(device)
+    return (minor & 0xFF) | (major << 8) | ((minor & ~0xFF) << 12)
+
+
+class ImageLoop:
+    """One owned loop mapping; keep its descriptor open until all mounts end."""
+
+    def __init__(self, path, descriptor, image, image_descriptor, created, partscan):
+        self.path = path
+        self.descriptor = descriptor
+        self.image = image
+        self.image_descriptor = image_descriptor
+        self.created = created
+        self.partscan = partscan
+        info = os.fstat(image_descriptor)
+        self.image_identity = (info.st_dev, info.st_ino)
+
+    def __str__(self):
+        return str(self.path)
+
+    def __fspath__(self):
+        return str(self.path)
+
+    def verify_backing(self, raw=None):
+        # A file path reported by sysfs can use another mount namespace's name.
+        # Device+inode from the kernel ioctl identify the actual backing object
+        # without trusting a truncated reference string or a host path alias.
+        image_info = os.fstat(self.image_descriptor)
+        if (image_info.st_dev, image_info.st_ino) != self.image_identity:
+            raise ValueError("Backing-Dateideskriptor hat sich verändert")
+        if raw is not None:
+            raw = regular_absolute(raw)
+            raw_info = raw.stat()
+            if raw != self.image or (raw_info.st_dev, raw_info.st_ino) != self.image_identity:
+                raise ValueError("Loopgerät gehört nicht zu dieser Image-Datei")
+        data = bytearray(LOOP_INFO64.size)
+        fcntl.ioctl(self.descriptor, LOOP_GET_STATUS64, data, True)
+        device, inode, _, offset, limit, number, _, _, flags = LOOP_INFO64.unpack(data)[:9]
+        if ((device, inode) != (kernel_encoded_device(image_info.st_dev), image_info.st_ino)
+                or offset != 0 or limit != 0 or number != int(self.path.name[4:])):
+            raise ValueError("Kernel-Loopzuordnung stimmt nicht mit der eigenen Image-Datei überein")
+        if self.partscan and not flags & LO_FLAGS_PARTSCAN:
+            raise ValueError("Kernel-Partitionsscan ist nicht aktiviert")
+        directory = loop_sysfs_directory(self.path.name)
+        expected = sysfs_device_number(directory)
+        device_info = os.fstat(self.descriptor)
+        if not stat.S_ISBLK(device_info.st_mode) or device_info.st_rdev != expected:
+            raise ValueError("Loopdeskriptor und sysfs-Gerätekennung widersprechen sich")
+        return directory
+
+
+@contextmanager
+def allocate_image_loop(raw, partscan=True):
+    """Yield ImageLoop for one regular file, including private Docker /dev.
+
+    The caller must unmount its image before leaving the context. No host udev
+    daemon, device-tree bind mount, or pre-created /dev/loopNpN is required.
+    Only the kernel-selected free loop node and its verified children are ever
+    created. Existing nodes and other mappings are never replaced or detached.
+    """
+    raw = regular_absolute(raw)
+    created = []
+    file_fd = control_fd = loop_fd = None
+    handle = None
+    configured = False
+    try:
+        file_fd = os.open(raw, os.O_RDWR | os.O_CLOEXEC | os.O_NOFOLLOW)
+        if not stat.S_ISREG(os.fstat(file_fd).st_mode):
+            raise ValueError("Loop-Backing muss eine reguläre Image-Datei sein")
+        control_sysfs = (SYSFS / "class/misc/loop-control").resolve(strict=True)
+        if control_sysfs != (SYSFS / "devices/virtual/misc/loop-control").resolve(strict=True):
+            raise ValueError("Kein überprüfbarer Loop-Control-Kerneltreiber vorhanden")
+        control = DEVICE_ROOT / "loop-control"
+        control_number = sysfs_device_number(control_sysfs)
+        checked_device_node(control, stat.S_IFCHR, control_number, created)
+        control_fd = os.open(control, os.O_RDWR | os.O_CLOEXEC | os.O_NOFOLLOW)
+        control_info = os.fstat(control_fd)
+        if not stat.S_ISCHR(control_info.st_mode) or control_info.st_rdev != control_number:
+            raise ValueError("Geöffneter Loop-Control-Knoten stimmt nicht mit sysfs überein")
+        for _ in range(8):
+            number = fcntl.ioctl(control_fd, LOOP_CTL_GET_FREE)
+            if not isinstance(number, int) or not 0 <= number < 2**31:
+                raise ValueError("Ungültiger freier Loopindex vom Kernel")
+            name = f"loop{number}"
+            directory = loop_sysfs_directory(name)
+            device_number = sysfs_device_number(directory)
+            if os.major(device_number) != 7:
+                raise ValueError("Virtuelles Loopgerät besitzt nicht den Linux-Loop-Major")
+            device = DEVICE_ROOT / name
+            checked_device_node(device, stat.S_IFBLK, device_number, created)
+            loop_fd = os.open(device, os.O_RDWR | os.O_CLOEXEC | os.O_NOFOLLOW)
+            opened = os.fstat(loop_fd)
+            if not stat.S_ISBLK(opened.st_mode) or opened.st_rdev != device_number:
+                raise ValueError("Geöffneter Loopknoten stimmt nicht mit sysfs überein")
+            flags = LO_FLAGS_AUTOCLEAR | (LO_FLAGS_PARTSCAN if partscan else 0)
+            info = LOOP_INFO64.pack(0, 0, 0, 0, 0, number, 0, 0, flags,
+                                    b"OfflineWerk build image", b"", b"", 0, 0)
+            config = struct.pack("=II", file_fd, 512) + info + bytes(8 * 8)
+            try:
+                fcntl.ioctl(loop_fd, LOOP_CONFIGURE, config)
+            except OSError as exc:
+                os.close(loop_fd)
+                loop_fd = None
+                if exc.errno == errno.EBUSY:
+                    # GET_FREE is not a reservation. Another builder may have
+                    # claimed this loop in the meantime; never clear its map.
+                    # Preserve a node that this competing owner might now use.
+                    created[:] = [entry for entry in created if entry[0] != device]
+                    continue
+                raise
+            configured = True
+            handle = ImageLoop(device, loop_fd, raw, file_fd, created, partscan)
+            handle.verify_backing(raw)
+            break
+        else:
+            raise ValueError("Kein freies Loopgerät nach begrenzten Allokationsversuchen")
+        yield handle
+    finally:
+        try:
+            if configured and handle is not None:
+                # Do not detach a changed/unrelated mapping even during cleanup.
+                handle.verify_backing()
+                fcntl.ioctl(loop_fd, LOOP_CLR_FD)
+        finally:
+            for descriptor in (loop_fd, control_fd, file_fd):
+                if descriptor is not None:
+                    os.close(descriptor)
+            remove_created_device_nodes(created)
+
+
+def ensure_partition_nodes(loop, raw):
+    """Return this owned image's p1/p2 nodes, using their actual sysfs numbers."""
+    if not isinstance(loop, ImageLoop):
+        raise ValueError("Partitionsknoten erfordern ein selbst allokiertes ImageLoop")
+    directory = loop.verify_backing(raw)
+    if not loop.partscan:
+        raise ValueError("Dieses Loopgerät wurde ohne Partitionsscan angelegt")
+    metadata = []
+    for attempt in range(20):
+        try:
+            metadata = []
+            for number in (1, 2):
+                name = f"{loop.path.name}p{number}"
+                child = (SYSFS / "class/block" / name).resolve(strict=True)
+                if child.parent != directory or child.name != name:
+                    raise ValueError("Partitionsknoten gehört nicht zum eigenen Loopgerät")
+                if (child / "partition").read_text(encoding="ascii").strip() != str(number):
+                    raise ValueError("Kernel-Partitionsnummer stimmt nicht überein")
+                metadata.append((DEVICE_ROOT / name, sysfs_device_number(child)))
+            break
+        except FileNotFoundError:
+            if attempt == 19:
+                raise ValueError("Der Kernel hat keine zwei Image-Partitionen veröffentlicht") from None
+            time.sleep(0.05)
+    # Kernel identities were checked for both children before creating either
+    # node. Partition minors may be dynamically allocated (e.g. major 259).
+    for path, number in metadata:
+        checked_device_node(path, stat.S_IFBLK, number, loop.created)
+    loop.verify_backing(raw)
+    return tuple(path for path, _ in metadata)
 
 
 def run(args, *, capture=False, input=None, stdout=None, allowed=(0,)):
@@ -292,56 +519,43 @@ def build(args, profile):
         unchanged_boot_code = handle.read(440) == boot_code
     if changed_boot != boot_part or changed_id != disk_id or not unchanged_boot_code:
         raise ValueError("Imagevergrößerung hat die Bootpartition oder MBR-Kennung verändert")
-    loop = None
     mounted = []
     target = workdir / "root"
     target.mkdir()
-    try:
-        loop = run(["losetup", "--find", "--show", "--partscan", raw], capture=True).stdout.strip()
-        if not re.fullmatch(r"/dev/loop[0-9]+", loop):
-            raise ValueError("Unerwartetes Loopgerät")
-        for _ in range(50):
-            if Path(loop + "p1").exists() and Path(loop + "p2").exists():
-                break
-            time.sleep(0.1)
-        else:
-            raise ValueError("Loop-Partitionsgeräte fehlen")
-        run(["e2fsck", "-p", "-f", loop + "p2"], allowed=(0, 1))
-        run(["resize2fs", loop + "p2"])
-        run(["mount", "-o", "rw", loop + "p2", target])
-        mounted.append(target)
-        boot = target / "boot/firmware"
-        if not boot.is_dir() or boot.is_symlink():
-            raise ValueError("Das Basisabbild hat keinen regulären /boot/firmware-Mountpunkt")
-        run(["mount", "-o", "rw", loop + "p1", boot])
-        mounted.append(boot)
-        run(["systemd-nspawn", "--quiet", "--directory", target, "--machine=offlinewerk-pi-build",
-             "--register=no", "--keep-unit", "--as-pid2", "--settings=no", "--private-users=no",
-             "--link-journal=no", "--resolv-conf=bind-host", "--timezone=off",
-             f"--bind-ro={input_dir}:/opt/offlinewerk-build",
-             f"--bind={evidence}:/opt/offlinewerk-evidence",
-             "/bin/bash", "/opt/offlinewerk-build/customize.sh"])
-        cleanup_identity(target)
-        verify_image_root(target, disk_id)
-        (target / "etc/offlinewerk").mkdir(exist_ok=True)
-        (target / "etc/offlinewerk/platform.json").write_text(json.dumps({
-            "target": profile["target"], "architecture": "arm64", "models": profile["models"],
-            "hardware_validated": False, "base_source": profile["base_source"]}, indent=2) + "\n")
-        os.sync()
-    finally:
-        errors = []
-        for mountpoint in reversed(mounted):
-            try:
-                run(["umount", mountpoint])
-            except subprocess.SubprocessError as exc:
-                errors.append(str(exc))
-        if loop and re.fullmatch(r"/dev/loop[0-9]+", loop):
-            try:
-                run(["losetup", "--detach", loop])
-            except subprocess.SubprocessError as exc:
-                errors.append(str(exc))
-        if errors:
-            raise ValueError("Build-Mounts konnten nicht vollständig gelöst werden: " + "; ".join(errors))
+    with allocate_image_loop(raw, partscan=True) as loop:
+        boot_device, root_device = ensure_partition_nodes(loop, raw)
+        try:
+            run(["e2fsck", "-p", "-f", root_device], allowed=(0, 1))
+            run(["resize2fs", root_device])
+            run(["mount", "-o", "rw", root_device, target])
+            mounted.append(target)
+            boot = target / "boot/firmware"
+            if not boot.is_dir() or boot.is_symlink():
+                raise ValueError("Das Basisabbild hat keinen regulären /boot/firmware-Mountpunkt")
+            run(["mount", "-o", "rw", boot_device, boot])
+            mounted.append(boot)
+            run(["systemd-nspawn", "--quiet", "--directory", target, "--machine=offlinewerk-pi-build",
+                 "--register=no", "--keep-unit", "--as-pid2", "--settings=no", "--private-users=no",
+                 "--link-journal=no", "--resolv-conf=bind-host", "--timezone=off",
+                 f"--bind-ro={input_dir}:/opt/offlinewerk-build",
+                 f"--bind={evidence}:/opt/offlinewerk-evidence",
+                 "/bin/bash", "/opt/offlinewerk-build/customize.sh"])
+            cleanup_identity(target)
+            verify_image_root(target, disk_id)
+            (target / "etc/offlinewerk").mkdir(exist_ok=True)
+            (target / "etc/offlinewerk/platform.json").write_text(json.dumps({
+                "target": profile["target"], "architecture": "arm64", "models": profile["models"],
+                "hardware_validated": False, "base_source": profile["base_source"]}, indent=2) + "\n")
+            os.sync()
+        finally:
+            errors = []
+            for mountpoint in reversed(mounted):
+                try:
+                    run(["umount", mountpoint])
+                except subprocess.SubprocessError as exc:
+                    errors.append(str(exc))
+            if errors:
+                raise ValueError("Build-Mounts konnten nicht vollständig gelöst werden: " + "; ".join(errors))
     apt_inventory = json.loads((evidence / "apt-sources/inventory.json").read_text())
     if apt_inventory.get("complete") is not True:
         raise ValueError("Korrespondierende APT-Quellen sind unvollständig")
@@ -356,7 +570,8 @@ def build(args, profile):
     source_archive = output / "raspberrypi-apt-sources.tar.xz"
     run(["tar", "-cJf", source_archive, "-C", evidence, "apt-sources"])
     own_archive = output / "raspberrypi-offlinewerk-source.tar.xz"
-    roots = [name for name in ("README.md", "LICENSE", "src", "scripts", "profiles", "packaging", "live", "docs", "catalogs", "tests") if (ROOT / name).exists()]
+    roots = [name for name in ("README.md", "LICENSE", "src", "scripts", "profiles", "packaging", "live", "docs", "catalogs", "tests",
+                              "docker", "docker-compose.build.yml", ".dockerignore", ".gitattributes") if (ROOT / name).exists()]
     run(["tar", "--exclude=__pycache__", "--exclude=*.pyc", "-cJf", own_archive, "-C", ROOT, *roots])
     for source, name in ((evidence / "apt-sources/packages.tsv", "packages.tsv"),
                          (evidence / "apt-sources/inventory.json", "source-inventory.json"),

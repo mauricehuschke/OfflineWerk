@@ -18,7 +18,8 @@ import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
 GIB = 1024 ** 3
-SOURCE_ROOTS = ("README.md", "LICENSE", "pyproject.toml", "src", "catalogs", "profiles", "docs", "scripts", "packaging", "live", "tests")
+SOURCE_ROOTS = ("README.md", "LICENSE", "pyproject.toml", "src", "catalogs", "profiles", "docs", "scripts", "packaging", "live", "tests",
+                "docker", "docker-compose.build.yml", ".dockerignore", ".gitattributes", ".gitignore")
 TARGETS = {
     "pc-amd64": {
         "architecture": "amd64", "format": "iso", "builder": "debian-live",
@@ -172,7 +173,21 @@ def own_source(workdir):
         dirty = bool(subprocess.check_output(["git", "-C", str(ROOT), "status", "--porcelain"], text=True))
     except (OSError, subprocess.SubprocessError):
         commit, dirty = None, None
-    write_json(workdir / "source-inputs.json", {"git_commit": commit, "working_tree_modified": dirty, "files": inventory})
+    metadata = {"git_commit": commit, "working_tree_modified": dirty, "files": inventory}
+    snapshot_info = ROOT / ".offlinewerk-snapshot.json"
+    if commit is None and snapshot_info.is_file() and not snapshot_info.is_symlink():
+        if snapshot_info.stat().st_size > 1024 * 1024:
+            raise BuildError("Quellsnapshot-Metadaten sind zu groß.")
+        previous = json.loads(snapshot_info.read_text())
+        previous_commit = previous.get("git_commit")
+        if (previous.get("schema_version") != 1 or previous.get("origin") != "docker-readonly-checkout"
+                or previous_commit is not None and not re.fullmatch(r"[a-f0-9]{40}|[a-f0-9]{64}", previous_commit)
+                or previous.get("working_tree_modified") not in (True, False, None)):
+            raise BuildError("Ungültiger Git-Bezug des Docker-Quellsnapshots.")
+        metadata.update(git_commit=previous_commit, working_tree_modified=previous.get("working_tree_modified"),
+                        git_metadata_origin="docker-readonly-checkout",
+                        normalized_crlf_files=previous.get("normalized_crlf_files", []))
+    write_json(workdir / "source-inputs.json", metadata)
     return destination
 
 

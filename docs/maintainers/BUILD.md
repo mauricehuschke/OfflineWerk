@@ -3,6 +3,9 @@
 Diese Anleitung ist für die Pflege und Veröffentlichung der Distribution. Die
 Anleitung für Anwender steht in [Installation](../INSTALL.md).
 
+Eine vorbereitete Debian-Buildumgebung für Docker auf Linux und für Docker
+Desktop mit WSL 2 beschreibt [Bauen mit Docker](DOCKER_BUILD.md).
+
 ## Ein Einstieg, zwei Geräteklassen
 
 `scripts/build-distribution.sh` erzeugt aus dem aktuellen Projektstand ein

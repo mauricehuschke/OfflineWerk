@@ -1,0 +1,50 @@
+name: offlinewerk-build
+
+services:
+  builder:
+    image: ${OFFLINEWERK_BUILDER_IMAGE_ID:-offlinewerk-builder:${BUILD_TARGET:-pc-amd64}}
+    platform: ${OFFLINEWERK_DOCKER_PLATFORM:-linux/amd64}
+    build:
+      context: .
+      dockerfile: docker/builder/Dockerfile
+      args:
+        BUILD_TARGET: ${BUILD_TARGET:-pc-amd64}
+        DEBIAN_IMAGE: ${DEBIAN_IMAGE:-debian:trixie-slim}
+    # Image builders need real mount/chroot/loop-device operations. This is a
+    # trusted build workload, not a sandbox for untrusted source code.
+    privileged: true
+    cgroup: private
+    init: true
+    user: "0:0"
+    working_dir: /source
+    stop_grace_period: 2m
+    environment:
+      OFFLINEWERK_TARGET: ${OFFLINEWERK_TARGET:-pc-amd64}
+      OFFLINEWERK_RUN_ID: ${OFFLINEWERK_RUN_ID:-}
+      OFFLINEWERK_HOST_UID: ${OFFLINEWERK_HOST_UID:-}
+      OFFLINEWERK_HOST_GID: ${OFFLINEWERK_HOST_GID:-}
+      OFFLINEWERK_BUILDER_IMAGE_ID: ${OFFLINEWERK_BUILDER_IMAGE_ID:-}
+    volumes:
+      - type: bind
+        source: .
+        target: /source
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: volume
+        source: build-work
+        target: /work
+        volume:
+          nocopy: true
+      - type: bind
+        source: ./dist/docker
+        target: /output
+        bind:
+          create_host_path: false
+    tmpfs:
+      - /run:rw,nosuid,nodev,size=256m,mode=755
+    command: ["build"]
+
+volumes:
+  build-work:
+    name: offlinewerk-build-${BUILD_TARGET:-pc-amd64}-work
