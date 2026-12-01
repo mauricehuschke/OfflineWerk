@@ -22,7 +22,9 @@ the X270 still need to be performed. These limitations are detailed in
 Debian 13 **trixie** with Xfce supplies the kernel, desktop, Python, and standard
 tools from signed Debian sources. This repository maintains the custom
 integration layer, packaging, launch files, source selection, and build recipes.
-The internal package and command name is `offlinewerk`; the product name is PrepBerlin.
+The internal package and command name is `offlinewerk`. The project and
+repository are now named **OfflineWerk**; these earlier notes originally used
+the name PrepBerlin.
 
 CoMaps is the justified exception among application runtimes: the native Linux
 client is provided from the official Flathub release at pinned commits.

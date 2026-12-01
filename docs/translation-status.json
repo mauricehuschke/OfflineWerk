@@ -7,8 +7,8 @@
     {
       "english": "AGENTS.md",
       "german": "AGENTS.de.md",
-      "english_sha256": "fe6876e8d7c1088e0df160f7adfce0a9fce8845802802be8a741934b286ffa2c",
-      "german_sha256": "808b5e8837d7e5a9b05c8c78059f3eec9c1c2e7f58930576c8f50f842df9a39a"
+      "english_sha256": "e4ad605b001bed3bdbabe72001a8fdf6e27daab355eb1253e40e99a5d51b8388",
+      "german_sha256": "f0b376ed00f566c57a0c2e3adcde991c6d8e289edb2399703959c69bbb9f2180"
     },
     {
       "english": "README.md",
@@ -25,8 +25,8 @@
     {
       "english": "docs/ARCHITECTURE.md",
       "german": "docs/ARCHITECTURE.de.md",
-      "english_sha256": "5216ef00725a233821aa63d31ad248a9c06333723a9fcbe7d12b60c8f8236bd6",
-      "german_sha256": "942941aa1e6dbcdf86b2a4a2bd66f78a77c5b676ac1903c6dd004624d357c828"
+      "english_sha256": "b5654254304f9bdf87f15fcd7d4a22c0ecc8b8002a304e14923ce1f823f3969a",
+      "german_sha256": "9d3464637b1a8cff4fb2e40dfbc4cf709b39346e4e376e06e53609891100dbf2"
     },
     {
       "english": "docs/COMAPS.md",
@@ -91,8 +91,8 @@
     {
       "english": "docs/maintainers/INTEGRATION_NOTES.md",
       "german": "docs/maintainers/INTEGRATION_NOTES.de.md",
-      "english_sha256": "27a24b13403d327a2e14b964652c789fd3a42f95ef6dcfa7af592a2fbb4b7994",
-      "german_sha256": "9820a23c00c799017d6b8c2d0849c9d51d300254e98ef926bff6bb23869480f6"
+      "english_sha256": "9a99fd9eb9aa534cce5fe002f0d38930a6a6050429e95c5816441e8690a345dc",
+      "german_sha256": "e60adbeb1cb12ed1bdc89d108a792bcc35bc27bdfbc14be58b8336de54e911ba"
     },
     {
       "english": "docs/maintainers/RASPBERRY_PI.md",

@@ -22,7 +22,9 @@ konkret beschrieben.
 Debian 13 **trixie** mit Xfce liefert Kernel, Desktop, Python und die üblichen
 Werkzeuge aus den signierten Debian-Quellen. Dieses Repository pflegt die eigene
 Integrationsschicht, Paketierung, Startdateien, Quellenauswahl und Buildrezepte.
-Der interne Paket- und Befehlsname lautet `offlinewerk`, der Produktname PrepBerlin.
+Der interne Paket- und Befehlsname lautet `offlinewerk`. Projekt und Repository
+heißen inzwischen **OfflineWerk**; diese früheren Notizen verwendeten
+ursprünglich den Namen PrepBerlin.
 
 CoMaps ist die begründete Ausnahme bei den Anwendungsruntimes: Der native
 Linux-Client wird aus der offiziellen Flathub-Veröffentlichung mit festgelegten
