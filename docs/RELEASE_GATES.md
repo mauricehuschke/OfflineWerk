@@ -1,76 +1,78 @@
-# Freigabe und tatsächlicher Offline-Nachweis
+# Release approval and evidence of offline operation
 
-Eine bestandene automatische Prüfung belegt den getesteten Teil. Sie bestätigt
-weder funktionierende Hardware noch vollständige Kartographie oder ein
-ausgeführtes Backup. Kein fehlender Nachweis wird als erledigt angezeigt.
+English | [Deutsch](RELEASE_GATES.de.md)
 
-## Aktuelle Aussage
+A successful automated check establishes only what it tested. It does not
+confirm working hardware, complete cartographic coverage, or a completed backup.
+Missing evidence is never presented as completed work.
 
-- Quellcode, Anwendungspaket und Buildrezepte sind vorhanden.
-- Automatisierte Tests prüfen kritische Fehler- und Transaktionspfade mit realen
-  Dateien, Dateisperren, HTTP-Sockets sowie gezielt injizierten Geräte-/Netzfehlern.
-- Die CoMaps-Weltmanifest-Signatur wurde gegen reale veröffentlichte Metadaten geprüft.
-- Ein vollständiges Weltarchiv wurde in dieser Entwicklungsumgebung **nicht geladen**.
-- Ein ausführbarer Browser für eine visuelle Abnahme fehlt hier. Der vorbereitete
-  Playwright-Test ist dadurch noch kein bestandener Browsernachweis.
-- Kein vollständiger ISO-/Installations-/Secure-Boot-/X270-Test wurde durchgeführt.
+## Current claims
 
-Die aktuellen Testergebnisse sind im Commit bzw. PR dokumentiert. Ein manuell
-auslösbarer CI-Workflow ist vorbereitet; erst ein tatsächlicher Lauf liefert
-einen CI-Status.
+- Source code, an application package, and build recipes are available.
+- Automated tests exercise critical failure and transaction paths using real
+  files, file locks, and HTTP sockets, together with deliberately injected device
+  and network failures.
+- The CoMaps world manifest signature has been checked against actual published metadata.
+- A complete world archive has **not been downloaded** in this development environment.
+- This environment lacks an executable browser for visual acceptance testing.
+  The prepared Playwright test therefore does not constitute a passed browser test.
+- No complete ISO, installation, Secure Boot, or X270 test has been performed.
 
-## Vor der ersten Systemfreigabe
+Current test results are documented in the commit or PR. A manually triggered
+CI workflow is prepared; only an actual run produces a CI status.
 
-| Gate | Durchführung | Erfolgskriterium |
+## Before the first system release
+
+| Gate | Procedure | Success criterion |
 |---|---|---|
-| Paket | Frische Debian-13-VM, Paket installieren/aktualisieren/entfernen | Oberfläche und Dienste funktionieren; Entfernung löscht keine HDD-Daten |
-| ISO | Build in eigener VM; UEFI, Secure Boot und Legacy separat booten | Alle vorgesehenen Startwege und Installer funktionieren nachweislich |
-| SSD/HDD-Trennung | Anwendungsprofile, Cache, Downloads und eigene Dateien verfolgen | Verwaltete Nutzdaten landen auf HDD; SSD hält OS/Programme/Hostbindung |
-| Fehlende HDD | Ohne HDD kaltstarten; anschließend richtige und falsche HDD einhängen | OS startet; keine Datenjobs auf SSD; falsche Kennung wird abgewiesen |
-| Datenintegrität | Download abbrechen, falschen Hash liefern, Reserve unterschreiten | Alte aktive Fassung bleibt unverändert; Fehler wird sichtbar |
-| Stromabbruch | Nur auf entbehrlichem Testdatenträger während Staging und Aktivierung abschalten | Nach Dateisystemprüfung konsistenter alter/neuer Zustand, kein Teilbestand als fertig |
-| Hardware | X270 mit tatsächlichem USB-Gehäuse, Akku und WLAN | Kaltstart, Grafik, USB, Suspend/Resume und Akkuverhalten brauchbar |
-| Datenwechsel | HDD auf zweitem Debian-Rechner anbinden | Identität und Bestand bleiben erhalten; Programme werden passend neu installiert |
-| Offline-Nutzung | Internet und Heimnetz trennen, neu starten | Keine ausgelagerten Schriften, Karten, Suchindizes oder Lizenzprüfungen notwendig |
+| Package | Install, upgrade, and remove the package in a fresh Debian 13 VM | Interface and services work; removal does not delete HDD data |
+| ISO | Build in a dedicated VM; boot UEFI, Secure Boot, and legacy modes separately | Every intended boot path and installer demonstrably works |
+| SSD/HDD separation | Trace application profiles, caches, downloads, and personal files | Managed user data is stored on the HDD; the SSD holds the OS, applications, and host binding |
+| Missing HDD | Cold-boot without the HDD, then mount the correct and an incorrect HDD | The OS starts; data jobs do not write to the SSD; incorrect identities are rejected |
+| Data integrity | Interrupt a download, supply an incorrect hash, and fall below the free-space reserve | The previous active version remains unchanged; the error is visible |
+| Power loss | Cut power during staging and activation, using only an expendable test drive | After a filesystem check, the old or new state is consistent; partial content is never reported as complete |
+| Hardware | Use the X270 with its actual USB enclosure, battery, and Wi-Fi hardware | Cold boot, graphics, USB, suspend/resume, and battery behavior are usable |
+| Moving data | Attach the HDD to a second Debian computer | Identity and content are preserved; suitable applications are installed on the new host |
+| Offline operation | Disconnect both the internet and the home network, then reboot | No externally hosted fonts, maps, search indexes, or license checks are required |
 
-## Zusätzliche Gates für das komplette Weltarchiv
+## Additional gates for the complete world archive
 
-1. Alle Dateien des signierten Regionsmanifests vorhanden, Größe und Hash geprüft;
-   `World` und `WorldCoasts` enthalten; keine fehlenden Regionen.
-2. Weltstand vollständig laden, dann Hardware ohne Netz kaltstarten.
-3. In mindestens Europa, Afrika, Asien, Nord- und Südamerika sowie Ozeanien
-   gespeicherte Regionen öffnen, hineinzoomen und einen bekannten Ort suchen.
-4. Fuß-, Rad- und Autorouten ausschließlich offline berechnen. Geeignete lokale
-   und grenzüberschreitende Strecken testen. Extrem lange oder nicht verbundene
-   Kontinentrouten sind kein sinnvoller Vollständigkeitstest.
-5. Topografie in mehreren Gebirgsregionen prüfen: Höhenlinien, Höhenangaben,
-   Darstellung im Outdoorstil und gegebenenfalls Routen-Höhenprofil.
-6. GNSS-Empfänger offline testen: echter Fix, Bewegung und Neuberechnung ohne
-   WLAN-Ortung. Text-/Sprachausgabe in der Linux-Version separat dokumentieren;
-   ein Mobilfeature gilt nicht automatisch für Linux.
-7. Neue Weltgeneration laden, Nutzung des alten Bestands währenddessen prüfen,
-   vollständige Aktivierung durchführen und auf die vorige Generation zurückgehen.
-8. Ein Update mit fehlender Einzeldatei darf den Weltbestand nicht als komplett
-   melden. Platzreserve und verbleibende HDD-Kapazität müssen sichtbar sein.
+1. Every file in the signed region manifest is present and its size and hash
+   have been verified; `World` and `WorldCoasts` are included; no regions are missing.
+2. Download the complete world generation, then cold-boot the hardware without a network.
+3. Open stored regions in at least Europe, Africa, Asia, North and South America,
+   and Oceania; zoom in and search for a known place.
+4. Calculate walking, cycling, and driving routes entirely offline. Test suitable
+   local and cross-border journeys. Extremely long routes or routes between
+   unconnected continents are not useful completeness tests.
+5. Check topography in several mountain regions: contour lines, elevation values,
+   outdoor-style rendering, and route elevation profiles where available.
+6. Test the GNSS receiver offline: a real fix, movement, and recalculation without
+   Wi-Fi positioning. Document text and speech output in the Linux version
+   separately; a mobile feature does not automatically apply to Linux.
+7. Download a new world generation, verify use of the old collection during the
+   download, activate the complete new generation, and roll back to the previous one.
+8. An update with a missing individual file must not report the world collection
+   as complete. The free-space reserve and remaining HDD capacity must be visible.
 
-»Weltarchiv vollständig« bedeutet vollständig gegenüber diesem freigegebenen
-Herstellerkatalog. Fehlende OSM-Objekte, lokale Sperrungen, Datenlücken der
-Höhenquellen und Plattformfunktionen werden dadurch nicht ergänzt.
+“Complete world archive” means complete relative to this approved provider
+catalog. It does not supply missing OSM objects, local closures, gaps in elevation
+sources, or unavailable platform features.
 
-## Wissen, eigene Dateien und Wiederherstellung
+## Knowledge, personal files, and recovery
 
-- Ein echtes großes ZIM laden; Suche, Bilder und mehrere Artikel ohne Internet lesen.
-- Cloud-Anbieter mit typischen Dateitypen prüfen. Besonders Cloud-Office-Dokumente,
-  geteilte Ordner, Fotometadaten und verschlüsselte Bereiche separat berücksichtigen.
-- Dateien nach Remote-Änderung und Remote-Löschung lokal prüfen. Vorgängerfassung
-  in einen separaten Arbeitsordner zurückkopieren.
-- Eine unabhängige zweite Sicherung herstellen und auf einem anderen Datenträger
-  zurücklesen. Solange dies fehlt, existiert nur eine physische Kopie.
-- Offline-Installations-/Wiederherstellungsmedien einschließlich benötigter
-  CoMaps-/Runtime-Bundles und passender Systempakete auf Vollständigkeit prüfen.
-  Die Existenz von `recovery/` allein ist kein Wiederherstellungsnachweis.
+- Download a real large ZIM; use search and read several articles with images without internet access.
+- Test the cloud provider with representative file types. Pay particular attention
+  to cloud office documents, shared folders, photo metadata, and encrypted areas.
+- Check local files after remote changes and deletions. Copy a previous version
+  back into a separate working directory.
+- Create an independent second backup and restore it onto another physical drive.
+  Until this is done, there is only one physical copy.
+- Check offline installation and recovery media for completeness, including the
+  required CoMaps/runtime bundles and matching system packages. The presence of
+  `recovery/` alone does not demonstrate recoverability.
 
-## Automatische Prüfungen ausführen
+## Running automated checks
 
 ```bash
 PYTHONPATH=src python3 -m unittest discover -s tests -v
@@ -80,7 +82,7 @@ node --check src/offlinewerk/static/map.js
 bash scripts/build-deb.sh dist
 ```
 
-Der optionale Browser-Smoke-Test unter `tests/ui_smoke.cjs` benötigt eine echte
-Playwright-/Chromium-Installation auf dem Testhost. Er arbeitet mit einem
-kontrollierten API-Harness und ersetzt deshalb ebenfalls keinen End-to-End-Test
-der realen HDD, des Backends und der Desktopanwendungen.
+The optional browser smoke test at `tests/ui_smoke.cjs` requires a real
+Playwright/Chromium installation on the test host. It uses a controlled API
+harness and therefore does not replace an end-to-end test of the actual HDD,
+backend, and desktop applications either.

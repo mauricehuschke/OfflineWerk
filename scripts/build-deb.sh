@@ -48,11 +48,12 @@ for source in ['install-comaps.sh', 'install-comaps.py']:
     shutil.copy2(repo/'scripts'/source, installers/source)
 docs = stage/'usr/share/doc/offlinewerk'
 docs.mkdir(parents=True)
-for source in ['README.md', 'LICENSE', 'docs/INSTALL.md', 'docs/COMAPS.md', 'catalogs/README.md']:
-    if (repo/source).is_file():
-        target = docs/source
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(repo/source, target)
+# Preserve both languages and relative documentation/evidence links offline.
+for source in ['README.md', 'README.de.md', 'LICENSE', 'catalogs/README.md', 'catalogs/README.de.md']:
+    target = docs/source
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(repo/source, target)
+shutil.copytree(repo/'docs', docs/'docs')
 if (repo/'LICENSE').is_file():
     shutil.copy2(repo/'LICENSE', docs/'copyright')
 for name in ['postinst', 'prerm']:

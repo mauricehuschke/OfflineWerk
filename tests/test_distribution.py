@@ -156,6 +156,16 @@ class DistributionTests(unittest.TestCase):
         self.assertFalse(manifest["public_release_ready"])
         self.assertIn(manifest["image"]["file"], (output / "index.html").read_text())
         self.assertTrue((output / "sources" / source.name).is_file())
+        self.assertEqual(manifest["documentation"]["default_language"], "en")
+        self.assertEqual(manifest["documentation"]["languages"], ["en", "de"])
+        self.assertIn('<html lang="en">', (output / "index.html").read_text())
+        self.assertIn('<html lang="de">', (output / "index.de.html").read_text())
+        self.assertIn('Download OfflineWerk', (output / "index.html").read_text())
+        self.assertIn('OfflineWerk herunterladen', (output / "index.de.html").read_text())
+        self.assertIn('[Deutsch](SOURCES.de.md)', (output / "SOURCES.md").read_text())
+        self.assertIn('[English](SOURCES.md)', (output / "SOURCES.de.md").read_text())
+        for relative, _, _ in builder.GUIDES:
+            self.assertEqual((output / "guide" / relative).read_bytes(), (ROOT / relative).read_bytes())
 
     def test_missing_source_does_not_finish_release(self):
         result, output, source = self.export_fixture()
@@ -171,24 +181,43 @@ class DistributionTests(unittest.TestCase):
             def __init__(self):
                 super().__init__()
                 self.links = []
+                self.ids = set()
+                self.language = None
 
             def handle_starttag(self, tag, attrs):
                 self.links.extend(value for key, value in attrs if key in {"href", "src"})
+                self.ids.update(value for key, value in attrs if key == "id")
+                if tag == "html":
+                    self.language = dict(attrs).get("lang")
 
-        (self.base / "guide").mkdir()
-        (self.base / "sources").mkdir()
-        (self.base / "index.html").write_text("test entry point")
-        (self.base / "sources/OfflineWerk-LICENSE").write_text("test licence")
-        builder.render_guides(self.base)
-        pages = list((self.base / "guide").glob("*.html"))
-        self.assertEqual(len(pages), 3)
+        result, output, source = self.export_fixture()
+        builder.export_download("pc-amd64", result, self.base, output, source)
+        builder.checksums(output)
+        guides = list((output / "guide").glob("*.html"))
+        self.assertEqual(len(guides), 6)
+        pages = [*guides, output / "index.html", output / "index.de.html"]
         for page in pages:
             parser = Links()
-            parser.feed(page.read_text())
-            self.assertIn("<h1>", page.read_text())
+            text = page.read_text()
+            parser.feed(text)
+            language = "de" if page.name.endswith(".de.html") else "en"
+            self.assertEqual(parser.language, language)
+            self.assertIn("<h1", text)
+            other = page.name.replace(".de.html", ".html") if language == "de" else page.name.replace(".html", ".de.html")
+            self.assertIn(other, parser.links, (page, "missing language switch"))
             for link in parser.links:
-                if not urlsplit(link).scheme and not link.startswith("#"):
-                    self.assertTrue((page.parent / urlsplit(link).path).exists(), (page, link))
+                url = urlsplit(link)
+                if not url.scheme and not url.netloc:
+                    target = (page.parent / url.path).resolve() if url.path else page
+                    self.assertTrue(target.exists(), (page, link))
+                    if target.suffix == ".html":
+                        other_parser = Links()
+                        other_parser.feed(target.read_text())
+                        if url.fragment:
+                            self.assertIn(url.fragment, other_parser.ids, (page, link))
+                        if target.name != other:
+                            self.assertEqual(other_parser.language, language, (page, link))
+
 
 
 if __name__ == "__main__":

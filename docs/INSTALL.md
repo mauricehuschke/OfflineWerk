@@ -1,179 +1,181 @@
-# OfflineWerk installieren und benutzen
+# Installing and using OfflineWerk
 
-Diese Anleitung führt dich vom passenden Installationsabbild bis zu einem tatsächlich offline nutzbaren Bestand. OfflineWerk ist für eigene geeignete Computer vorgesehen. Wissen, Karten und persönliche Dateien liegen auf einer getrennten externen Datenplatte.
+English | [Deutsch](INSTALL.de.md)
 
-**Aktueller Stand:** Es gibt noch kein auf echter Hardware freigegebenes Installationsabbild. Die folgenden Schritte beschreiben den vorgesehenen Weg für ein passendes freigegebenes Abbild. Ein Quellcodearchiv oder ein einzelnes Anwendungspaket ersetzt dieses vollständige Installationsmedium nicht.
+This guide takes you from choosing an installation image to having a collection you can actually use offline. OfflineWerk is intended for suitable computers of your own. Knowledge, maps, and personal files live on a separate external data drive. The interface currently uses German labels; this guide keeps those labels so that you can find the corresponding controls.
 
-## 1. Das passende Gerät und Abbild wählen
+**Current status:** No installation image has yet been approved through testing on real hardware. The steps below describe the intended process for a suitable, approved image. A source code archive or an individual application package does not replace that complete installation medium.
 
-| Dein Gerät | Benötigtes Abbild | Was du beachten musst |
+## 1. Choose the right device and image
+
+| Your device | Required image | What to check |
 |---|---|---|
-| 64-Bit-PC oder Laptop mit Intel- oder AMD-Prozessor | OfflineWerk-PC-Abbild auf Debian 13 | Der Computer muss zur Geräteliste der konkreten Veröffentlichung passen. |
-| Raspberry Pi 4 Model B oder Raspberry Pi 5 mit mindestens 4 GB RAM | Eigenes OfflineWerk-Raspberry-Pi-Abbild auf Raspberry Pi OS 13, 64 Bit | Das PC-Abbild funktioniert hier nicht. Andere Pi-Modelle sind bisher nicht vorgesehen. |
+| 64-bit PC or laptop with an Intel or AMD processor | OfflineWerk PC image based on Debian 13 | The computer must be covered by the device list for the specific release. |
+| Raspberry Pi 4 Model B or Raspberry Pi 5 with at least 4 GB RAM | Dedicated 64-bit OfflineWerk Raspberry Pi image based on Raspberry Pi OS 13 | The PC image does not work here. Other Pi models are not currently intended targets. |
 
-Für beide Gerätefamilien ist die praktische Hardwareprüfung noch offen. Ein vorgesehenes Modell ist deshalb noch keine bestätigte Freigabe. Verwende immer die Hinweise zur konkreten Veröffentlichung.
+Practical hardware testing is still outstanding for both device families. An intended model is therefore not yet an approved device. Always consult the notes for the specific release.
 
-Für einen PC sind **8 GB RAM** und eine **128-GB-System-SSD** ein sinnvoller Ausgangspunkt. Für den Raspberry Pi sind **mindestens 4 GB RAM** und eine **microSD-Karte mit mindestens 32 GB** vorgesehen; empfohlen sind **8 GB RAM** und **64 GB microSD**. Eine **externe Datenplatte mit 2 TB** bietet bei beiden Gerätefamilien Platz für einen größeren Bestand. Der Raspberry Pi benötigt außerdem ein ausreichend versorgendes Netzteil und gegebenenfalls eine eigene Stromversorgung für die externe Datenplatte.
+For a PC, **8 GB RAM** and a **128 GB system SSD** are a sensible starting point. For a Raspberry Pi, the intended minimum is **4 GB RAM** and a **microSD card of at least 32 GB**; **8 GB RAM** and a **64 GB microSD card** are recommended. An **external 2 TB data drive** provides room for a larger collection on either device family. A Raspberry Pi also needs an adequate power supply and, if necessary, a separate power supply for the external data drive.
 
-Halte außerdem Bildschirm, Tastatur, Maus und eine Internetverbindung für die erste Einrichtung bereit. Wenn du später deinen Standort auf der Karte sehen möchtest, brauchst du zusätzlich einen nachweislich mit deinem Gerät funktionierenden GPS-/GNSS-Empfänger.
+Have a monitor, keyboard, mouse, and internet connection ready for initial setup. If you want to see your position on the map later, you also need a GPS/GNSS receiver that has been shown to work with your device.
 
-## 2. Systemabbild prüfen und auf ein Startmedium schreiben
+## 2. Verify the system image and write it to boot media
 
-Sobald ein freigegebenes Abbild vorliegt:
+Once an approved image is available:
 
-1. Lade die ausdrücklich für dein Gerät bezeichnete Abbilddatei und ihre zugehörige SHA-256-Prüfsumme herunter.
-2. Vergleiche die Prüfsumme der heruntergeladenen Datei mit dem veröffentlichten Wert. Verwende dafür die Prüfsummenfunktion eines geeigneten Dateiprogramms. Bei einer Abweichung verwendest du die Datei nicht.
-3. Sichere vorhandene Daten auf dem Medium, das du beschreiben möchtest.
-4. Öffne dein Programm zum Schreiben von Systemabbildern. Wähle die heruntergeladene Datei als eigenes Abbild und anschließend das richtige Zielmedium.
-5. Prüfe Modell und Größe des Ziels, bevor du den Schreibvorgang bestätigst. Das Schreiben überschreibt dieses Medium.
-6. Lass den Vorgang einschließlich einer angebotenen Schreibprüfung vollständig fertig werden und wirf das Medium sauber aus.
+1. Download the image file explicitly identified for your device and its corresponding SHA-256 checksum.
+2. Compare the downloaded file's checksum with the published value. Use the checksum function of a suitable file utility. If they differ, do not use the file.
+3. Back up any existing data on the medium you intend to write to.
+4. Open your system image writing tool. Select the downloaded file as a custom image, then select the correct target medium.
+5. Check the target's model and size before confirming the write. Writing the image overwrites that medium.
+6. Let the process finish completely, including any offered verification of the written data, then safely eject the medium.
 
-**PC:** Verwende einen USB-Installationsstick, der groß genug für das Abbild ist. Die spätere externe Datenplatte bleibt während der Systeminstallation abgesteckt.
+**PC:** Use a USB installation stick large enough for the image. Keep the external drive intended for your data disconnected during system installation.
 
-**Raspberry Pi:** Schreibe das eigene Pi-Abbild auf eine ausreichend große microSD-Karte. Dieses Medium wird anschließend zum Systemlaufwerk des Pi. Wenn du Raspberry Pi Imager verwendest, wähle das heruntergeladene eigene Abbild und überspringe dessen Betriebssystem-Anpassungen für Benutzerkonto oder Fernzugriff; dein Konto wird beim ersten Start am Gerät eingerichtet. Die externe Platte für deine Bibliothek ist ein zweites, getrenntes Laufwerk.
+**Raspberry Pi:** Write the dedicated Pi image to a sufficiently large microSD card. This medium then becomes the Pi's system drive. If you use Raspberry Pi Imager, select the downloaded custom image and skip its operating system customisation options for user accounts or remote access; you will create your account on the device at first boot. The external drive for your library is a second, separate drive.
 
-## 3. OfflineWerk starten
+## 3. Start OfflineWerk
 
-### Auf einem PC oder Laptop
+### On a PC or laptop
 
-1. Starte den Computer vom Installationsstick. Wähle ihn dazu gegebenenfalls im Startmenü deines Computers.
-2. Folge dem Installationsprogramm. Prüfe insbesondere Sprache, Tastatur, Benutzerkonto und das gewählte Systemlaufwerk.
-3. Die Installation kann ein vorhandenes Betriebssystem und dessen Dateien überschreiben. Bestätige nur ein Laufwerk, dessen Inhalt du vorher gesichert hast und das du als OfflineWerk-Systemlaufwerk verwenden willst.
-4. Starte nach der Installation vom Systemlaufwerk neu und melde dich am Desktop an.
-5. Verbinde erst jetzt deine externe Datenplatte.
+1. Boot the computer from the installation stick. Select it in your computer's boot menu if necessary.
+2. Follow the installer. Pay particular attention to language, keyboard layout, user account, and the selected system drive.
+3. Installation may overwrite an existing operating system and its files. Only confirm a drive whose contents you have backed up and which you intend to use as the OfflineWerk system drive.
+4. After installation, restart from the system drive and log in to the desktop.
+5. Now connect your external data drive.
 
-### Auf einem Raspberry Pi
+### On a Raspberry Pi
 
-1. Setze die beschriebene microSD-Karte in den vorgesehenen Raspberry Pi ein.
-2. Schließe Bildschirm, Tastatur, Maus, Netzwerk und Stromversorgung an.
-3. Der lokale OfflineWerk-Erststartassistent fragt auf dem angeschlossenen Bildschirm nach einem neuen Benutzernamen und einem eigenen Kennwort. Es gibt kein allgemeines Standardkonto und kein Standardkennwort.
-4. Melde dich anschließend an der grafischen Xfce-Anmeldung mit diesem Konto an. Der OfflineWerk-Einrichtungsassistent öffnet sich nach der Anmeldung automatisch.
-5. Verbinde die getrennte externe Datenplatte und fahre mit dem nächsten Abschnitt fort. Ein Fernzugriff wird durch diese Einrichtung nicht automatisch aktiviert.
+1. Insert the prepared microSD card into the intended Raspberry Pi.
+2. Connect the monitor, keyboard, mouse, network, and power supply.
+3. OfflineWerk's local first-boot wizard asks you for a new username and your own password on the connected screen. There is no shared default account or default password.
+4. Log in with that account at the graphical Xfce login screen. The OfflineWerk setup wizard opens automatically after login.
+5. Connect the separate external data drive and continue with the next section. This setup does not automatically enable remote access.
 
-CoMaps, die Wissensanzeige und die üblichen Arbeitsprogramme gehören zum passenden OfflineWerk-Abbild. Eine eigene CoMaps-Installation über Terminalbefehle ist kein normaler Einrichtungsschritt. Zeigt ein Abbild eine fehlende oder unpassende CoMaps-Version, prüfe zuerst seine Freigabehinweise und die gewählte Geräteausgabe.
+CoMaps, the knowledge reader, and the usual productivity applications belong in the appropriate OfflineWerk image. Installing CoMaps yourself through terminal commands is not a normal setup step. If an image reports a missing or incompatible CoMaps version, first check its release notes and the device edition you selected.
 
-## 4. Deine Datenplatte vorbereiten
+## 4. Prepare your data drive
 
-OfflineWerk verwendet eine **separate externe HDD oder SSD mit ext4**. Die Platte muss eingehängt und für deinen angemeldeten Benutzer beschreibbar sein. Eine bereits geeignete Datenplatte kannst du ohne neue Formatierung weiterverwenden.
+OfflineWerk uses a **separate external HDD or SSD formatted as ext4**. The drive must be mounted and writable by your logged-in user. You can continue using an already suitable data drive without formatting it again.
 
-1. Öffne **„OfflineWerk“** im Anwendungsmenü und wechsle zur **„Einrichtung“**.
-2. Wähle bei Bedarf **„Laufwerksverwaltung öffnen“**.
-3. Erkenne deine externe Platte anhand von Modell, Größe und gegebenenfalls Seriennummer. Verwechsle sie nicht mit dem Systemlaufwerk.
-4. Ist die Platte bereits als ext4 eingerichtet, hänge sie ein. Eine verschlüsselte Platte musst du zuvor mit ihrem Kennwort entsperren.
-5. Falls sie erst vorbereitet werden muss, sichere ihre vorhandenen Dateien und nimm die nötige Einrichtung bewusst in der Laufwerksverwaltung vor. Eine Formatierung löscht die betroffenen Daten; OfflineWerk führt sie nicht im Hintergrund aus.
-6. Prüfe im Dateimanager, ob du auf der Platte einen Ordner anlegen und wieder entfernen kannst. Falls der Schreibzugriff fehlt, kläre die Zugriffsrechte, bevor du fortfährst.
-7. Kehre zu OfflineWerk zurück und klicke **„Neu suchen“**.
+1. Open **“OfflineWerk”** from the applications menu and switch to **“Einrichtung”** (setup).
+2. If needed, choose **“Laufwerksverwaltung öffnen”** to open the disk management utility.
+3. Identify your external drive by its model, size, and serial number if available. Do not confuse it with the system drive.
+4. If the drive is already formatted as ext4, mount it. First unlock an encrypted drive with its password.
+5. If the drive needs preparation, back up its existing files and deliberately make the necessary changes in the disk management utility. Formatting erases the affected data; OfflineWerk does not do this in the background.
+6. In the file manager, check that you can create and remove a folder on the drive. If you cannot write to it, resolve the access permissions before continuing.
+7. Return to OfflineWerk and click **“Neu suchen”** to scan again.
 
-Die zusätzliche Verschlüsselung ist optional. Bewahre ihr Kennwort und nötige Wiederherstellungsinformationen unabhängig vom Computer und von dieser Platte sicher auf. Ein ext4-Datenträger ist für die Nutzung unter Linux gedacht; er wird dadurch nicht automatisch unter Windows lesbar.
+Additional encryption is optional. Keep its password and any required recovery information securely, separately from both the computer and this drive. An ext4 drive is intended for Linux use; this does not automatically make it readable under Windows.
 
-### Platte registrieren
+### Register the drive
 
-Wähle im Assistenten die passende angebotene Datenplatte. Lies den angezeigten Namen und Pfad, setze die Bestätigung und klicke **„Datenträger registrieren“**.
+Select the appropriate data drive offered by the wizard. Read the displayed name and path, tick the confirmation, and click **“Datenträger registrieren”**.
 
-OfflineWerk prüft den Datenträger und legt seine Ordner an. Die Registrierung formatiert die Platte nicht. Ein internes Systemlaufwerk wird nicht als Ersatz akzeptiert. Wird keine geeignete Platte angeboten, erklärt die Anzeige die erkannten Hindernisse.
+OfflineWerk checks the drive and creates its folders. Registration does not format the drive. An internal system drive is not accepted as a substitute. If no suitable drive is offered, the interface explains the detected obstacles.
 
-Wenn die registrierte Platte später fehlt oder gesperrt ist, bleibt der Bestand als nicht verfügbar gekennzeichnet. Schließe dieselbe Platte an, entsperre sie gegebenenfalls und aktualisiere den Status.
+If the registered drive is later missing or locked, the collection remains marked as unavailable. Connect the same drive, unlock it if necessary, and refresh the status.
 
-## 5. Wissen herunterladen und öffnen
+## 5. Download and open knowledge archives
 
-1. Öffne **„Wissen & Karten“**.
-2. Wähle die gewünschten Wissensarchive aus. Lade beim ersten Durchlauf zunächst eine überschaubare Auswahl, deren Nutzen du beurteilen kannst.
-3. Klicke **„Ausgewählte aktualisieren“** oder **„Jetzt laden“** an einer Quelle.
-4. Warte auf den erfolgreichen Download und die Prüfung. Lass die Datenplatte angeschlossen und den Computer eingeschaltet.
-5. Klicke **„Wissen öffnen“**. Die lokale Kiwix-Bibliothek öffnet sich in einem eigenen Browserfenster oder Tab.
-6. Suche nach bekannten Begriffen und öffne einige Artikel einschließlich benötigter Bilder.
+1. Open **“Wissen & Karten”**.
+2. Select the knowledge archives you want. Start with a manageable selection whose usefulness you can assess.
+3. Click **“Ausgewählte aktualisieren”** to update the selected sources, or **“Jetzt laden”** on an individual source.
+4. Wait for the download and verification to succeed. Keep the data drive connected and the computer on.
+5. Click **“Wissen öffnen”**. The local Kiwix library opens in a separate browser window or tab.
+6. Search for familiar terms and open a few articles, including any images you need.
 
-Ein Archiv ist nicht schon deshalb vorhanden, weil du es ausgewählt hast. Die Oberfläche zeigt den tatsächlichen Bestand und den letzten erfolgreichen Lauf. Eine neue Ausgabe ersetzt die bisherige geprüfte Fassung erst nach erfolgreicher Prüfung.
+An archive is not present merely because you selected it. The interface shows the actual collection and the last successful run. A new edition replaces the previous verified version only after verification succeeds.
 
-## 6. Die vollständigen Weltkarten vorbereiten
+## 6. Prepare the complete world maps
 
-Im oberen Bereich von **„Wissen & Karten“** findest du die CoMaps-Weltkartenverwaltung.
+The CoMaps world map manager is at the top of **“Wissen & Karten”**.
 
-1. Klicke **„1. Plan prüfen“**. OfflineWerk ermittelt die verfügbare Ausgabe, alle zugehörigen Dateien und den geplanten Gesamtumfang.
-2. Prüfe die Größenangabe und den freien Platz deiner Datenplatte. Für ein Update wird zusätzlich zur bisherigen Ausgabe Platz für die neue Fassung benötigt.
-3. Klicke **„2. Weltarchiv laden“** und lasse den Auftrag fertig laufen. Das kann bei einer vollständigen Weltkarte lange dauern.
-4. Beobachte den aktiven Bestand und die vorbereiteten Dateien der nächsten Ausgabe getrennt. Auch ein vollständig gefüllter Fortschrittsbalken ist noch keine Freigabe.
-5. Warte auf **„Weltarchiv bereit“** und öffne anschließend **„CoMaps öffnen“**. Alternativ steht der Menüeintrag **„OfflineWerk Navigation“** zur Verfügung.
-6. Probiere die Orts- und Adresssuche, die für dich wichtigen Darstellungen und mehrere echte Routen ohne Netzwerk aus.
+1. Click **“1. Plan prüfen”**. OfflineWerk determines the available edition, all its files, and the planned total size.
+2. Check the size and your data drive's free space. An update needs space for the new version in addition to the existing edition.
+3. Click **“2. Weltarchiv laden”** and let the job finish. Downloading a complete world map can take a long time.
+4. Treat the active collection and the prepared files for the next edition separately. Even a completely filled progress bar does not yet mean the collection is ready.
+5. Wait for **“Weltarchiv bereit”**, then click **“CoMaps öffnen”**. You can also use the **“OfflineWerk Navigation”** menu entry.
+6. Test place and address search, the map views you need, and several actual routes without a network connection.
 
-Das Weltarchiv umfasst alle angebotenen Regionen derselben Ausgabe. OfflineWerk reduziert den Umfang nicht stillschweigend auf eine einzelne Region. CoMaps wird mit den gespeicherten Karten und deinem Profil auf der Datenplatte gestartet; dabei wird der Netzwerkzugriff der App gesperrt.
+The world archive includes every region offered for the same edition. OfflineWerk does not silently reduce it to a single region. CoMaps starts with the stored maps and your profile on the data drive; the application's network access is blocked.
 
-Die Linux-App und gespeicherte Kartendaten ersetzen keine aktuellen Verkehrsinformationen. Kartenabdeckung und topografische Angaben können regional unterschiedlich sein. Ohne geeigneten GPS-/GNSS-Empfänger kannst du Karten ansehen und Routen planen, erhältst aber nicht automatisch eine laufende Standortanzeige.
+The Linux application and stored maps do not replace current traffic information. Map coverage and topographic information can vary by region. Without a suitable GPS/GNSS receiver, you can view maps and plan routes, but you will not automatically get a live position display.
 
-### Zusätzliche Rasterkarten
+### Additional raster maps
 
-Der Bereich **„Rasterkarten im Browser“** ergänzt CoMaps um passende eigene Raster-MBTiles. Er bietet weder Adresssuche noch Routenberechnung. Hinweise zu eigenen Downloadquellen und den Grenzen lokaler Importe findest du unter [Inhaltsquellen](../catalogs/README.md).
+The **“Rasterkarten im Browser”** section supplements CoMaps with compatible raster MBTiles of your own. It provides neither address search nor route calculation. See [content sources](../catalogs/README.md) for your own download sources and the limits of local imports.
 
-## 7. Cloud-Dateien lokal sichern
+## 7. Save cloud files locally
 
-Cloud-Abzüge sind optional. Sie benötigen während der Anmeldung und des Kopierens Internet.
+Cloud copies are optional. Signing in and copying files require an internet connection.
 
-1. Öffne **„Cloud-Abzüge“** und klicke **„Cloudzugang einrichten“**. Dasselbe erreichst du über **„OfflineWerk Cloudzugang“** im Anwendungsmenü.
-2. Im geöffneten Fenster führt dich der mitgelieferte rclone-Assistent in Textform durch die Einrichtung. Lege einen neuen Zugang an, gib ihm einen einfachen Namen, wähle den Anbieter und folge dessen Anmeldung.
-3. Merke dir den Zugangsnamen. Im Beispiel heißt er **„meinecloud“**.
-4. Beende den Anmeldeassistenten und klicke in OfflineWerk auf **„Aktualisieren“**.
-5. Lege einen Downloadauftrag an. Vergib eine Kennung und einen Anzeigenamen. Als Quelle gibst du den Zugang und den gewünschten Ordner an, zum Beispiel **„meinecloud:Dokumente“**.
-6. Wähle den Auftrag aus und starte **„Cloud-Abzüge starten“**.
-7. Prüfe den tatsächlichen Erfolg und öffne danach wichtige Dateien aus der lokalen Kopie.
+1. Open **“Cloud-Abzüge”** and click **“Cloudzugang einrichten”**. You can also use **“OfflineWerk Cloudzugang”** in the applications menu.
+2. In the window that opens, the included rclone wizard guides you through setup in text form. Create a new connection, give it a simple name, select the provider, and follow its sign-in process.
+3. Remember the connection name. This example uses **“meinecloud”**.
+4. Exit the account setup wizard and click **“Aktualisieren”** in OfflineWerk.
+5. Create a download job. Give it an identifier and a display name. For its source, enter the connection and the folder you want, for example **“meinecloud:Dokumente”**.
+6. Select the job and click **“Cloud-Abzüge starten”**.
+7. Check that the job actually succeeded, then open important files from the local copy.
 
-Die Übertragung läuft vom Cloud-Anbieter auf deine Datenplatte. Lokale Änderungen werden nicht zurückgeschrieben. Cloud-Löschungen werden nicht automatisch in der lokalen Kopie nachgezogen; vorherige überschriebene Fassungen werden aufbewahrt.
+Files are transferred from the cloud provider to your data drive. Local changes are not uploaded. Cloud deletions are not automatically applied to the local copy; previous overwritten versions are retained.
 
-Arbeite für eigene Bearbeitungen im Bereich **„Arbeitsdateien“** mit einer Kopie deiner Dokumente. Ein unterbrochener Cloud-Auftrag kann bereits einzelne Dateien aktualisiert haben. Er bildet keinen einheitlichen Sicherungsstand des ganzen Cloud-Dienstes.
+For your own edits, work on copies of your documents in **“Arbeitsdateien”**. An interrupted cloud job may already have updated individual files. It does not create a consistent backup of the entire cloud service at one point in time.
 
-Manche Cloud-Dokumente, Notizbücher und Fotodienste benötigen eigene Exporte. Ein erfolgreicher Dateiabzug bestätigt deshalb nicht, dass alle Funktionen und Daten des Anbieters offline enthalten sind. Die Verfügbarkeit deiner Anmeldung und der gewünschte Exportumfang müssen mit deinem Anbieter geprüft werden.
+Some cloud documents, notebooks, and photo services require their own exports. A successful file copy therefore does not confirm that all of the provider's features and data are available offline. Check with your provider that your sign-in remains available and that the required content can be exported.
 
-## 8. Eigene Dateien verwenden
+## 8. Use your own files
 
-Unter **„Eigene Dateien“** kannst du Arbeitsdateien, Cloud-Kopien, Wissensarchive und Karten durchsuchen. Kleine Dateien lassen sich über den Browser herunterladen. Bei großen Dateien zeigt OfflineWerk den lokalen Pfad, damit der Browser keine zusätzliche große Kopie anlegt.
+Under **“Eigene Dateien”**, you can browse working files, cloud copies, knowledge archives, and maps. Small files can be downloaded through the browser. For large files, OfflineWerk shows the local path so that the browser does not create another large copy.
 
-Nutze zum Hinzufügen und Bearbeiten den Menüeintrag **„OfflineWerk Dateien“** und deine gewohnten Programme. **„OfflineWerk Dokumente“** öffnet die vorgesehene Office-Anwendung. Speichere persönliche Arbeiten bewusst auf deiner Datenplatte.
+Use the **“OfflineWerk Dateien”** menu entry and your usual applications to add and edit files. **“OfflineWerk Dokumente”** opens the intended office application. Deliberately save your personal work on the data drive.
 
-Die vorgesehenen OfflineWerk-Starter verwenden die Datenplatte für die dafür eingerichteten Profile und Arbeitsbereiche. Zusätzlich selbst installierte oder direkt über allgemeine Systemeinträge gestartete Programme können eigene Speicherorte verwenden. Prüfe beim Speichern den gewählten Ordner.
+The provided OfflineWerk launchers use the data drive for the profiles and workspaces configured for that purpose. Applications you install separately, or launch directly through general system menu entries, may use their own storage locations. Check the selected folder when saving.
 
-## 9. Aktualisieren und Platz im Blick behalten
+## 9. Update and keep track of storage space
 
-Die voreingestellte Pflege sieht wöchentliche Prüfungen ausgewählter Wissensquellen, tägliche Cloud-Abzüge und eine monatliche Prüfung eines bereits eingerichteten Weltarchivs vor. Dabei können Starts zeitlich etwas versetzt erfolgen. Ein ausgeschalteter Computer aktualisiert nichts; erforderlich sind eine angemeldete Sitzung, eine verfügbare Datenplatte und für neue Inhalte Internet.
+The default schedule checks selected knowledge sources weekly, copies cloud files daily, and checks an already configured world archive monthly. Start times may be slightly staggered. A computer that is switched off cannot update anything; updates require a logged-in session, an available data drive, and an internet connection for new content.
 
-Wenn ein Termin wegen einer fehlenden oder gesperrten Platte ausfällt, kannst du nach dem Verbinden manuell aktualisieren. Das spätere Einstecken allein startet nicht zwangsläufig sofort den zuvor ausgelassenen Auftrag.
+If a scheduled job is missed because the drive is missing or locked, you can update manually after connecting it. Simply plugging it in later does not necessarily start the missed job immediately.
 
-Während eines laufenden großen Auftrags sind weitere Schreibaktionen gesperrt. Fehler bleiben sichtbar. Ein fehlgeschlagener Archivdownload ersetzt keine vorherige geprüfte Fassung.
+While a large job is running, further write actions are blocked. Errors remain visible. A failed archive download does not replace a previously verified version.
 
-**„Vorversion“** an einer Quelle und **„Vorversion aktivieren“** beim Weltarchiv stellen eine aufbewahrte Ausgabe wieder bereit. Die Prüfung eines großen Weltarchivs kann lange dauern. Frühere Fassungen belegen weiterhin Platz und werden nicht automatisch entfernt.
+**“Vorversion”** on a source and **“Vorversion aktivieren”** for the world archive make a retained edition available again. Verifying a large world archive can take a long time. Older versions continue to occupy space and are not removed automatically.
 
-Die Inhaltsknöpfe betreffen deine Bibliothek. Für das Betriebssystem und Programme gelten die Systemaktualisierungen und Freigabehinweise deiner OfflineWerk-Ausgabe. Prüfe nach größeren Änderungen deine wichtigsten Offline-Funktionen erneut.
+The content update buttons apply to your library. The operating system and applications follow the system update process and release notes for your OfflineWerk edition. Retest your most important offline functions after major changes.
 
-## 10. Deinen Bestand ohne Netzwerk prüfen
+## 10. Test your collection without a network connection
 
-Führe diesen Test nach der Ersteinrichtung und nach wichtigen Änderungen aus:
+Run this test after initial setup and after important changes:
 
-1. Trenne WLAN, Netzwerkkabel und gegebenenfalls andere Internetverbindungen.
-2. Starte den Computer vollständig neu.
-3. Verbinde und entsperre die Datenplatte.
-4. Öffne „OfflineWerk“ und führe **„Bereitschaft prüfen“** aus.
-5. Öffne Wissensartikel, wichtige eigene Dokumente und einige Cloud-Kopien.
-6. Starte CoMaps, suche relevante Orte und plane mindestens eine benötigte Route.
-7. Prüfe bei Bedarf den tatsächlichen Empfang deines GPS-/GNSS-Geräts.
-8. Probiere eine aufbewahrte Vorversion oder die Wiederherstellung einer wichtigen Datei aus einer unabhängigen Sicherung.
+1. Disconnect Wi-Fi, network cables, and any other internet connections.
+2. Restart the computer completely.
+3. Connect and unlock the data drive.
+4. Open “OfflineWerk” and run **“Bereitschaft prüfen”**.
+5. Open knowledge articles, important personal documents, and some cloud copies.
+6. Start CoMaps, search for relevant places, and plan at least one route you need.
+7. If required, check actual reception from your GPS/GNSS device.
+8. Try a retained previous version, or restore an important file from an independent backup.
 
-Die technische Prüfung und „Weltarchiv bereit“ bestätigen jeweils begrenzte Voraussetzungen. Entscheidend für deinen Alltag ist, ob deine eigenen Inhalte und Geräte ohne Netzwerk funktionieren.
+The technical readiness check and **“Weltarchiv bereit”** each confirm a limited set of prerequisites. What matters in everyday use is whether your own content and devices work without a network connection.
 
-## Häufige Probleme
+## Common problems
 
-| Anzeige oder Problem | Nächster Schritt |
+| Status or problem | Next step |
 |---|---|
-| Datenplatte fehlt | Anschließen, gegebenenfalls entsperren und einhängen; anschließend den Status aktualisieren. |
-| Platte kann nicht ausgewählt werden | Externen Anschluss, ext4-Format, Einhängung und Schreibzugriff prüfen. Die Systemplatte wird nicht als Datenplatte übernommen. |
-| Weltarchiv ist noch nicht bereit | Fehlende Dateien, letzten Fehler und die angezeigte CoMaps-Kompatibilität prüfen. Ein abgeschlossener Plan ist noch kein Download. |
-| „CoMaps öffnen“ bleibt gesperrt | Vollständigen Bestand und passende Geräteausgabe prüfen. Bei einer fehlenden App die Hinweise zur installierten OfflineWerk-Ausgabe beachten. |
-| Download ist fehlgeschlagen | Internetverbindung, verfügbaren Speicher und Fehlertext prüfen; danach erneut starten. Die vorherige geprüfte Archivfassung bleibt aktiv. |
-| Cloud-Anmeldung funktioniert nicht mehr | „Cloudzugang einrichten“ erneut öffnen und die Anmeldung beim Anbieter prüfen. |
-| Wissensbibliothek enthält keine Bücher | Mindestens ein ausgewähltes Archiv vollständig herunterladen und prüfen lassen; anschließend „Wissen öffnen“. |
-| Speicher wird knapp | Keine weiteren großen Downloads starten. Vorhandene und ältere Fassungen sowie persönliche Sicherungen bewusst prüfen; nicht während eines Auftrags löschen. |
+| Data drive is missing | Connect it, unlock and mount it if necessary, then refresh the status. |
+| Drive cannot be selected | Check the external connection, ext4 format, mount status, and write access. The system drive is not accepted as the data drive. |
+| World archive is not ready yet | Check the missing files, last error, and displayed CoMaps compatibility. A completed plan is not a download. |
+| “CoMaps öffnen” remains disabled | Check that the collection is complete and the correct device edition is installed. If the application is missing, consult the notes for the installed OfflineWerk edition. |
+| Download failed | Check the internet connection, available storage, and error message, then try again. The previous verified archive version stays active. |
+| Cloud sign-in no longer works | Open “Cloudzugang einrichten” again and check the account's sign-in with the provider. |
+| Knowledge library contains no books | Fully download and verify at least one selected archive, then use “Wissen öffnen”. |
+| Storage is running low | Stop starting large downloads. Review existing and older versions, along with your personal backups; do not delete files while a job is running. |
 
-## Datenplatte abziehen oder auf einem Ersatzgerät verwenden
+## Disconnect the data drive or use it on a replacement computer
 
-Beende laufende Aufträge und Programme, die die Datenplatte verwenden. Wirf die Platte anschließend über den Desktop sauber aus, bevor du sie abziehst.
+Finish running jobs and close applications that use the data drive. Then safely eject it through the desktop before disconnecting it.
 
-Für einen Ersatzcomputer brauchst du ein passendes OfflineWerk-System mit den erforderlichen Programmen. Verbinde und entsperre dort die vorhandene Platte und registriere sie erneut. Eine Neuformatierung ist für die Übernahme des bestehenden Bestands nicht vorgesehen. Zugriffsrechte und unterstützte Datenformate müssen zur bisherigen Einrichtung passen.
+A replacement computer needs a suitable OfflineWerk system with the required applications. Connect and unlock the existing drive there and register it again. Reformatting is not part of adopting the existing collection. Access permissions and supported data formats must match the previous setup.
 
-Halte deshalb auch ein geeignetes Installationsmedium unabhängig vom Internet bereit. Eine einzige Datenplatte schützt nicht vor ihrem eigenen Defekt; bewahre unersetzliche Dateien zusätzlich auf einem zweiten Datenträger auf.
+Keep suitable installation media available independently of the internet for this reason. A single data drive cannot protect against its own failure; keep an additional copy of irreplaceable files on a second storage device.

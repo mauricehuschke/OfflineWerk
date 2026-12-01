@@ -1,34 +1,36 @@
-# Weltkarten, Offline-Routing und Outdoor-Darstellung
+# World maps, offline routing, and outdoor views
 
-## Was dieser Baustein bereitstellt
+English | [Deutsch](WORLD_MAPS.de.md)
 
-Der Weltkartenadapter lädt **alle eindeutigen Kartenregionen aus dem signierten CoMaps-Manifest**, einschließlich `World.mwm` und `WorldCoasts.mwm`. Die beiden World-Dateien allein sind lediglich Übersichtskarten. Die regionalen MWM-Dateien enthalten die detaillierten Kartendaten und die von CoMaps verwendeten Such- und Routinginformationen. Der Adapter erzeugt keine eigenen Planet-Routinggraphen auf dem X270 und ruft keine öffentlichen OSM-Rasterkachelserver massenhaft ab.
+## What this component provides
 
-CoMaps ist die ausgewählte Kartenanwendung. Die offizielle Anwendung beschreibt Offline-Suche, Offline-Routenberechnung zu Fuß, per Fahrrad und im Auto sowie einen Outdoor-Modus mit Wegen, Wasserstellen, Gipfeln und Höhenlinien. Die Linux-Oberfläche hat noch nicht den vollständigen Funktionsumfang der Mobilversionen. Der vollständige Datenbestand, die tatsächliche Kartenanzeige, eine grenzüberschreitende Route und gegebenenfalls laufende GNSS-Navigation sind getrennte Abnahmepunkte.
+The world map adapter downloads **every unique map region from the signed CoMaps manifest**, including `World.mwm` and `WorldCoasts.mwm`. The two World files alone are only overview maps. The regional MWM files contain the detailed map data and the search and routing information used by CoMaps. The adapter does not generate its own planet-wide routing graphs on the X270 and does not bulk-download tiles from public OSM raster tile servers.
 
-**„Vollständig“ bedeutet hier vollständig gegenüber dem ausgewählten veröffentlichten Manifest.** Es bedeutet keine lückenlose Erfassung jeder Straße und jedes Wanderwegs auf der Erde, keine überall gleich aufgelösten Höhenlinien, keinen zusätzlichen weltweiten Höhenraster, keine garantierte Polabdeckung und keine Satellitenbilder. Datenqualität, Höhenlinienauflösung und Routingmöglichkeiten hängen von Region, OSM-Erfassung und CoMaps-Ausgabe ab. Eine Route über einen nicht verbundenen Verkehrsgraphen oder über einen Ozean wird durch zusätzliche Dateien nicht automatisch möglich.
+CoMaps is the selected mapping application. The official application describes offline search, offline route calculation for walking, cycling, and driving, and an outdoor mode with paths, water sources, peaks, and contour lines. The Linux interface does not yet have the full feature set of the mobile versions. A complete data collection, actual map display, a cross-border route, and, where required, continuous GNSS navigation are separate acceptance tests.
 
-## Tatsächlich geprüfter Anbieterstand
+**“Complete” here means complete relative to the selected published manifest.** It does not mean every road and hiking trail on Earth is recorded, contour lines have the same resolution everywhere, there is an additional global elevation raster, polar coverage is guaranteed, or satellite imagery is included. Data quality, contour resolution, and routing capabilities depend on the region, OSM coverage, and CoMaps edition. Additional files do not automatically make it possible to calculate a route across disconnected transport networks or an ocean.
 
-Am **1. Dezember 2026** wurden ausschließlich kleine Anbieter-Metadaten abgerufen und mit dem implementierten Adapter geprüft. Kein Weltkartenarchiv wurde in der Entwicklungsumgebung heruntergeladen.
+## Provider data actually verified
 
-| Merkmal | Beobachteter Wert |
+On **1 December 2026**, only small provider metadata files were retrieved and checked with the implemented adapter. No world map archive was downloaded in the development environment.
+
+| Property | Observed value |
 |---|---|
-| Geprüfte App-Ausgabe | CoMaps `v2026.11.07-16` |
-| Zugehöriger Git-Commit | `fd11cc6f2256443d4d69112a3c22299d4e0664ce` |
-| Festgelegte Kartenserie | `2026.10.27` |
-| Mindest-Kartenversion der App | `261105` |
-| Vom Metaserver gemeldete aktuelle Ausgabe dieser Serie | `261122` |
-| Manifestzeilen mit Dateien | 1.166 |
-| Eindeutige Dateinamen nach Deduplizierung | **1.161** |
-| Exakte Gesamtgröße der eindeutigen Dateien | **100.024.241.944 Byte**, etwa **93,15 GiB** |
-| SHA-256 des geprüften Rohmanifests | `b066572f0fd8ad9caa93d8930935c113f4d46cb470a3974d73be327ccb948c56` |
+| Verified application release | CoMaps `v2026.11.07-16` |
+| Corresponding Git commit | `fd11cc6f2256443d4d69112a3c22299d4e0664ce` |
+| Fixed map series | `2026.10.27` |
+| Minimum map version required by the application | `261105` |
+| Current edition of this series reported by the metadata server | `261122` |
+| Manifest entries containing files | 1,166 |
+| Unique filenames after deduplication | **1,161** |
+| Exact total size of the unique files | **100,024,241,944 bytes**, approximately **93.15 GiB** |
+| SHA-256 of the verified raw manifest | `b066572f0fd8ad9caa93d8930935c113f4d46cb470a3974d73be327ccb948c56` |
 
-Fünf territoriale IDs sind im Länderbaum mehrfach einsortiert. Der Adapter lädt jede identische Datei einmal und lehnt widersprüchliche Angaben zur selben ID ab. Die angegebenen Größen sind eine Momentaufnahme. `world plan` berechnet für einen späteren Anbieterstand erneut die genaue Summe aus dem signierten Manifest.
+Five territorial IDs appear in more than one place in the country tree. The adapter downloads each identical file once and rejects conflicting information for the same ID. The sizes above are a snapshot. For a later provider release, `world plan` recalculates the exact total from the signed manifest.
 
-Die 2-TB-HDD bietet dafür grundsätzlich reichlich Kapazität, sofern der übrige Datenbestand genügend Platz lässt. Eine Aktualisierung hält die aktive Generation vollständig vor und benötigt zusätzlich die neue Generation sowie **20 GiB freie Reserve**. Weitere alte Generationen werden nicht automatisch gelöscht. Für zwei ungefähr gleich große Ausgaben dieses Stands sind daher ungefähr 206 GiB einschließlich Reserve einzuplanen; zusätzlich kommen Wissen, eigene Dateien, Cloud-Versionen und Anwendungsprofile hinzu.
+The 2 TB HDD has ample capacity in principle, provided the rest of the collection leaves enough space. An update retains the complete active generation and additionally needs the new generation plus **20 GiB of free reserve space**. Other older generations are not deleted automatically. For two editions of approximately this size, allow about 206 GiB including the reserve; knowledge archives, personal files, cloud versions, and application profiles need additional space.
 
-## Ablauf
+## Workflow
 
 ```bash
 offlinewerk world plan
@@ -38,82 +40,82 @@ offlinewerk world status
 offlinewerk app navigation
 ```
 
-`plan` lädt das Metadatenverzeichnis für **genau die im installierten Freigabeprofil festgelegte Kartenserie**. Anschließend werden `countries.txt` und dessen Ed25519-Signatur geladen und geprüft. Ein bestätigter Plan liegt auf der HDD in `state/world-plan.json`. Er enthält Dateiliste, Dateizahl, exakte Gesamtgröße, Versionsnummer und Integritätsangaben.
+`plan` downloads the metadata directory for **exactly the map series specified in the installed release profile**. It then downloads and verifies `countries.txt` and its Ed25519 signature. A confirmed plan is stored on the HDD at `state/world-plan.json`. It contains the file list, file count, exact total size, version number, and integrity information.
 
-`update` verwendet diesen gespeicherten Plan. Es wechselt nicht unbemerkt auf eine inzwischen veröffentlichte andere Ausgabe und wählt keine Regionen aus. Für eine neue Ausgabe zuerst erneut `plan` ausführen. Ein Plan vor dem in der App gebündelten Mindest-Kartendatum wird ebenso abgelehnt wie eine andere Kartenserie. Eine neue Kartenserie benötigt ein geprüftes neues Anwendungsprofil.
+`update` uses this saved plan. It does not silently switch to another edition that has since been published, and it does not select a subset of regions. For a new edition, run `plan` again first. A plan older than the minimum map date bundled with the application is rejected, as is a different map series. A new map series requires a newly verified application profile.
 
-Das Vorbereiten der HDD ist auch ohne bereits installierte CoMaps-Laufzeit möglich. Ein erfolgreich geladener Datenbestand erhält den Bereitschaftsstatus erst, wenn die separat installierte Anwendung und ihre Runtimes dem freigegebenen Profil entsprechen. Die Runtimeprüfung muss die tatsächlichen Flatpak-Commits abfragen; eine veraltete Installationsquittung allein genügt nicht.
+The HDD can also be prepared before the CoMaps runtime is installed. A successfully downloaded collection is marked ready only when the separately installed application and its runtimes match the approved profile. The runtime check must query the actual Flatpak commits; an outdated installation receipt alone is not sufficient.
 
-Eine Rückkehr verwendet die vollständige vorherige Generation:
+A rollback uses the complete previous generation:
 
 ```bash
 offlinewerk world rollback
 ```
 
-Vor der Rückkehr werden sämtliche Dateien gegen den veröffentlichten SHA-1 und den gespeicherten eigenen SHA-256 geprüft. Das kann bei etwa 100 GB auf einer HDD längere Zeit dauern. Deshalb läuft die Rückkehr in der Weboberfläche als Hintergrundauftrag. Eine alte Generation unterhalb des Mindest-Kartendatums der inzwischen freigegebenen App kann nicht aktiviert werden.
+Before rolling back, every file is checked against the published SHA-1 and the locally calculated, stored SHA-256. For about 100 GB on an HDD, this can take a while. Rollback therefore runs as a background job in the web interface. An old generation that predates the minimum map date of the currently approved application cannot be activated.
 
-## Integrität und Unterbrechungen
+## Integrity and interruptions
 
-Die Vertrauenskette verwendet einen im geprüften Quellstand veröffentlichten Ed25519-Schlüssel. `countries.txt.sig` ist eine 64-Byte-Signatur. Debian-OpenSSL prüft diese Signatur vor der Übernahme eines Manifests; temporäre Prüfdateien liegen auf der HDD. Das signierte Manifest liefert für jede Karte die exakte Bytezahl und einen Base64-kodierten SHA-1-Digest. Der Adapter prüft beides vollständig und berechnet zusätzlich einen eigenen SHA-256 für spätere lokale Prüfungen.
+The chain of trust uses an Ed25519 key published in the verified source revision. `countries.txt.sig` is a 64-byte signature. Debian OpenSSL verifies this signature before accepting a manifest; temporary verification files are stored on the HDD. The signed manifest supplies the exact byte count and a Base64-encoded SHA-1 digest for each map. The adapter verifies both in full and also calculates its own SHA-256 for subsequent local checks.
 
-Der eigene SHA-256 wird **nicht als veröffentlichter Anbieter-SHA-256 ausgegeben**. Die Anbieterprüfung beruht auf dem signierten SHA-1-Manifest. Der zusätzlich berechnete SHA-256 dokumentiert die lokal geprüften Bytes und dient späteren Integritätskontrollen.
+The locally calculated SHA-256 is **not presented as a SHA-256 published by the provider**. Provider verification relies on the signed SHA-1 manifest. The additional SHA-256 records the locally verified bytes and is used for later integrity checks.
 
-Downloads laufen seriell und benötigen keinen kompletten Kartenbestand im Arbeitsspeicher. Ein abgebrochener Download bleibt als `.part` auf der HDD. Die Wiederaufnahme akzeptiert nur einen konsistenten HTTP-Range und eine zum signierten Manifest passende Größe; anschließend wird die ganze Datei geprüft. Vollständig vorhandene, aber beschädigte Teildateien werden nach `staging/comaps-rejected/` verschoben. Dort bleiben sie zur nachvollziehbaren manuellen Bereinigung erhalten und werden nie Teil einer aktiven Generation.
+Downloads run sequentially and do not require the entire map collection to fit in RAM. An interrupted download remains on the HDD as a `.part` file. Resuming accepts only a consistent HTTP range and a size that matches the signed manifest; the whole file is then verified. Partial download files that have reached their full size but are corrupt are moved to `staging/comaps-rejected/`. They remain there for traceable manual cleanup and never become part of an active generation.
 
-Erst wenn **alle** eindeutigen Manifestdateien vorhanden und geprüft sind, wird das Kandidatenverzeichnis in den Snapshotbereich verschoben. Ein atomar ersetzter Zustand in `state/world.json` entscheidet über die aktive Generation. Netzwerkfehler, eine falsche Prüfsumme, eine volle HDD oder eine fehlgeschlagene Zustandsübernahme lassen die vorherige aktive Generation bestehen. Ein bereits fertig geschriebenes, aber noch nicht aktiviertes Verzeichnis kann beim nächsten Versuch erneut geprüft und übernommen werden.
+Only when **all** unique manifest files are present and verified is the candidate directory moved into the snapshot area. An atomically replaced state file at `state/world.json` determines the active generation. Network errors, an incorrect checksum, a full HDD, or a failed state commit leave the previous active generation in place. A directory that has been fully written but not yet activated can be verified again and adopted on the next attempt.
 
-`status` prüft die kleinen Metadaten auf Konsistenz: Manifestidentität und Hash, Signaturbeleg, vollständige Dateiliste mit veröffentlichten Hashes, Summen und lokale SHA-256-Formate. Außerdem prüft es Vorhandensein und Größe der aktiven Dateien. Es liest nicht bei jedem UI-Poll 100 GB erneut. Vollständige Dateiprüfungen erfolgen beim Download, bei `update` einer bereits vorhandenen Generation und vor `rollback`. Ein bekannter fehlgeschlagener Integritätstest der aktiven Generation verhindert den Bereitschaftsstatus.
+`status` checks the small metadata files for consistency: manifest identity and hash, signature evidence, a complete file list with published hashes, totals, and local SHA-256 formats. It also checks that the active files exist and have the expected sizes. It does not reread 100 GB on every UI poll. Full file checks take place during download, when `update` processes an already existing generation, and before `rollback`. A known failed integrity check of the active generation prevents it from being marked ready.
 
-## Trennung von SSD und HDD
+## Separating the SSD and HDD
 
-| Ort | Inhalt |
+| Location | Content |
 |---|---|
-| SSD: `/usr/share/offlinewerk/profiles/comaps.json` | Geprüfte App-, Runtime-, Schlüssel- und Kartenserienvorgaben |
-| SSD: `/var/lib/offlinewerk/comaps-installed.json` | Installationsquittung, keine Karten |
-| SSD: Flatpak-Systeminstallation | CoMaps-Programm und gepinnte Runtimes |
-| HDD: `maps/comaps/plans/<Generation>/` | Verifiziertes Rohmanifest und Signatur |
-| HDD: `staging/comaps/<Generation>/` | Unvollständige Kandidatengeneration |
-| HDD: `staging/comaps-rejected/` | Zurückgewiesene Teildateien |
-| HDD: `maps/comaps/snapshots/<Generation>/` | Vollständige Generation mit flach liegenden `.mwm`-Dateien, `countries.txt`, `countries.txt.sig` und `verification.json` |
-| HDD: `state/world*.json` | Plan, Fortschritt, Aktivierung und Fehlerstatus |
-| HDD: getrenntes CoMaps-Profil | Einstellungen, Lesezeichen, Tracks, Indizes und vom Starter angelegte Verknüpfungen |
+| SSD: `/usr/share/offlinewerk/profiles/comaps.json` | Verified application, runtime, key, and map series requirements |
+| SSD: `/var/lib/offlinewerk/comaps-installed.json` | Installation receipt, no maps |
+| SSD: system-wide Flatpak installation | CoMaps application and pinned runtimes |
+| HDD: `maps/comaps/plans/<Generation>/` | Verified raw manifest and signature |
+| HDD: `staging/comaps/<Generation>/` | Incomplete candidate generation |
+| HDD: `staging/comaps-rejected/` | Rejected partial files |
+| HDD: `maps/comaps/snapshots/<Generation>/` | Complete generation with `.mwm` files in a flat directory, `countries.txt`, `countries.txt.sig`, and `verification.json` |
+| HDD: `state/world*.json` | Plan, progress, activation, and error state |
+| HDD: separate CoMaps profile | Settings, bookmarks, tracks, indexes, and links created by the launcher |
 
-CoMaps darf den Snapshotbereich **nur lesend** sehen. Sein eigener Dateiverwalter kann ältere Länderversionen löschen; deshalb darf kein gemeinsames beschreibbares Verzeichnis mit allen Manager-Generationen als App-Datenpfad übergeben werden.
+CoMaps must have **read-only** access to the snapshot area. Its own file manager can delete older country versions, so a shared writable directory containing all manager generations must not be passed to the application as its data path.
 
-Der Starter verwendet stattdessen einen getrennten beschreibbaren HDD-Profilpfad. Unter dessen numerischem Kartenversionsverzeichnis zeigen einzelne `.mwm`-Symlinks auf die nur lesend freigegebene aktive Generation. Die Linux-Dateierkennung des geprüften CoMaps-Quellstands folgt solchen Dateisymlinks. Der Profilordner selbst bleibt beschreibbar, damit die Anwendung zusätzliche Indizes neben den Karten anlegen kann. Einstellungen werden über die XDG-Pfade und der Karten-/Lesezeichenarbeitsbereich über `MWM_WRITABLE_DIR` auf die HDD gelegt. Der Schutz muss durch die Flatpak-Freigaben durchgesetzt werden; Dateimodus 0400 allein verhindert keine absichtliche Änderung durch den Dateieigentümer.
+Instead, the launcher uses a separate writable profile path on the HDD. Within that profile's numeric map version directory, individual `.mwm` symlinks point to the active generation shared as read-only. Linux file discovery in the verified CoMaps source revision follows these file symlinks. The profile folder itself remains writable so that the application can create additional indexes alongside the maps. Settings are placed on the HDD through the XDG paths, and the map/bookmark workspace through `MWM_WRITABLE_DIR`. Protection must be enforced through Flatpak permissions; file mode 0400 alone does not prevent deliberate changes by the file owner.
 
-## Status für CLI und Oberfläche
+## Status for the CLI and interface
 
-`ready` ist nur bei einer vollständigen aktiven Generation, gültigen Metadaten und einer passenden tatsächlich installierten Laufzeit wahr. Es ersetzt keine praktische Abnahme der Anzeige, Routenführung oder GNSS-Anbindung.
+`ready` is true only when there is a complete active generation, valid metadata, and a matching runtime actually installed. It does not replace practical acceptance testing of map display, navigation, or GNSS integration.
 
-- `file_count`, `count`, `missing_count`, `total_bytes`, `present_bytes`, `missing_bytes` beziehen sich auf die aktive Generation. Falls noch keine aktiv ist, liefern Planumfang und null aktive Dateien die Ausgangslage.
-- `downloaded_count` und `downloaded_bytes` beschreiben vollständig geprüfte Dateien der vorbereiteten Plangeneration. Sie werden nie als aktive Dateien gezählt.
-- `plan` enthält die Zusammenfassung des zuletzt geprüften Plans, insbesondere Version, Serie, Umfang, Manifest-Hash und Prüfzeit.
-- `active_path` und `previous_path` sind relative Pfade unter dem registrierten HDD-Datenbereich.
-- `reader_test_required` bleibt wahr: Der Adapter führt selbst keine grafische CoMaps-Abnahme aus.
+- `file_count`, `count`, `missing_count`, `total_bytes`, `present_bytes`, and `missing_bytes` refer to the active generation. If no generation is active yet, the starting point is the planned collection size and zero active files.
+- `downloaded_count` and `downloaded_bytes` describe fully verified files in the prepared plan generation. They are never counted as active files.
+- `plan` contains a summary of the last verified plan, notably its version, series, size, manifest hash, and verification time.
+- `active_path` and `previous_path` are relative paths within the registered HDD data area.
+- `reader_test_required` remains true: the adapter does not perform graphical CoMaps acceptance tests itself.
 
-## Noch notwendige Offline-Abnahme
+## Offline acceptance tests still required
 
-Auf dem Zielgerät oder einer repräsentativen Debian-Installation sind nach dem vollständigen Download mindestens Kartenanzeige bei abgeschaltetem Netzwerk, Ortssuche, eine lokale und eine grenzüberschreitende Route, Outdoor-Darstellung mit Höhenlinien in einer geeigneten Region, Persistenz von Lesezeichen und Startverweigerung bei fehlender HDD zu prüfen. Positionsbestimmung während der Bewegung benötigt eine tatsächlich vorhandene Offline-GNSS-Quelle; ein X270 erhält durch die Karteninstallation keinen GPS-Empfänger.
+After the complete download, tests on the target device or a representative Debian installation must cover at least map display with networking disabled, place search, a local route and a cross-border route, an outdoor view with contour lines in a suitable region, persistent bookmarks, and refusal to start when the HDD is missing. Positioning while moving requires an actual offline GNSS source; installing maps does not add a GPS receiver to an X270.
 
-Der Bestand kann alle veröffentlichten Dateien enthalten und trotzdem fachliche Datenlücken haben. Eine hundertprozentige Stabilitätszusage oder die Behauptung einer bereits getesteten weltweiten Navigation wäre ohne diese Abnahme falsch.
+The collection can contain every published file and still have gaps in its underlying data. A promise of 100% stability, or a claim that worldwide navigation has already been tested, would be false without this acceptance testing.
 
-## Primärquellen
+## Primary sources
 
-- Offizielle CoMaps-Funktionen: <https://www.comaps.app/>
-- Eigene Server und Spiegelung: <https://www.comaps.app/support/how-can-i-host-a-custom-map-server-for-downloads/>
-- Kompatibilitätsserien und eigener Downloadserver: <https://www.comaps.app/support/how-can-i-set-a-custom-map-server-for-downloads/>
-- Metadaten der Serien: <https://cdn-us-1.comaps.app/meta/maps.json>
-- Geprüftes Rohmanifest: <https://cdn-fi-1.comaps.app/maps/2026.10.27/261122/countries.txt>
-- Zugehörige Signatur: <https://cdn-fi-1.comaps.app/maps/2026.10.27/261122/countries.txt.sig>
-- Schlüssel und Kartenserie im gepinnten Quellstand: <https://raw.githubusercontent.com/comaps/comaps/fd11cc6f2256443d4d69112a3c22299d4e0664ce/private.h>
-- Manifestprüfung und Versionenbereinigung: <https://raw.githubusercontent.com/comaps/comaps/fd11cc6f2256443d4d69112a3c22299d4e0664ce/libs/storage/storage.cpp>
-- Kartenverzeichnisse und Indizes: <https://raw.githubusercontent.com/comaps/comaps/fd11cc6f2256443d4d69112a3c22299d4e0664ce/libs/platform/local_country_file_utils.cpp>
-- Linux-Verzeichnisse: <https://raw.githubusercontent.com/comaps/comaps/fd11cc6f2256443d4d69112a3c22299d4e0664ce/libs/platform/platform_linux.cpp>
-- Dateisymlink-Erkennung: <https://raw.githubusercontent.com/comaps/comaps/fd11cc6f2256443d4d69112a3c22299d4e0664ce/libs/platform/platform_unix_impl.cpp>
-- MWM-Generator und eingebettete Routingdaten: <https://github.com/comaps/comaps/blob/main/tools/python/maps_generator/README.md>
-- Höhenlinien und regionale Datengrundlagen: <https://github.com/comaps/comaps/blob/main/docs/ISOLINES.md>
-- Karten- und zusätzliche Datenattributionen: <https://raw.githubusercontent.com/comaps/comaps/fd11cc6f2256443d4d69112a3c22299d4e0664ce/data/copyright.html>
-- Offizielle Flathub-Builddefinition: <https://github.com/flathub/app.comaps.comaps/blob/master/app.comaps.comaps.yml>
+- Official CoMaps features: <https://www.comaps.app/>
+- Hosting your own server and mirrors: <https://www.comaps.app/support/how-can-i-host-a-custom-map-server-for-downloads/>
+- Compatibility series and custom download servers: <https://www.comaps.app/support/how-can-i-set-a-custom-map-server-for-downloads/>
+- Series metadata: <https://cdn-us-1.comaps.app/meta/maps.json>
+- Verified raw manifest: <https://cdn-fi-1.comaps.app/maps/2026.10.27/261122/countries.txt>
+- Corresponding signature: <https://cdn-fi-1.comaps.app/maps/2026.10.27/261122/countries.txt.sig>
+- Key and map series in the pinned source revision: <https://raw.githubusercontent.com/comaps/comaps/fd11cc6f2256443d4d69112a3c22299d4e0664ce/private.h>
+- Manifest verification and removal of old versions: <https://raw.githubusercontent.com/comaps/comaps/fd11cc6f2256443d4d69112a3c22299d4e0664ce/libs/storage/storage.cpp>
+- Map directories and indexes: <https://raw.githubusercontent.com/comaps/comaps/fd11cc6f2256443d4d69112a3c22299d4e0664ce/libs/platform/local_country_file_utils.cpp>
+- Linux directories: <https://raw.githubusercontent.com/comaps/comaps/fd11cc6f2256443d4d69112a3c22299d4e0664ce/libs/platform/platform_linux.cpp>
+- File symlink detection: <https://raw.githubusercontent.com/comaps/comaps/fd11cc6f2256443d4d69112a3c22299d4e0664ce/libs/platform/platform_unix_impl.cpp>
+- MWM generator and embedded routing data: <https://github.com/comaps/comaps/blob/main/tools/python/maps_generator/README.md>
+- Contour lines and regional source data: <https://github.com/comaps/comaps/blob/main/docs/ISOLINES.md>
+- Map and additional data attributions: <https://raw.githubusercontent.com/comaps/comaps/fd11cc6f2256443d4d69112a3c22299d4e0664ce/data/copyright.html>
+- Official Flathub build definition: <https://github.com/flathub/app.comaps.comaps/blob/master/app.comaps.comaps.yml>
 
-Das Archiv bewahrt die CoMaps-/OpenStreetMap-Attributionen der Anwendung. Die veröffentlichten OSM-basierten Kartendaten werden in der CoMaps-Attribution unter ODbL geführt; zusätzliche Höhen-, Wikipedia- und andere Datensätze haben ihre eigenen dort aufgeführten Attributionsbedingungen. Programm und Runtime werden als CoMaps installiert und nicht umbenannt.
+The archive preserves the application's CoMaps/OpenStreetMap attribution notices. The published OSM-based map data is listed under ODbL in the CoMaps attributions; additional elevation, Wikipedia, and other datasets have their own attribution terms listed there. The application and runtime are installed as CoMaps and are not renamed.

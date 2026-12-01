@@ -1,51 +1,54 @@
-# OfflineWerk-Abbilder bauen und bereitstellen
+# Build and publish OfflineWerk images
 
-Diese Anleitung ist für die Pflege und Veröffentlichung der Distribution. Die
-Anleitung für Anwender steht in [Installation](../INSTALL.md).
+English | [Deutsch](BUILD.de.md)
 
-Eine vorbereitete Debian-Buildumgebung für Docker auf Linux und für Docker
-Desktop mit WSL 2 beschreibt [Bauen mit Docker](DOCKER_BUILD.md).
+This guide covers maintaining and publishing the distribution. The user guide
+is available under [Installation](../INSTALL.md).
 
-## Ein Einstieg, zwei Geräteklassen
+[Building with Docker](DOCKER_BUILD.md) describes the prepared Debian build
+environment for Docker on Linux and Docker Desktop with WSL 2.
 
-`scripts/build-distribution.sh` erzeugt aus dem aktuellen Projektstand ein
-installierbares Abbild und einen dazugehörigen Downloadordner. Der aktuelle Stand
-ist eine Entwicklungsversion: Ein erfolgreicher Build belegt noch keine
-Hardwarekompatibilität, erfolgreiche Installation oder vollständige Offline-Nutzung.
+## One entry point, two device classes
 
-| Ziel | Buildhost | Ergebnis | Basis |
+`scripts/build-distribution.sh` creates an installable image and a matching
+download directory from the current project tree. The current version is a
+development release: a successful build does not yet demonstrate hardware
+compatibility, successful installation, or complete offline operation.
+
+| Target | Build host | Output | Base |
 | --- | --- | --- | --- |
-| `pc-amd64` | Debian 13, amd64 | Hybrid-ISO für Intel-/AMD-PCs, BIOS und UEFI | Debian 13 / trixie |
-| `raspberrypi-arm64` | Debian 13, arm64, nativ | `.img.xz` für Raspberry Pi 4 B und 5 | Raspberry Pi OS 13 / trixie, Debian-basiert |
+| `pc-amd64` | Debian 13, amd64 | Hybrid ISO for Intel/AMD PCs, BIOS and UEFI | Debian 13 / trixie |
+| `raspberrypi-arm64` | Debian 13, native arm64 | `.img.xz` for Raspberry Pi 4 B and 5 | Raspberry Pi OS 13 / trixie, based on Debian |
 
-Die Ziele verwenden bewusst verschiedene Bootpfade. Das Pi-Abbild ist kein
-allgemeines ARM-Installationsmedium. Es gibt keinen freigegebenen Cross-Build,
-kein 32-Bit-Abbild und keine Zusage für Apple Silicon oder beliebige ARM-Boards.
-Die Pi-Basis und ihre Prüfsumme stehen in `profiles/raspberrypi*.json`; die
-Einzelheiten beschreibt [Raspberry Pi](RASPBERRY_PI.md).
+The targets deliberately use different boot paths. The Pi image is not a
+general ARM installation medium. There is no approved cross-build, no 32-bit
+image, and no claim of support for Apple Silicon or arbitrary ARM boards.
+The Pi base image and its checksum are defined in `profiles/raspberrypi*.json`;
+see [Raspberry Pi](RASPBERRY_PI.md) for details.
 
-## Voraussetzungen
+## Requirements
 
-Verwende eine eigene Debian-13-Buildumgebung mit mindestens 100 GiB freiem Platz
-für Arbeitsverzeichnis und Ausgaben, besser 150–200 GiB. Während des Builds
-werden Betriebssystempakete, Quellen, CoMaps und dessen Runtimes heruntergeladen.
-Der Build braucht root für chroot und Mounts. Er installiert kein System auf
-physische Datenträger und akzeptiert keine Zielgeräte wie `/dev/sda`.
+Use a dedicated Debian 13 build environment with at least 100 GiB of free space
+for the working directory and output; 150–200 GiB is preferable. The build
+downloads operating system packages, sources, CoMaps, and its runtimes.
+It requires root for chroot and mount operations. It does not install a system
+onto physical disks and does not accept target devices such as `/dev/sda`.
 
-Python 3 und Bash müssen bereits vorhanden sein. Mit `--install-build-deps`
-installiert das Skript die weiteren Buildwerkzeuge über APT in der Buildumgebung.
-Deren Paketquellen müssen `trixie`, `trixie-updates` und `trixie-security` mit den
-benötigten Firmware-Komponenten anbieten. Signaturprüfungen bleiben aktiv.
+Python 3 and Bash must already be installed. With `--install-build-deps`, the
+script installs the remaining build tools through APT inside the build
+environment. Its package sources must provide `trixie`, `trixie-updates`, and
+`trixie-security`, including the required firmware components. Signature
+verification remains enabled.
 
-## Bauen
+## Building
 
-Ein Plan ist ohne root und ohne Netzwerk abrufbar; er schreibt keine Dateien:
+A plan is available without root or network access and writes no files:
 
 ```bash
 ./scripts/build-distribution.sh --target pc-amd64 --plan
 ```
 
-PC-ISO auf dem amd64-Buildhost:
+Build a PC ISO on the amd64 build host:
 
 ```bash
 sudo ./scripts/build-distribution.sh \
@@ -55,7 +58,7 @@ sudo ./scripts/build-distribution.sh \
   --install-build-deps
 ```
 
-Pi-Abbild auf dem arm64-Buildhost:
+Build a Pi image on the arm64 build host:
 
 ```bash
 sudo ./scripts/build-distribution.sh \
@@ -65,107 +68,109 @@ sudo ./scripts/build-distribution.sh \
   --install-build-deps
 ```
 
-Arbeits- und Ausgabeordner müssen neu oder leer sein und dürfen nicht ineinander
-liegen. Vorhandene Builds werden nicht automatisch gelöscht. Für einen weiteren
-Build neue Verzeichnisnamen wählen. Ein fehlgeschlagener Build behält seine
-Protokolle und den Marker `.offlinewerk-build-in-progress`; diese Ausgabe noch
-nicht als fertigen Download veröffentlichen.
+The working and output directories must be new or empty and must not be nested
+inside one another. Existing builds are not deleted automatically. Choose new
+directory names for another build. A failed build retains its logs and the
+`.offlinewerk-build-in-progress` marker; do not publish that output as a finished
+download.
 
-Optional signiert `--signing-key FINGERPRINT` die erzeugte `SHA256SUMS` mit einem
-bereits eingerichteten GPG-Schlüssel. Private Schlüssel gehören weder ins Repo
-noch ins Abbild. Eine allein veröffentlichte Prüfsumme schützt vor beschädigten
-Downloads; für die Herkunftsprüfung muss der Signaturschlüssel über einen
-vertrauenswürdigen Weg bekannt sein.
+Optionally, `--signing-key FINGERPRINT` signs the generated `SHA256SUMS` with an
+already configured GPG key. Private keys belong neither in the repository nor
+in the image. A published checksum alone detects damaged downloads; verifying
+their origin also requires obtaining the signing key through a trusted channel.
 
-## Was im Abbild enthalten ist
+## What the image contains
 
-Der Build friert den aktuellen Quellbaum ein, einschließlich lokaler Änderungen.
-Alle folgenden Schritte verwenden diesen Snapshot. Erfasst werden eigene
-Programme, statische Oberfläche, Assistent, Kataloge, Architekturprofile,
-Startskripte, Desktop-Einträge und Benutzer-Services. Persönliche Dateien,
-Zugangsdaten, `.git`, lokale Ausgaben und Datensammlungen gehören nicht zu diesem
-Snapshot. `metadata/source-inputs.json` enthält Commitbezug, Änderungsstatus und
-Prüfsummen der tatsächlich erfassten Dateien.
+The build freezes the current source tree, including local changes. Every
+subsequent step uses that snapshot. It includes the project's programs, static
+interface, wizard, catalogs, architecture profiles, startup scripts, desktop
+entries, and user services. Personal files, credentials, `.git`, local output,
+and content collections are excluded. `metadata/source-inputs.json` records the
+commit reference, modification status, and checksums of the files actually
+included.
 
-Der gemeinsame Desktop enthält Xfce, Firefox ESR, LibreOffice, Kiwix, rclone,
-QMapShack und die Hilfsprogramme der Paketliste. CoMaps wird bereits im Image-
-Chroot aus den festgelegten signierten Flathub-Commits installiert. Ein fehlendes
-oder abweichendes Runtime-Deployment bricht den Build ab. Es gibt keinen
-nachträglichen manuellen CoMaps-Installationsschritt für den Endanwender.
+The shared desktop includes Xfce, Firefox ESR, LibreOffice, Kiwix, rclone,
+QMapShack, and the utilities in the package list. CoMaps is installed inside
+the image chroot from the pinned, signed Flathub commits. A missing or mismatched
+runtime deployment aborts the build. End users do not need a separate manual
+CoMaps installation step.
 
-Auf PCs kopiert der Debian-Live-Installer das vorbereitete Live-Dateisystem auf
-die Systemplatte. Benutzer und Kennwort werden im Installer angelegt. Beim Pi
-richtet der lokale Erststart den persönlichen Benutzer ein. Der Assistent öffnet
-sich nach der Desktop-Anmeldung. Eine Laufwerksverwaltung lässt sich aus dem
-Assistenten öffnen; Änderungen an Datenträgern bestätigt der Benutzer dort.
+On PCs, the Debian Live installer copies the prepared live filesystem to the
+system disk. The installer creates the user account and password. On the Pi,
+the local first-boot process creates the personal account. The wizard opens
+after desktop login. Users can open disk management from the wizard and confirm
+any disk changes there.
 
-Karten, Wissensarchive und Cloud-Dateien werden nach der Installation auf die
-externe Datenplatte geladen. Das Installationsabbild selbst ist deshalb noch
-kein vollständig befülltes Welt- und Wissensarchiv. Ohne Internet funktioniert
-der fertig befüllte Bestand, nicht ein noch ausstehender Download.
+Maps, knowledge archives, and cloud files are downloaded to the external data
+disk after installation. The installation image itself therefore does not yet
+contain a complete world map and knowledge collection. Offline operation uses
+the content already downloaded; it cannot complete a pending download without
+internet access.
 
-## Eigene Änderungen einbauen
+## Including your own changes
 
-- Anwendung und Assistent: `src/offlinewerk/`.
-- Desktopmenü, Sitzungsstart und Jobs: `packaging/`.
-- PC-Programmpakete: `live/config/package-lists/offlinewerk.list.chroot`.
-- Systemdateien für das PC-Abbild: `live/config/includes.chroot/`.
-- Pi-spezifische Pakete und Bootkonfiguration: Pi-Profil und Pi-Buildskript.
-- Voreingestellte Wissensquellen: `catalogs/`.
-- Freigegebene CoMaps-Versionen je Architektur: `profiles/comaps-amd64.json` und
+- Application and wizard: `src/offlinewerk/`.
+- Desktop menu, session startup, and jobs: `packaging/`.
+- PC application packages: `live/config/package-lists/offlinewerk.list.chroot`.
+- System files for the PC image: `live/config/includes.chroot/`.
+- Pi-specific packages and boot configuration: the Pi profile and build script.
+- Default knowledge sources: `catalogs/`.
+- Approved CoMaps versions by architecture: `profiles/comaps-amd64.json` and
   `profiles/comaps-arm64.json`.
 
-Keine beliebigen Installationsskripte aus dem Netz beim Anwender-Erststart
-nachladen. Neue Pakete und Runtime-Versionen gehören in einen überprüften Build.
-Die bewusst getrennte Inhaltsaktualisierung tauscht keine Systemprogramme aus.
+Do not download arbitrary installation scripts during the user's first boot.
+New packages and runtime versions belong in a reviewed build. Content updates
+are deliberately separate and do not replace system programs.
 
-## Der Downloadordner
+## The download directory
 
-Ein erfolgreicher Lauf erzeugt das echte ISO beziehungsweise Pi-Abbild und:
+A successful run produces the actual ISO or Pi image together with:
 
-| Datei / Ordner | Zweck |
+| File / directory | Purpose |
 | --- | --- |
-| `index.html` | Eigenständige Downloadseite ohne CDN oder Webframework |
-| `SHA256SUMS` | SHA-256 aller bereitgestellten Dateien |
-| `SHA256SUMS.asc` | Optionale Signatur der Prüfsummen |
-| `release.json` | Version, Architektur, Modellumfang, Größe, Herkunft und Prüfstatus |
-| `guide/` | Anwenderanleitung |
-| `metadata/` | Paketbestand, Runtime-Nachweis und Build-Eingaben |
-| `sources/` | Eigene Quellen und eingesammelte Betriebssystemquellen |
-| `SOURCES.md` | Lizenz- und Quellenstatus |
+| `index.html` | Default English download page, self-contained without a CDN or web framework |
+| `index.de.html` | German version of the download page |
+| `SHA256SUMS` | SHA-256 checksums of all published files |
+| `SHA256SUMS.asc` | Optional signature of the checksums |
+| `release.json` | Version, architecture, model scope, size, origin, and validation status |
+| `guide/` | English and German user guides in HTML and Markdown |
+| `metadata/` | Package inventory, runtime evidence, and build inputs |
+| `sources/` | Project sources and collected operating system sources |
+| `SOURCES.md`, `SOURCES.de.md` | License and source status in English and German |
 
-Nach den unten genannten Prüfungen kann der gesamte Ausgabeordner unverändert
-auf einen statischen HTTPS-Webserver kopiert werden. Kein Node.js-, Python- oder
-PHP-Backend wird dafür benötigt. Das Skript meldet sich an keiner Webseite an und
-veröffentlicht keine Dateien automatisch. Ein Download ist ein Betriebssystem-
-abbild, nicht GitHubs automatisch erzeugtes ZIP des Quellcodes.
+After completing the checks below, the entire output directory can be copied
+unchanged to a static HTTPS web server. No Node.js, Python, or PHP backend is
+required. The script does not sign in to a website or publish files
+automatically. The download is an operating system image, not GitHub's
+automatically generated ZIP of the source code.
 
-## Quellen und Veröffentlichung
+## Sources and publication
 
-`collect-apt-sources.py` sammelt die exakten Quellen der tatsächlich installierten
-APT-Pakete und deren Copyright-Hinweise. Ein fehlendes Quellpaket gleicher Version
-führt zum Abbruch. Das eigene Paket `offlinewerk` ist ausdrücklich durch den
-mitgelieferten eigenen Quellsnapshot abgedeckt. Bei PCs läuft die zusätzliche
-Sammlung nach Fertigstellung des ISO und vergrößert daher das installierte System
-nicht. Die von live-build erzeugten Quellarchive werden zusätzlich aufbewahrt.
+`collect-apt-sources.py` collects the exact sources of the APT packages actually
+installed, together with their copyright notices. A missing source package of
+the same version aborts the build. The project's `offlinewerk` package is
+explicitly covered by the included project source snapshot. For PCs, this
+additional collection runs after the ISO is complete and therefore does not
+enlarge the installed system. The source archives generated by live-build are
+also retained.
 
-**Noch offene Release-Voraussetzung:** Die korrespondierenden Quellen aller
-mitgelieferten Flatpak-App- und Runtime-Commits müssen vollständig bereitgestellt
-und den jeweiligen Lizenzen zugeordnet werden. Manifeste, Versionslisten und
-Projekt-URLs allein ersetzen diese Quellbereitstellung nicht. Der Builder weist
-diese Lücke in `release.json` und `SOURCES.md` ausdrücklich aus. Der erzeugte
-Downloadordner ist bis dahin eine Entwicklungsausgabe zur Prüfung.
+**Outstanding release requirement:** The corresponding sources for all bundled
+Flatpak application and runtime commits must be supplied in full and mapped to
+their respective licenses. Manifests, version lists, and project URLs alone do
+not replace those sources. The builder explicitly records this gap in
+`release.json`, `SOURCES.md`, and `SOURCES.de.md`. Until it is closed, the
+resulting download directory is a development build for review.
 
-Vor einer stabilen Veröffentlichung müssen genau die angebotenen Binärabbilder
-gebootet und installiert werden: PC mit BIOS/UEFI, Pi auf jedem zugesagten Modell,
-Desktop-Erststart, Datenträgerbindung, Kartenöffnung, Suche/Route, Wissenssuche und
-Cloud-Dateien nach Kaltstart ohne Internet. Secure Boot ist konfiguriert, aber ohne
-praktischen Test nicht zugesagt. Prüfungen, Zielhardware und Image-Prüfsumme
-gehören gemeinsam in den Release-Nachweis. Die Quelltests ersetzen diese Prüfung
-nicht. Eine Garantie für jeden Laptop oder vollständige Kartendaten existiert
-nicht.
+Before a stable release, the exact binary images offered for download must be
+booted and installed: PCs with BIOS/UEFI, the Pi on every claimed model, initial
+desktop startup, data-disk binding, opening maps, search and routing, knowledge
+search, and cloud files after a cold start without internet access. Secure Boot
+is configured, but support is not claimed without a practical test. The tests,
+target hardware, and image checksum must be recorded together as release
+evidence. Source tests do not replace these checks. There is no guarantee for
+every laptop or for complete map data.
 
-## Entwicklungsprüfungen
+## Development checks
 
 ```bash
 PYTHONPATH=src python3 -m unittest discover -s tests -v
@@ -173,17 +178,17 @@ bash scripts/check-build.sh
 bash scripts/build-deb.sh dist/package-check
 ```
 
-Der Paketbau ist ohne root und Netzwerk möglich. Für denselben Quellbaum wird
-seine Bytegleichheit geprüft. Für die vollständigen Abbilder wird keine
-Bit-Reproduzierbarkeit behauptet: Die signierten Trixie-Paketquellen können neue
-Sicherheits- und Punktversionen enthalten. Ein strikt wiederholbarer Release
-benötigt zusätzlich archivierte Paketstände und einen gepflegten APT-Snapshot.
-Die vorhandene GitHub-Actions-Prüfung führt Quell- und Pakettests aus; sie baut
-kein vollständiges Installationsabbild.
+The package can be built without root or network access. Its byte-for-byte
+reproducibility is tested for the same source tree. No bit-for-bit
+reproducibility is claimed for complete images: the signed Trixie repositories
+may contain new security updates and point releases. A strictly repeatable
+release additionally requires archived package versions and a maintained APT
+snapshot. The existing GitHub Actions workflow runs source and package tests;
+it does not build a complete installation image.
 
-## Primärquellen
+## Primary sources
 
-- [Debian Live Manual: Installer und Anpassungen](https://live-team.pages.debian.net/live-manual/html/live-manual.en.html)
-- [Debian-Pi-Abbilder und Modellgrenzen](https://raspi.debian.net/)
-- [Raspberry Pi OS und Paketquellen](https://www.raspberrypi.com/documentation/computers/os.html)
-- [Flathub: Nachbauen aus Quellen](https://docs.flathub.org/docs/for-users/rebuilding)
+- [Debian Live Manual: installer and customization](https://live-team.pages.debian.net/live-manual/html/live-manual.en.html)
+- [Debian Pi images and model limitations](https://raspi.debian.net/)
+- [Raspberry Pi OS and package sources](https://www.raspberrypi.com/documentation/computers/os.html)
+- [Flathub: rebuilding from sources](https://docs.flathub.org/docs/for-users/rebuilding)

@@ -15,15 +15,17 @@ import shutil
 import subprocess
 import sys
 import tarfile
+from urllib.parse import unquote, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 GIB = 1024 ** 3
-SOURCE_ROOTS = ("README.md", "LICENSE", "pyproject.toml", "src", "catalogs", "profiles", "docs", "scripts", "packaging", "live", "tests",
+SOURCE_ROOTS = ("README.md", "README.de.md", "AGENTS.md", "AGENTS.de.md", "LICENSE", "pyproject.toml", "src", "catalogs", "profiles", "docs", "scripts", "packaging", "live", "tests",
                 "docker", "docker-compose.build.yml", ".dockerignore", ".gitattributes", ".gitignore")
 TARGETS = {
     "pc-amd64": {
         "architecture": "amd64", "format": "iso", "builder": "debian-live",
-        "label": "PC und Laptop · Intel / AMD · 64 Bit",
+        "label": "PC and laptop · Intel / AMD · 64 bit",
+        "label_de": "PC und Laptop · Intel / AMD · 64 Bit",
         "models": ["amd64 PCs with BIOS or UEFI"],
         "base": "Debian 13 (trixie)", "minimum_free_gib": 100,
         "build_packages": ["live-build", "debootstrap", "xorriso", "squashfs-tools", "isolinux",
@@ -32,9 +34,11 @@ TARGETS = {
     },
     "raspberrypi-arm64": {
         "architecture": "arm64", "format": "img.xz", "builder": "raspberry-pi",
-        "label": "Raspberry Pi 4 B und 5 · 64 Bit",
+        "label": "Raspberry Pi 4 B and 5 · 64 bit",
+        "label_de": "Raspberry Pi 4 B und 5 · 64 Bit",
         "models": ["Raspberry Pi 4 Model B", "Raspberry Pi 5"],
-        "base": "Raspberry Pi OS 13 (trixie), Debian-basiert", "minimum_free_gib": 100,
+        "base": "Raspberry Pi OS 13 (trixie), Debian-based", "minimum_free_gib": 100,
+        "base_de": "Raspberry Pi OS 13 (trixie), Debian-basiert",
         "build_packages": ["curl", "xz-utils", "util-linux", "e2fsprogs", "parted", "dosfstools", "systemd-container", "fdisk"],
     },
 }
@@ -258,27 +262,73 @@ def check_image(path, target):
         raise BuildError("Buildausgabe hat nicht das erwartete Imageformat.")
 
 
-def download_page(manifest):
+GUIDES = (
+    ("README.md", "README.html", "en"),
+    ("README.de.md", "README.de.html", "de"),
+    ("docs/INSTALL.md", "INSTALL.html", "en"),
+    ("docs/INSTALL.de.md", "INSTALL.de.html", "de"),
+    ("catalogs/README.md", "CONTENT.html", "en"),
+    ("catalogs/README.de.md", "CONTENT.de.html", "de"),
+)
+
+
+def language_suffix(language):
+    if language not in {"en", "de"}:
+        raise BuildError("Unsupported documentation language: " + language)
+    return ".de" if language == "de" else ""
+
+
+def download_page(manifest, language="en"):
+    suffix = language_suffix(language)
     escaped = html.escape
     image = manifest["image"]
-    guide = "guide/INSTALL.html"
+    profile = TARGETS[manifest["target"]]
+    label = profile.get("label_de", manifest["target_label"]) if language == "de" else manifest["target_label"]
+    base = profile.get("base_de", manifest["base"]) if language == "de" else manifest["base"]
+    words = {
+        "en": {
+            "title": "Download OfflineWerk", "tagline": "YOUR KNOWLEDGE. YOUR MAPS. OFFLINE.",
+            "heading": "Your own OfflineWerk",
+            "intro": "Install OfflineWerk and set up your maps, knowledge archives and personal files on a separate data drive.",
+            "development": "Development version:",
+            "status": "This image has been built. Installation, offline operation and hardware compatibility still need to be tested on the target device.",
+            "download": "Download image", "install": "Installation and initial setup", "checksums": "Checksums",
+            "details": "Version details", "after_heading": "After installation",
+            "after": "Sign in to the desktop. The setup wizard helps you connect your data drive, select knowledge archives and download the complete world map archive. This initial download needs Internet access; successfully downloaded content remains available offline afterwards.",
+            "storage": "Programs are stored on the system drive. Maps, knowledge archives and personal files belong on your separate data drive. Live positioning also requires a suitable GPS/GNSS receiver.",
+            "sources": "Sources and licences", "learn": "Get to know OfflineWerk",
+            "notice": "Distribution package for a development version. Source availability and outstanding checks are recorded in the version details. This is not evidence of a stable release.",
+        },
+        "de": {
+            "title": "OfflineWerk herunterladen", "tagline": "DEIN WISSEN. DEINE KARTEN. OFFLINE.",
+            "heading": "Dein eigenes OfflineWerk",
+            "intro": "Installiere OfflineWerk und richte deine Karten, Wissensarchive und persönlichen Dateien auf einem eigenen Datenträger ein.",
+            "development": "Entwicklungsversion:",
+            "status": "Dieses Abbild wurde gebaut. Installation, Offline-Betrieb und Hardwarekompatibilität müssen am Zielgerät noch geprüft werden.",
+            "download": "Abbild herunterladen", "install": "Installation und erste Einrichtung", "checksums": "Prüfsummen",
+            "details": "Versionsdetails", "after_heading": "Nach der Installation",
+            "after": "Melde dich am Desktop an. Der Einrichtungsassistent hilft dir bei der Datenplatte, der Auswahl deiner Wissensarchive und dem vollständigen Weltkarten-Download. Für diese Erstbefüllung brauchst du Internet; anschließend bleiben fertig geladene Inhalte offline nutzbar.",
+            "storage": "Die Systemplatte enthält Programme. Karten, Wissensarchive und persönliche Dateien liegen auf deinem separaten Datenträger. Ein Navigationsgerät mit Standortbestimmung benötigt zusätzlich einen geeigneten GPS/GNSS-Empfänger.",
+            "sources": "Quellen und Lizenzen", "learn": "OfflineWerk kennenlernen",
+            "notice": "Bereitstellungspaket für eine Entwicklungsversion. Quellenstatus und noch offene Prüfungen stehen in den Versionsdetails. Dies ist kein Nachweis einer stabilen Veröffentlichung.",
+        },
+    }[language]
     return f'''<!doctype html>
-<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OfflineWerk herunterladen</title><style>
+<html lang="{language}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{words['title']}</title><style>
 body{{font:18px/1.6 system-ui,sans-serif;color:#142c2b;background:#f2f5ee;max-width:54rem;margin:4rem auto;padding:0 1.5rem}}
 a{{color:#125d4d}}.download{{display:inline-block;background:#175b49;color:white;padding:.8rem 1.3rem;border-radius:.5rem;text-decoration:none}}
 code{{overflow-wrap:anywhere}}section{{background:white;border:1px solid #d5ded2;border-radius:1rem;padding:1.5rem;margin:1.5rem 0}}small{{color:#435653}}
-</style><main><p>DEIN WISSEN. DEINE KARTEN. OFFLINE.</p><h1>Dein eigenes OfflineWerk</h1>
-<p>Installiere OfflineWerk und richte deine Karten, Wissensarchive und persönlichen Dateien auf einem eigenen Datenträger ein.</p>
-<section><h2>{escaped(manifest['target_label'])}</h2><p>Version {escaped(manifest['version'])} · {escaped(manifest['base'])}</p>
-<p><strong>Entwicklungsversion:</strong> Dieses Abbild wurde gebaut. Installation, Offline-Betrieb und Hardwarekompatibilität müssen am Zielgerät noch geprüft werden.</p>
-<a class="download" href="{escaped(image['file'], quote=True)}">Abbild herunterladen · {image['size_bytes'] / GIB:.1f} GiB</a>
-<p><a href="{guide}">Installation und erste Einrichtung</a> · <a href="SHA256SUMS">Prüfsummen</a> · <a href="release.json">Versionsdetails</a></p>
+</style><main><nav><a href="index.html" lang="en" hreflang="en">English</a> · <a href="index.de.html" lang="de" hreflang="de">Deutsch</a></nav>
+<p>{words['tagline']}</p><h1>{words['heading']}</h1><p>{words['intro']}</p>
+<section><h2>{escaped(label)}</h2><p>Version {escaped(manifest['version'])} · {escaped(base)}</p>
+<p><strong>{words['development']}</strong> {words['status']}</p>
+<a class="download" href="{escaped(image['file'], quote=True)}">{words['download']} · {image['size_bytes'] / GIB:.1f} GiB</a>
+<p><a href="guide/INSTALL{suffix}.html">{words['install']}</a> · <a href="SHA256SUMS">{words['checksums']}</a> · <a href="release.json">{words['details']}</a></p>
 <p><small>SHA-256: <code>{image['sha256']}</code></small></p></section>
-<h2>Nach der Installation</h2><p>Melde dich am Desktop an. Der Einrichtungsassistent hilft dir bei der Datenplatte, der Auswahl deiner Wissensarchive und dem vollständigen Weltkarten-Download. Für diese Erstbefüllung brauchst du Internet; anschließend bleiben fertig geladene Inhalte offline nutzbar.</p>
-<p>Die Systemplatte enthält Programme. Karten, Wissensarchive und persönliche Dateien liegen auf deinem separaten Datenträger. Ein Navigationsgerät mit Standortbestimmung benötigt zusätzlich einen geeigneten GPS/GNSS-Empfänger.</p>
-<p><a href="SOURCES.md">Quellen und Lizenzen</a> · <a href="guide/README.html">OfflineWerk kennenlernen</a></p>
-<p><small>Bereitstellungspaket für eine Entwicklungsversion. Quellenstatus und noch offene Prüfungen stehen in den Versionsdetails. Dies ist kein Nachweis einer stabilen Veröffentlichung.</small></p>
+<h2>{words['after_heading']}</h2><p>{words['after']}</p><p>{words['storage']}</p>
+<p><a href="SOURCES{suffix}.md">{words['sources']}</a> · <a href="guide/README{suffix}.html">{words['learn']}</a></p>
+<p><small>{words['notice']}</small></p>
 </main></html>'''
 
 
@@ -287,18 +337,56 @@ def render_guides(output):
         import markdown
     except ImportError as exc:
         raise BuildError("python3-markdown fehlt im Buildsystem; --install-build-deps verwenden.") from exc
-    for source, name in [(ROOT / "README.md", "README"), (ROOT / "docs/INSTALL.md", "INSTALL"),
-                         (ROOT / "catalogs/README.md", "CONTENT")]:
-        text = source.read_text()
-        # These are the known relative links in the shipped user guides. Leave
-        # external references intact; generated pages need no JS or network.
-        for old, new in [("../catalogs/README.md", "CONTENT.html"), ("catalogs/README.md", "CONTENT.html"),
-                         ("docs/INSTALL.md", "INSTALL.html"), ("../docs/INSTALL.md", "INSTALL.html"),
-                         ("../README.md", "README.html"), ("LICENSE", "../sources/OfflineWerk-LICENSE")]:
-            text = text.replace("](" + old + ")", "](" + new + ")")
-        rendered = markdown.markdown(text, extensions=["markdown.extensions.tables", "markdown.extensions.fenced_code"])
-        page = '<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OfflineWerk · Anleitung</title><style>body{font:18px/1.6 system-ui,sans-serif;max-width:60rem;margin:3rem auto;padding:0 1rem;color:#142c2b}table{border-collapse:collapse;width:100%;font-size:.9em}td,th{border:1px solid #ccd5d0;padding:.6rem;text-align:left}a{color:#125d4d}pre{overflow:auto;padding:1rem;background:#edf2ee}code{overflow-wrap:anywhere}</style><nav><a href="../index.html">Download</a> · <a href="INSTALL.html">Installation</a> · <a href="CONTENT.html">Inhalte</a></nav><main>' + rendered + '</main></html>'
-        (output / "guide" / (name + ".html")).write_text(page)
+    destinations = {(ROOT / source).resolve(): name for source, name, _ in GUIDES}
+    destinations[(ROOT / "LICENSE").resolve()] = "../sources/OfflineWerk-LICENSE"
+    for relative, name, language in GUIDES:
+        source = ROOT / relative
+        suffix = language_suffix(language)
+        # Resolve against the source document, not against its exported name:
+        # README.md also exists inside catalogs/, and language links are local.
+        def rewrite_link(match):
+            address = html.unescape(match.group(2))
+            url = urlsplit(address)
+            if url.scheme or url.netloc or not url.path:
+                return match.group(0)
+            destination = (source.parent / unquote(url.path)).resolve()
+            if destination not in destinations:
+                raise BuildError(f"User guide links to content missing from the offline HTML export: {relative}: {address}")
+            address = urlunsplit(("", "", destinations[destination], url.query, url.fragment))
+            return match.group(1) + html.escape(address, quote=True) + '"'
+        rendered = markdown.markdown(source.read_text(), extensions=["markdown.extensions.tables", "markdown.extensions.fenced_code", "markdown.extensions.toc"],
+                                     extension_configs={"markdown.extensions.toc": {"slugify": lambda value, _: re.sub(r"[^\w -]", "", value.lower()).replace(" ", "-")}})
+        rendered = re.sub(r'(\b(?:href|src)=")([^"]*)"', rewrite_link, rendered)
+        title, content = ("Guide", "Content") if language == "en" else ("Anleitung", "Inhalte")
+        page = f'<!doctype html><html lang="{language}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OfflineWerk · {title}</title><style>body{{font:18px/1.6 system-ui,sans-serif;max-width:60rem;margin:3rem auto;padding:0 1rem;color:#142c2b}}table{{border-collapse:collapse;width:100%;font-size:.9em}}td,th{{border:1px solid #ccd5d0;padding:.6rem;text-align:left}}a{{color:#125d4d}}pre{{overflow:auto;padding:1rem;background:#edf2ee}}code{{overflow-wrap:anywhere}}</style><nav><a href="../index{suffix}.html">Download</a> · <a href="INSTALL{suffix}.html">Installation</a> · <a href="CONTENT{suffix}.html">{content}</a></nav><main>' + rendered + '</main></html>'
+        (output / "guide" / name).write_text(page)
+
+
+def source_notice(language="en"):
+    language_suffix(language)
+    if language == "en":
+        return (
+            "# Sources and licences\n\nEnglish | [Deutsch](SOURCES.de.md)\n\n"
+            "OfflineWerk includes free software from several projects and device firmware with their own licence terms. "
+            "OfflineWerk's source code and the operating system sources collected during the build are in `sources`. "
+            "Package versions, the pinned CoMaps profile and its installation receipt are in `metadata`. "
+            "Installed Debian packages provide their licence notices under `/usr/share/doc`.\n\n"
+            "The automatic export does not yet demonstrate that all corresponding sources are available. "
+            "Before public redistribution, the sources of the pinned Flatpak app and its runtimes in particular "
+            "must be added and checked against their licence terms. A project URL does not replace this source provision. "
+            "The exact status is recorded in `release.json`.\n\n"
+            "Maps and knowledge archives are downloaded separately; their licences and provenance are recorded in the respective catalogue.\n")
+    return (
+        "# Quellen und Lizenzen\n\n[English](SOURCES.md) | Deutsch\n\n"
+        "OfflineWerk enthält freie Software verschiedener Projekte sowie Gerätefirmware mit eigenen Lizenzbedingungen. "
+        "Die OfflineWerk-Quellen und mit dem Build erfassten Betriebssystemquellen liegen im Ordner `sources`. "
+        "Paketversionen, das festgelegte CoMaps-Profil und dessen Installationsnachweis liegen in `metadata`. "
+        "Die installierten Debian-Pakete bringen ihre Lizenzhinweise unter `/usr/share/doc` mit.\n\n"
+        "Der automatische Export belegt noch keine vollständige Bereitstellung aller korrespondierenden Quellen. "
+        "Vor öffentlicher Weitergabe müssen insbesondere die Quellen der festgelegten Flatpak-App und ihrer Runtimes "
+        "ergänzt und mit den Lizenzbedingungen abgeglichen werden. Eine Projekt-URL ersetzt diese Quellbereitstellung nicht. "
+        "Der genaue Status steht in `release.json`.\n\n"
+        "Karten und Wissensarchive werden separat geladen; deren Lizenzen und Herkunft stehen im jeweiligen Katalog.\n")
 
 
 def export_download(target, result, workdir, output, source):
@@ -337,7 +425,7 @@ def export_download(target, result, workdir, output, source):
     shutil.copyfile(apt_inventory, output / "metadata/apt-source-inventory.json")
     shutil.copyfile(workdir / "source-inputs.json", output / "metadata/source-inputs.json")
     shutil.copyfile(ROOT / "profiles" / f"comaps-{profile['architecture']}.json", output / "metadata/comaps-profile.json")
-    for guide in ("README.md", "LICENSE", "docs/INSTALL.md", "catalogs/README.md"):
+    for guide in (*[source for source, _, _ in GUIDES], "LICENSE"):
         destination = output / "guide" / guide
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / guide, destination)
@@ -359,24 +447,20 @@ def export_download(target, result, workdir, output, source):
         "target": target, "target_label": profile["label"], "architecture": profile["architecture"], "public_release_ready": False,
         "base": profile["base"], "models": result.get("models", profile["models"]), "base_source": result.get("base_source"),
         "image": {"file": name, "sha256": sha256(output / name), "size_bytes": (output / name).stat().st_size},
+        "documentation": {"default_language": "en", "languages": ["en", "de"],
+                          "download_pages": {"en": "index.html", "de": "index.de.html"},
+                          "installation_guides": {"en": "guide/INSTALL.html", "de": "guide/INSTALL.de.html"}},
         "sources": source_files, "apt_source_status": "exact-installed-versions-collected",
         "flatpak_source_status": "corresponding-source-bundle-required-before-public-redistribution",
         "validation": {"image_format": "checked", "runtime_installation_receipt": "present",
                        "boot": "not-performed-by-builder", "installed_offline_stack": "not-performed-by-builder",
                        "hardware": "not-performed-by-builder"},
     }
-    (output / "SOURCES.md").write_text(
-        "# Quellen und Lizenzen\n\nOfflineWerk enthält freie Software verschiedener Projekte sowie Gerätefirmware mit eigenen Lizenzbedingungen. "
-        "Die OfflineWerk-Quellen und mit dem Build erfassten Betriebssystemquellen liegen im Ordner `sources`. "
-        "Paketversionen, das festgelegte CoMaps-Profil und dessen Installationsnachweis liegen in `metadata`. "
-        "Die installierten Debian-Pakete bringen ihre Lizenzhinweise unter `/usr/share/doc` mit.\n\n"
-        "Der automatische Export belegt noch keine vollständige Bereitstellung aller korrespondierenden Quellen. "
-        "Vor öffentlicher Weitergabe müssen insbesondere die Quellen der festgelegten Flatpak-App und ihrer Runtimes "
-        "ergänzt und mit den Lizenzbedingungen abgeglichen werden. Eine Projekt-URL ersetzt diese Quellbereitstellung nicht. "
-        "Der genaue Status steht in `release.json`.\n\n"
-        "Karten und Wissensarchive werden separat geladen; deren Lizenzen und Herkunft stehen im jeweiligen Katalog.\n")
     write_json(output / "release.json", manifest)
-    (output / "index.html").write_text(download_page(manifest))
+    for language in ("en", "de"):
+        suffix = language_suffix(language)
+        (output / f"SOURCES{suffix}.md").write_text(source_notice(language))
+        (output / f"index{suffix}.html").write_text(download_page(manifest, language))
     return manifest
 
 

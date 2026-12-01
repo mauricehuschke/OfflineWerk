@@ -3,6 +3,7 @@
 set -euo pipefail
 repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cd -- "$repo_dir"
+python3 scripts/check-docs.py --check
 while IFS= read -r -d '' script; do
     case "$(head -n 1 -- "$script")" in
         '#!/bin/bash'*) bash -n "$script" ;;

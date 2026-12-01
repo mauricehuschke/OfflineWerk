@@ -1,135 +1,136 @@
-# Bisherige Integrationsnotizen
+# Earlier integration notes
 
-Diese technischen Notizen stammen aus der ursprünglichen Projektbeschreibung. Für Installation und Bedienung durch Endanwender gelten die aktuelle README und die Nutzeranleitung.
+English | [Deutsch](INTEGRATION_NOTES.de.md)
 
-Ein Debian-basiertes Offlinesystem für ein ThinkPad X270 mit 8 GB RAM,
-128-GB-System-SSD und externer 2-TB-Datenplatte. Ziel ist eine dauerhaft nutzbare
-Sammlung aus **Weltkarten mit Offline-Routing und Topografie, Wissensarchiven und
-eigenen Dateien**. Solange Internet verfügbar ist, lassen sich neue Inhalte
-vorbereiten. Bereits geprüfte Fassungen bleiben bei fehlgeschlagenen Updates erhalten.
+These technical notes come from the original project description. For end-user installation and operation, use the current README and user guide.
 
-**Stand: Entwicklungsvorschau 0.1.0, kein abgenommenes Rettungs- oder Navigationssystem.**
-Der Quellbaum enthält eine lauffähige Verwaltungsanwendung, Tests, ein baubares
-Debian-Paket und eine Debian-Live-Buildkonfiguration. Ein vollständiger ISO-Build,
-der Weltkartendownload, die reale grafische Bedienung und die Abnahme auf dem X270
-sind noch auszuführen. Diese Grenzen sind in [RELEASE_GATES](../RELEASE_GATES.md)
-konkret beschrieben.
+A Debian-based offline system for a ThinkPad X270 with 8 GB RAM, a 128 GB system
+SSD, and an external 2 TB data drive. The goal is a collection of **world maps
+with offline routing and topography, knowledge archives, and personal files**
+that remains usable over time. New content can be prepared while internet
+access is available. Previously verified versions are preserved when updates fail.
 
-## Kein Debian-Fork nötig
+**Status: development preview 0.1.0, not an accepted rescue or navigation system.**
+The source tree contains a working management application, tests, a buildable
+Debian package, and a Debian Live build configuration. A complete ISO build,
+the world map download, actual graphical operation, and acceptance testing on
+the X270 still need to be performed. These limitations are detailed in
+[RELEASE_GATES](../RELEASE_GATES.md).
 
-Debian 13 **trixie** mit Xfce liefert Kernel, Desktop, Python und die üblichen
-Werkzeuge aus den signierten Debian-Quellen. Dieses Repository pflegt die eigene
-Integrationsschicht, Paketierung, Startdateien, Quellenauswahl und Buildrezepte.
-Der interne Paket- und Befehlsname lautet `offlinewerk`, der Produktname PrepBerlin.
+## No Debian fork required
 
-CoMaps ist die begründete Ausnahme bei den Anwendungsruntimes: Der native
-Linux-Client wird aus der offiziellen Flathub-Veröffentlichung mit festgelegten
-Commits bereitgestellt. App und benötigte Laufzeit liegen auf der SSD. Seine
-Karten und persönlichen Einstellungen liegen auf der HDD. Ein neuer CoMaps-
-Programmstand wird nicht durch einen Inhaltsdownload installiert.
+Debian 13 **trixie** with Xfce supplies the kernel, desktop, Python, and standard
+tools from signed Debian sources. This repository maintains the custom
+integration layer, packaging, launch files, source selection, and build recipes.
+The internal package and command name is `offlinewerk`; the product name is PrepBerlin.
 
-## Funktionsumfang
+CoMaps is the justified exception among application runtimes: the native Linux
+client is provided from the official Flathub release at pinned commits.
+The application and its required runtime reside on the SSD. Its maps and
+personal settings are on the HDD. A content download does not install a new
+CoMaps application version.
 
-| Bereich | Implementierter Weg | Verbleibender Nachweis |
+## Features
+
+| Area | Implemented approach | Evidence still required |
 |---|---|---|
-| Einrichtung | Lokale Weboberfläche; bereits eingehängte externe ext4-Partition anhand UUID und eigener Kennung registrieren | Reale HDD-/LUKS-/Suspend-Abnahme |
-| Weltkarten | CoMaps-MWM-Weltarchiv, signierter Katalog, vollständige Generation vor Aktivierung, vorherige Generation behalten | Gesamtdownload, Linux-Darstellung, grenzüberschreitendes Routing und Topografie praktisch testen |
-| Zusätzliche Karten | Verifizierter Raster-MBTiles-Import und lokaler Browserbetrachter | Eigene Karten und Zoomabdeckung prüfen |
-| Wissen | Kiwix-OPDS-Katalog, exakte Metalink-Größe/SHA-256, ZIM-Prüfung, lokaler Kiwix-Server | Gewählte große Archive einmal vollständig laden und ohne Netzwerk lesen |
-| Cloud-Dateien | `rclone copy` vom Anbieter auf HDD, geänderte Vorgängerdateien pro Lauf aufbewahren | Anbieter konfigurieren, dienstspezifische Exporte und Wiederherstellung testen |
-| Eigene Dateien | Lokaler Dateibrowser, Office-/Karten-/Dateimanagerstarter mit HDD-Pfaden | Repräsentative Dokumente offline öffnen |
-| Updates | Getrennte User-Dienste und Zeitpläne; atomare Inhaltsaktivierung; Betriebssystemupdates getrennt | Stromabbruch und volle HDD am Zielsystem testen |
+| Setup | Local web interface; register an already mounted external ext4 partition by its UUID and a separate identity | Actual HDD/LUKS/suspend acceptance testing |
+| World maps | CoMaps MWM world archive, signed catalog, complete generation before activation, previous generation retained | Full download and practical Linux display, cross-border routing, and topography tests |
+| Additional maps | Verified raster MBTiles import and local browser viewer | Check personal maps and zoom coverage |
+| Knowledge | Kiwix OPDS catalog, exact Metalink size/SHA-256, ZIM verification, local Kiwix server | Download selected large archives completely once and read them without a network |
+| Cloud files | `rclone copy` from the provider to the HDD; retain previous versions of changed files for each run | Configure the provider; test service-specific exports and restoration |
+| Personal files | Local file browser and office/map/file-manager launchers with HDD paths | Open representative documents offline |
+| Updates | Separate user services and schedules; atomic content activation; operating system updates kept separate | Test power loss and a full HDD on the target system |
 
-Die Oberfläche verwendet keine CDNs, externen Schriften oder Onlinedienste.
-Die Dienste binden ausschließlich an `127.0.0.1`: Verwaltung auf Port 8090,
-Kiwix auf 8091. Die Verwaltungs-API verwendet einen lokalen Sitzungsschlüssel.
-Alle Verwaltungsdienste laufen als normaler Desktopbenutzer.
+The interface uses no CDNs, external fonts, or online services. Services bind
+only to `127.0.0.1`: management on port 8090, Kiwix on 8091. The management API
+uses a local session key. All management services run as a normal desktop user.
 
-### Welt heißt alle angebotenen Regionen
+### World means every available region
 
-Die neue Anforderung ist ein **vollständiges Weltarchiv**, keine automatische
-Beschränkung auf Deutschland oder Europa. Der CoMaps-Adapter berücksichtigt alle
-eindeutigen Regionen einschließlich `World` und `WorldCoasts` desselben signierten
-Katalogs. Eine vollständige Generation ist die Aktivierungseinheit.
+The new requirement is a **complete world archive**, with no automatic
+restriction to Germany or Europe. The CoMaps adapter includes every unique
+region, plus `World` and `WorldCoasts`, from the same signed catalog.
+A complete generation is the unit of activation.
 
-Am 1. Dezember 2026 wurde das signierte Manifest der Serie `2026.10.27`, Ausgabe
-`261122`, live geprüft: **1.161 eindeutige Dateien, 100.024.241.944 Byte**, also
-100,02 GB beziehungsweise 93,15 GiB. Der Katalog enthält einige mehrfach
-zugeordnete Regionen; sie werden nicht mehrfach heruntergeladen.
-[Prüfbeleg mit Quellen und Manifest-Hash](../evidence/comaps-manifest-2026-12-01.json).
-Das ist eine Auswertung von Metadaten, kein bereits erfolgter 100-GB-Download.
+On December 1, 2026, the signed manifest for series `2026.10.27`, edition
+`261122`, was verified live: **1,161 unique files, 100,024,241,944 bytes**,
+equivalent to 100.02 GB or 93.15 GiB. Some regions are assigned to more than
+one place in the catalog; they are not downloaded multiple times.
+[Verification evidence with sources and manifest hash](../evidence/comaps-manifest-2026-12-01.json).
+This is a metadata analysis, not a completed 100 GB download.
 
-Für eine vollständige neue Generation zusätzlich zur bisherigen sind derzeit
-rund 200 GB Kartenplatz plus Reserve einzuplanen. Der tatsächliche Bedarf wird
-vor einem Download neu berechnet. Ältere Fassungen werden nicht automatisch
-entfernt. Eine 2-TB-HDD bietet dafür grundsätzlich Platz; Cloud-Daten,
-Wissensarchive und Anzahl alter Fassungen bestimmen die verbleibende Kapazität.
+To keep a complete new generation alongside the existing one, currently budget
+about 200 GB of map storage plus reserve. The actual requirement is recalculated
+before a download. Older versions are not removed automatically. A 2 TB HDD has
+room for this in principle; cloud data, knowledge archives, and the number of
+older versions determine the remaining capacity.
 
-OSM-Weltabdeckung bedeutet nicht, dass jeder Weg oder jede Adresse vollständig
-erfasst ist. Höhenlinien sind von den verfügbaren Höhenquellen abhängig; dies
-ist kein weltweit lückenloses amtliches Topokartenwerk. Satellitenbilder,
-Live-Verkehr, aktuelle Sperrungen und externe Bilder gehören nicht zum
-Offlinearchiv. Für Positionsnavigation braucht der Laptop einen nachgewiesen
-offline funktionierenden GNSS-Empfänger. Die Linux-Ausgabe von CoMaps hat noch
-nicht den gesamten Funktionsumfang der Mobilversionen.
+Worldwide OSM coverage does not mean every path or address is fully recorded.
+Contour lines depend on available elevation sources; this is not a globally
+complete official topographic map series. Satellite imagery, live traffic,
+current closures, and external images are not part of the offline archive.
+Position-based navigation requires a GNSS receiver proven to work offline with
+the laptop. The Linux edition of CoMaps does not yet have the full feature set
+of the mobile versions.
 
-## Speicheraufteilung
+## Storage allocation
 
-| SSD | Externe HDD |
+| SSD | External HDD |
 |---|---|
-| Debian, Xfce, Python, installierte Programme | Wissensarchive, Weltkarten und Zusatzkarten |
-| CoMaps/Flatpak-App und Laufzeiten | Cloud-Abzüge und Arbeitsdateien |
-| systemd-User-Units und Desktopstarter | Inhaltskonfiguration, Status und frühere Fassungen |
-| Kleine Hostzuordnung unter `~/.config/offlinewerk/host.json` | Verwaltete Anwendungsprofile und Caches |
-| Flüchtiger Sitzungsschlüssel im Laufzeitverzeichnis | Wiederherstellungsinformationen, Download-Staging |
+| Debian, Xfce, Python, installed applications | Knowledge archives, world maps, and additional maps |
+| CoMaps/Flatpak application and runtimes | Cloud exports and working files |
+| systemd user units and desktop launchers | Content configuration, state, and previous versions |
+| Small host mapping at `~/.config/offlinewerk/host.json` | Managed application profiles and caches |
+| Ephemeral session key in the runtime directory | Recovery information and download staging |
 
-Die HDD wird nicht anhand eines wechselnden `/dev/sdX`-Namens erkannt. Vor
-Zugriffen werden die Dateisystem-UUID, die tatsächliche Mountinstanz und die
-Bibliothekskennung geprüft. Fehlt die Platte, gibt es keinen Ersatzordner auf
-der SSD. Die Erstprüfung ermittelt die USB-/Wechselgerätezuordnung; laufende
-Dateiübertragungen prüfen anschließend die Kernel-Mountinstanz ohne tausende
-zusätzliche Geräteabfrageprozesse.
+The HDD is not identified by a changing `/dev/sdX` name. Before access, its
+filesystem UUID, actual mount instance, and library identity are checked.
+If the drive is missing, there is no replacement directory on the SSD.
+Initial validation identifies the USB/removable-device relationship;
+subsequent file transfers check the kernel mount instance without launching
+thousands of additional device-query processes.
 
-Das Installationssystem formatiert keine Datenplatte automatisch. Das
-unterstützte Datenformat ist **ext4**, optional nach manuellem LUKS-Entsperren.
-Eine einzelne HDD entkoppelt die Daten vom Laptop, ist aber keine zweite Sicherung.
-`restic` ist als Werkzeug vorgesehen; ein externes Sicherungsziel und eine
-automatische Restic-Richtlinie sind noch nicht eingerichtet.
+The installation system does not format a data drive automatically. The
+supported data filesystem is **ext4**, optionally after manually unlocking LUKS.
+One HDD separates the data from the laptop, but does not provide a second backup.
+`restic` is included as a planned tool; an external backup destination and an
+automatic Restic policy have not yet been configured.
 
-## Schnellstart für die Entwicklung
+## Development quick start
 
-Ohne Paketinstallation, ohne sudo und ohne externe Python-Abhängigkeiten:
+Without package installation, sudo, or external Python dependencies:
 
 ```bash
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m offlinewerk --config /tmp/prepberlin-host.json serve
 ```
 
-Der Server zeigt zunächst die echte, noch nicht konfigurierte Einrichtung. Er
-legt keine simulierte HDD an. Für den grafischen Zugriff in einem zweiten
-Terminal desselben Desktopbenutzers:
+The server initially shows the actual, unconfigured setup. It does not create
+a simulated HDD. For graphical access, run the following in a second terminal
+as the same desktop user:
 
 ```bash
 PYTHONPATH=src python3 -m offlinewerk --config /tmp/prepberlin-host.json open
 ```
 
-Der Starter liest den kurzlebigen Sitzungsschlüssel, öffnet Firefox und verwendet
-nach der HDD-Einrichtung ein Profil auf dem Datenträger. Ein beim Setup benötigtes
-temporäres Browserprofil wird beim Wechsel verworfen. Die Konfigurationsdatei im
-Beispiel ist nur eine lokale Laufwerkszuordnung, keine Datenbank.
+The launcher reads the short-lived session key, opens Firefox, and uses a
+profile on the data drive after HDD setup. A temporary browser profile needed
+during setup is discarded when switching. The configuration file in this
+example is only a local drive mapping, not a database.
 
-## Bauen und installieren
+## Building and installing
 
 ```bash
 bash scripts/build-deb.sh dist
 ```
 
-Das erstellt `dist/offlinewerk_0.1.0_all.deb` ohne root und ohne Netzwerk.
-Installation, Erststart und Dienste: [INSTALL](../INSTALL.md).
-ISO-Build in einer separaten Debian-13-VM: [BUILD](BUILD.md).
-CoMaps-Bereitstellung und Weltarchiv: [WORLD_MAPS](../WORLD_MAPS.md).
+This creates `dist/offlinewerk_0.1.0_all.deb` without root or network access.
+Installation, first launch, and services: [INSTALL](../INSTALL.md).
+ISO build in a separate Debian 13 VM: [BUILD](BUILD.md).
+CoMaps deployment and world archive: [WORLD_MAPS](../WORLD_MAPS.md).
 
-Wichtige Befehle nach der Installation:
+Useful commands after installation:
 
 ```bash
 offlinewerk status
@@ -143,39 +144,39 @@ offlinewerk world status
 offlinewerk app navigation
 ```
 
-Die Quellen und Cloud-Aufträge werden in der lokalen Oberfläche ausgewählt.
-Der Weltkartenplan zeigt vor dem Download Dateizahl und Gesamtgröße. Die
-Cloud-Zugangsdaten werden ausschließlich im interaktiven rclone-Assistenten
-auf der Datenplatte gespeichert. Keine Geheimnisse, privaten Dateien,
-Kartenarchive oder ISOs gehören in Git.
+Sources and cloud jobs are selected in the local interface. The world map plan
+shows the file count and total size before downloading. Cloud credentials are
+stored on the data drive only through the interactive rclone setup wizard.
+Secrets, private files, map archives, and ISOs do not belong in Git.
 
-## Stabilität und Pflege
+## Stability and maintenance
 
-- Ein fester Debian-Codename verhindert einen unbeabsichtigten Distributionswechsel.
-- Debian-Sicherheitsupdates bleiben berücksichtigt. Das Live-Profil installiert
-  sie bei Netzbetrieb ohne automatischen Neustart; reguläre Systemupdates sind geplant.
-- Datenupdates ersetzen keine installierten Programme. Programm- und
-  Kartenformat-Kompatibilität werden getrennt geprüft.
-- Ein fehlgeschlagener, unvollständiger oder falsch gehashter Download wird nicht aktiv.
-- Neue ausführbare Plugins werden nicht aus Inhaltskatalogen geladen.
-- Ein Inhalts-Rollback ist implementiert. Ein atomarer A/B-Rollback des gesamten
-  Betriebssystems ist kein Bestandteil dieser Version.
-- Timer laufen nach der Benutzeranmeldung. Ausgeschaltete Geräte aktualisieren nichts.
+- A fixed Debian codename prevents an unintended distribution change.
+- Debian security updates remain part of the plan. The live profile installs
+  them when online without automatically rebooting; regular system updates are planned.
+- Data updates do not replace installed applications. Application and map format
+  compatibility are checked separately.
+- Failed, incomplete, or incorrectly hashed downloads are not activated.
+- New executable plugins are not loaded from content catalogs.
+- Content rollback is implemented. An atomic A/B rollback of the entire operating
+  system is not part of this version.
+- Timers run after user login. Powered-off devices do not update anything.
 
-Eine Zusage »100 % stabil« wäre unseriös. Die Freigabe erfolgt über konkrete
-Prüfungen mit getrenntem Netzwerk, realer Hardware und nachvollziehbarem Bestand.
+A promise of “100% stable” would not be credible. Release approval depends on
+concrete checks with the network disconnected, real hardware, and a verifiable
+content inventory.
 
-## Dokumentation und Lizenz
+## Documentation and licensing
 
-- [Architektur](../ARCHITECTURE.md)
-- [Build und reproduzierbare Eingaben](BUILD.md)
-- [Installation und Bedienung](../INSTALL.md)
-- [Weltkarten, Topografie und Navigation](../WORLD_MAPS.md)
-- [Freigabe- und Abnahmekriterien](../RELEASE_GATES.md)
-- [Quellenkatalog und Integrität](../../catalogs/README.md)
+- [Architecture](../ARCHITECTURE.md)
+- [Build and reproducible inputs](BUILD.md)
+- [Installation and operation](../INSTALL.md)
+- [World maps, topography, and navigation](../WORLD_MAPS.md)
+- [Release and acceptance criteria](../RELEASE_GATES.md)
+- [Source catalog and integrity](../../catalogs/README.md)
 
-Der eigene Integrationscode steht unter der [MIT-Lizenz](../../LICENSE). Debian-Pakete,
-CoMaps, OpenStreetMap und Wissensarchive behalten ihre jeweiligen Lizenzen und
-Quellen-/Attributionspflichten. Der Name und die Identität von CoMaps werden
-beibehalten. Git ist für Quellcode, Konfiguration und Prüfbelege zuständig;
-der große und persönliche Datenbestand bleibt auf der externen HDD.
+The custom integration code is licensed under the [MIT license](../../LICENSE).
+Debian packages, CoMaps, OpenStreetMap, and knowledge archives retain their own
+licenses and source/attribution requirements. CoMaps keeps its name and identity.
+Git holds source code, configuration, and verification evidence; the large and
+personal data collection remains on the external HDD.

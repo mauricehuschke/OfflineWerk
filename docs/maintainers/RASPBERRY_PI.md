@@ -1,80 +1,78 @@
-# OfflineWerk: Raspberry-Pi-Abbild bauen
+# Build an OfflineWerk Raspberry Pi image
 
-Das Ziel `raspberrypi-arm64` erzeugt ein vollständiges, komprimiertes
-Datenträgerabbild für **Raspberry Pi 4 Model B und Raspberry Pi 5**. Es enthält
-Xfce, OfflineWerk, Kiwix, die Datei-/Cloud-Werkzeuge, QMapShack und die im
-arm64-Profil festgelegte CoMaps-App einschließlich ihrer Flatpak-Runtimes.
-Programme liegen auf dem Systemmedium; die registrierte externe ext4-HDD bleibt
-der Speicher für Wissensarchive, Weltkarten und persönliche Dateien.
+English | [Deutsch](RASPBERRY_PI.de.md)
 
-**Abnahmestand:** Das Buildrezept, seine Eingabeprüfungen, die
-Erstbenutzereinrichtung und die Paket-/Quellnachweise sind implementiert und
-lokal ohne privilegierte Imageoperationen getestet. In dieser Arbeitsumgebung
-wurde **kein Pi-Abbild gebaut oder gebootet**. Die beiden Modelle sind eine
-konkrete Zielmatrix, keine bereits erfolgte Hardwarefreigabe. Ein erfolgreicher
-Build erzeugt einen echten `.img.xz`-Datenträger und kennzeichnet die weiterhin
-offene Boot-/Hardwareabnahme in `image-result.json`.
+The `raspberrypi-arm64` target produces a complete, compressed disk image for
+**Raspberry Pi 4 Model B and Raspberry Pi 5**. It contains Xfce, OfflineWerk,
+Kiwix, the file and cloud tools, QMapShack, and the CoMaps app specified in the
+arm64 profile, including its Flatpak runtimes. Programs reside on the system
+medium; the registered external ext4 HDD remains the storage for knowledge
+archives, world maps, and personal files.
 
-## Boardbasis und feste Eingaben
+**Validation status:** The build recipe, input checks, first-user setup, and
+package and source records are implemented and have been tested locally without
+privileged image operations. **No Pi image was built or booted** in this
+development environment. The two models form a specific target matrix, not a
+completed hardware approval. A successful build produces a real `.img.xz` disk
+image and records the outstanding boot and hardware validation in
+`image-result.json`.
 
-Das Boardprofil steht in `profiles/raspberrypi-arm64.json`. Es verwendet das
-offizielle **Raspberry Pi OS Lite 64-bit vom 30. November 2026**, basierend auf
-Debian 13/Trixie. Der vollständige Archivpfad und sein SHA256 sind festgelegt:
+## Board base and pinned inputs
+
+The board profile is in `profiles/raspberrypi-arm64.json`. It uses the official
+**Raspberry Pi OS Lite 64-bit release of November 30, 2026**, based on Debian
+13/Trixie. The full archive URL and its SHA256 are pinned:
 
 ```text
 https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2026-11-30/2026-11-30-raspios-trixie-arm64-lite.img.xz
 a1237f5d966949f753d3aa645f3470beeabe7a392e647e6479b50aae33ed809d
 ```
 
-Der Hash wurde gegen die offizielle HTTPS-Downloadseite und die zugehörige
-kleine `.sha256`-Datei geprüft. Es wird keine zusätzlich geprüfte separate
-Herstellersignatur des Basisabbilds behauptet. Der Builder überprüft den Hash
-erneut **vor** Entpacken, Partitionserweiterung und Paketinstallation. Ein
-falscher Download wird abgelehnt.
+The hash was checked against the official HTTPS download page and its small
+`.sha256` file. No additional, separately verified vendor signature for the base
+image is claimed. The builder checks the hash again **before** extraction,
+partition expansion, or package installation. An incorrect download is rejected.
 
-Die offizielle `.info`-Datei nennt pi-gen-Revision
-`af8df1c0e183ad3cdf015efa2be0c874f5b07edf`. Die Basis enthält die Boardkernel für
-`rpi-v8` und `rpi-2712` sowie `raspi-firmware`. Der Builder übernimmt die
-Hersteller-Bootpartition, deren Konfiguration, Gerätedateien, APT-Schlüssel und
-Erststartmechanismen. Ein vollständiges Upgrade innerhalb der festgelegten
-Trixie-Quellen erfolgt beim Imagebau; der tatsächliche Paketstand wird danach
-inventarisiert.
+The official `.info` file identifies pi-gen revision
+`af8df1c0e183ad3cdf015efa2be0c874f5b07edf`. The base contains the board kernels for
+`rpi-v8` and `rpi-2712`, as well as `raspi-firmware`. The builder retains the
+vendor boot partition, its configuration, device files, APT keys, and first-boot
+mechanisms. A full upgrade within the specified Trixie sources runs during image
+construction; the resulting package versions are then inventoried.
 
-Die Partitionsvergrößerung beim echten Erststart wird durch das erhaltene
-`resize`-Argument in `cmdline.txt` und den Hersteller-initramfs-Hook
-`local-premount/resize_early` ausgelöst. `local-bottom/set_partuuid` vergibt
-anschließend die neue Datenträgerkennung und entfernt das Argument.
-`rpi-resize.service` fordert in `sysinit.target` den Dienst
-`systemd-growfs-root.service` an und läuft nach dessen Abschluss sowie
-`systemd-remount-fs.service`. Das funktioniert unabhängig vom hier deaktivierten
-cloud-init. Der Builder prüft die Hooks und den Aktivierungslink; die erhaltene
-MBR-Kennung und der Hersteller-Bootcode dürfen bei der vorherigen
-Dateivergrößerung nicht verändert worden sein.
+Partition expansion on the device's actual first boot is triggered by the
+retained `resize` argument in `cmdline.txt` and the vendor initramfs hook
+`local-premount/resize_early`. `local-bottom/set_partuuid` then assigns the new
+disk identifier and removes the argument. Within `sysinit.target`,
+`rpi-resize.service` requests `systemd-growfs-root.service` and runs after that
+service and `systemd-remount-fs.service` have completed. This works independently
+of cloud-init, which is disabled here. The builder checks the hooks and their
+enabling link; the retained MBR identifier and vendor boot code must remain
+unchanged when the image file is expanded beforehand.
 
-Diese Boardbasis ist eine ausdrückliche Ergänzung zu Debian. Die aktuelle
-Debian-Raspberry-Pi-Dokumentation unterstützt Pi 5 erst mit Forky/Sid. Das
-Pi-5-Ziel würde deshalb mit einer ausschließlich unveränderten
-Debian-13-Boardbasis seine Voraussetzung nicht erfüllen. Es werden für dieses
-Abbild keine Testing-/Sid-Quellen ergänzt. Raspberry-Pi-eigene Pakete können
-Versionsbezeichnungen mit `rpt` oder `bpo` tragen; das ist kein zusätzlich
-eingetragenes Debian-Backports-Repository.
+This board base is an explicit addition to Debian. The current Debian Raspberry
+Pi documentation supports Pi 5 only with Forky/Sid. A Pi 5 target based solely on
+an unmodified Debian 13 board base would therefore not meet its requirements.
+No Testing or Sid sources are added to this image. Raspberry Pi's own packages
+may have version strings containing `rpt` or `bpo`; this does not mean that a
+Debian Backports repository has been added.
 
-CoMaps ist ebenfalls eine dokumentierte Ausnahme von den Debian-Paketquellen:
-Das zum Debian-Ziel `arm64` gehörende Profil
-`profiles/comaps-arm64.json` pinnt die Flathub-Architektur `aarch64`, den App-Commit
-und alle erforderlichen Runtime-Commits. Der gemeinsame Installer prüft
-offizielle Herkunft, Signaturen, installierte Commits und Kartenkompatibilität.
-Es gibt keinen Image-Build-Schalter zum stillen Weglassen dieser Laufzeiten.
+CoMaps is also a documented exception to the Debian package sources. The
+`profiles/comaps-arm64.json` profile for the Debian `arm64` target pins the
+Flathub `aarch64` architecture, the app commit, and every required runtime
+commit. The shared installer checks official provenance, signatures, installed
+commits, and map compatibility. There is no image-build option to silently omit
+these runtimes.
 
-## Buildhost und Speicher
+## Build host and storage
 
-Erforderlich ist ein **nativer arm64-Host** mit Debian 13 oder Raspberry Pi OS
-Trixie, root-Rechten und einem Kernel mit Loopgeräten und Mount-Namespaces. Ein
-Pi 5 mit genügend Arbeitsspeicher und SSD kann dafür dienen; ein geeigneter
-arm64-Buildserver ist angenehmer. Ein amd64-Host mit QEMU-/binfmt-Emulation ist
-für dieses Rezept bewusst nicht freigegeben.
+A **native arm64 host** running Debian 13 or Raspberry Pi OS Trixie is required,
+with root privileges and a kernel supporting loop devices and mount namespaces.
+A Pi 5 with sufficient RAM and an SSD can serve this purpose; a suitable arm64
+build server is more convenient. An amd64 host using QEMU/binfmt emulation is
+explicitly outside the supported scope of this recipe.
 
-Installiere die Buildwerkzeuge auf diesem dafür vorgesehenen Host:
+Install the build tools on the host allocated for this purpose:
 
 ```bash
 sudo apt-get update
@@ -82,27 +80,27 @@ sudo apt-get install --yes python3 curl xz-utils util-linux fdisk e2fsprogs \
   systemd-container dpkg tar ca-certificates
 ```
 
-Der Builder prüft `curl`, `xz`, `losetup`, `sfdisk`, `e2fsck`, `resize2fs`,
-`mount`, `umount`, `systemd-nspawn`, `dpkg-deb`, `dpkg`, `tar`, `unshare` und
-`findmnt`. Er verlangt mindestens **80 GiB freien Arbeitsraum** und **32 GiB
-freien Ausgaberaum**; Quellarchive und Arbeitsabbild benötigen erheblich mehr
-Platz als das spätere komprimierte Downloadartefakt. Für wiederholte Builds und
-mehrere aufbewahrte Releases entsprechend mehr vorsehen.
+The builder checks for `curl`, `xz`, `losetup`, `sfdisk`, `e2fsck`, `resize2fs`,
+`mount`, `umount`, `systemd-nspawn`, `dpkg-deb`, `dpkg`, `tar`, `unshare`, and
+`findmnt`. It requires at least **80 GiB of free workspace** and **32 GiB of free
+output space**. Source archives and the working image need substantially more
+space than the final compressed download. Allow additional space for repeated
+builds and multiple retained releases.
 
-Arbeits- und Ausgabeordner müssen absolut, getrennt und leer sein. Symlinks in
-diesen Pfaden werden abgewiesen. Das Skript akzeptiert kein Zielblockgerät und
-schreibt niemals ein Abbild auf eine SD-Karte oder HDD.
+The working and output directories must be absolute, separate, and empty.
+Symlinks in these paths are rejected. The script does not accept a target block
+device and never writes an image to an SD card or HDD.
 
-## Aufruf
+## Invocation
 
-Der Plan funktioniert ohne root, ohne Netzwerk und ohne Imagezugriff:
+The plan runs without root, network access, or access to an image:
 
 ```bash
 ./scripts/build-raspberry-pi.sh --plan
 ```
 
-Baue zunächst das aktuelle OfflineWerk-Paket. Danach starte den Imagebau mit
-dem tatsächlich erzeugten Paketpfad, beispielsweise:
+Build the current OfflineWerk package first. Then start the image build using
+the actual path of the package produced, for example:
 
 ```bash
 ./scripts/build-deb.sh /srv/offlinewerk/packages
@@ -113,153 +111,151 @@ sudo ./scripts/build-raspberry-pi.sh \
   --deb /srv/offlinewerk/packages/offlinewerk_0.1.0_all.deb
 ```
 
-Der angegebene Versionsname ist an die tatsächliche Paketversion anzupassen.
-Optional nimmt `--profile /absoluter/pfad/raspberrypi-arm64.json` ein anderes
-bewusst überprüftes Boardprofil an. Mit
-`--base-image /absoluter/pfad/zur/offiziellen.img.xz` lässt sich ein vorhandener
-Basisdownload wiederverwenden; die Hashprüfung bleibt verpflichtend. Dieser
-Schalter macht den gesamten Build nicht netzunabhängig: APT-Pakete,
-korrespondierende Quellen, Basis-Metadaten und CoMaps-Payloads werden beim Build
-weiterhin aus ihren geprüften Ursprüngen bezogen.
+Adjust the version in the example to match the actual package version.
+Optionally, `--profile /absoluter/pfad/raspberrypi-arm64.json` accepts another
+board profile that you have deliberately reviewed.
+`--base-image /absoluter/pfad/zur/offiziellen.img.xz` reuses an existing base-image
+download; hash verification remains mandatory. This option does not make the
+entire build independent of the network: APT packages, corresponding sources,
+base metadata, and CoMaps payloads are still fetched from their verified origins
+during the build.
 
-Der übergeordnete Distributionsbuilder kann dieses Ziel ebenfalls aufrufen.
-Ein PC-ISO wird auf seinem eigenen amd64-Buildhost erstellt; der Pi-Builder ist
-kein Ersatz für einen PC-Installer.
+The parent distribution builder can invoke this target as well. A PC ISO is
+built on its own amd64 build host; the Pi builder does not replace a PC
+installer.
 
-## Tatsächlicher Ablauf
+## Build process
 
-1. Paketidentität, Hostarchitektur, Tools, leere Verzeichnisse und freien Platz
-   prüfen; private Mount-Namespace öffnen.
-2. Offizielles Basisabbild laden beziehungsweise kopieren und den festgelegten
-   SHA256 vollständig prüfen.
-3. Reguläre Image-Datei entpacken; das erwartete MBR-Layout mit einer
-   FAT-Bootpartition und einer Linux-Rootpartition prüfen. Ausschließlich die
-   Rootpartition innerhalb dieser Datei auf insgesamt 24 GiB Imagegröße
-   vergrößern. Bootpartition und MBR-Kennung müssen unverändert bleiben.
-4. Image über ein neu angelegtes Loopgerät mounten und in `systemd-nspawn`
-   anpassen. Host-D-Bus, Host-Heimverzeichnisse und Zugangsdaten werden nicht in
-   den Container eingebunden. Dienststarts werden während des Builds blockiert.
-5. Feste Trixie-Quellen prüfen, Pakete aktualisieren, die explizite Pi-Paketliste
-   und OfflineWerk installieren. Initramfs mit `MODULES=most` bauen, damit die
-   Treiberauswahl nicht vom abweichenden Board des Buildhosts abhängt.
-6. CoMaps und alle gepinnten arm64-Runtimes vollständig in
-   `/var/lib/flatpak` installieren. Die Quittung enthält die tatsächlich
-   installierte Architektur und Commitidentitäten. Programme werden beim ersten
-   Benutzerstart nicht nachgeladen.
-7. Exakte korrespondierende APT-Quellpakete und Copyright-Dateien sammeln.
-   Fehlende Quellen oder Versionsabweichungen brechen den Build ab.
-8. Maschinenkennung, Zufallsseed, SSH-Hostschlüssel, Cloud-Initialisierungsreste
-   und mögliche Image-Konfigurationsdaten entfernen. Die neue Maschine erzeugt
-   beim Erststart ihre eigene Identität. Vor Veröffentlichung dürfen weder
-   gesetzte Kennwörter noch SSH-Hostschlüssel im Image stehen.
-9. Bootdateien, PARTUUID, Wizardautostart und Runtimequittung prüfen; sauber
-   aushängen; `.img.xz` komprimieren und mit `xz --test` prüfen. Erst danach die
-   Artefaktchecksummen und den Ergebnisbeleg schreiben.
+1. Check package identity, host architecture, tools, empty directories, and free
+   space; enter a private mount namespace.
+2. Download or copy the official base image and verify its complete pinned
+   SHA256.
+3. Extract the regular image file and check the expected MBR layout: one FAT
+   boot partition and one Linux root partition. Expand only the root partition
+   within this file to bring the total image size to 24 GiB. The boot partition
+   and MBR identifier must remain unchanged.
+4. Mount the image through a newly allocated loop device and modify it in
+   `systemd-nspawn`. The host's D-Bus, home directories, and credentials are not
+   mounted into the container. Service starts are blocked during the build.
+5. Check the fixed Trixie sources, upgrade packages, and install the explicit Pi
+   package list and OfflineWerk. Build the initramfs with `MODULES=most` so that
+   driver selection does not depend on the build host using a different board.
+6. Install CoMaps and all pinned arm64 runtimes completely into
+   `/var/lib/flatpak`. The receipt records the architecture and commit identities
+   actually installed. Programs are not downloaded on the first user launch.
+7. Collect exact corresponding APT source packages and copyright files. Missing
+   sources or version mismatches stop the build.
+8. Remove the machine ID, random seed, SSH host keys, cloud-initialization
+   remnants, and any image-configuration data. The new machine creates its own
+   identity on first boot. The image must contain neither preset passwords nor
+   SSH host keys before publication.
+9. Check boot files, PARTUUID, wizard autostart, and the runtime receipt; unmount
+   cleanly; compress to `.img.xz` and check with `xz --test`. Only then write the
+   artifact checksums and result record.
 
-Ein abgebrochener Build hinterlässt gegebenenfalls seinen Arbeitsordner und
-Teilprodukte zur Diagnose. Er erhält keinen erfolgreichen `image-result.json`.
-Der nächste Build verwendet wieder leere Ordner. Das Skript entfernt weder
-vorhandene Benutzerdaten noch einen fremden Arbeitsordner automatisch.
+A failed build may leave its working directory and partial outputs for
+diagnosis. It does not receive a successful `image-result.json`. The next build
+uses empty directories again. The script does not automatically remove existing
+user data or another build's working directory.
 
-## Erster Start auf dem Raspberry Pi
+## First boot on the Raspberry Pi
 
-Vorgesehen sind Pi 4 Model B oder Pi 5 mit mindestens **4 GiB RAM**, empfohlen
-**8 GiB**. Das Systemabbild ist für eine **microSD mit mindestens 32 GB**, empfohlen
-64 GB, vorgesehen. USB-/NVMe-Boot hängt zusätzlich von Bootloaderkonfiguration,
-Gehäuse und Stromversorgung ab und ist nicht Bestandteil der ersten
-Hardwarefreigabe. Eine externe Daten-HDD bleibt ein separates Medium; sie wird
-nicht Bestandteil des SD-Abbilds.
+The intended devices are a Pi 4 Model B or Pi 5 with at least **4 GiB RAM**;
+**8 GiB** is recommended. The system image is intended for a **microSD card of
+at least 32 GB**, with 64 GB recommended. USB/NVMe boot also depends on bootloader
+configuration, enclosure, and power supply, and is not included in the initial
+hardware approval. An external data HDD remains a separate medium; it is not
+part of the SD image.
 
-Nach dem Schreiben des vollständigen `.img.xz` mit Raspberry Pi Imager als
-eigenem Image werden **keine Imager-Zugangsdaten oder erweiterten
-Initialisierungsanpassungen** eingetragen. Beim ersten Start ist lokal ein
-Bildschirm mit Tastatur erforderlich:
+Write the complete `.img.xz` as a custom image with Raspberry Pi Imager, entering
+**no Imager credentials or advanced initialization customizations**. The first
+boot requires a local display and keyboard:
 
-1. Das eigene OfflineWerk-Programm auf der Konsole fragt einen neuen
-   Benutzernamen ab und lässt das Kennwort mit dem regulären `passwd`-Programm
-   setzen. Es gibt keinen universellen Benutzernamen und kein Standardkennwort.
-2. Erst nach erfolgreicher lokaler Benutzeranlage darf LightDM starten. Die
-   Konfiguration verwendet Xfce und keine automatische Anmeldung.
-3. Nach der Anmeldung startet der paketierte OfflineWerk-Einrichtungsassistent
-   automatisch. Die externe ext4-HDD wird dort registriert; Inhalte und Cloud-
-   Zugänge werden anschließend über den normalen Assistenten eingerichtet.
+1. OfflineWerk's console program asks for a new username and uses the standard
+   `passwd` program to set the password. There is no universal username or
+   default password.
+2. LightDM may start only after local account creation succeeds. The
+   configuration uses Xfce and does not log in automatically.
+3. After login, the packaged OfflineWerk setup wizard starts automatically.
+   Register the external ext4 HDD there, then configure content and cloud access
+   through the normal wizard.
 
-Ein unterbrochener Erststart merkt sich nur den gewählten Kontonamen und setzt
-dieselbe Einrichtung fort. Kennwörter werden nicht in Builddateien, Prozess-
-argumenten, Image-Metadaten oder Konfigurationsvorlagen gespeichert. SSH ist
-maskiert. Ein Administrator kann es nach der lokalen Einrichtung ausdrücklich
-freischalten; dabei sind die eigenen neu erzeugten Hostschlüssel zu verwenden.
+If first boot is interrupted, setup remembers only the selected account name
+and resumes that setup. Passwords are not stored in build files, process
+arguments, image metadata, or configuration templates. SSH is masked. An
+administrator can explicitly enable it after local setup, using the device's
+own newly generated host keys.
 
-## Ergebnis und korrespondierende Quellen
+## Output and corresponding sources
 
-`image-result.json` ist der Vertrag zum Distributions-/Websitepaket. Er enthält:
+`image-result.json` is the interface contract for the distribution and website
+package. It contains:
 
-| Feld | Inhalt |
+| Field | Contents |
 | --- | --- |
-| `target`, `architecture`, `models` | Konkretes Pi-Ziel, `arm64`, zwei vorgesehene Modelle |
-| `image` | Absoluter Pfad zur tatsächlich erzeugten `.img.xz`-Datei |
-| `image_path` | Kompatibler Alias desselben Pfads |
-| `image_sha256`, `image_bytes`, `raw_image_bytes` | Prüfsumme und beide Größen |
-| `base_source` | Herstellerarchiv, feste Prüfsumme, Metadaten-/Quellreferenzen |
-| `packages_inventory` | Tatsächlich installiertes dpkg-Inventar |
-| `runtime_receipt` | Tatsächliche CoMaps-/Runtimeinstallation im Zielimage |
-| `source_artifacts` | Separate APT- und OfflineWerk-Quellarchive |
-| `source_inventory` | Exakte Quellversionen, Copyright-Dateien und SHA256-Inventar |
-| `hardware_validated`, `boot_validated` | Bleiben `false`, bis separate Abnahmebelege vorliegen |
+| `target`, `architecture`, `models` | Specific Pi target, `arm64`, and the two intended models |
+| `image` | Absolute path to the `.img.xz` file actually produced |
+| `image_path` | Compatibility alias for the same path |
+| `image_sha256`, `image_bytes`, `raw_image_bytes` | Checksum and both sizes |
+| `base_source` | Vendor archive, pinned checksum, and metadata/source references |
+| `packages_inventory` | Actual installed dpkg inventory |
+| `runtime_receipt` | Actual CoMaps and runtime installation in the target image |
+| `source_artifacts` | Separate APT and OfflineWerk source archives |
+| `source_inventory` | Exact source versions, copyright files, and SHA256 inventory |
+| `hardware_validated`, `boot_validated` | Remain `false` until separate validation evidence exists |
 
-`scripts/collect-apt-sources.py` ist gemeinsam mit dem PC-Build nutzbar. Es läuft
-ausdrücklich **im Build-Chroot**, nicht als Inhaltsupdater auf einem
-installierten Benutzergerät:
+`scripts/collect-apt-sources.py` can also be used by the PC build. It explicitly
+runs **inside the build chroot**, not as a content updater on an installed user
+device:
 
 ```bash
 python3 /tmp/collect-apt-sources.py \
   --output /var/tmp/offlinewerk-apt-sources --enable-sources
 ```
 
-Es ergänzt `deb-src` nur zu den zugelassenen offiziellen, festen Trixie-Quellen,
-erzwingt APT-Signatur-/Gültigkeitsprüfung und liest `${source:Package}` sowie
-`${source:Version}` aus dpkg. Damit wird beispielsweise ein binärer
-Neu-Buildsuffix `+b1` nicht fälschlich als Quellversion übernommen. Für jede
-benötigte Version muss anschließend die passende `.dsc` vorhanden sein.
-Fehlende Quellversionen werden nicht durch neuere Versionen ersetzt. Das eigene
-Paket `offlinewerk` ist explizit ausgenommen und durch das danebenliegende
-Projektquellarchiv abgedeckt.
+It adds `deb-src` entries only for the approved official, fixed Trixie sources,
+enforces APT signature and validity checks, and reads `${source:Package}` and
+`${source:Version}` from dpkg. For example, this prevents a binary rebuild
+suffix such as `+b1` from being mistaken for part of the source version. The
+matching `.dsc` must then be present for every required version. Missing source
+versions are not replaced with newer versions. The project's own `offlinewerk`
+package is explicitly excluded and covered by the accompanying project source
+archive.
 
-`raspberrypi-apt-sources.tar.xz` umfasst auch die tatsächlich installierten
-Raspberry-Pi-Kernel-/Firmware-Quellpakete und die Copyright-Nachweise der
-Binärpakete. Nicht frei verfügbare Firmware-Bestandteile behalten ihre
-jeweiligen Herstellerbedingungen; das eigene MIT-Projekt ändert diese nicht.
-Die CoMaps-/Flatpak-Herkunft und die zugehörigen Build-/Lizenznachweise werden
-zusätzlich durch die Runtimeprofile und den übergeordneten Releaseexport
-geführt. Für ein öffentliches Downloadangebot müssen Image, Prüfsummen,
-korrespondierende Quellen und Lizenznachweise zusammen erhalten bleiben.
+`raspberrypi-apt-sources.tar.xz` also includes the source packages for the
+Raspberry Pi kernels and firmware actually installed, together with the binary
+packages' copyright records. Non-free firmware components retain their
+respective vendor terms; this project's MIT license does not change them.
+CoMaps and Flatpak provenance, along with the associated build and license
+records, is additionally recorded through the runtime profiles and parent
+release export. For public downloads, the image, checksums, corresponding
+sources, and license records must remain available together.
 
-Die feste Boardbasis und festen Flatpak-Commits machen die Eingaben
-nachvollziehbar. APT bezieht beim Build den aktuellen signierten Stand der
-festen Trixie-Suites; ohne vollständig festgelegte Repository-Snapshots,
-Zeitstempel und Buildumgebung wird kein byteidentisches Image versprochen.
+The pinned board base and Flatpak commits make the inputs traceable. During the
+build, APT fetches the current signed state of the fixed Trixie suites. Without
+fully pinned repository snapshots, timestamps, and a build environment, no
+byte-identical image is promised.
 
-## Noch notwendige Abnahme
+## Validation still required
 
-Auf **beiden** Modellen müssen mindestens Kaltstart, HDMI/Xfce, Erstbenutzeranlage,
-erneute Anmeldung, Netzwerk aus/an, USB-Datenträgerverlust, Reboot ohne HDD,
-Kiwix, Office, CoMaps-Grafik und Offline-Routenplanung geprüft werden. Der Test
-muss ein frisch geschriebenes Medium ohne vorbereiteten Benutzer verwenden.
-Zusätzlich sind individuelle Maschinenkennung/SSH-Hostschlüssel zwischen zwei
-frischen Installationen sowie der verfügbare Platz nach dem ersten Start zu
-prüfen. GNSS-Empfänger und Linux-Sprachausgabe benötigen ihre eigene reale
-Funktionsabnahme; siehe die CoMaps-Dokumentation.
+On **both** models, test at least cold boot, HDMI/Xfce, first-user creation,
+subsequent login, network off/on, loss of a USB data drive, reboot without the
+HDD, Kiwix, Office, CoMaps graphics, and offline route planning. Use freshly
+written media without a prepared user account. Also verify unique machine IDs
+and SSH host keys across two fresh installations, and the available space after
+first boot. GNSS receivers and Linux speech output require their own physical
+functional tests; see the CoMaps documentation.
 
-## Primärquellen
+## Primary sources
 
-- [Raspberry Pi OS: offizielle Downloads und Kompatibilitätsliste](https://www.raspberrypi.com/software/operating-systems/)
-- [Gepinnter offizieller SHA256-Nachweis](https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2026-11-30/2026-11-30-raspios-trixie-arm64-lite.img.xz.sha256)
-- [Basisinventar und pi-gen-Revision](https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2026-11-30/2026-11-30-raspios-trixie-arm64-lite.info)
-- [Offizieller pi-gen-Build der Basis](https://github.com/RPi-Distro/pi-gen/tree/af8df1c0e183ad3cdf015efa2be0c874f5b07edf)
-- [Debian RaspberryPiImages: Pi-5-Grenze von Debian 13](https://wiki.debian.org/RaspberryPiImages)
-- [Raspberry Pi: Betriebssystem- und Firmwarepflege](https://www.raspberrypi.com/documentation/computers/os.html)
-- [Raspberry Pi: Hardware und Bootmedien](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html)
-- [Raspberry Pi: systemd-Erststart und Schlüsselgenerierung](https://github.com/RPi-Distro/raspberrypi-sys-mods/tree/pios/trixie)
-- [Raspberry Pi Imager: aktuelle Initialisierungsformate](https://github.com/raspberrypi/rpi-imager/blob/main/doc/os_customisation_formats.md)
+- [Raspberry Pi OS: official downloads and compatibility list](https://www.raspberrypi.com/software/operating-systems/)
+- [Pinned official SHA256 record](https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2026-11-30/2026-11-30-raspios-trixie-arm64-lite.img.xz.sha256)
+- [Base inventory and pi-gen revision](https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2026-11-30/2026-11-30-raspios-trixie-arm64-lite.info)
+- [Official pi-gen build of the base](https://github.com/RPi-Distro/pi-gen/tree/af8df1c0e183ad3cdf015efa2be0c874f5b07edf)
+- [Debian RaspberryPiImages: Debian 13's Pi 5 limitation](https://wiki.debian.org/RaspberryPiImages)
+- [Raspberry Pi: operating system and firmware maintenance](https://www.raspberrypi.com/documentation/computers/os.html)
+- [Raspberry Pi: hardware and boot media](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html)
+- [Raspberry Pi: systemd first boot and key generation](https://github.com/RPi-Distro/raspberrypi-sys-mods/tree/pios/trixie)
+- [Raspberry Pi Imager: current initialization formats](https://github.com/raspberrypi/rpi-imager/blob/main/doc/os_customisation_formats.md)
 - [Debian 13: systemd-nspawn](https://manpages.debian.org/trixie/systemd-container/systemd-nspawn.1.en.html)
-- [Debian 13: apt-get, Quellversionen und Signaturprüfung](https://manpages.debian.org/trixie/apt/apt-get.8.en.html)
+- [Debian 13: apt-get, source versions, and signature verification](https://manpages.debian.org/trixie/apt/apt-get.8.en.html)

@@ -1,81 +1,83 @@
-# OfflineWerk: weltweite Karten und Routen
+# OfflineWerk: worldwide maps and routes
 
-CoMaps ist in den vorgesehenen OfflineWerk-Abbildern bereits enthalten. Auf dem
-PC liegen Anwendung und Laufzeiten auf dem internen Systemlaufwerk, auf dem
-Raspberry Pi auf dem Systemmedium. Das vollständige Kartenarchiv, Einstellungen
-und persönliche Lesezeichen liegen auf der angeschlossenen Datenplatte.
+English | [Deutsch](COMAPS.de.md)
 
-## Einrichten und starten
+CoMaps is already included in the intended OfflineWerk images. On a PC, the
+application and runtimes live on the internal system drive; on a Raspberry Pi,
+they live on the system medium. The complete map archive, settings, and personal
+bookmarks live on the connected data drive.
 
-1. Die Datenplatte mit dem OfflineWerk-Assistenten einrichten oder wieder anbinden.
-2. Im Bereich **Weltkarten** zunächst den Download planen. Die angezeigte
-   Dateizahl und Gesamtgröße stammen aus dem geprüften CoMaps-Katalog.
-3. Das vollständige Archiv laden. Eine unterbrochene Übertragung kann fortgesetzt
-   werden. Erst wenn jede Datei geprüft ist, wird der neue Bestand aktiviert.
-4. **OfflineWerk Navigation** im Anwendungsmenü öffnen. Der Starter prüft Platte,
-   Kartenbestand und die tatsächlich vorhandene CoMaps-Laufzeit.
+## Set up and launch
 
-Der Download braucht zunächst Internet. Anschließend funktionieren Kartenanzeige,
-Adress- und POI-Suche sowie Routenberechnung aus den lokal vorhandenen Daten.
-Der OfflineWerk-Starter entzieht CoMaps den direkten Netzwerkzugriff. Für einen
-verlässlichen Funktionstest WLAN und Ethernet tatsächlich ausschalten.
+1. Set up or reconnect the data drive using the OfflineWerk wizard.
+2. In the **“Weltkarten”** (world maps) section, first plan the download. The
+   displayed file count and total size come from the verified CoMaps catalogue.
+3. Download the complete archive. An interrupted transfer can be resumed.
+   The new collection is activated only after every file has been verified.
+4. Open **“OfflineWerk Navigation”** from the applications menu. The launcher
+   checks the drive, map collection, and CoMaps runtime actually installed.
 
-Den Starter gibt es auch als Kommando:
+Downloading initially requires an internet connection. Afterwards, map display,
+address and POI search, and route calculation use the locally available data.
+The OfflineWerk launcher blocks CoMaps from accessing the network directly.
+For a reliable functional test, actually turn off Wi-Fi and Ethernet.
+
+The launcher is also available as a command:
 
 ```bash
 offlinewerk app navigation
 ```
 
-Der allgemeine CoMaps-Menüeintrag verwendet das verwaltete OfflineWerk-Profil
-nicht automatisch. Für die portable Datenplatte deshalb den OfflineWerk-Einstieg
-verwenden.
+The general CoMaps menu entry does not automatically use the managed OfflineWerk
+profile. Use the OfflineWerk entry point for the portable data drive.
 
-## Umfang und Grenzen
+## Coverage and limitations
 
-| Funktion | Was der Aufbau bereitstellt |
+| Feature | What this setup provides |
 |---|---|
-| Weltweite Detailkarte | Sämtliche im kompatiblen CoMaps-Katalog veröffentlichten regionalen MWM-Dateien einschließlich Weltübersicht. Die tatsächliche Abdeckung folgt den zugrunde liegenden Daten. |
-| Suche und Routen | Lokale Adress-/POI-Suche und Fuß-, Rad- sowie Autorouten. Sehr lange Routen brauchen ausreichend Arbeitsspeicher und einen eigenen Praxistest. |
-| Topografische Informationen | Die in CoMaps enthaltene Gelände-/Outdoor-Darstellung und Höhenlinien. Das Archiv ist keine Sammlung vollständiger Rohhöhenmodelle oder Satellitenbilder. |
-| Aktuelle Position | Benötigt einen unter Linux funktionierenden, offline nutzbaren GNSS-Empfänger. Ein ThinkPad oder Raspberry Pi erhält durch die Installation kein GPS. |
-| Sprachführung | Für die Linux-Desktopversion wird keine verfügbare Sprachführung zugesagt. Die mobilen Funktionslisten sind kein Nachweis für Desktop-TTS. |
-| Aktuelle Sperrungen und Verkehr | Ohne Internet stehen nur die bereits gespeicherten Kartendaten zur Verfügung. |
+| Detailed world map | Every regional MWM file published in the compatible CoMaps catalogue, including the world overview. Actual coverage depends on the underlying data. |
+| Search and routes | Local address/POI search and walking, cycling, and driving routes. Very long routes need enough RAM and a separate practical test. |
+| Topographic information | The terrain/outdoor views and contour lines included in CoMaps. The archive is not a collection of complete raw elevation models or satellite imagery. |
+| Current position | Requires a GNSS receiver that works under Linux without an internet connection. Installing the software does not give a ThinkPad or Raspberry Pi GPS hardware. |
+| Voice guidance | Available voice guidance is not promised for the Linux desktop version. Mobile feature lists do not establish desktop text-to-speech support. |
+| Current closures and traffic | Without the internet, only previously stored map data is available. |
 
-Die Desktopversion von CoMaps besitzt noch nicht alle Funktionen der mobilen
-Anwendungen. Die Freigabe eines konkreten OfflineWerk-Abbilds muss deshalb einen
-realen Offline-Start, Darstellung, Suche und Routen auf der vorgesehenen Hardware
-umfassen. Profile und automatische Tests ersetzen diesen Gerätetest nicht.
+The desktop version of CoMaps does not yet have every feature of the mobile
+applications. Approval of a specific OfflineWerk image must therefore include
+actually launching it offline, displaying maps, searching, and calculating
+routes on the intended hardware. Profiles and automated tests do not replace
+that device test.
 
-## Aktualisieren und wiederherstellen
+## Update and restore
 
-OfflineWerk hält den bestehenden Kartenstand während eines Downloads nutzbar.
-Ein neuer Stand wird vollständig geprüft und dann als Ganzes aktiviert. Die
-vorherige Generation bleibt für eine Rückkehr erhalten. Dafür muss die Platte
-zeitweise beide Generationen plus Reserve aufnehmen können.
+OfflineWerk keeps the existing map collection usable during a download. A new
+collection is verified in full and then activated as a whole. The previous
+generation is retained so that you can return to it. The drive must therefore
+have room for both generations plus a reserve during the update.
 
-Der monatliche Kartenlauf aktualisiert nur einen bereits eingerichteten
-Weltbestand innerhalb der geprüften Kartenserie. Anwendung und Laufzeiten werden
-mit einem gezielt gepflegten Systemabbild aktualisiert; ein Kartenupdate wechselt
-sie nicht. Bei fehlender Platte oder Verbindung bleibt der alte Bestand erhalten.
+The monthly map job only updates an already configured world collection within
+the verified map series. The application and runtimes are updated through a
+system image whose versions are deliberately maintained; a map update does not
+replace them. If the drive or connection is missing, the old collection remains.
 
-Das Kartenarchiv ist zwischen den unterstützten PC- und ARM-Systemen nutzbar,
-sofern ihre freigegebenen Profile dieselbe Kartenserie unterstützen. Die
-Anwendungen selbst sind architekturabhängig und gehören zum jeweiligen
-Systemabbild. Zur Wiederherstellung daher zusätzlich das passende vollständige
-OfflineWerk-Abbild aufbewahren. Ein JSON-Profil allein enthält keine Programme.
+The map archive can be used across supported PC and ARM systems, provided their
+approved profiles support the same map series. The applications themselves are
+architecture-specific and belong in the corresponding system image. For
+recovery, also keep the appropriate complete OfflineWerk image. A JSON profile
+alone does not contain any applications.
 
-## Herkunft und weitere Hinweise
+## Attribution and further information
 
-CoMaps bleibt als unveränderte Drittanwendung mit seiner offiziellen App-ID
-`app.comaps.comaps` erkennbar. CoMaps selbst steht unter Apache-2.0;
-OpenStreetMap-Daten unter ODbL. Mitgelieferte Bibliotheken und zusätzliche Daten
-haben eigene Lizenz- und Urheberhinweise.
+CoMaps remains identifiable as an unmodified third-party application with its
+official application ID, `app.comaps.comaps`. CoMaps itself is licensed under
+Apache-2.0; OpenStreetMap data is licensed under ODbL. Included libraries and
+additional data have their own license and copyright notices.
 
-- [CoMaps: offizieller Download](https://www.comaps.app/download/)
-- [CoMaps auf Flathub](https://flathub.org/apps/app.comaps.comaps)
-- [OfflineWerk: Weltkartenprüfung](WORLD_MAPS.md)
-- [Technische Build-, Profil- und Quellpaketdokumentation](maintainers/COMAPS_BUILD.md)
+- [CoMaps: official download](https://www.comaps.app/download/)
+- [CoMaps on Flathub](https://flathub.org/apps/app.comaps.comaps)
+- [OfflineWerk: world map verification](WORLD_MAPS.md)
+- [Technical build, profile, and source package documentation](maintainers/COMAPS_BUILD.md)
 
-Dokumentationsstand: 1. Dezember 2026. Die hier entwickelten Architekturprofile
-wurden anhand kleiner signierter Paketmetadaten geprüft; vollständige Builds und
-die Geräteabnahme werden im jeweiligen Release-Nachweis dokumentiert.
+Documentation as of 1 December 2026. The architecture profiles developed here
+were checked using small signed package metadata files; complete builds and
+device validation are documented in the evidence for each release.

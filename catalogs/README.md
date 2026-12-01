@@ -1,66 +1,68 @@
-# Inhalte für deine OfflineWerk-Bibliothek
+# Content for your OfflineWerk library
 
-In **„Wissen & Karten“** wählst du aus, was auf deiner Datenplatte verfügbar sein soll. Eine neu eingerichtete Bibliothek enthält noch keine heruntergeladenen Wissens- oder Kartenarchive. Erst nach einem erfolgreichen Download und der Prüfung erscheint ein Inhalt als **„Offline verfügbar“**.
+English | [Deutsch](README.de.md)
 
-Für die Einrichtung deiner Datenplatte und die ersten Downloads gibt es die [Installations- und Bedienungsanleitung](../docs/INSTALL.md).
+In **“Wissen & Karten”** (knowledge and maps), choose what you want to keep on your data drive. A newly configured library does not contain any downloaded knowledge or map archives. Content is shown as **“Offline verfügbar”** (available offline) only after a successful download and verification.
 
-## Wissensarchive auswählen
+For setting up your data drive and making your first downloads, see the [installation and usage guide](../docs/INSTALL.md).
 
-Die vorbereitete Auswahl umfasst deutschsprachige Wikipedia-Archive, darunter eine umfangreiche Ausgabe, eine Ausgabe ohne Bilder und eine kleinere Computer-Auswahl. Anfangs ist keine dieser Quellen zum Download ausgewählt. Du entscheidest, welche du brauchst und wie viel Speicher du dafür verwenden möchtest.
+## Selecting knowledge archives
 
-1. Öffne **„Wissen & Karten“** und wähle die gewünschten Quellen aus.
-2. Starte **„Ausgewählte aktualisieren“** oder **„Jetzt laden“** an einer Quelle.
-3. Lass die Datenplatte angeschlossen und warte auf den abgeschlossenen, erfolgreichen Lauf.
-4. Öffne **„Wissen öffnen“** und suche nach einigen Artikeln, die dir wichtig sind.
+The prepared selection includes German-language Wikipedia archives: a comprehensive edition, an edition without images, and a smaller computing selection. None of these sources is initially selected for download. You decide which ones you need and how much storage to use.
 
-Die vorbereiteten Kiwix-Quellen können neue veröffentlichte Ausgaben finden. Ein fehlgeschlagener oder unvollständiger Download ersetzt keine bisher geprüfte Fassung. Eine als vorhanden angezeigte Datei solltest du dennoch einmal im Leser öffnen: Die Downloadprüfung bewertet nicht die fachliche Richtigkeit ihres Inhalts.
+1. Open **“Wissen & Karten”** and select the sources you want.
+2. Click **“Ausgewählte aktualisieren”** to update the selected sources, or **“Jetzt laden”** on an individual source to download it now.
+3. Keep the data drive connected and wait for the job to finish successfully.
+4. Open **“Wissen öffnen”** and search for some articles that matter to you.
 
-## Weltkarten mit CoMaps
+The prepared Kiwix sources can find newly published editions. A failed or incomplete download does not replace a previously verified version. Even when a file is shown as present, open it in the reader at least once: download verification does not assess the factual accuracy of its content.
 
-Das Weltarchiv ist ein eigener Bereich oberhalb der einzelnen Quellen. Es umfasst alle angebotenen Regionen der gewählten CoMaps-Ausgabe einschließlich ihrer Weltbasis. Du musst dafür keine einzelnen Länder auswählen.
+## World maps with CoMaps
 
-**„Plan prüfen“** zeigt die Ausgabe, die Anzahl der Dateien und den geplanten Gesamtumfang. **„Weltarchiv laden“** übernimmt anschließend diesen Bestand. Der Download kann lange dauern und braucht genügend Platz für die neue Fassung neben einer gegebenenfalls bereits vorhandenen Ausgabe.
+The world archive has its own section above the individual sources. It includes every region offered for the selected CoMaps edition, along with its world overview maps. You do not need to select countries individually.
 
-Der aktive Bestand und bereits vorbereitete Dateien der nächsten Ausgabe werden getrennt angezeigt. **„Weltarchiv bereit“** erscheint erst, wenn der vollständige Bestand und die passende CoMaps-Version bestätigt sind. Erst dann ist **„CoMaps öffnen“** freigegeben. Die passende CoMaps-App gehört zum OfflineWerk-Abbild; für die gewöhnliche Ersteinrichtung musst du sie nicht selbst über die Kommandozeile installieren.
+**“Plan prüfen”** shows the edition, number of files, and planned total size. **“Weltarchiv laden”** then downloads that collection. Downloading can take a long time and requires enough space for the new version alongside any existing edition.
 
-Prüfe vor einer Reise die gewünschten Regionen, Ortsnamen und Routen ohne Netzwerk. Gespeicherte Daten enthalten keine aktuellen Verkehrsmeldungen. Die Abdeckung und die verfügbaren topografischen Informationen können regional unterschiedlich sein.
+The active collection and files already prepared for the next edition are shown separately. **“Weltarchiv bereit”** (world archive ready) appears only when the complete collection and a matching CoMaps version have been confirmed. Only then is **“CoMaps öffnen”** enabled. The matching CoMaps application belongs in the OfflineWerk image; you do not need to install it yourself from the command line during normal initial setup.
 
-## Eigene Downloadquellen ergänzen
+Before travelling, test the regions, place names, and routes you need without a network connection. Stored data does not include live traffic reports. Coverage and available topographic information can vary by region.
 
-Über **„Eigene geprüfte Quelle hinzufügen“** kannst du einen direkten Download ergänzen. Du benötigst:
+## Adding your own download sources
 
-- eine eindeutige Kennung und einen Anzeigenamen;
-- den richtigen Inhaltstyp: Wissensarchiv, Rasterkarte oder Datei;
-- eine HTTPS-Downloadadresse eines unterstützten Anbieters;
-- den zu dieser konkreten Datei gehörenden **SHA-256-Prüfwert** aus einer vertrauenswürdigen Quelle;
-- ein angemessenes Limit für die Dateigröße.
+Use **“Eigene geprüfte Quelle hinzufügen”** to add a direct download source with a checksum. You need:
 
-SHA-256 ist ein langer Prüfwert, mit dem OfflineWerk erkennt, ob die erhaltene Datei dem erwarteten Inhalt entspricht. Ersetze einen fehlenden Prüfwert nicht durch eine Vermutung. Wenn der Anbieter nicht zugelassen ist oder das Format nicht passt, zeigt die Oberfläche den Grund an.
+- a unique identifier and a display name;
+- the correct content type: knowledge archive, raster map, or file;
+- an HTTPS download URL from a supported provider;
+- the **SHA-256 checksum** for that specific file, obtained from a trusted source;
+- a suitable file size limit.
 
-Eigene direkte Quellen folgen nicht automatisch jeder neuen Ausgabe. Für eine neue Fassung verwendest du **„Quelle bearbeiten“** und aktualisierst Downloadadresse und Prüfwert gemeinsam. Die bisherige Fassung bleibt aktiv, bis der neue Download erfolgreich geprüft wurde.
+SHA-256 is a long checksum that lets OfflineWerk check whether the downloaded file matches the expected content. Do not guess a missing checksum. If the provider is not allowed or the format is unsuitable, the interface explains why.
 
-## Zusätzliche Rasterkarten und lokale Importe
+Your own direct sources do not automatically follow every new edition. For a new version, use **“Quelle bearbeiten”** and update both the download URL and the checksum together. The existing version stays active until the new download has been verified successfully.
 
-Neben CoMaps kannst du passende **Raster-MBTiles** im Browser anzeigen. Diese Karten enthalten bereits fertige Bildkacheln. Sie sind eine Ergänzung für besondere Regionen oder Darstellungen; der Rasterbetrachter bietet keine Adresssuche und berechnet keine Routen.
+## Additional raster maps and local imports
 
-Vektor-MBTiles, PMTiles und Garmin-Karten können nicht einfach als Rasterkarte geöffnet werden. Prüfe beim Anbieter das Format und die enthaltenen Zoomstufen. Ein Regionalarchiv ist keine zusätzliche vollständige Weltkarte.
+Alongside CoMaps, you can view compatible **raster MBTiles** in the browser. These maps contain ready-made image tiles. They supplement the main maps for particular regions or styles; the raster viewer does not provide address search or calculate routes.
 
-Bereits auf der Datenplatte übernommene und geprüfte Archive erscheinen als **„Lokaler Import“**. Sie erhalten keine automatischen Online-Updates. Eine neue Ausgabe muss erneut geprüft importiert werden. Ein grafischer Dateiimport-Assistent gehört noch nicht zu dieser Vorabversion; die Downloadquellen und das CoMaps-Weltarchiv lassen sich über die Oberfläche verwalten.
+Vector MBTiles, PMTiles, and Garmin maps cannot simply be opened as raster maps. Check the format and included zoom levels with the provider. A regional archive is not an additional complete world map.
 
-## Vorversionen und Speicherplatz
+Archives that have already been imported and verified on the data drive appear as **“Lokaler Import”** (local import). They do not receive automatic online updates. A new edition must be imported and verified again. This preview does not yet include a graphical file import wizard; download sources and the CoMaps world archive can be managed through the interface.
 
-Bei verwalteten Wissens- und Kartenarchiven bleibt eine vorherige geprüfte Ausgabe erhalten. Mit **„Vorversion“** an einer Quelle beziehungsweise **„Vorversion aktivieren“** beim Weltarchiv kannst du zu ihr zurückkehren. Beim Weltarchiv kann die erneute Prüfung lange dauern.
+## Previous versions and storage space
 
-Frühere Ausgaben belegen weiterhin Speicher und werden nicht automatisch bereinigt. Wenn der Platz knapp wird, starte zunächst keine weiteren großen Downloads. Lösche verwaltete Dateien nicht während eines laufenden Auftrags. Bewahre außerdem eine unabhängige Sicherung wichtiger persönlicher Dateien auf.
+Managed knowledge and map archives retain a previous verified edition. Use **“Vorversion”** on a source, or **“Vorversion aktivieren”** for the world archive, to return to it. Rechecking the world archive can take a long time.
 
-## Deine Cloud-Dateien
+Older editions still occupy storage and are not cleaned up automatically. If space is running low, stop starting further large downloads. Do not delete managed files while a job is running. Also keep an independent backup of important personal files.
 
-Cloud-Abzüge richtest du im eigenen Bereich **„Cloud-Abzüge“** ein. **„Cloudzugang einrichten“** öffnet einen textgeführten Anmeldeassistenten. Danach legst du fest, welche Ordner vom Anbieter auf die Datenplatte kopiert werden.
+## Your cloud files
 
-Cloud-Löschungen werden nicht automatisch auf die lokale Kopie übertragen; überschriebene lokale Fassungen werden aufbewahrt. Ein unterbrochener Lauf kann bereits einzelne Dateien aktualisiert haben. Die Anzeige des letzten erfolgreichen Laufs und das tatsächliche Öffnen deiner wichtigen Dokumente helfen dir, den Stand zu beurteilen.
+Configure cloud copies in their own **“Cloud-Abzüge”** section. **“Cloudzugang einrichten”** opens a text-based account setup wizard. You then choose which folders to copy from the provider to the data drive.
 
-Ein Dateiabzug bildet nicht automatisch alle Funktionen eines Cloud-Dienstes ab. Besondere Dokumentformate, Notizen und Fotosammlungen müssen gegebenenfalls zusätzlich exportiert werden.
+Cloud deletions are not automatically applied to the local copy; overwritten local versions are retained. An interrupted job may already have updated individual files. Check the last successful run and actually open your important documents to assess the state of your copy.
 
-## Quellenangaben beachten
+A file copy does not automatically reproduce every feature of a cloud service. Special document formats, notes, and photo collections may need additional exports.
 
-Die Lizenzen und Quellenhinweise der Anbieter gelten auch für offline gespeicherte Inhalte. Beachte sie insbesondere, wenn du eine Datenplatte weitergibst oder Inhalte erneut veröffentlichst. Verwende dafür vorgesehene Downloadarchive; lade keine öffentlichen Online-Kachelserver massenhaft herunter.
+## Respect attribution requirements
+
+Providers' licenses and attribution requirements also apply to content stored offline. Pay particular attention to them when passing a data drive to someone else or republishing content. Use archives intended for download; do not bulk-download tiles from public online tile servers.

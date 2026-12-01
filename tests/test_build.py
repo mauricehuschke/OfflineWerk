@@ -82,6 +82,9 @@ class BuildContractTests(unittest.TestCase):
                 names = source.getnames()
             self.assertIn('prepBerlin/src/offlinewerk/__init__.py', names)
             self.assertIn('prepBerlin/scripts/build-deb.sh', names)
+            self.assertIn('prepBerlin/README.de.md', names)
+            self.assertIn('prepBerlin/AGENTS.md', names)
+            self.assertIn('prepBerlin/AGENTS.de.md', names)
             self.assertFalse(any('/.git/' in name or '/__pycache__/' in name for name in names))
 
     @unittest.skipUnless(shutil.which('dpkg-deb'), 'dpkg-deb not available')
@@ -119,9 +122,15 @@ class BuildContractTests(unittest.TestCase):
                 'usr/share/offlinewerk/scripts/install-comaps.sh',
                 'usr/share/offlinewerk/scripts/install-comaps.py',
                 'etc/xdg/autostart/offlinewerk.desktop',
+                'usr/share/doc/offlinewerk/README.md',
+                'usr/share/doc/offlinewerk/README.de.md',
                 'usr/share/doc/offlinewerk/docs/INSTALL.md',
+                'usr/share/doc/offlinewerk/docs/INSTALL.de.md',
+                'usr/share/doc/offlinewerk/docs/maintainers/DOCKER_BUILD.md',
+                'usr/share/doc/offlinewerk/docs/maintainers/DOCKER_BUILD.de.md',
                 'usr/share/doc/offlinewerk/docs/COMAPS.md',
                 'usr/share/doc/offlinewerk/catalogs/README.md',
+                'usr/share/doc/offlinewerk/catalogs/README.de.md',
             ]:
                 self.assertTrue((unpacked/path).is_file(), path)
             control = subprocess.run(['dpkg-deb', '--field', str(packages[0])], text=True, capture_output=True, check=True).stdout

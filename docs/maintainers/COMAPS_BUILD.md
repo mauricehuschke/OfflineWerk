@@ -1,64 +1,68 @@
-# CoMaps im OfflineWerk-Abbild bauen und prüfen
+# Build and validate CoMaps in an OfflineWerk image
 
-Diese Datei richtet sich an Image-Maintainer. Endnutzer erhalten CoMaps und die
-benötigten Laufzeiten vollständig im Abbild und führen keinen CoMaps-Installer
-aus. Bedienhinweise stehen in [COMAPS.md](../COMAPS.md).
+English | [Deutsch](COMAPS_BUILD.de.md)
 
-## Architekturprofile
+This guide is for image maintainers. Users receive CoMaps and all required
+runtimes fully included in the image and do not run a CoMaps installer.
+Instructions for using the app are in [COMAPS.md](../COMAPS.md).
 
-| Debian-Benutzerland | Flatpak-Architektur | Gepflegtes Profil | App-OSTree-Commit |
+## Architecture profiles
+
+| Debian userland | Flatpak architecture | Maintained profile | App OSTree commit |
 |---|---|---|---|
 | amd64 | x86_64 | `profiles/comaps-amd64.json` | `e5bb4ce694618aa10dec9bafcf48f33736238045c60354dd0d96cf1ce63e981f` |
 | arm64 | aarch64 | `profiles/comaps-arm64.json` | `81c5baf0edd50fc22ae4062862a2ca4681c486a7393b8addd73d1c9a80a31b2a` |
 
-Beide Profile enthalten CoMaps **2026.11.07**, Quellcommit
-`fd11cc6f2256443d4d69112a3c22299d4e0664ce`, Kartenserie **2026.10.27** und
-eingebauten Basiskatalog **261105**. Die KDE-Plattform 6.11, ihre Locale-Erweiterung
-und GL.default 25.08 haben jeweils eigene gepinnte Commits pro Architektur.
-Ein Quell-Gitcommit ist kein Flatpak-OSTree-Commit.
+Both profiles contain CoMaps **2026.11.07**, source commit
+`fd11cc6f2256443d4d69112a3c22299d4e0664ce`, map series **2026.10.27**, and built-in
+base catalog **261105**. KDE Platform 6.11, its locale extension, and GL.default
+25.08 each have their own pinned commits for each architecture. A source Git
+commit is not a Flatpak OSTree commit.
 
-`comaps.json` bleibt eine amd64-Kompatibilitätskopie für bestehende Paketabläufe.
-Neue Builds und Laufzeitprüfung verwenden die expliziten Architekturnamen.
-`target_profile(architecture)` im Installer bildet Debian-Namen auf diese Dateien
-ab. `navigation.debian_architecture()` fragt `dpkg --print-architecture` ab;
-`profile_path_for_architecture()` wählt das benannte Profil. Das Kartenformat
-selbst ist architekturunabhängig. Vollständige Kartenbestände können zwischen
-Systemen mit passender Kartenserie verwendet werden.
+`comaps.json` remains an amd64 compatibility copy for existing packaging
+workflows. New builds and runtime checks use the explicit architecture names.
+The installer's `target_profile(architecture)` maps Debian architecture names
+to these files. `navigation.debian_architecture()` queries
+`dpkg --print-architecture`; `profile_path_for_architecture()` selects the named
+profile. The map format itself is independent of architecture. Complete map
+collections can be used across systems with a compatible map series.
 
-Die beiden `comaps-*.build-manifest.json` sind die tatsächlich in den jeweiligen
-App-Commits enthaltenen `/app/manifest.json`, keine nachträglich rekonstruierten
-Buildrezepte. Ihr SHA256 und der zugehörige kanonische OSTree-Dateihash stehen im
-jeweiligen Profil.
+The two `comaps-*.build-manifest.json` files are the actual `/app/manifest.json`
+files contained in the respective app commits, not build recipes reconstructed
+afterward. Their SHA256 values and the corresponding canonical OSTree file
+hashes are recorded in the respective profiles.
 
-## Nachweis der Pins
+## Evidence for the pins
 
-Am 1. Dezember 2026 wurden alle acht App-/Runtime-Commitobjekte aus dem offiziellen
-Flathub-Repository klein und gezielt abgerufen. Die Prüfungen umfassten:
+On December 1, 2026, all eight app and runtime commit objects were fetched from
+the official Flathub repository through small, targeted requests. The checks
+covered:
 
-- vollständige SHA256 der Commitobjekte gegen ihren Objektnamen;
-- Bindung des enthaltenen `xa.ref` an den erwarteten Architektur-Ref;
-- echte OpenPGP-Signaturprüfung der abgelösten `ostree.gpgsigs`;
-- SHA256 der benötigten Verzeichnisobjekte und kanonischen Dateiinhalte bis zu
-  Metainfo, `countries.txt` und eingebautem App-Buildmanifest.
+- the full SHA256 of each commit object against its object name;
+- binding the contained `xa.ref` to the expected architecture ref;
+- actual OpenPGP verification of the detached `ostree.gpgsigs` signatures;
+- the SHA256 of the required directory objects and canonical file contents,
+  tracing through to the metainfo, `countries.txt`, and embedded app build
+  manifest.
 
-Die Signaturen verwenden den Flathub-Primärschlüssel
-`6E5C05D979C76DAF93C081354184DD4D907A7CAE`, mit geprüftem Signatur-Unterschlüssel
-`54A6CDDD8919FB204200D8AC562702E9E3ED7EE8`. Der mitgelieferte originale
-`flathub.flatpakrepo` und sein eingebetteter Schlüssel werden zusätzlich per
-SHA256 gebunden. Die Profil-JSONs sind geprüfte Projektkonfiguration; eine eigene
-OfflineWerk-Signatur dieser JSONs wird dadurch nicht behauptet.
+The signatures use Flathub primary key
+`6E5C05D979C76DAF93C081354184DD4D907A7CAE`, with verified signing subkey
+`54A6CDDD8919FB204200D8AC562702E9E3ED7EE8`. The supplied original
+`flathub.flatpakrepo` and its embedded key are additionally bound by SHA256. The
+profile JSON files are reviewed project configuration; this does not claim that
+OfflineWerk has separately signed those JSON files.
 
-Die enthaltenen `countries.txt` beider Architekturen sind identisch:
+The `countries.txt` files contained in both architectures are identical:
 SHA256 `3313f6d86fcb4cd98f605bbc92d89b4b6a3dc3079f187ea999e0e1cbbd354998`.
-Sie bestätigen die gleiche Kartenserie und Mindestversion. Die Metainfo bestätigt
-Appversion 2026.11.07. Bei dieser Prüfung wurden keine Programme installiert,
-keine Weltkartennutzlasten und keine vollständigen Laufzeiten heruntergeladen.
+They confirm the same map series and minimum version. The metainfo confirms app
+version 2026.11.07. No programs were installed, and no world-map payloads or
+complete runtimes were downloaded for this verification.
 
-## Installation im Zielabbild
+## Installation in the target image
 
-Der Installer wird **innerhalb** des bereits mit Debian-Werkzeugen ausgestatteten
-Ziel-Chroots ausgeführt. Er schreibt daher unmittelbar in das spätere
-`/var/lib/flatpak` des Images. Beispiel für ein vorbereitetes arm64-Ziel:
+Run the installer **inside** the target chroot, which must already contain the
+Debian tools. It therefore writes directly to the image's eventual
+`/var/lib/flatpak`. Example for a prepared arm64 target:
 
 ```bash
 chroot "$IMAGE_ROOT" /usr/bin/python3 \
@@ -66,142 +70,144 @@ chroot "$IMAGE_ROOT" /usr/bin/python3 \
   --profile /usr/share/offlinewerk/profiles/comaps-arm64.json --apply
 ```
 
-`IMAGE_ROOT` bezeichnet dabei das vom übergeordneten Builder vorbereitete
-Ziel-Dateisystem. Der reine Plan ist derselbe Aufruf ohne `--apply`.
-Ohne `--profile` verwendet der Plan das Python-Benutzerland als Vorgabe;
-`--apply` prüft unabhängig davon immer die tatsächliche dpkg-Architektur.
+`IMAGE_ROOT` is the target filesystem prepared by the parent builder. To display
+the plan only, run the same command without `--apply`. Without `--profile`, the
+plan uses the Python userland as its default; `--apply` always checks the actual
+dpkg architecture independently.
 
-Voraussetzungen im Ziel:
+Requirements in the target:
 
-- Debian 13/Trixie oder Raspberry Pi OS auf Trixie-Basis; akzeptierte System-IDs
-  `debian` und `raspbian`;
-- native amd64- beziehungsweise arm64-Buildumgebung; diese Pipeline gibt keinen
-  QEMU-/Crossbuild als getestet frei;
-- Debian-Pakete `flatpak`, `ostree` und `gnupg`, CA-Zertifikate und Netzwerk für
-  den erstmaligen Paketabruf;
-- `/usr` und `/var/lib/flatpak` auf demselben System-Dateisystem, ohne umgeleitete
-  `/var`-Symlinks; mindestens 10 GiB verfügbarer Arbeitsraum;
-- vom Builder bereitgestellte `/proc`, `/dev`, `/sys` und ein beschreibbares
-  `/run/lock`. Es wird kein laufender Desktop gestartet.
+- Debian 13/Trixie or Raspberry Pi OS based on Trixie; accepted system IDs are
+  `debian` and `raspbian`;
+- a native amd64 or arm64 build environment; this pipeline does not claim that
+  QEMU or cross-builds have been tested;
+- Debian packages `flatpak`, `ostree`, and `gnupg`, CA certificates, and network
+  access for the initial package download;
+- `/usr` and `/var/lib/flatpak` on the same system filesystem, with no `/var`
+  symlink redirection; at least 10 GiB of available workspace;
+- `/proc`, `/dev`, `/sys`, and a writable `/run/lock` provided by the builder.
+  No desktop session is started.
 
-Ein System- oder Session-D-Bus ist für die Root-Installation nicht Voraussetzung.
-Im geprüften Flatpak-1.16.1-Quellcode gibt `flatpak_dir_use_system_helper()` für
-`getuid() == 0` regulär `FALSE` zurück. Das optionale Nachladen der D-Bus-Konfiguration
-kehrt bei fehlendem Session-Bus zurück. Diese Aussage stammt aus dem Versionscode;
-eine vollständig ausgeführte Ziel-Chroot-Installation ist zusätzlich ein
-Release-Test. Es werden weder Signaturprüfung noch Flatpak-Sandbox abgeschaltet.
+Root installation does not require a system or session D-Bus. In the reviewed
+Flatpak 1.16.1 source code, `flatpak_dir_use_system_helper()` normally returns
+`FALSE` for `getuid() == 0`. The optional D-Bus configuration reload returns if
+no session bus exists. This statement is based on that version's code; a complete
+installation in the target chroot is an additional release test. Neither
+signature verification nor the Flatpak sandbox is disabled.
 
-Der Installer entfernt geerbte `FLATPAK_*`, `OSTREE_*` und `DBUS_*`-Variablen sowie
-fremde XDG-Arbeitsverzeichnisse aus der Werkzeugumgebung. Damit kann ein Hoststore
-oder Hostbus nicht versehentlich als Ziel genutzt werden. Proxyvariablen bleiben
-verfügbar. Normale Flatpak-Exporttrigger bleiben aktiviert.
+The installer removes inherited `FLATPAK_*`, `OSTREE_*`, and `DBUS_*` variables,
+and unrelated XDG working directories, from the tools' environment. This
+prevents accidentally targeting a host store or host bus. Proxy variables
+remain available. Normal Flatpak export triggers remain enabled.
 
-### Ablauf und Fehlerverhalten
+### Process and failure handling
 
-1. Profil, Architektur, Repositorydeskriptor und Schlüssel prüfen.
-2. Offiziellen Remote `offlinewerk-flathub` anlegen oder seine vorhandene URL,
-   aktive Commit-/Summary-Signaturprüfung und seinen Fingerprint kontrollieren.
-3. Alle angegebenen App-/Runtime-Commits mit OSTree `pull REF@COMMIT` laden und
-   die lokale Ref-Auflösung gegen den vorgesehenen Commit prüfen.
-4. Erst danach die lokalen Objekte mit `flatpak install --system --no-pull
-   --no-deps --no-related` bereitstellen. Bereits vorhandene Deployments werden
-   mit `flatpak update --commit=…` gezielt angepasst.
-5. Jeden Ref gegen allgemeine automatische Updates maskieren; tatsächlichen
-   installierten Commit, angeforderte Hauptruntime, Kartenserie und den SHA256
-   des eingebauten App-Buildmanifests erneut prüfen.
-6. Eine atomare Installationsquittung unter
-   `/var/lib/offlinewerk/comaps-installed.json` schreiben.
+1. Check the profile, architecture, repository descriptor, and key.
+2. Create the official `offlinewerk-flathub` remote, or check its existing URL,
+   enabled commit and summary signature verification, and key fingerprint.
+3. Download all specified app and runtime commits using OSTree `pull REF@COMMIT`
+   and check that each local ref resolves to the intended commit.
+4. Only then deploy the local objects using `flatpak install --system --no-pull
+   --no-deps --no-related`. Existing deployments are updated to the specific
+   version with `flatpak update --commit=…`.
+5. Mask every ref against general automatic updates; recheck the actual
+   installed commit, requested main runtime, map series, and SHA256 of the
+   embedded app build manifest.
+6. Write an atomic installation receipt to
+   `/var/lib/offlinewerk/comaps-installed.json`.
 
-Debian 13 bietet bei der ersten `flatpak install`-Bereitstellung keinen
-`--commit`-Parameter. Der vorgeschaltete konkrete OSTree-Pull und das lokale
-`--no-pull`-Deployment sind deshalb bewusst getrennt. Es wird keine beliebige
-aktuelle Version zwischeninstalliert. Die Signaturen bleiben aktiv.
+Debian 13 does not provide a `--commit` option for the initial `flatpak install`
+deployment. The exact OSTree pull beforehand and the local `--no-pull`
+deployment are therefore deliberately separate. An arbitrary current version
+is not installed as an intermediate step. Signature verification remains
+active.
 
-Das vollständige Deployment muss vor dem Packen des Abbilds vorhanden sein.
-Der erste Nutzerstart braucht für CoMaps selbst keine Verbindung. Die Pipeline
-muss den Fehler eines Installationsschritts übernehmen und darf bei fehlender
-Quittung kein erfolgreiches Abbild melden. Ein Gesamtabbruch bietet keinen
-atomaren Rollback mehrerer bereits umgestellter Runtimekomponenten; ein
-fehlgeschlagenes Build-Ziel wird daher nicht veröffentlicht.
+The complete deployment must exist before the image is packaged. CoMaps itself
+does not need a connection on the user's first launch. The pipeline must
+propagate installation-step failures and must not report a successful image if
+the receipt is missing. Aborting the overall process does not provide an atomic
+rollback of multiple runtime components that have already been changed; a
+failed build target must therefore not be published.
 
-## Laufzeit und Offlineprüfung
+## Runtime and offline validation
 
-Der kontrollierte Start prüft die tatsächlichen systemweiten Commits mit
-`flatpak info --show-commit` und den vollständigen Architektur-Refs. Eine Quittung
-allein genügt nicht. Das aktive Kartenarchiv wird nur lesbar in die Sandbox
-gegeben; beschreibbar sind die getrennten Profile und Arbeitsverzeichnisse auf
-der Datenplatte. Der Starter setzt die XDG-Pfade explizit in der Sandbox und
-verwendet `--unshare=network`, `--nofilesystem=host:reset` und `--die-with-parent`.
+The controlled launch checks the actual system-wide commits with
+`flatpak info --show-commit` and the full architecture refs. A receipt alone is
+insufficient. The active map archive is exposed read-only inside the sandbox;
+the separate profiles and working directories on the data drive are writable.
+The launcher explicitly sets XDG paths inside the sandbox and uses
+`--unshare=network`, `--nofilesystem=host:reset`, and `--die-with-parent`.
 
-Die automatische Prüfung belegt Architekturauswahl, Pinning und Pfadtrennung.
-Vor einer Gerätefreigabe bleiben ein echter Boot des fertigen Abbilds, der Start
-von CoMaps ohne Netzwerk, Kartenanzeige, lokale Suche, regionsübergreifende
-Routen und die Grafikfunktion auf jeder ausgewiesenen Geräteklasse erforderlich.
-GNSS, lange Routen und Desktop-Sprachführung werden durch einen erfolgreichen
-Installationslauf nicht nachgewiesen. `hardware_validated` bleibt bis zu einer
-separaten realen Abnahme ausdrücklich `false`.
+Automated checks verify architecture selection, pinning, and path separation.
+Before a device class is approved, it still requires a real boot of the finished
+image, launching CoMaps without a network, map display, local search, routes
+across regions, and working graphics on each claimed device class. A successful
+installation does not validate GNSS, long routes, or desktop voice guidance.
+`hardware_validated` explicitly remains `false` until separate physical
+acceptance testing is complete.
 
-## Quellpakete für die Weiterverteilung
+## Source packages for redistribution
 
-**Ein Buildmanifest und ein Git-Link sind keine vollständige Quellbereitstellung.**
-Der Image-Release muss außer dem OfflineWerk-Quellbaum auch die tatsächlich
-benötigten Drittquellen, Patches, Lizenzen und Builddefinitionen erhalten.
+**A build manifest and a Git link are not a complete source provision.** In
+addition to the OfflineWerk source tree, the image release must retain the
+actual required third-party sources, patches, licenses, and build definitions.
 
-Für die App veröffentlicht Flathub einen echten Sources-Ref:
+Flathub publishes an actual Sources ref for the app:
 
 ```text
 runtime/app.comaps.comaps.Sources/x86_64/stable
 d43cd62c0af63dd80bd38661e7bfef8a4206d018d67d8cc6917e1733a54de19e
 ```
 
-Flathub veröffentlicht Sources-Extensions grundsätzlich aus x86_64-Pipelines.
-Ein fehlender arm64-Sources-Ref ist deshalb zunächst erwartbar. Die eingebauten
-Appmanifeste enthalten für beide Architekturen die gleichen Quellmodule:
-OptiPNG-Archiv, Protobuf-Archiv, CoMaps-Gitcommit mit Submodulen sowie die gehashten
-World-/WorldCoasts-Daten. Ein Source-Export muss diesen Inhalt tatsächlich
-materialisieren und die zugehörigen Lizenz-/Datenpflichten dokumentieren.
-`flatpak-builder --download-only` ist für dieses aufgelöste Appmanifest ein
-möglicher Sammler; es ersetzt keinen geprüften vollständigen Runtime-Source-Export.
+Flathub generally publishes Sources extensions from x86_64 pipelines, so the
+absence of an arm64 Sources ref is initially expected. The embedded app
+manifests contain the same source modules for both architectures: the OptiPNG
+archive, Protobuf archive, CoMaps Git commit with submodules, and hashed
+World/WorldCoasts data. A source export must actually contain these files and
+document the associated license and data obligations.
+`flatpak-builder --download-only` is one possible collection method for this
+resolved app manifest; it does not replace a verified, complete export of the
+runtime sources.
 
-Bei den hier gepinnten KDE-Laufzeiten ergibt der kleine Metadatenabruf eine
-konkrete zusätzliche Grenze: `/usr/manifest.json` ist ein generiertes
-BuildStream-Manifest und kennzeichnet sich selbst als nicht direkt mit
-`flatpak-builder` verwendbar. Es enthält 473 Module, darunter lokale `dir`- und
-`patch`-Pfade sowie projektspezifische URL-Aliase. KDE-Platform-/SDK-Sources-Refs
-für 6.11 waren bei der Prüfung nicht vorhanden. Auch die GL.default-Extension
-enthält kein eigenes `/usr/manifest.json`. Deren signierter Commit-Betreff nennt
-den Freedesktop-SDK-Quellstand
+For the KDE runtimes pinned here, the small metadata retrieval reveals a
+specific additional limitation: `/usr/manifest.json` is a generated BuildStream
+manifest and explicitly states that it cannot be used directly with
+`flatpak-builder`. It contains 473 modules, including local `dir` and `patch`
+paths and project-specific URL aliases. KDE Platform/SDK Sources refs for 6.11
+were absent at the time of verification. The GL.default extension also contains
+no `/usr/manifest.json` of its own. Its signed commit subject identifies
+Freedesktop SDK source revision
 `2115980fc5ac9dcbe10665f4caf95a6a304434af`.
 
-Das KDE-Manifest ist bei beiden Architekturen identisch, 742803 Bytes groß und
-hat SHA256 `827b58f9a935bd78b1e929111c1358dd9db140a547ba0d9b92d2a87da0c8d90c`.
-Es muss zusammen mit dem exakt zugeordneten BuildStream-Projekt, Junctions,
-Patches und allen Quellen archiviert werden. Ein möglicher technischer Exportweg
-ist `bst source fetch`/`bst source checkout` nach eindeutiger Zuordnung des
-BuildStream-Projektstands; ein beliebiger aktueller Checkout darf nicht als
-Nachweis für einen älteren Binary-Commit ausgegeben werden.
+The KDE manifest is identical for both architectures, is 742803 bytes long, and
+has SHA256 `827b58f9a935bd78b1e929111c1358dd9db140a547ba0d9b92d2a87da0c8d90c`.
+It must be archived together with the precisely matched BuildStream project,
+junctions, patches, and all sources. One possible technical export path is
+`bst source fetch`/`bst source checkout` after unambiguously identifying the
+BuildStream project revision; an arbitrary current checkout must not be
+presented as evidence for an older binary commit.
 
-Die Profile markieren daher die vollständige entsprechende Quellbereitstellung
-zunächst ausdrücklich als **nicht abgeschlossen**. Das ist keine Aussage, dass
-die Software unfrei wäre: Es bezeichnet den aktuellen Nachweis- und Paketumfang
-dieser Distribution. Ein öffentlicher Release braucht den konkreten Source-Bundle-
-Nachweis beziehungsweise den dokumentierten zulässigen Bereitstellungsweg für
-jede enthaltene Komponente. Vollständigkeit darf der Collector erst nach realem
-Download und Prüfung melden.
+The profiles therefore explicitly mark full corresponding-source provision as
+**incomplete** for now. This does not claim that the software is non-free: it
+describes the distribution's current evidence and package coverage. A public
+release needs the actual source-bundle evidence or a documented, permitted
+source-provision method for every included component. The collector may report
+completeness only after actually downloading and verifying the sources.
 
-## Primärquellen
+## Primary sources
 
-- [CoMaps: Download und Linux](https://www.comaps.app/download/)
-- [Offizielles Flathub-Appmanifest](https://github.com/flathub/app.comaps.comaps/blob/master/app.comaps.comaps.yml)
-- [Flathub: Quellen auffinden](https://docs.flathub.org/docs/for-users/finding-sources)
-- [Flathub: Sources-Extensions und deren Architekturgrenze](https://docs.flathub.org/docs/for-users/rebuilding)
-- [Flatpak Builder: Quellen und Downloadoptionen](https://docs.flatpak.org/en/latest/flatpak-builder-command-reference.html)
+- [CoMaps: downloads and Linux](https://www.comaps.app/download/)
+- [Official Flathub app manifest](https://github.com/flathub/app.comaps.comaps/blob/master/app.comaps.comaps.yml)
+- [Flathub: finding sources](https://docs.flathub.org/docs/for-users/finding-sources)
+- [Flathub: Sources extensions and their architecture limitation](https://docs.flathub.org/docs/for-users/rebuilding)
+- [Flatpak Builder: sources and download options](https://docs.flatpak.org/en/latest/flatpak-builder-command-reference.html)
 - [Debian Trixie: flatpak install](https://manpages.debian.org/trixie/flatpak/flatpak-install.1.en.html)
 - [Debian Trixie: ostree pull](https://manpages.debian.org/trixie/ostree/ostree-pull.1.en.html)
-- [Flatpak 1.16.1: System-Helper und Triggercode](https://github.com/flatpak/flatpak/blob/1.16.1/common/flatpak-dir.c)
-- [BuildStream: Source-Kommandos](https://docs.buildstream.build/master/using_commands.html)
-- [KDE-BuildStream-Projekt](https://invent.kde.org/packaging/kde-buildstream)
-- [Freedesktop-SDK-Projekt](https://gitlab.com/freedesktop-sdk/freedesktop-sdk)
+- [Flatpak 1.16.1: system helper and trigger code](https://github.com/flatpak/flatpak/blob/1.16.1/common/flatpak-dir.c)
+- [BuildStream: source commands](https://docs.buildstream.build/master/using_commands.html)
+- [KDE BuildStream project](https://invent.kde.org/packaging/kde-buildstream)
+- [Freedesktop SDK project](https://gitlab.com/freedesktop-sdk/freedesktop-sdk)
 
-Profil- und Recherchestand: 1. Dezember 2026. Kein großer Payloadabruf, keine
-vollständige Chroot-Installation und keine Geräteabnahme in dieser Entwicklungsumgebung.
+Profile and research status: December 1, 2026. No large payload download,
+complete chroot installation, or device acceptance test was performed in this
+development environment.

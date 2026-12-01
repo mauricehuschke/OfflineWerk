@@ -570,7 +570,7 @@ def build(args, profile):
     source_archive = output / "raspberrypi-apt-sources.tar.xz"
     run(["tar", "-cJf", source_archive, "-C", evidence, "apt-sources"])
     own_archive = output / "raspberrypi-offlinewerk-source.tar.xz"
-    roots = [name for name in ("README.md", "LICENSE", "src", "scripts", "profiles", "packaging", "live", "docs", "catalogs", "tests",
+    roots = [name for name in ("README.md", "README.de.md", "AGENTS.md", "AGENTS.de.md", "LICENSE", "src", "scripts", "profiles", "packaging", "live", "docs", "catalogs", "tests",
                               "docker", "docker-compose.build.yml", ".dockerignore", ".gitattributes") if (ROOT / name).exists()]
     run(["tar", "--exclude=__pycache__", "--exclude=*.pyc", "-cJf", own_archive, "-C", ROOT, *roots])
     for source, name in ((evidence / "apt-sources/packages.tsv", "packages.tsv"),

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "default_language": "en",
+  "secondary_language": "de",
+  "meaning": "Hashes of manually reviewed translation pairs; no automatic semantic verification.",
+  "pairs": [
+    {
+      "english": "AGENTS.md",
+      "german": "AGENTS.de.md",
+      "english_sha256": "fe6876e8d7c1088e0df160f7adfce0a9fce8845802802be8a741934b286ffa2c",
+      "german_sha256": "808b5e8837d7e5a9b05c8c78059f3eec9c1c2e7f58930576c8f50f842df9a39a"
+    },
+    {
+      "english": "README.md",
+      "german": "README.de.md",
+      "english_sha256": "ed86ad2987e7052bc1c56f433c0c7fce11d09fb61a64101148527e37822b3ed9",
+      "german_sha256": "b1d020f3914c8f7d25dd6cf012182bc825793e382a64014defd72aed8f6aabd1"
+    },
+    {
+      "english": "catalogs/README.md",
+      "german": "catalogs/README.de.md",
+      "english_sha256": "d0799eb8fa1c8f1faad10ef851629dc181bb7f119020e35b0d1c7e4442ec42fe",
+      "german_sha256": "6e204d0877f53aecdf75f857abd41e006909ab61b90c47bd7df4aa4e26b55a23"
+    },
+    {
+      "english": "docs/ARCHITECTURE.md",
+      "german": "docs/ARCHITECTURE.de.md",
+      "english_sha256": "5216ef00725a233821aa63d31ad248a9c06333723a9fcbe7d12b60c8f8236bd6",
+      "german_sha256": "942941aa1e6dbcdf86b2a4a2bd66f78a77c5b676ac1903c6dd004624d357c828"
+    },
+    {
+      "english": "docs/COMAPS.md",
+      "german": "docs/COMAPS.de.md",
+      "english_sha256": "b41aa2c3feffb9bc328d91c88d6b12ec323d7dbd99f4fc74350f6835f42a1a6d",
+      "german_sha256": "58d60f1d437e35557ad5789efa55b2af1b9783de8df05c0cd6fa4b6753d7a28d"
+    },
+    {
+      "english": "docs/CONTRACT.md",
+      "german": "docs/CONTRACT.de.md",
+      "english_sha256": "369ae5fcd9751d150e5444e68512e9af64026d676aeb6c3755eb568173dd135f",
+      "german_sha256": "0728e829153d5160a0fbe72031f4ec756446ebfc351ea5aeb4a8e92553da9075"
+    },
+    {
+      "english": "docs/INSTALL.md",
+      "german": "docs/INSTALL.de.md",
+      "english_sha256": "bffb84cb59d61defa58e487959d1f237570add1fd31ca1826263cc333b1aee90",
+      "german_sha256": "bbe5387e078e25750e6313785748292a07a3b6f5aabfcedb2051b36cf274270e"
+    },
+    {
+      "english": "docs/RELEASE_GATES.md",
+      "german": "docs/RELEASE_GATES.de.md",
+      "english_sha256": "aa8d81bd7d5437a16fcd3d3481d9a812bb5f2ad4f60a0877e8fe77a980dcdc06",
+      "german_sha256": "f291b825455156b946036ff0a8f1cfd419b3d9481ae78149c7e57194681a6e48"
+    },
+    {
+      "english": "docs/VALIDATION.md",
+      "german": "docs/VALIDATION.de.md",
+      "english_sha256": "6d95ccbc6286cc5dc020963eb9454811b540169bd9edb2fb5430d7d7c7b1fb6c",
+      "german_sha256": "7d81edf810d8d72a778e3e7f6d682a37a6a9fd4c7f847cf249fa3a4f26a63cf5"
+    },
+    {
+      "english": "docs/WORLD_MAPS.md",
+      "german": "docs/WORLD_MAPS.de.md",
+      "english_sha256": "311d5d6d1f31028fc65c67db8494dd5d4744de15aae242fad18d1a310ab509b3",
+      "german_sha256": "07cbf9ed33e890d685314266f4f822e08e6f3ead8834f64601583edcc86314d4"
+    },
+    {
+      "english": "docs/maintainers/BUILD.md",
+      "german": "docs/maintainers/BUILD.de.md",
+      "english_sha256": "f20fc3ddcef68885639919e7dd7e87d549d1cff88b64e25c6545f18e9e7143e6",
+      "german_sha256": "d2d2b302aa3c68a83f741993eedc786eba04230a7a156240e06898bd32669ec3"
+    },
+    {
+      "english": "docs/maintainers/COMAPS_BUILD.md",
+      "german": "docs/maintainers/COMAPS_BUILD.de.md",
+      "english_sha256": "6fbd57edda2ed63711ac9098dd48a8dc7540ec962993870125047036e1e1a517",
+      "german_sha256": "b7d51979bad1b8c498ae41faf8215738ea3c6ac64bd94e934528c02c0eb71bc1"
+    },
+    {
+      "english": "docs/maintainers/CONTENT_PROVIDERS.md",
+      "german": "docs/maintainers/CONTENT_PROVIDERS.de.md",
+      "english_sha256": "c192b11eae8251d817b9b57228a8cb1b6d59d07f449b78ad9bcd1a924483685c",
+      "german_sha256": "f6ed1f5c9bb8c216a3ac4b1a5c930ff8137f6a536fe3b90d3e326a1c77750588"
+    },
+    {
+      "english": "docs/maintainers/DOCKER_BUILD.md",
+      "german": "docs/maintainers/DOCKER_BUILD.de.md",
+      "english_sha256": "6bd80f7c73d45ff0d0f523bc776f4207fba78568d2225e01869649921807799e",
+      "german_sha256": "6debc0d128153cfb4faac36c09dee7318894957730a2e302a04ae4630c3178b6"
+    },
+    {
+      "english": "docs/maintainers/INTEGRATION_NOTES.md",
+      "german": "docs/maintainers/INTEGRATION_NOTES.de.md",
+      "english_sha256": "27a24b13403d327a2e14b964652c789fd3a42f95ef6dcfa7af592a2fbb4b7994",
+      "german_sha256": "9820a23c00c799017d6b8c2d0849c9d51d300254e98ef926bff6bb23869480f6"
+    },
+    {
+      "english": "docs/maintainers/RASPBERRY_PI.md",
+      "german": "docs/maintainers/RASPBERRY_PI.de.md",
+      "english_sha256": "5066ba4cc2d662cf3fcf8edc3b897636a307d338b186a033927c0c6b54e8edc5",
+      "german_sha256": "34ef7d309bc8b34a4a8aab367cd9e85c0fabbef1de504ad48e2e2a1682277443"
+    }
+  ]
+}

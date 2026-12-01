@@ -1,68 +1,70 @@
 # OfflineWerk
 
-**Dein eigener Offline-Computer für Wissen, Weltkarten und persönliche Dateien.**
+English | [Deutsch](README.de.md)
 
-OfflineWerk ist ein Linux-System auf Debian-Basis, das du auf einem geeigneten eigenen Computer installierst. Solange Internet verfügbar ist, lädst du deine Inhalte herunter. Danach kannst du sie auch ohne Internetverbindung benutzen. Programme liegen auf dem Systemlaufwerk; dein großer Datenbestand bleibt auf einer getrennten externen HDD oder SSD.
+**Your own offline computer for knowledge, world maps, and personal files.**
 
-## Verfügbarkeit
+OfflineWerk is a Debian-based Linux system that you install on a suitable computer of your own. Download your content while an internet connection is available, then use it without one. Applications live on the system drive; your large data collection stays on a separate external HDD or SSD.
 
-**OfflineWerk 0.1.0 ist eine Vorabversion. Es gibt derzeit noch kein auf echter Hardware freigegebenes Installationsabbild zum Herunterladen.** Verwende diese Fassung noch nicht als einzige Informations- oder Navigationsquelle für einen Netzausfall.
+## Availability
 
-Ein ZIP-Archiv des Repositorys oder ein als „Source code“ bezeichnetes Downloadarchiv ist kein Installationsmedium. Wenn ein installierbares Abbild freigegeben wird, werden sein Gerätetyp, sein Freigabestand und die zugehörige Prüfsumme ausdrücklich angegeben. Bis dahin steht hier kein Installationsdownload bereit.
+**OfflineWerk 0.1.0 is a preview release. There is currently no installation image approved through testing on real hardware available to download.** Do not yet rely on this version as your only source of information or navigation during an internet outage.
 
-## Was du damit machen kannst
+A ZIP archive of the repository, or a download labelled “Source code”, is not installation media. When an installable image is released, its intended devices, validation status, and checksum will be stated explicitly. Until then, no installation download is available here.
 
-| Bereich | Dein Offline-Bestand |
+## What you can do with it
+
+| Area | Your offline collection |
 |---|---|
-| Wissen | Ausgewählte Wissensarchive herunterladen und mit Kiwix lokal lesen und durchsuchen, beispielsweise die deutschsprachige Wikipedia. |
-| Weltkarten | Das vollständige angebotene CoMaps-Weltarchiv vorbereiten und in CoMaps mit Offline-Suche, Routenplanung und topografischen Informationen verwenden. |
-| Zusätzliche Karten | Eigene passende Rasterkarten im Browser betrachten. Dieser Zusatzbetrachter bietet keine Routenberechnung. |
-| Persönliche Dateien | Dokumente auf der Datenplatte ablegen und mit den mitgelieferten Programmen öffnen. |
-| Cloud-Kopien | Dateien aus eingerichteten Cloud-Zugängen auf deine Datenplatte kopieren und dort auch ohne Anmeldung beim Anbieter lesen. |
-| Aktualisierung | Neue Inhalte bei bestehender Internetverbindung laden, ihren Status sehen und bei verwalteten Archiven zu einer aufbewahrten Vorversion zurückkehren. |
+| Knowledge | Download selected knowledge archives and read and search them locally with Kiwix, such as the German-language Wikipedia. |
+| World maps | Prepare the complete world archive offered by CoMaps and use it in CoMaps with offline search, route planning, and topographic information. |
+| Additional maps | View your own compatible raster maps in the browser. This additional viewer does not calculate routes. |
+| Personal files | Store documents on the data drive and open them with the included applications. |
+| Cloud copies | Copy files from configured cloud accounts to your data drive and read them there without signing in to the provider. |
+| Updates | Download new content while connected to the internet, check its status, and return to a retained previous version of a managed archive. |
 
-Die Programme gehören in das passende OfflineWerk-Installationsabbild. Große Karten- und Wissensbestände werden bei der Ersteinrichtung separat heruntergeladen. Die Auswahl einer Quelle allein macht ihren Inhalt noch nicht offline verfügbar.
+The applications belong in the appropriate OfflineWerk installation image. Large map and knowledge collections are downloaded separately during initial setup. Selecting a source does not, by itself, make its content available offline.
 
-## Für welche Geräte ist OfflineWerk vorgesehen?
+## Which devices is OfflineWerk intended for?
 
-| Gerät | Vorgesehene Ausgabe | Aktueller Stand |
+| Device | Intended edition | Current status |
 |---|---|---|
-| 64-Bit-PC oder Laptop mit Intel- oder AMD-Prozessor | PC-Installationsabbild auf Debian 13 | In Vorbereitung; noch keine allgemeine Hardwarefreigabe. |
-| Raspberry Pi 4 Model B oder Raspberry Pi 5 mit mindestens 4 GB RAM | Eigenes 64-Bit-Abbild auf Raspberry Pi OS 13 | In Vorbereitung; noch kein auf diesen Geräten geprüftes Abbild. |
+| 64-bit PC or laptop with an Intel or AMD processor | PC installation image based on Debian 13 | In preparation; no general hardware approval yet. |
+| Raspberry Pi 4 Model B or Raspberry Pi 5 with at least 4 GB RAM | Dedicated 64-bit image based on Raspberry Pi OS 13 | In preparation; no image tested on these devices yet. |
 
-Das PC-Abbild ist nicht für ARM-Computer bestimmt. Andere Raspberry-Pi-Modelle, beliebige ARM-Geräte und Apple-Silicon-Macs sind durch diese Liste nicht abgedeckt. Prüfe vor dem Installieren immer die Geräteliste der konkreten Veröffentlichung.
+The PC image is not intended for ARM computers. Other Raspberry Pi models, arbitrary ARM devices, and Apple Silicon Macs are not covered by this list. Always check the device list for the specific release before installing it.
 
-Für einen PC sind **8 GB RAM** und **128 GB Systemlaufwerk** ein sinnvoller Ausgangspunkt. Für den Raspberry Pi sind **mindestens 4 GB RAM** und eine **microSD-Karte mit mindestens 32 GB** vorgesehen; empfohlen sind 8 GB RAM und 64 GB microSD. Hinzu kommt jeweils eine **externe Datenplatte**, für einen größeren Bestand beispielsweise mit **2 TB**. Beim Raspberry Pi brauchst du außerdem ein passendes Netzteil sowie Bildschirm, Tastatur und Maus. Diese Ausstattung ist keine Garantie für jedes Gerät oder jede Datensammlung. Für die Ersteinrichtung und neue Inhalte benötigst du Internet.
+For a PC, **8 GB RAM** and a **128 GB system drive** are a sensible starting point. For a Raspberry Pi, the intended minimum is **4 GB RAM** and a **microSD card of at least 32 GB**; 8 GB RAM and a 64 GB microSD card are recommended. Each also needs an **external data drive**, for example **2 TB** for a larger collection. A Raspberry Pi also needs a suitable power supply, monitor, keyboard, and mouse. These specifications do not guarantee compatibility with every device or data collection. Initial setup and new downloads require an internet connection.
 
-## So richtest du deinen Offline-Computer ein
+## How to set up your offline computer
 
-Sobald ein passendes freigegebenes Abbild vorliegt:
+Once a suitable, approved image is available:
 
-1. **Geräteausgabe auswählen.** Nimm das Abbild für deinen PC oder dein ausdrücklich unterstütztes Raspberry-Pi-Modell und prüfe seine mitgelieferte Prüfsumme.
-2. **System installieren.** Beim PC startest du vom Installationsstick und wählst das Systemlaufwerk. Beim Raspberry Pi schreibst du dessen eigenes Abbild auf das dafür vorgesehene Systemmedium. Sichere vorhandene Daten vorher; das Schreiben eines Abbilds überschreibt das gewählte Medium.
-3. **Datenplatte verbinden.** Verwende eine separate, beschreibbare externe HDD oder SSD mit ext4. Eine verschlüsselte Platte musst du zuerst entsperren. Der OfflineWerk-Assistent formatiert keine Datenträger.
-4. **OfflineWerk öffnen.** Starte „OfflineWerk“ im Anwendungsmenü und registriere die vorbereitete Datenplatte im Einrichtungsassistenten.
-5. **Bestand herunterladen.** Wähle Wissensarchive, prüfe den Weltkartenplan und richte bei Bedarf deine Cloud-Zugänge ein. Warte auf die tatsächlich bestätigten Downloads.
-6. **Ohne Internet ausprobieren.** Trenne die Netzwerkverbindungen, starte neu und öffne Wissen, Karten und wichtige Dokumente. Plane auch eine Route, die du später wirklich benötigen würdest.
+1. **Choose the device edition.** Select the image for your PC or your explicitly supported Raspberry Pi model and check the supplied checksum.
+2. **Install the system.** On a PC, boot from the installation USB stick and select the system drive. On a Raspberry Pi, write its dedicated image to the intended system medium. Back up existing data first; writing an image overwrites the selected medium.
+3. **Connect the data drive.** Use a separate, writable external HDD or SSD formatted as ext4. Unlock an encrypted drive first. The OfflineWerk wizard does not format drives.
+4. **Open OfflineWerk.** Launch “OfflineWerk” from the applications menu and register the prepared data drive in the setup wizard.
+5. **Download your collection.** Select knowledge archives, check the world map download plan, and configure cloud accounts if needed. Wait until the downloads are actually confirmed as complete.
+6. **Try it without the internet.** Disconnect the network connections, restart, and open knowledge articles, maps, and important documents. Plan a route that you would actually need later.
 
-Die [Anleitung zu Installation, Ersteinrichtung und Nutzung](docs/INSTALL.md) führt durch diese Schritte. Die [Hinweise zu den Inhaltsquellen](catalogs/README.md) erklären, welche Inhalte sich automatisch aktualisieren lassen.
+The [installation, setup, and usage guide](docs/INSTALL.md) walks you through these steps. The [content sources guide](catalogs/README.md) explains which content can be updated automatically.
 
-## Was du vor dem ersten großen Download wissen solltest
+## What to know before your first large download
 
-**Plane Platz für neue und vorherige Ausgaben ein.** Der Weltkartenplan zeigt dir vor dem Laden die aktuelle Dateizahl und Gesamtgröße. Ein Update kann vorübergehend Platz für mehrere vollständige Ausgaben benötigen. Wissensarchive und Cloud-Dateien kommen hinzu. Frühere Fassungen werden nicht automatisch entfernt.
+**Allow space for both new and previous versions.** Before downloading, the world map plan shows the current file count and total size. An update may temporarily need space for several complete versions. Knowledge archives and cloud files need additional space. Older versions are not removed automatically.
 
-**Cloud-Kopien laufen in eine Richtung.** OfflineWerk lädt vom Anbieter auf deine Datenplatte. Lokale Bearbeitungen werden nicht zurück in die Cloud hochgeladen. Cloud-Dokumente, Notizbücher und Fotodienste können besondere Exporte benötigen; öffne einige wichtige Dateien probeweise ohne Internet.
+**Cloud copies run in one direction.** OfflineWerk downloads from the provider to your data drive. Local edits are not uploaded back to the cloud. Cloud documents, notebooks, and photo services may need special exports; try opening some important files without an internet connection.
 
-**Karten haben inhaltliche Grenzen.** Offline-Suche und Routen beruhen auf den gespeicherten Daten. Aktueller Verkehr, neue Sperrungen und eine lückenlose Erfassung jedes Weges oder jeder Adresse sind damit nicht zugesichert. Topografische Informationen ersetzen kein weltweit vollständiges amtliches Kartenwerk. Für eine laufende Standortanzeige benötigt dein Computer einen passenden, tatsächlich offline funktionierenden GPS-/GNSS-Empfänger.
+**Maps have limits.** Offline searches and routes use the stored data. They do not guarantee current traffic information, new closures, or complete coverage of every path and address. Topographic information does not replace a complete set of official maps of the world. To show your current position continuously, your computer needs a suitable GPS/GNSS receiver that actually works offline.
 
-**Eine Datenplatte ist noch keine zweite Sicherung.** Bewahre unersetzliche Dokumente zusätzlich auf einem anderen Datenträger auf. Schließe Programme und wirf die Datenplatte sauber aus, bevor du sie abziehst.
+**One data drive is not a second backup.** Keep an additional copy of irreplaceable documents on another storage device. Close applications and safely eject the data drive before disconnecting it.
 
-## Im Alltag
+## Everyday use
 
-Öffne „OfflineWerk“, verbinde deine Datenplatte und sieh in der Übersicht nach, ob sie verfügbar ist. Unter **„Wissen & Karten“** öffnest du die Wissensbibliothek und CoMaps. Unter **„Cloud-Abzüge“** prüfst du deine Kopieraufträge, unter **„Eigene Dateien“** deinen lokalen Bestand.
+Open “OfflineWerk”, connect your data drive, and check the overview to see whether it is available. The interface currently uses German labels: **“Wissen & Karten”** opens the knowledge library and CoMaps, **“Cloud-Abzüge”** shows your cloud copy jobs, and **“Eigene Dateien”** shows your local files.
 
-Automatische Aktualisierungen benötigen ein eingeschaltetes Gerät, eine angemeldete Sitzung, die verfügbare Datenplatte und für neue Downloads Internet. Ein fehlgeschlagener Download wird nicht als neue verfügbare Archivfassung angezeigt. Nutze **„Bereitschaft prüfen“** und wiederhole deinen praktischen Test ohne Netzwerk nach wichtigen Änderungen.
+Automatic updates require the computer to be on, a logged-in session, the data drive to be available, and an internet connection for new downloads. A failed download is not shown as a newly available archive version. Use **“Bereitschaft prüfen”** to check readiness, and repeat your practical test without a network connection after important changes.
 
-## Lizenz und Quellen
+## License and sources
 
-OfflineWerk selbst steht unter der [MIT-Lizenz](LICENSE). Die mitgelieferten Programme sowie Karten, Wissensarchive und andere Inhalte behalten ihre eigenen Lizenzen und Quellenangaben. Diese Hinweise bleiben auch bei einer Weitergabe des Systems oder seiner Inhalte maßgeblich.
+OfflineWerk itself is released under the [MIT License](LICENSE). Included applications, maps, knowledge archives, and other content retain their own licenses and attribution requirements. Those notices still apply when you redistribute the system or its content.

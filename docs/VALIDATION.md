@@ -1,136 +1,159 @@
-# Prüfstand der OfflineWerk-Distribution
+# OfflineWerk distribution validation record
 
-Prüfdatum: **1. Dezember 2026**. Buildziele: `pc-amd64` und
-`raspberrypi-arm64` für Pi 4 Model B und Pi 5. Der Bericht beschreibt
-Quell- und Paketprüfungen. Es wurde hier kein vollständiges Betriebssystemabbild
-gebaut, gebootet oder auf einem Zielgerät installiert.
+English | [Deutsch](VALIDATION.de.md)
 
-## Tatsächlich ausgeführt
+Verification date: **December 1, 2026**. Build targets: `pc-amd64` and
+`raspberrypi-arm64` for Pi 4 Model B and Pi 5. This report covers source and
+package checks. No complete operating system image was built, booted, or
+installed on a target device in this environment.
 
-| Prüfung | Ergebnis |
+## Checks actually performed
+
+| Check | Result |
 | --- | --- |
-| Gesamte Python-Testsuite | **159 Tests erfolgreich**, keine übersprungenen Tests im dokumentierten Lauf |
-| `scripts/check-build.sh` | Shellsyntax und neun Paket-/Startprüfungen erfolgreich |
-| Rootloser Debian-Paketbau | `offlinewerk_0.1.0_all.deb` tatsächlich erzeugt |
-| Zwei Paketbauten aus identischem Quellbaum | Byteidentisch im Pakettest |
-| Extrahierter tatsächlicher CLI-Wrapper | Hilfe und Importkette funktionieren |
-| PC- und Pi-Gesamtbuild mit `--plan` | Tatsächlich ausgeführt; keine Dateien, Downloads oder privilegierten Änderungen |
-| Pi-Boardplan und beide CoMaps-Architekturpläne | Tatsächlich ausgeführt, ohne Installation |
-| Docker-Compose-Konfiguration | Mit offiziellem Compose v2.39.4 tatsächlich aufgelöst: PC, Pi und feste Builder-Image-ID; ohne Daemonkontakt |
-| Bash- und PowerShell-Starter | Beide Plan-Aufrufe tatsächlich ausgeführt; 12 Bash- und 4 PowerShell-Tests mit erfassten Docker-Aufrufen erfolgreich |
-| Containerablauf und Loopallocator | 10 Ablauf-/Fehlerpfadtests und 6 Kernel-API-/Geräteidentitätstests erfolgreich; privilegierte Operationen simuliert |
-| Downloadexport | Mit ausdrücklich nicht bootfähigen Formatfixtures im temporären Testverzeichnis geprüft; echte SHA256-Werte berechnet |
-| HTML-Anwenderanleitungen | Mit offiziellem Python-Markdown 3.7 tatsächlich gerendert; relative Links geprüft |
-| JS-Syntax | Hauptoberfläche, Rasterkartenbetrachter und Browserharness erfolgreich geprüft |
-| systemd-Unit-Syntax | Benutzer-Units und Pi-Erststart-Unit geprüft; nur der Executable-Pfad für die lokale Existenzprüfung angepasst |
-| Lokaler HTTP-Server | Authentifizierung, Host/Origin, Dateifreigabe und neue Einrichtungsaktionen geprüft |
-| Echte Kernel-Dateisperren | Konkurrierende Datenjobs ausgeschlossen |
-| Echte OpenSSL-Ed25519-Verifikation | Gültige Signatur akzeptiert, manipulierte Daten zurückgewiesen |
-| Flathub-Metadaten beider Architekturen | Acht konkrete App-/Runtime-Commitobjekte und offizielle OpenPGP-Signaturen geprüft |
-| Eingebaute CoMaps-Metadaten | Hashkette bis Appversion, Kartenkatalog und Buildmanifest geprüft |
-| Raspberry-Pi-Basisreferenz | Offizieller Archivpfad, SHA256, `.info` und pi-gen-Revision anhand kleiner Originalmetadaten geprüft |
+| Complete Python test suite | **166 tests passed**, with no skipped tests in the documented run |
+| `scripts/check-build.sh` | Shell syntax and nine package/startup checks passed |
+| Debian package build without root | `offlinewerk_0.1.0_all.deb` was actually produced |
+| Two package builds from the same source tree | Byte-identical in the package test |
+| Actual CLI wrapper extracted from the package | Help output and import chain work |
+| Complete PC and Pi build commands with `--plan` | Actually executed; no files, downloads, or privileged changes |
+| Pi board plan and both CoMaps architecture plans | Actually executed, without installation |
+| Docker Compose configuration | Actually resolved with official Compose v2.39.4: PC, Pi, and a fixed builder image ID; no daemon connection |
+| Bash and PowerShell launchers | Both plan commands actually executed; 12 Bash and 4 PowerShell tests with captured Docker calls passed |
+| Container workflow and loop allocator | 10 workflow/failure-path tests and 6 kernel API/device identity tests passed; privileged operations simulated |
+| Download export | Checked using explicitly non-bootable format fixtures in a temporary test directory; real SHA256 values calculated |
+| HTML user guides | Actually rendered in English and German with official Python-Markdown 3.7; local links, heading anchors and language attributes checked |
+| Paired documentation | 15 existing guides and the project instructions available in both languages; pair hashes and local navigation checked |
+| JavaScript syntax | Main interface, raster map viewer, and browser harness checked successfully |
+| systemd unit syntax | User units and Pi first-boot unit checked; only the executable path was adjusted for the local existence check |
+| Local HTTP server | Authentication, Host/Origin checks, file access, and new setup actions verified |
+| Real kernel file locks | Concurrent data jobs excluded |
+| Actual OpenSSL Ed25519 verification | Valid signature accepted; tampered data rejected |
+| Flathub metadata for both architectures | Eight specific app/runtime commit objects and official OpenPGP signatures verified |
+| Embedded CoMaps metadata | Hash chain verified through to application version, map catalog, and build manifest |
+| Raspberry Pi base reference | Official archive path, SHA256, `.info`, and pi-gen revision checked against small original metadata files |
 
-Die 159 Tests umfassen 16 HTTP-/Startertests, 5 APT-Quelltests,
-9 Paket-/Starttests, 12 CoMaps-Installer-/Architekturtests, 24 Content-/Cloudtests,
-10 Distributions-/Exporttests, 6 Navigationstests, 11 Pi-Build-/Erststarttests,
-15 Storagetests, 19 Weltkartentests, 10 Containerablauftests, 16 Docker-Startertests
-und 6 Loopallocatortests.
+The 166 tests comprise 16 HTTP/launcher tests, 5 APT source tests,
+9 package/startup tests, 12 CoMaps installer/architecture tests, 24 content/cloud
+tests, 10 distribution/export tests, 6 navigation tests, 11 Pi build/first-boot
+tests, 15 storage tests, 19 world map tests, 10 container workflow tests,
+16 Docker launcher tests, 6 loop allocator tests, and 7 documentation tests.
 
-Python-Markdown 3.7 wurde für die lokale Exportprüfung aus seinem offiziellen
-Quelltag verwendet. Auf dem Debian-13-Buildhost stellt `python3-markdown` die
-Bibliothek bereit; der manuelle CI-Workflow installiert dieses Paket ebenfalls.
-Keine Validierungsabhängigkeit wurde in das Laufzeitpaket eingeschleust.
+Python-Markdown 3.7 from its official source tag was used for local export
+verification. On the Debian 13 build host, `python3-markdown` supplies the
+library; the manually triggered CI workflow installs that package as well.
+No validation dependency was introduced into the runtime package.
 
-Für die Docker-Erweiterung wurden offizielle portable Compose- und PowerShell-
-Programme außerhalb des Projekts verwendet und gegen ihre veröffentlichten
-SHA256-Werte geprüft. PowerShell 7.6.10 lief tatsächlich unter Debian 13. Die
-Startertests erfassen Argumente, Kontextwahl, Architekturgrenzen und Fehlercodes
-mit einem eigens dafür erzeugten Docker-Testprogramm. Sie belegen weder eine
-Docker-Engine noch Windows PowerShell 5.1 oder Docker Desktop unter Windows.
-Die Compose-Prüfung löst das echte YAML mit Compose auf; dafür ist kein Daemon
-erforderlich. Die Containerprobe für Mounts, Dateisysteme, Loopgeräte und nspawn
-ist implementiert, wurde hier aber mangels Engine nicht ausgeführt.
+For the Docker extension, official portable Compose and PowerShell executables
+were used outside the project and verified against their published SHA256
+values. PowerShell 7.6.10 actually ran on Debian 13. The launcher tests capture
+arguments, context selection, architecture boundaries, and failure codes using
+a purpose-built Docker test executable. They do not establish that a Docker
+Engine, Windows PowerShell 5.1, or Docker Desktop on Windows works. The Compose
+check resolves the actual YAML with Compose; it requires no daemon. The
+container probe for mounts, filesystems, loop devices, and nspawn is implemented,
+but was not run here because no engine is available.
 
-## Wesentliche geprüfte Fehlerpfade
+## English and German documentation
 
-- Fehlender, falscher, schreibgeschützter oder zwischenzeitlich ausgetauschter
-  Datenträger; Symlinks, Pfadtraversal und unzureichende Platzreserve.
-- Abgebrochene und beschädigte Downloads, ungültige Fortsetzungsbereiche,
-  unvollständiges Weltarchiv und fehlgeschlagene atomare Aktivierung.
-- Falsche Architektur, abweichende Runtime-Commits, veränderter
-  Repositorydeskriptor und manipuliertes eingebautes Quellmanifest.
-- Vorhandene Builddaten bleiben erhalten. Arbeitsverzeichnisse innerhalb der
-  erfassten Quellordner, überlappende Ausgabeordner und Symlinkpfade werden
-  abgelehnt. Ein Fehlertext oder fehlendes Image wird nicht zum Release.
-- Der Export verlangt passende Installationsquittungen, vollständige exakte
-  APT-Quellnachweise und existierende Quellarchive. Hardwaretests werden auch
-  bei erfolgreichem Export nicht als ausgeführt markiert.
-- Pi-Partitionslayout und Grenzen, native Architektur, entfernte
-  Image-Identitäten sowie eigene Benutzeranlage ohne Standardkennwort.
-- Erstbenutzernamen werden gegen Benutzerkonten und Gruppen geprüft. Eine
-  unterbrochene Anlage mit vorgemerkter gleichnamiger Gruppe erlaubt eine neue
-  Namenswahl und blockiert die Anmeldung nicht dauerhaft.
-- Docker-Starter weisen entfernte Daemons, Windows-Container, falsche native
-  Architekturen und unpassende Builder-Images zurück. Fehlercodes bleiben
-  erhalten; bestehende Ausgaben und Arbeitsvolumes werden nicht überschrieben.
-- Der Containerablauf trennt Werkzeugcheck und Abbildbau, übernimmt Quellen
-  in eine eigene Linux-Arbeitskopie und meldet fehlende Exportartefakte als
-  Fehler. Die Loopverwaltung prüft Kernel-Geräteidentitäten und erhält fremde
-  Zuordnungen auch bei einem simulierten Allokationsrennen.
-- Die Laufwerksverwaltung lässt sich vor der Plattenbindung anfordern; die
-  Cloud-Anmeldung verlangt die Datenplatte. Fremde Webseiten und zusätzliche
-  Befehlsparameter werden vor einem Programmstart zurückgewiesen.
+The existing 15 guides now use English by default and have maintained German
+copies named `*.de.md`. The project instructions follow the same convention,
+for a total of 16 pairs. Original commands, paths, hashes, validation limits and
+actual German interface labels were retained. Language links and translated
+heading links were checked against the actual files.
 
-Storage- und Hardwareinformationen werden in den Quelltests gezielt injiziert.
-Prozessstarts zu grafischen Programmen werden in den HTTP-Tests abgefangen.
-Das ist kein physischer USB-/LUKS-Test und kein tatsächlich durchlaufener
-Cloud-Anmeldedialog.
+The exporter actually rendered two download pages and six HTML user guides,
+with six corresponding Markdown copies and two source notices. The export test
+checked local links, language attributes and generated checksums using an
+explicitly non-bootable temporary format fixture. The real Debian package was
+built and extracted with both documentation languages; repeated builds remained
+byte-identical. Source archive checks include the German README and project
+instructions. This was document and package verification, not an image build.
 
-## Reale Weltarchiv-Metadatenprüfung
+The documentation checker detects missing counterparts, broken local links and
+changes since the last recorded pair review. Its hashes do not prove semantic
+equivalence; reviewing both texts remains required. The Docker evidence file
+retains its earlier 159-test result; the complete run after this documentation
+change passed 166 tests. See the [language verification record](evidence/documentation-languages-2026-12-01.json).
 
-Die vorher ausgeführte echte Adapterprobe bestätigte das signierte
-CoMaps-Weltmanifest mit **1.161 eindeutigen Dateien** und
-**100.024.241.944 Byte**. Dabei wurden ausschließlich Metadaten geladen und
-geprüft, keine vollständigen Kartenpakete. Die Mountinformationen der
-Adapterprobe stammten aus einem ausdrücklich benannten Testdouble; die
-Produktionsregeln wurden nicht abgeschaltet. Spätere Ausgaben können andere
-Größen haben.
+## Key failure paths tested
 
-## Noch offen
+- Missing, incorrect, read-only, or replaced drives; symbolic links, path traversal,
+  and an insufficient free-space reserve.
+- Interrupted and corrupted downloads, invalid resume ranges, an incomplete
+  world archive, and failed atomic activation.
+- Incorrect architecture, mismatched runtime commits, a modified repository
+  descriptor, and a tampered embedded source manifest.
+- Existing build data is preserved. Working directories inside the included
+  source directories, overlapping output directories, and symbolic-link paths
+  are rejected. An error message or a missing image is not turned into a release.
+- Export requires matching installation receipts, complete and exact APT source
+  evidence, and source archives that actually exist. Hardware tests are not
+  marked as performed even when export succeeds.
+- Pi partition layout and boundaries, native architecture, removal of image
+  identities, and creation of a personal user account without a default password.
+- First-user names are checked against existing user accounts and groups. If
+  account creation is interrupted after reserving a group of the same name,
+  another name can be chosen; login is not permanently blocked.
+- Docker launchers reject remote daemons, Windows containers, incorrect native
+  architectures, and incompatible builder images. Failure codes are preserved;
+  existing output and working volumes are not overwritten.
+- The container workflow separates prerequisite checks from image building,
+  copies sources into its own Linux working tree, and reports missing export
+  artifacts as errors. Loop management verifies kernel device identities and
+  preserves other mappings even during a simulated allocation race.
+- Disk management can be requested before binding a drive; cloud sign-in requires
+  the data drive. Foreign websites and additional command arguments are rejected
+  before an application is started.
 
-- Erster vollständiger Debian-Live-ISO-Build und nativer arm64-Pi-Imagebuild.
-  Die aktuelle Umgebung hat keine nutzbaren Root-/Buildwerkzeuge und nur etwa
-  17 GiB freien Platz; der Gesamtbuilder verlangt mindestens 100 GiB.
-- Tatsächlicher Docker-Builderimagebau und privilegierter Containerlauf,
-  einschließlich der kleinen Mount-/Loop-/nspawn-Probe. Hier steht keine
-  Docker-Engine zur Verfügung. Docker Desktop/WSL 2 und Windows PowerShell 5.1
-  sind nicht in dieser Linux-Prüfung enthalten.
-- Tatsächliches Flatpak-Pull und Deployment aller Programme/Runtimes im Image.
-- Boot und Installation des konkreten ISO in BIOS/UEFI, Secure Boot sowie
-  Erststart auf Pi 4 B und Pi 5.
-- Grafischer End-to-End-/Playwright-Lauf. Ein ausführbarer Browser fehlt hier;
-  der vorherige Chromium-Download scheiterte mit HTTP 403.
-- Vollständiger Weltkarten-/großer Wissensdownload, CoMaps-Rendering, Suche,
-  Routen, Höhenlinien, GNSS und Sprachausgabe ohne Netz auf der Zielhardware.
-- Echte Cloud-Anmeldung, persönliche Dateiexporte und Wiederherstellung auf
-  einem zweiten physischen Datenträger.
-- Vollständige korrespondierende Quellen der mitgelieferten Flatpak-App und
-  ihrer Runtimes. Der konkrete Befund steht in der CoMaps-Bauanleitung;
-  `release.json` bleibt ausdrücklich keine öffentliche Release-Freigabe.
-- GitHub Actions wurde für diesen Bericht nicht ausgeführt.
+Storage and hardware information is deliberately injected in the source-level
+tests. Launches of graphical applications are intercepted in the HTTP tests.
+This is not a physical USB/LUKS test or an actually completed cloud sign-in dialog.
 
-## Belege und nächste Abnahme
+## Verification of real world archive metadata
 
-- [Build und Downloadpaket](maintainers/BUILD.md)
-- [Docker-Buildumgebung](maintainers/DOCKER_BUILD.md)
-- [Docker-/Compose-/PowerShell-Prüfbeleg](evidence/docker-build-2026-12-01.json)
-- [Raspberry-Pi-Build](maintainers/RASPBERRY_PI.md)
-- [CoMaps-Profile, Quellen und Buildprüfung](maintainers/COMAPS_BUILD.md)
-- [Architekturübergreifende Flathub-Metadatenprüfung](evidence/comaps-multiarch-2026-12-01.json)
-- [Unabhängige Weltmanifest- und OpenSSL-Prüfung](evidence/comaps-manifest-2026-12-01.json)
-- [Weltplanprüfung mit dem tatsächlichen Adapter](evidence/comaps-adapter-plan-2026-12-01.json)
-- [Abnahmeanforderungen](RELEASE_GATES.md)
+The actual adapter probe performed earlier confirmed the signed CoMaps world
+manifest with **1,161 unique files** and **100,024,241,944 bytes**.
+Only metadata was downloaded and verified, not complete map packages. The probe's
+mount information came from an explicitly identified test double; production
+rules were not disabled. Later releases may have different sizes.
 
-Große Binärabbilder, Karten-/Wissensarchive und private Cloud-Dateien gehören
-nicht in dieses Repository. Die Tests erzeugen keine Platzhalterabbilder, die
-als installierbare Downloads ausgegeben werden.
+## Still outstanding
+
+- The first complete Debian Live ISO build and native arm64 Pi image build.
+  This environment has no usable root/build toolchain and only about 17 GiB of
+  free space; the complete builder requires at least 100 GiB.
+- An actual Docker builder image build and privileged container run, including
+  the small mount/loop/nspawn probe. No Docker Engine is available here.
+  Docker Desktop/WSL 2 and Windows PowerShell 5.1 are not covered by this Linux
+  verification.
+- Actual Flatpak pulls and deployment of all applications/runtimes in the image.
+- Booting and installing the specific ISO using BIOS/UEFI and Secure Boot,
+  plus the first boot on Pi 4 B and Pi 5.
+- A graphical end-to-end/Playwright run. No executable browser is available here;
+  the earlier Chromium download failed with HTTP 403.
+- Complete world map and large knowledge archive downloads; CoMaps rendering,
+  search, routing, contour lines, GNSS, and speech output without a network on
+  the target hardware.
+- Actual cloud sign-in, personal file exports, and restoration onto a second
+  physical drive.
+- Complete corresponding source for the bundled Flatpak application and its
+  runtimes. The specific findings are documented in the CoMaps build guide;
+  `release.json` explicitly does not constitute approval for a public release.
+- GitHub Actions was not run for this report.
+
+## Evidence and next acceptance tests
+
+- [Build and download package](maintainers/BUILD.md)
+- [Docker build environment](maintainers/DOCKER_BUILD.md)
+- [Docker/Compose/PowerShell verification evidence](evidence/docker-build-2026-12-01.json)
+- [Raspberry Pi build](maintainers/RASPBERRY_PI.md)
+- [CoMaps profiles, sources, and build verification](maintainers/COMAPS_BUILD.md)
+- [Flathub metadata verification across architectures](evidence/comaps-multiarch-2026-12-01.json)
+- [Independent world manifest and OpenSSL verification](evidence/comaps-manifest-2026-12-01.json)
+- [World plan verification with the actual adapter](evidence/comaps-adapter-plan-2026-12-01.json)
+- [Acceptance requirements](RELEASE_GATES.md)
+
+Large binary images, map/knowledge archives, and private cloud files do not
+belong in this repository. The tests do not create placeholder images that are
+presented as installable downloads.

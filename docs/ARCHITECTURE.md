@@ -1,108 +1,112 @@
-# Architektur von PrepBerlin
+# PrepBerlin architecture
 
-## Ziel und Grenzen
+English | [Deutsch](ARCHITECTURE.de.md)
 
-Eine eigene Integrationsschicht verbindet gepflegte Komponenten auf Debian 13.
-Die Komponenten werden nicht neu erfunden: Kiwix liest ZIM, CoMaps liest die
-vorbereiteten MWM-Karten einschließlich Routingdaten, rclone exportiert Dateien.
-Der Python-Manager koordiniert Speicher, Quellen, Updates und Status.
+## Purpose and limitations
 
-Hardwareziel: ThinkPad X270, 8 GB RAM, 128-GB-SSD, 2-TB-USB-HDD.
-Der Rechner wird nicht zum weltweiten OSM-Render- oder Routinggraph-Buildserver.
-Er lädt bereits vorbereitete Datendateien und hält aktive Teile im Speicher.
-Raster-MBTiles sind ein zusätzlicher Kartenweg, nicht der Weltkartenkern.
+A custom integration layer connects maintained components on Debian 13.
+It uses existing components: Kiwix reads ZIM files, CoMaps reads prepared MWM
+maps including routing data, and rclone exports files. The Python manager
+coordinates storage, sources, updates, and status.
 
-## Prozesse und Vertrauen
+Target hardware: ThinkPad X270, 8 GB RAM, 128 GB SSD, 2 TB USB HDD.
+The laptop does not become a server for rendering worldwide OSM data or building
+routing graphs. It downloads prepared data files and keeps the active portions
+in memory. Raster MBTiles provide an additional map option, rather than the core
+of the world map system.
 
-| Prozess | Aufgabe | Grenzen |
+## Processes and trust
+
+| Process | Responsibility | Boundaries |
 |---|---|---|
-| `offlinewerk serve` | Lokale HTTP-Oberfläche, API und Hintergrundaufträge | Normaler Benutzer, loopback, lokaler Token, Origin-/Host-Prüfung |
-| `offlinewerk kiwix` | Kiwix-Supervisor | Nur aktive ZIMs, stoppt bei HDD-Verlust, lädt nach Versionswechsel neu |
-| Inhalts-/Cloud-/Kartenjobs | Geprüfte Downloads und Dateiexporte | HDD-Identitätsprüfung, gemeinsame Kernel-Dateisperre, Speicherreserve |
-| CoMaps | Darstellung, Suche, Routenberechnung | Festgelegte App-/Runtime-Commits, passende Kartenserie, Offline-Start ohne Netzfreigabe |
-| APT und kontrollierter CoMaps-Installer | Betriebssystem/Programme | Separate bewusste Administration; keine Root-Kommandos aus der Web-API |
+| `offlinewerk serve` | Local HTTP interface, API, and background jobs | Normal user, loopback, local token, Origin/Host validation |
+| `offlinewerk kiwix` | Kiwix supervisor | Active ZIMs only; stops when the HDD is lost; reloads after version changes |
+| Content/cloud/map jobs | Verified downloads and file exports | HDD identity validation, shared kernel file lock, free-space reserve |
+| CoMaps | Display, search, route calculation | Pinned app/runtime commits, compatible map series, offline launch without network access |
+| APT and the controlled CoMaps installer | Operating system and applications | Separate, deliberate administration; no root commands through the web API |
 
-Der lokale Token liegt im privaten Laufzeitverzeichnis des angemeldeten Benutzers.
-Der Desktopstarter übergibt ihn als URL-Fragment; die Oberfläche entfernt das
-Fragment und verwendet einen Request-Header. Protokolle enthalten keine
-HTTP-Pfade, persönlichen Dateinamen oder Tokens. Der Dateidownload-Endpunkt gibt
-`config`, `state` und `recovery` nicht frei. Ein bereits kompromittierter lokaler
-Benutzer wird dadurch nicht in eine neue Sicherheitsgrenze eingeschlossen.
+The local token resides in the signed-in user's private runtime directory.
+The desktop launcher passes it as a URL fragment; the interface removes the
+fragment and uses a request header. Logs contain no HTTP paths, personal
+filenames, or tokens. The file download endpoint does not expose `config`,
+`state`, or `recovery`. This does not create an additional security boundary
+against an already compromised local user.
 
-## Laufwerksbindung
+## Drive binding
 
-Die SSD-Datei `~/.config/offlinewerk/host.json` enthält nur Schema,
-Mountpfad, Dateisystem-UUID und Bibliotheks-UUID. Auf der HDD liegt alles unter
-`<mount>/offlinewerk/`. Die Markerdatei `.identity.json` identifiziert die
-Bibliothek unabhängig vom Laptop.
+The SSD file `~/.config/offlinewerk/host.json` contains only the schema,
+mount path, filesystem UUID, and library UUID. Everything on the HDD resides
+under `<mount>/offlinewerk/`. The `.identity.json` marker identifies the library
+independently of the laptop.
 
-1. `findmnt` und `lsblk` prüfen den exakten Mountpunkt, UUID, ext4, Schreibbarkeit
-   und USB-/Wechselgeräteherkunft.
-2. Die geprüfte Kernel-Mountinstanz wird zwischengespeichert.
-3. Während großer Übertragungen werden `/proc/self/mountinfo`, Gerätekennung und
-   Bibliotheksmarker erneut geprüft. Mountwechsel brechen laufende Zugriffe ab.
-4. Vor Mutationen schützt `flock` den gemeinsamen Datenzustand vor parallel
-   gestarteten CLI-, Timer- und Webaufträgen.
+1. `findmnt` and `lsblk` check the exact mount point, UUID, ext4 filesystem,
+   writability, and USB/removable-device origin.
+2. The verified kernel mount instance is cached.
+3. During large transfers, `/proc/self/mountinfo`, the device identity, and the
+   library marker are checked again. Mount changes abort ongoing access.
+4. Before mutations, `flock` protects the shared data state against CLI, timer,
+   and web jobs started concurrently.
 
-Verwaltete Pfade erlauben keine Traversals und keine beliebigen Symlinks.
-Der CoMaps-Starter darf ausschließlich selbst erzeugte, geprüfte Verweise aus
-seinem privaten Arbeitsprofil auf die aktive, im Flatpak schreibgeschützt
-eingebundene Kartengeneration anlegen. Das ist eine explizite App-Integration,
-keine Aufweichung der allgemeinen Datei-/Download-API.
+Managed paths allow neither traversal nor arbitrary symbolic links.
+The CoMaps launcher may create only its own verified links from its private
+working profile to the active map generation, which is mounted read-only inside
+Flatpak. This is an explicit application integration, not a relaxation of the
+general file or download API.
 
-Die Software kann physisches Abziehen nicht verhindern. Offene Dateien,
-Dateisystem-Journaling und USB-Controller haben reale Ausfallgrenzen. Geplantes
-Entfernen erfolgt nach dem Beenden der Anwendungen über die Laufwerksverwaltung.
+Software cannot prevent physical unplugging. Open files, filesystem journaling,
+and USB controllers have real failure limits. For planned removal, close the
+applications first and then use the disk management utility.
 
-## Inhaltszustand und Aktivierung
+## Content state and activation
 
-Große Inhalte liegen in unveränderlichen Versionsverzeichnissen. `state/content.json`
-referenziert die aktive und vorige Fassung. Download und Formatprüfung erfolgen
-vor dem atomaren Austausch dieser kleinen Zustandsdatei. Ein Crash vor der
-Aktivierung lässt die alte Fassung maßgeblich; verifizierte, noch nicht
-referenzierte Dateien können beim nächsten Lauf wiederverwendet werden.
+Large content is stored in immutable version directories. `state/content.json`
+references the active and previous versions. Downloads and format checks finish
+before this small state file is replaced atomically. A crash before activation
+leaves the old version authoritative; verified files that are not yet referenced
+can be reused on the next run.
 
-Bei Kiwix stammt SHA-256 aus den über HTTPS bezogenen Metalink-Metadaten. Das ist
-keine zusätzlich unabhängige Herausgebersignatur. Bei CoMaps wird der Regionskatalog
-mit dem im geprüften Quellstand hinterlegten Ed25519-Schlüssel verifiziert. Die
-publizierten Dateihashes sind SHA-1; PrepBerlin prüft sie zusammen mit exakten
-Größen und protokolliert zusätzlich selbst berechnete SHA-256-Werte. Die Verfahren
-werden im Status und in den Unterlagen nicht gleichgesetzt.
+For Kiwix, SHA-256 comes from Metalink metadata retrieved over HTTPS. This is
+not an additional independent publisher signature. For CoMaps, the region
+catalog is verified with the Ed25519 key embedded in the reviewed source
+revision. The published file hashes are SHA-1; PrepBerlin checks them together
+with exact sizes and additionally records SHA-256 values calculated locally.
+The status reports and documentation distinguish these methods.
 
-Eine neue Weltkartengeneration wird erst aktiviert, wenn alle eindeutigen Dateien
-des signierten Katalogs einschließlich Weltbasis und Küsten geprüft vorliegen.
-Eine halbe Welt ist kein erfolgreicher Gesamtstand. Katalogserie und installierte
-App-Version müssen zum gepflegten Kompatibilitätsprofil passen. Unbekannte
-zukünftige Kartenserien werden nicht automatisch freigeschaltet.
+A new world map generation is activated only after every unique file in the
+signed catalog, including the world basemap and coastlines, has been obtained
+and verified. A partial world archive is not a successful complete generation.
+The catalog series and installed application version must match the maintained
+compatibility profile. Unknown future map series are not enabled automatically.
 
-## Cloud-Semantik
+## Cloud semantics
 
-`rclone copy` läuft ausschließlich von einem vorkonfigurierten Remote auf die HDD.
-Geänderte lokale Vorgängerfassungen landen in einem eigenen `history/<run>`-Ordner.
-Remote-Löschungen werden nicht als lokale Löschanweisung gespiegelt. Ein Cloudlauf
-ist eine Folge von Dateioperationen, kein atomarer Snapshot sämtlicher Dateien.
-Ein Teilerfolg ist kein neuer vollständiger Sicherungsstand.
+`rclone copy` runs only from a preconfigured remote to the HDD.
+Previous local versions of changed files are placed in a separate
+`history/<run>` directory. Remote deletions are not mirrored as local deletion
+instructions. A cloud run is a sequence of file operations, not an atomic
+snapshot of every file. Partial success does not constitute a new complete
+backup state.
 
-Cloud-native Dokumente, E-Mails, Datenbanken, Fotoalben und Notizdienste können
-besondere Exportformate benötigen. Der Anbieter muss konkret geprüft werden.
-Tokens und rclone-Konfiguration bleiben auf der HDD mit Besitzerrechten.
-Eine zusätzliche physische Sicherung bleibt notwendig, wenn Plattenverlust
-abgedeckt werden soll; Versionsordner auf derselben HDD erfüllen das nicht.
+Cloud-native documents, email, databases, photo albums, and note-taking services
+may require special export formats. Each provider needs a specific assessment.
+Tokens and the rclone configuration remain on the HDD with owner-only
+permissions. A separate physical backup is still required to protect against
+drive loss; version directories on the same HDD do not provide that protection.
 
-## Betriebsmodell
+## Operating model
 
-Die Dienste und Timer sind systemd-User-Units. Erst eine Anmeldung startet den
-Stack. Das ist bewusst ein Desktopgerät, kein unbetreuter Server vor dem Login.
-Die Verwaltung kann ohne angeschlossene HDD starten; Datenfunktionen bleiben
-gesperrt. Kiwix wartet auf einen registrierten Bestand.
+Services and timers are systemd user units. The stack starts only after login.
+This is deliberately a desktop device, not an unattended server operating
+before login. The manager can start without the HDD attached; data functions
+remain blocked. Kiwix waits for a registered collection.
 
-Inhaltsfrische und Systemstabilität sind getrennt. Sicherheitskorrekturen von
-Debian bleiben vorgesehen. Neue Anwendungsversionen, Kartenformatwechsel und
-Distributionsupgrades benötigen eine erneute praktische Freigabe. Ein kompletter
-Offline-APT-Spiegel, reproduzierbar identische ISOs über verschiedene Tage und
-A/B-Systempartitionen sind noch keine implementierten Produkteigenschaften.
+Content freshness and system stability are separate concerns. Debian security
+fixes remain part of the maintenance plan. New application versions, map format
+changes, and distribution upgrades require renewed practical acceptance testing.
+A complete offline APT mirror, byte-identical ISO builds across different days,
+and A/B system partitions are not implemented product features yet.
 
-## Primäre technische Quellen
+## Primary technical sources
 
 - https://live-team.pages.debian.net/live-manual/html/live-manual.en.html
 - https://manpages.debian.org/trixie/systemd/systemd.unit.5.en.html
@@ -112,5 +116,5 @@ A/B-Systempartitionen sind noch keine implementierten Produkteigenschaften.
 - https://www.comaps.app/support/which-data-sources-does-comaps-use/
 - https://github.com/comaps/comaps
 
-Recherche-/Entwicklungsstand: 1. Dezember 2026. Die exakt ausgewählten
-CoMaps-Commits und Metadatenbelege liegen im Repository.
+Research and development status: December 1, 2026. The exact selected CoMaps
+commits and metadata evidence are included in the repository.
