@@ -52,6 +52,14 @@ Wissen und Karten bieten persönliche Einträge. Gib Titel und Text ein und wäh
 ist keine Volltextsuche über sämtliche ZIMs, Videos oder Cloud-Konten; Kiwix und
 native Karten behalten ihre eigenen Suchfunktionen.
 
+## Unabhängige Updates
+
+Öffne **Updates**, um signierte lokale Pakete zu prüfen, eine freigegebene
+Veröffentlichung zu laden, kompatible Komponenten anzuwenden oder einen
+unterbrochenen Vorgang fortzusetzen. Vor der ersten Veröffentlichung muss ein
+Administrator einen geprüften Herausgeberschlüssel eintragen.
+[Anwendungen und Inhalte aktualisieren](COMPONENT_UPDATES.de.md) erklärt den Ablauf.
+
 ## Vorhandene Sammlungen
 
 Der Link **Sammlungen und Quellen einrichten** öffnet die bisherige

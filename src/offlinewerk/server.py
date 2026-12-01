@@ -110,7 +110,7 @@ class Handler(BaseHTTPRequestHandler):
             path = unquote(target.path)
             static_paths = {"/": "dashboard.html", "/dashboard": "dashboard.html", "/classic": "index.html",
                             "/dashboard.js": "dashboard.js", "/dashboard.css": "dashboard.css", "/brand.svg": "brand.svg",
-                            "/storage-view.js": "storage-view.js",
+                            "/storage-view.js": "storage-view.js", "/updates-view.js": "updates-view.js",
                             "/app.js": "app.js", "/style.css": "style.css",
                             "/map": "map.html", "/map.js": "map.js", "/map.css": "map.css"}
             self._authorize(require_token=post or path not in static_paths, mutate=post)
@@ -153,7 +153,9 @@ class Handler(BaseHTTPRequestHandler):
         from . import platform_http
         if platform_http.get(self, path, query):
             return
-        from . import storage_http
+        from . import storage_http, updates_http
+        if updates_http.get(self, path, query):
+            return
         if storage_http.get(self, path, query):
             return
         if path == "/api/status":
@@ -206,7 +208,9 @@ class Handler(BaseHTTPRequestHandler):
         from . import platform_http
         if platform_http.post(self, path, body):
             return
-        from . import storage_http
+        from . import storage_http, updates_http
+        if updates_http.post(self, path, body):
+            return
         if storage_http.post(self, path, body):
             return
         if path in ("/api/setup/open-disks", "/api/cloud/configure"):

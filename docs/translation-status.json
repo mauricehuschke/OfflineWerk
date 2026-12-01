@@ -35,16 +35,22 @@
       "german_sha256": "58d60f1d437e35557ad5789efa55b2af1b9783de8df05c0cd6fa4b6753d7a28d"
     },
     {
+      "english": "docs/COMPONENT_UPDATES.md",
+      "german": "docs/COMPONENT_UPDATES.de.md",
+      "english_sha256": "61b268844f7ca588d63ca674196c13fc744aa0d49a570a03e8d8afa8925c12e7",
+      "german_sha256": "993b3b2c3e0003874771e839b1d4a61b10331ce5c4e859cb3fcf78c99d0a6160"
+    },
+    {
       "english": "docs/CONTRACT.md",
       "german": "docs/CONTRACT.de.md",
-      "english_sha256": "0835f262bd1a1e6e982847d8f5437cad50909c1f8119d0371a7788b21ae64a06",
-      "german_sha256": "7486cdc7c57a5b444b4296b41876ad415fd4ab43fb18dc48c7b8dc80732ab93a"
+      "english_sha256": "84611cccda1aefd9522cae99e3d4214717c9fe52173611d5b3c52f4822b81dd2",
+      "german_sha256": "e66adb13c6e292654bb0668ad5307bbbed4d68c5daebfcf57665bbbb26bf34c8"
     },
     {
       "english": "docs/DASHBOARD.md",
       "german": "docs/DASHBOARD.de.md",
-      "english_sha256": "89f7679d4791eb71685cb12ae3cc67c41dbc53977ff1a4afaca02fb08295d6ff",
-      "german_sha256": "da468412ede03629e9658b25e0b95a16fdb93e77daaccc764ee45a63a5e8bd55"
+      "english_sha256": "bcf5aacbd53e3d560f98da9fb9fa825966e63ffa51915cad15476daf07f61b49",
+      "german_sha256": "f8c93dace67ca592f79452f18b83bef40f55c5b217fa58fd4dc56a743b38116d"
     },
     {
       "english": "docs/INSTALL.md",
@@ -99,6 +105,12 @@
       "german": "docs/maintainers/COMAPS_BUILD.de.md",
       "english_sha256": "6fbd57edda2ed63711ac9098dd48a8dc7540ec962993870125047036e1e1a517",
       "german_sha256": "b7d51979bad1b8c498ae41faf8215738ea3c6ac64bd94e934528c02c0eb71bc1"
+    },
+    {
+      "english": "docs/maintainers/COMPONENT_UPDATES.md",
+      "german": "docs/maintainers/COMPONENT_UPDATES.de.md",
+      "english_sha256": "d31ca2fc7a82655a623c736a3d9e120bb94532a6cc4b0ea0d0aac36116a0390f",
+      "german_sha256": "2c7d7d0084dfd8a0cb9a7d19efce32a85d4cfdb1009f19b3f2dbbb5d54bafc40"
     },
     {
       "english": "docs/maintainers/CONTENT_PROVIDERS.md",

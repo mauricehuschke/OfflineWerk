@@ -5,7 +5,7 @@ Priority: optional
 Architecture: all
 Maintainer: OfflineWerk Contributors <maintainers@example.invalid>
 Homepage: https://github.com/mauricehuschke/OfflineWerk
-Depends: python3 (>= 3.11), python3-cryptography, python3-gi, udisks2, util-linux, ca-certificates, openssl, systemd, dbus-user-session, dbus-daemon, xdg-utils
+Depends: python3 (>= 3.11), python3-cryptography, python3-gi, udisks2, pkexec, util-linux, ca-certificates, openssl, systemd, dbus-user-session, dbus-daemon, xdg-utils
 Recommends: kiwix-tools, zim-tools, rclone, restic, qmapshack, routino, gdal-bin, firefox-esr, libreoffice, thunar, gnome-disk-utility, cryptsetup, flatpak, ostree, gnupg
 Description: Local offline knowledge, map and cloud-copy manager
  OfflineWerk manages verified, versioned offline content on a registered
