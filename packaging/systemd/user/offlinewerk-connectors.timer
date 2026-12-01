@@ -1,0 +1,12 @@
+[Unit]
+Description=Reconcile OfflineWerk durable connection jobs
+
+[Timer]
+OnCalendar=*:0/5
+OnActiveSec=45s
+RandomizedDelaySec=30s
+Persistent=true
+Unit=offlinewerk-connectors.service
+
+[Install]
+WantedBy=timers.target

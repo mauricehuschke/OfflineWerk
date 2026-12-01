@@ -145,6 +145,7 @@ class Handler(BaseHTTPRequestHandler):
             static_paths = {"/": "dashboard.html", "/dashboard": "dashboard.html", "/classic": "index.html",
                             "/dashboard.js": "dashboard.js", "/dashboard.css": "dashboard.css", "/brand.svg": "brand.svg",
                             "/storage-view.js": "storage-view.js", "/updates-view.js": "updates-view.js", "/media-view.js": "media-view.js",
+                            "/cloud-view.js": "cloud-view.js",
                             "/app.js": "app.js", "/style.css": "style.css",
                             "/map": "map.html", "/map.js": "map.js", "/map.css": "map.css"}
             media_lease = not post and path.startswith('/stream/') and self._media_cookie_valid()
@@ -188,7 +189,9 @@ class Handler(BaseHTTPRequestHandler):
         from . import platform_http
         if platform_http.get(self, path, query):
             return
-        from . import storage_http, updates_http, media_http
+        from . import storage_http, updates_http, media_http, cloud_http
+        if cloud_http.get(self, path, query):
+            return
         if media_http.handle_get(self, path, query):
             return
         if updates_http.get(self, path, query):
@@ -245,7 +248,9 @@ class Handler(BaseHTTPRequestHandler):
         from . import platform_http
         if platform_http.post(self, path, body):
             return
-        from . import storage_http, updates_http, media_http
+        from . import storage_http, updates_http, media_http, cloud_http
+        if cloud_http.post(self, path, body):
+            return
         if path == "/api/media/session":
             return self._media_session(body)
         if media_http.handle_post(self, path, body):
@@ -283,6 +288,7 @@ def serve(config_path=None, port=8090):
         raise OfflineError("Der Manager darf nicht als root laufen.", "root_forbidden")
     server = LocalServer(port, Manager(config_path))
     write_token(server.token)
+    server.manager.schedule_connection_check(on_login=True)
     try:
         server.serve_forever()
     finally:

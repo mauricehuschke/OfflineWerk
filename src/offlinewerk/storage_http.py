@@ -71,6 +71,7 @@ def post(handler, path, body):
         elif action in ("create", "unlock"):
             fields(body, {"passphrase"}, {"passphrase"})
             value = getattr(manager.vault(), action)(body["passphrase"])
+            manager.schedule_connection_check(on_login=action == "unlock")
         elif action == "change-passphrase":
             fields(body, {"old", "new"}, {"old", "new"})
             value = manager.vault().change_passphrase(body["old"], body["new"])

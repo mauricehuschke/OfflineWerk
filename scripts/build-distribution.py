@@ -335,6 +335,8 @@ GUIDES = (
     ("docs/FILES.de.md", "FILES.de.html", "de"),
     ("docs/MEDIA.md", "MEDIA.html", "en"),
     ("docs/MEDIA.de.md", "MEDIA.de.html", "de"),
+    ("docs/CLOUD_CONNECTIONS.md", "CLOUD_CONNECTIONS.html", "en"),
+    ("docs/CLOUD_CONNECTIONS.de.md", "CLOUD_CONNECTIONS.de.html", "de"),
     ("docs/WORLD_MAPS.md", "WORLD_MAPS.html", "en"),
     ("docs/WORLD_MAPS.de.md", "WORLD_MAPS.de.html", "de"),
     ("docs/STORAGE_LIFECYCLE.md", "STORAGE_LIFECYCLE.html", "en"),

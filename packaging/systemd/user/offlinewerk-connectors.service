@@ -1,0 +1,15 @@
+[Unit]
+Description=Check OfflineWerk connection schedules in the logged-in manager
+Documentation=file:/usr/share/doc/offlinewerk/docs/CLOUD_CONNECTIONS.md
+After=offlinewerk-manager.service
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/bin/offlinewerk storage-ready
+ExecStart=/usr/bin/offlinewerk reconcile-connections
+NoNewPrivileges=true
+RestrictSUIDSGID=true
+LockPersonality=true
+UMask=0077
+Nice=10
+TimeoutStartSec=45

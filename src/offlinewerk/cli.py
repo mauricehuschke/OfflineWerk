@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import http.client
 import json
 import os
 from pathlib import Path
@@ -221,6 +222,27 @@ def configure_rclone(storage):
     return code
 
 
+def reconcile_connections(port=8090):
+    token = _read_ui_token(port)
+    if token is None:
+        raise OfflineError('The logged-in OfflineWerk manager is unavailable.', 'manager_unavailable')
+    # http.client uses no proxy or redirect handler; the token stays on loopback.
+    connection = http.client.HTTPConnection('127.0.0.1', port, timeout=30)
+    try:
+        connection.request('POST', '/api/cloud-reconcile', body='{"on_login":false}',
+                           headers={'X-Offlinewerk-Token':token, 'Content-Type':'application/json'})
+        response = connection.getresponse()
+        payload = response.read(65537)
+        if len(payload)>65536:
+            raise OfflineError('Unexpected scheduler response.', 'invalid_response')
+        result = json.loads(payload)
+        if response.status not in (200, 202):
+            raise OfflineError(result.get('error', 'Connection reconciliation failed.'), result.get('code','cloud_failed'))
+        return result
+    finally:
+        connection.close()
+
+
 def parser():
     root = argparse.ArgumentParser(prog="offlinewerk", description="OfflineWerk – lokale Debian-Offlinesammlung")
     root.add_argument("--version", action="version", version=__version__)
@@ -231,6 +253,8 @@ def parser():
         command.add_argument("--port", type=int, default=8090)
     reader = commands.add_parser("kiwix")
     reader.add_argument("--port", type=int, default=8091)
+    connection_check = commands.add_parser('reconcile-connections', help='Check durable jobs through the logged-in manager')
+    connection_check.add_argument('--port', type=int, default=8090)
     for name in ("storage-ready", "status", "doctor", "rclone-config"):
         commands.add_parser(name)
     for name in ("update", "cloud-sync"):
@@ -268,7 +292,9 @@ def main(argv=None):
         if args.command == "kiwix":
             return supervise_kiwix(args.config, args.port)
         manager = Manager(args.config)
-        if args.command == "status":
+        if args.command == 'reconcile-connections':
+            result = reconcile_connections(args.port)
+        elif args.command == "status":
             result = manager.status()
         elif args.command == "doctor":
             result = manager.health()

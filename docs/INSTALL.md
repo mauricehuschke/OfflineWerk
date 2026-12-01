@@ -108,21 +108,36 @@ The **“Rasterkarten im Browser”** section supplements CoMaps with compatible
 
 ## 7. Save cloud files locally
 
-Cloud copies are optional. Signing in and copying files require an internet connection.
+Open **Cloud2OfflineWerk** in the dashboard. Cloud sources need internet for new
+imports; a reachable LAN NAS also works without public internet.
 
-1. Open **“Cloud-Abzüge”** and click **“Cloudzugang einrichten”**. You can also use **“OfflineWerk Cloudzugang”** in the applications menu.
-2. In the window that opens, the included rclone wizard guides you through setup in text form. Create a new connection, give it a simple name, select the provider, and follow its sign-in process.
-3. Remember the connection name. This example uses **“meinecloud”**.
-4. Exit the account setup wizard and click **“Aktualisieren”** in OfflineWerk.
-5. Create a download job. Give it an identifier and a display name. For its source, enter the connection and the folder you want, for example **“meinecloud:Dokumente”**.
-6. Select the job and click **“Cloud-Abzüge starten”**.
-7. Check that the job actually succeeded, then open important files from the local copy.
+1. Under **Data drive**, prepare application data and create or unlock your
+   encrypted credentials vault.
+2. In **Cloud2OfflineWerk**, choose the service, a recognizable display name and
+   a permanent connection ID. Enter the selected rclone remote and folder, for
+   example `family:Documents`.
+3. Keep scheduling disabled while testing. Choose **Open rclone setup assistant**
+   or explicitly import an existing selected rclone configuration. A new OAuth
+   login uses a second trusted computer with a browser and rclone; the terminal
+   asks for the returned token with hidden input.
+4. Choose **Import / check changes**, review the actual job result and any
+   exceptions, then open representative files offline.
+5. Enable scheduled imports after verification. They wait for manual vault
+   unlock and source connectivity; jobs and checkpoints survive a restart.
 
-Files are transferred from the cloud provider to your data drive. Local changes are not uploaded. Cloud deletions are not automatically applied to the local copy; previous overwritten versions are retained.
+The [cloud and NAS guide](CLOUD_CONNECTIONS.md) covers Google Drive/Docs, OneDrive,
+Synology, authorization, retries and conflict resolution. Supported Google
+Docs/Sheets/Slides receive separate editable and PDF copies. Unsupported objects
+remain exceptions; importing files does not establish a complete account snapshot.
 
-For your own edits, work on copies of your documents in **“Arbeitsdateien”**. An interrupted cloud job may already have updated individual files. It does not create a consistent backup of the entire cloud service at one point in time.
+Transfers run from the source to the data drive. Local edits become retained
+conflicts; remote deletions produce local records without deleting the archive.
+Old copies are retained, so allow space for history as well as new files.
 
-Some cloud documents, notebooks, and photo services require their own exports. A successful file copy therefore does not confirm that all of the provider's features and data are available offline. Check with your provider that your sign-in remains available and that the required content can be exported.
+Existing cloud jobs under **Collection and source settings** remain available
+with their old configuration. They are not automatically migrated or encrypted.
+Import only the selected remote into the new vault, verify the new connection
+and its recovery, then deliberately retire the old schedule and configuration.
 
 ## 8. Use your own files
 
@@ -134,7 +149,7 @@ The provided native OfflineWerk launchers use the data drive for their profiles 
 
 ## 9. Update and keep track of storage space
 
-The default schedule checks selected knowledge sources weekly, copies cloud files daily, and checks an already configured world archive monthly. Start times may be slightly staggered. A computer that is switched off cannot update anything; updates require a logged-in session, an available data drive, and an internet connection for new content.
+The default schedule checks selected knowledge sources weekly and a configured world archive monthly. Cloud2OfflineWerk checks due connections roughly every five minutes against their individual intervals; selected login/manual-unlock checks also run then. Legacy cloud schedules remain daily. A computer that is switched off cannot update anything. A logged-in session, available data drive and reachable source are required; new cloud jobs also need the unlocked vault.
 
 If a scheduled job is missed because the drive is missing or locked, you can update manually after connecting it. Simply plugging it in later does not necessarily start the missed job immediately.
 
@@ -168,7 +183,7 @@ The technical readiness check and **“Weltarchiv bereit”** each confirm a lim
 | World archive is not ready yet | Check the missing files, last error, and displayed CoMaps compatibility. A completed plan is not a download. |
 | “CoMaps öffnen” remains disabled | Check that the collection is complete and the correct device edition is installed. If the application is missing, consult the notes for the installed OfflineWerk edition. |
 | Download failed | Check the internet connection, available storage, and error message, then try again. The previous verified archive version stays active. |
-| Cloud sign-in no longer works | Open “Cloudzugang einrichten” again and check the account's sign-in with the provider. |
+| Cloud sign-in no longer works | In Cloud2OfflineWerk, unlock the vault, reopen the rclone assistant if needed, and resume the blocked job. |
 | Knowledge library contains no books | Fully download and verify at least one selected archive, then use “Wissen öffnen”. |
 | Storage is running low | Stop starting large downloads. Review existing and older versions, along with your personal backups; do not delete files while a job is running. |
 
