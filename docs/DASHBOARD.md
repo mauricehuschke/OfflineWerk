@@ -57,6 +57,10 @@ checklists and save your notes before changing views. These work without 3D.
 See [interactive guides](INSTRUCTIONS.md). **First aid** distinguishes learning
 from emergency information and shows the absence of an approved clinical pack.
 
+**3D examples** opens the local schematic viewer. Suitable guides can embed the
+same viewer; a local panorama opens from **Media → Open panorama**. Text and 2D
+remain available if WebGL 2 fails. See [3D illustrations](3D_GUIDES.md).
+
 ## Independent updates
 
 Open **Updates** to inspect signed local bundles, download an approved release,

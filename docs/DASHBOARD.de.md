@@ -61,6 +61,11 @@ Das funktioniert ohne 3D. Siehe [interaktive Anleitungen](INSTRUCTIONS.de.md).
 **Erste Hilfe** trennt Lernen und Notfallinformationen und zeigt ausdrücklich,
 dass kein freigegebenes medizinisches Paket vorhanden ist.
 
+**3D-Beispiele** öffnet die lokale Schemaansicht. Passende Anleitungen können
+denselben Betrachter einbetten; ein lokales Panorama öffnest du über
+**Medien → Panorama öffnen**. Bei fehlendem WebGL 2 bleiben Text und 2D
+verfügbar. Siehe [3D-Abbildungen](3D_GUIDES.de.md).
+
 ## Unabhängige Updates
 
 Öffne **Updates**, um signierte lokale Pakete zu prüfen, eine freigegebene

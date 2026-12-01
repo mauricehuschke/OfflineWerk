@@ -343,6 +343,8 @@ GUIDES = (
     ("docs/PHOTO_IMPORT.de.md", "PHOTO_IMPORT.de.html", "de"),
     ("docs/NAS_PROVIDERS.md", "NAS_PROVIDERS.html", "en"),
     ("docs/NAS_PROVIDERS.de.md", "NAS_PROVIDERS.de.html", "de"),
+    ("docs/3D_GUIDES.md", "3D_GUIDES.html", "en"),
+    ("docs/3D_GUIDES.de.md", "3D_GUIDES.de.html", "de"),
     ("docs/WORLD_MAPS.md", "WORLD_MAPS.html", "en"),
     ("docs/WORLD_MAPS.de.md", "WORLD_MAPS.de.html", "de"),
     ("docs/STORAGE_LIFECYCLE.md", "STORAGE_LIFECYCLE.html", "en"),

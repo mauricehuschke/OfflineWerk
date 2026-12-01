@@ -28,6 +28,9 @@ export default function registerMedia(kit) {
         subtitle.addEventListener('change',()=>{player.querySelectorAll('track').forEach(track=>track.remove());if(subtitle.value){const track=el('track');track.kind='subtitles';track.label=subtitle.selectedOptions[0].textContent;track.srclang=ctx.language;track.src=streamURL(subtitle.value,'subtitles');track.default=true;player.append(track);}});actions.append(subtitle);
       }
     }else if(row.kind==='image'){
+      const panorama=el('a',say('Open panorama','Panorama öffnen'),'button secondary');panorama.href='/dashboard#app=three&scene=panorama-grid&panorama='+encodeURIComponent(row.id);container.append(panorama);
+      container.append(el('p',say('Panoramas need a complete 2:1 equirectangular JPEG, PNG or WebP image.','Panoramen benötigen ein vollständiges equirektangulares JPEG-, PNG- oder WebP-Bild im Verhältnis 2:1.')));
+
       const image=el('img');image.className='media-frame';image.alt=row.name;image.loading='lazy';
       try{await api('/api/media/thumbnail',{id:row.id});image.src=streamURL(row.id,'thumbnail');container.append(image);}catch(error){showError(error);container.append(el('p',say('Preview unavailable. Use the containing folder to open or copy the original.','Vorschau nicht verfügbar. Öffne den enthaltenden Ordner zum Öffnen oder Kopieren des Originals.')));}
     }else if(row.kind==='text'){
