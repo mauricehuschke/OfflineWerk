@@ -109,11 +109,19 @@ class BuildContractTests(unittest.TestCase):
                 'usr/share/applications/offlinewerk-maps.desktop',
                 'usr/share/applications/offlinewerk-files.desktop',
                 'usr/share/applications/offlinewerk-navigation.desktop',
+                'usr/share/applications/offlinewerk-cloud.desktop',
                 'usr/share/offlinewerk/profiles/comaps.json',
+                'usr/share/offlinewerk/profiles/comaps-amd64.json',
+                'usr/share/offlinewerk/profiles/comaps-arm64.json',
+                'usr/share/offlinewerk/profiles/comaps-amd64.build-manifest.json',
+                'usr/share/offlinewerk/profiles/comaps-arm64.build-manifest.json',
                 'usr/share/offlinewerk/profiles/flathub.flatpakrepo',
                 'usr/share/offlinewerk/scripts/install-comaps.sh',
                 'usr/share/offlinewerk/scripts/install-comaps.py',
                 'etc/xdg/autostart/offlinewerk.desktop',
+                'usr/share/doc/offlinewerk/docs/INSTALL.md',
+                'usr/share/doc/offlinewerk/docs/COMAPS.md',
+                'usr/share/doc/offlinewerk/catalogs/README.md',
             ]:
                 self.assertTrue((unpacked/path).is_file(), path)
             control = subprocess.run(['dpkg-deb', '--field', str(packages[0])], text=True, capture_output=True, check=True).stdout

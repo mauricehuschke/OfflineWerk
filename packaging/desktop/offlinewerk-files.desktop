@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=PrepBerlin Dateien
+Name=OfflineWerk Dateien
 Comment=Arbeitsordner auf der registrierten Datenplatte öffnen
 Exec=offlinewerk app files
 Icon=system-file-manager

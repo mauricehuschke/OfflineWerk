@@ -1,54 +1,66 @@
-# Inhaltsquellen und Vertrauensgrenze
+# Inhalte für deine OfflineWerk-Bibliothek
 
-`default.json` dokumentiert die drei vorinstallierten **deaktivierten** Kiwix-Auswahlen. Die Laufzeit lädt dieselben geprüften Definitionen aus `offlinewerk.catalog`; ein eigener Dateikatalog kann über die Python-API explizit übergeben werden. Die Auswahl wird nach Registrierung des Datenträgers in `offlinewerk/config/sources.json` auf der HDD gespeichert. Die Vorlagen enthalten keine erfundenen Versionen oder Prüfsummen.
+In **„Wissen & Karten“** wählst du aus, was auf deiner Datenplatte verfügbar sein soll. Eine neu eingerichtete Bibliothek enthält noch keine heruntergeladenen Wissens- oder Kartenarchive. Erst nach einem erfolgreichen Download und der Prüfung erscheint ein Inhalt als **„Offline verfügbar“**.
 
-## Kiwix
+Für die Einrichtung deiner Datenplatte und die ersten Downloads gibt es die [Installations- und Bedienungsanleitung](../docs/INSTALL.md).
 
-Der Adapter fragt die offizielle OPDS-v2-Schnittstelle mit Buchname und Sprache ab, wählt die gewünschte `flavour` und anschließend die neueste veröffentlichte Ausgabe. Der Buchname lautet beispielsweise `wikipedia_de_all`; `maxi` ist ein getrenntes Feld. SHA-256 und die exakte Bytezahl stammen aus dem über HTTPS geladenen `.meta4`-Dokument des offiziellen Publishers. **Die OPDS-Dateigröße ist auf KiB gerundet und wird nicht als exakte Länge verwendet.**
+## Wissensarchive auswählen
 
-Der Download erfolgt vom festen offiziellen Host `mirror.download.kiwix.org`. HTTP und nicht freigegebene Redirectziele werden abgelehnt. Ist dieser Mirror nicht erreichbar, bleibt die aktive Ausgabe erhalten. Es gibt keinen stillen Wechsel auf beliebige unbekannte Hosts und keinen Download ohne Digest.
+Die vorbereitete Auswahl umfasst deutschsprachige Wikipedia-Archive, darunter eine umfangreiche Ausgabe, eine Ausgabe ohne Bilder und eine kleinere Computer-Auswahl. Anfangs ist keine dieser Quellen zum Download ausgewählt. Du entscheidest, welche du brauchst und wie viel Speicher du dafür verwenden möchtest.
 
-Nach vollständigem SHA-256-Abgleich folgen ZIM-Headerprüfung und, falls installiert, `zimcheck --checksum`. Die Prüfungen belegen Übertragungsintegrität und eine begrenzte strukturelle Prüfung. Sie sind **keine fachliche Inhaltsprüfung** und ersetzen nicht den erstmaligen tatsächlichen Aufruf im Kiwix-Betrachter. Digest-Metadaten werden vom Publisher bezogen; es handelt sich nicht um eine zusätzliche unabhängige digitale Signatur.
+1. Öffne **„Wissen & Karten“** und wähle die gewünschten Quellen aus.
+2. Starte **„Ausgewählte aktualisieren“** oder **„Jetzt laden“** an einer Quelle.
+3. Lass die Datenplatte angeschlossen und warte auf den abgeschlossenen, erfolgreichen Lauf.
+4. Öffne **„Wissen öffnen“** und suche nach einigen Artikeln, die dir wichtig sind.
 
-Kiwix-Archive werden vollständig geladen. Unterbrochene Downloads werden nur mit konsistentem HTTP-Range und erneutem Digest über die vollständige Datei fortgesetzt. Ein atomar ersetzter Zustand in `state/content.json` entscheidet über die aktive Version; vorherige Dateien bleiben erhalten. Es gibt keine automatische Bereinigung alter Versionen. Das Speicherplatzmonitoring hält zusätzlich 20 GiB Reserve frei.
+Die vorbereiteten Kiwix-Quellen können neue veröffentlichte Ausgaben finden. Ein fehlgeschlagener oder unvollständiger Download ersetzt keine bisher geprüfte Fassung. Eine als vorhanden angezeigte Datei solltest du dennoch einmal im Leser öffnen: Die Downloadprüfung bewertet nicht die fachliche Richtigkeit ihres Inhalts.
 
-## Eigene HTTPS-Quellen
+## Weltkarten mit CoMaps
 
-Direkte Quellen benötigen `id`, `title`, `kind`, `provider: "https"`, `url`, `sha256` und optional `size_bytes`, `max_bytes`, `version`, `enabled`. `enabled` ist zunächst `false`. Der Downloadhost muss in der veröffentlichten Trustliste in `src/offlinewerk/catalog.py` enthalten sein. Eine neue Domain erfordert eine bewusste Änderung und Prüfung der Quellenpolitik; es gibt keine Code-Plugins im Browser.
+Das Weltarchiv ist ein eigener Bereich oberhalb der einzelnen Quellen. Es umfasst alle angebotenen Regionen der gewählten CoMaps-Ausgabe einschließlich ihrer Weltbasis. Du musst dafür keine einzelnen Länder auswählen.
 
-Eine direkte Quelle ist an ihren bekannten SHA-256-Inhalt gebunden. Sie verfolgt **nicht automatisch wechselnde Dateien hinter einer `latest`-URL**. Für eine neue Ausgabe werden URL/Digest gemeinsam aktualisiert; bei unpassendem Inhalt bleibt die vorige Fassung aktiv. Provider mit einem vertrauenswürdigen maschinenlesbaren Updatekatalog können künftig als eigener deklarativer Adapter ergänzt werden.
+**„Plan prüfen“** zeigt die Ausgabe, die Anzahl der Dateien und den geplanten Gesamtumfang. **„Weltarchiv laden“** übernimmt anschließend diesen Bestand. Der Download kann lange dauern und braucht genügend Platz für die neue Fassung neben einer gegebenenfalls bereits vorhandenen Ausgabe.
 
-## Vollständiges Weltarchiv
+Der aktive Bestand und bereits vorbereitete Dateien der nächsten Ausgabe werden getrennt angezeigt. **„Weltarchiv bereit“** erscheint erst, wenn der vollständige Bestand und die passende CoMaps-Version bestätigt sind. Erst dann ist **„CoMaps öffnen“** freigegeben. Die passende CoMaps-App gehört zum OfflineWerk-Abbild; für die gewöhnliche Ersteinrichtung musst du sie nicht selbst über die Kommandozeile installieren.
 
-Der primäre Kartenweg ist jetzt der separate CoMaps-Adapter: Er lädt sämtliche
-eindeutigen Dateien eines signierten Regionsmanifests einschließlich Weltbasis
-und Küsten. Die native CoMaps-Anwendung übernimmt Offline-Suche, Routing und
-Topografie entsprechend ihrem Linux-Funktionsumfang. Konfiguration und Grenzen
-stehen in [WORLD_MAPS.md](../docs/WORLD_MAPS.md) und [COMAPS.md](../docs/COMAPS.md).
-Dieser Adapter ist von den folgenden zusätzlichen Rasterkartenquellen getrennt.
+Prüfe vor einer Reise die gewünschten Regionen, Ortsnamen und Routen ohne Netzwerk. Gespeicherte Daten enthalten keine aktuellen Verkehrsmeldungen. Die Abdeckung und die verfügbaren topografischen Informationen können regional unterschiedlich sein.
 
-## Zusätzliche Rasterkarten
+## Eigene Downloadquellen ergänzen
 
-Der zusätzliche Browserbetrachter unterstützt **Raster-MBTiles** mit PNG/JPEG/WebP-Kacheln im üblichen TMS-Schema. Die Datei enthält bereits gerenderte Kacheln und benötigt daher weder Online-Stil, Webfont noch externe Sprites. Das eingeschränkte Format verlangt echte `metadata`- und `tiles`-Tabellen; normalisierte Archive mit Views müssen vorher in diese Form überführt werden. Dieser Rasterbetrachter verarbeitet keine Vektor-MBTiles/PBF, PMTiles oder Garmin-IMG und enthält keine Adresssuche oder Routenberechnung. Das Weltarchiv verwendet stattdessen den oben beschriebenen CoMaps-Weg.
+Über **„Eigene geprüfte Quelle hinzufügen“** kannst du einen direkten Download ergänzen. Du benötigst:
 
-Ein Kartenarchiv ist erst vorhanden, wenn eine reale, passende und lizenzkonform beschaffte Datei erfolgreich geprüft und aktiviert wurde. Ohne installierte Karte darf der Manager keine Offline-Kartenbereitschaft melden. Quellenangaben/Attribution aus den Metadaten müssen im Betrachter dargestellt werden. Kein automatischer Massenabruf öffentlicher OSM-Kachelserver.
+- eine eindeutige Kennung und einen Anzeigenamen;
+- den richtigen Inhaltstyp: Wissensarchiv, Rasterkarte oder Datei;
+- eine HTTPS-Downloadadresse eines unterstützten Anbieters;
+- den zu dieser konkreten Datei gehörenden **SHA-256-Prüfwert** aus einer vertrauenswürdigen Quelle;
+- ein angemessenes Limit für die Dateigröße.
 
-Vorhandene Karten lassen sich mit `offlinewerk import-map DATEI --id region --title "Meine Region" --sha256 PRUEFSUMME` übernehmen. Die Datei muss bereits auf der registrierten HDD liegen, darf kein Symlink sein und wird nicht verschoben oder gelöscht. Der Import benötigt zusätzlich zur Quelldatei Platz für die geprüfte Bibliothekskopie und 20 GiB Reserve. Eine zweite Ausgabe unter derselben Kennung behält den Vorgänger für die Rückkehr. Katalogdefinition und Aktivierung werden gemeinsam atomar gespeichert. Lokale Quellen erscheinen als `provider: "local"` und können nur durch einen neuen geprüften Import aktualisiert werden; der Online-Updater lädt dafür keine vermeintliche neue Ausgabe. Die Python-API `ContentManager.import_local(..., kind="zim")` unterstützt außerdem vorhandene ZIM-Archive.
+SHA-256 ist ein langer Prüfwert, mit dem OfflineWerk erkennt, ob die erhaltene Datei dem erwarteten Inhalt entspricht. Ersetze einen fehlenden Prüfwert nicht durch eine Vermutung. Wenn der Anbieter nicht zugelassen ist oder das Format nicht passt, zeigt die Oberfläche den Grund an.
 
-## Cloud-Dateien
+Eigene direkte Quellen folgen nicht automatisch jeder neuen Ausgabe. Für eine neue Fassung verwendest du **„Quelle bearbeiten“** und aktualisierst Downloadadresse und Prüfwert gemeinsam. Die bisherige Fassung bleibt aktiv, bis der neue Download erfolgreich geprüft wurde.
 
-Der Cloud-Adapter verwendet ausschließlich `rclone copy` von einem vorab eingerichteten Remote auf die lokale HDD. Pro Lauf wird ein eigener `--backup-dir` für überschriebene lokale Fassungen erzeugt. Löschungen der Cloud werden nicht auf die HDD übertragen. Die Quellkonfiguration liegt in `config/rclone.conf` mit Modus 0600; Geheimnisse erscheinen nicht in Profil-API-Antworten.
+## Zusätzliche Rasterkarten und lokale Importe
 
-Auch `--cache-dir` und das temporäre Arbeitsverzeichnis des rclone-Prozesses liegen auf der HDD. Das installierte rclone-Programm verbleibt auf der SSD.
+Neben CoMaps kannst du passende **Raster-MBTiles** im Browser anzeigen. Diese Karten enthalten bereits fertige Bildkacheln. Sie sind eine Ergänzung für besondere Regionen oder Darstellungen; der Rasterbetrachter bietet keine Adresssuche und berechnet keine Routen.
 
-Das ist **Dateiversionierung, kein atomarer Gesamtsnapshot des Cloud-Dienstes**. Ein fehlgeschlagener Lauf kann bereits erfolgreich aktualisierte Dateien enthalten. Der letzte vollständige Erfolg wird dabei nicht vorgezogen; Fehler und laufende/unterbrochene Zustände bleiben sichtbar. Ein Backup auf derselben HDD schützt nicht vor Defekt der HDD. Cloud-native Dokumente, Photos- und Notizdienste benötigen eine anbieterspezifische Abnahme ihres Exportumfangs.
+Vektor-MBTiles, PMTiles und Garmin-Karten können nicht einfach als Rasterkarte geöffnet werden. Prüfe beim Anbieter das Format und die enthaltenen Zoomstufen. Ein Regionalarchiv ist keine zusätzliche vollständige Weltkarte.
 
-## Primärquellen
+Bereits auf der Datenplatte übernommene und geprüfte Archive erscheinen als **„Lokaler Import“**. Sie erhalten keine automatischen Online-Updates. Eine neue Ausgabe muss erneut geprüft importiert werden. Ein grafischer Dateiimport-Assistent gehört noch nicht zu dieser Vorabversion; die Downloadquellen und das CoMaps-Weltarchiv lassen sich über die Oberfläche verwalten.
 
-- Kiwix OPDS-v2 und `kiwix-serve`: https://github.com/kiwix/kiwix-tools/blob/main/docs/kiwix-serve.rst
-- Kiwix veröffentlichte Prüfsummen: https://hub.kiwix.org/weblog/2026/03/question-time-q1-2026/
-- MBTiles-Spezifikation: https://github.com/mapbox/mbtiles-spec/blob/master/1.3/spec.md
-- rclone `copy`: https://rclone.org/commands/rclone_copy/
-- rclone `backup-dir`: https://rclone.org/docs/#backup-dir-dir
+## Vorversionen und Speicherplatz
 
-Live-Providerprobe am 2026-12-01: OPDS und Metalink der deutschen Computer-Auswahl konnten gelesen und ausgewertet werden. Das große Inhaltsarchiv wurde in dieser Entwicklungsumgebung nicht heruntergeladen. Die Offline-Abnahme realer Inhalte erfolgt auf dem Zielgerät oder einer repräsentativen Testinstallation.
+Bei verwalteten Wissens- und Kartenarchiven bleibt eine vorherige geprüfte Ausgabe erhalten. Mit **„Vorversion“** an einer Quelle beziehungsweise **„Vorversion aktivieren“** beim Weltarchiv kannst du zu ihr zurückkehren. Beim Weltarchiv kann die erneute Prüfung lange dauern.
+
+Frühere Ausgaben belegen weiterhin Speicher und werden nicht automatisch bereinigt. Wenn der Platz knapp wird, starte zunächst keine weiteren großen Downloads. Lösche verwaltete Dateien nicht während eines laufenden Auftrags. Bewahre außerdem eine unabhängige Sicherung wichtiger persönlicher Dateien auf.
+
+## Deine Cloud-Dateien
+
+Cloud-Abzüge richtest du im eigenen Bereich **„Cloud-Abzüge“** ein. **„Cloudzugang einrichten“** öffnet einen textgeführten Anmeldeassistenten. Danach legst du fest, welche Ordner vom Anbieter auf die Datenplatte kopiert werden.
+
+Cloud-Löschungen werden nicht automatisch auf die lokale Kopie übertragen; überschriebene lokale Fassungen werden aufbewahrt. Ein unterbrochener Lauf kann bereits einzelne Dateien aktualisiert haben. Die Anzeige des letzten erfolgreichen Laufs und das tatsächliche Öffnen deiner wichtigen Dokumente helfen dir, den Stand zu beurteilen.
+
+Ein Dateiabzug bildet nicht automatisch alle Funktionen eines Cloud-Dienstes ab. Besondere Dokumentformate, Notizen und Fotosammlungen müssen gegebenenfalls zusätzlich exportiert werden.
+
+## Quellenangaben beachten
+
+Die Lizenzen und Quellenhinweise der Anbieter gelten auch für offline gespeicherte Inhalte. Beachte sie insbesondere, wenn du eine Datenplatte weitergibst oder Inhalte erneut veröffentlichst. Verwende dafür vorgesehene Downloadarchive; lade keine öffentlichen Online-Kachelserver massenhaft herunter.

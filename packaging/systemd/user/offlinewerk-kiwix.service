@@ -1,6 +1,6 @@
 [Unit]
 Description=OfflineWerk local Kiwix reader
-Documentation=file:/usr/share/doc/offlinewerk/INSTALL.md
+Documentation=file:/usr/share/doc/offlinewerk/docs/INSTALL.md
 StartLimitIntervalSec=60
 StartLimitBurst=3
 

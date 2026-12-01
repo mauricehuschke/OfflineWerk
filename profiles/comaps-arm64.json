@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "app_id": "app.comaps.comaps",
+  "ref": "app/app.comaps.comaps/aarch64/stable",
+  "ostree_commit": "81c5baf0edd50fc22ae4062862a2ca4681c486a7393b8addd73d1c9a80a31b2a",
+  "runtime_ref": "runtime/org.kde.Platform/aarch64/6.11",
+  "runtime_commit": "2466a2e0700664d03fbe6a105c7fc198bea32618787154f1f2262d23fa1c0284",
+  "runtime_components": [
+    {
+      "ref": "runtime/org.kde.Platform/aarch64/6.11",
+      "ostree_commit": "2466a2e0700664d03fbe6a105c7fc198bea32618787154f1f2262d23fa1c0284"
+    },
+    {
+      "ref": "runtime/org.freedesktop.Platform.GL.default/aarch64/25.08",
+      "ostree_commit": "aeba315b3c454bb07a8d7ba474814b53f5f3267870e6b8b17b5a787aca77bcde"
+    },
+    {
+      "ref": "runtime/org.kde.Platform.Locale/aarch64/6.11",
+      "ostree_commit": "8d4739c47425495a31a6d5aa0f81a167386cd4e769929a8f35954d62bfdc96d9"
+    }
+  ],
+  "source_git_commit": "fd11cc6f2256443d4d69112a3c22299d4e0664ce",
+  "source_tag": "v2026.11.07-16",
+  "app_version": "2026.11.07",
+  "map_series": "2026.10.27",
+  "flatpak_remote": "offlinewerk-flathub",
+  "repository_url": "https://dl.flathub.org/repo/",
+  "repository_descriptor": "flathub.flatpakrepo",
+  "repository_descriptor_sha256": "3371dd250e61d9e1633630073fefda153cd4426f72f4afa0c3373ae2e8fea03a",
+  "gpg_key_sha256": "8bdc20abc4e19c0796460beb5bfe0e7aa4138716999e19c6f2dbdd78cc41aeaa",
+  "gpg_primary_fingerprint": "6E5C05D979C76DAF93C081354184DD4D907A7CAE",
+  "installed_receipt": "/var/lib/offlinewerk/comaps-installed.json",
+  "observed_at": "2026-12-01",
+  "hardware_validated": false,
+  "evidence": {
+    "download": "https://www.comaps.app/download/",
+    "flathub_metadata": "https://flathub.org/api/v2/appstream/app.comaps.comaps",
+    "flathub_manifest": "https://github.com/flathub/app.comaps.comaps/blob/master/app.comaps.comaps.yml",
+    "source": "https://codeberg.org/comaps/comaps/src/tag/v2026.11.07-16",
+    "source_license": "Apache-2.0",
+    "map_license": "ODbL-1.0; additional data attributions in upstream copyright.html",
+    "flathub_app_ref": "https://dl.flathub.org/repo/refs/heads/app/app.comaps.comaps/aarch64/stable",
+    "app_commit_object": "https://dl.flathub.org/repo/objects/81/c5baf0edd50fc22ae4062862a2ca4681c486a7393b8addd73d1c9a80a31b2a.commit",
+    "app_commit_signatures": "https://dl.flathub.org/repo/objects/81/c5baf0edd50fc22ae4062862a2ca4681c486a7393b8addd73d1c9a80a31b2a.commitmeta",
+    "source_extensions": "https://docs.flathub.org/docs/for-users/rebuilding"
+  },
+  "countries_public_key_hex": "91c0a9f6aa182371f047e256ab46489211acc2b51b13197fbe8c94eaa9749c7b",
+  "base_map_version": 261105,
+  "debian_arch": "arm64",
+  "flatpak_arch": "aarch64",
+  "image_build_installation": true,
+  "metadata_verified": {
+    "observed_at": "2026-12-01",
+    "method": "OSTree commit SHA256, official detached OpenPGP signature and canonical Merkle-verified small files",
+    "signing_subkey_fingerprint": "54A6CDDD8919FB204200D8AC562702E9E3ED7EE8",
+    "primary_fingerprint": "6E5C05D979C76DAF93C081354184DD4D907A7CAE",
+    "app_version": "2026.11.07",
+    "countries_sha256": "3313f6d86fcb4cd98f605bbc92d89b4b6a3dc3079f187ea999e0e1cbbd354998"
+  },
+  "source_lock": {
+    "embedded_manifest": "comaps-arm64.build-manifest.json",
+    "sha256": "f0955671fbbd654b5f55dc779de410197db9291d2a1d5042324842def0f7b816",
+    "ostree_file_object": "1436a6b09f65957c975e7f038e959a6a7f49fa3862727e19beceae4225223012",
+    "manifest_build_runtime_commit": "e25247bfe32e5b02489db8239f16ede5a4c0b4844446ee2270fc315535a7ffc9",
+    "corresponding_source_complete": false,
+    "note": "This is the actual embedded build manifest, not the complete corresponding-source payload. Runtime sources require a separate release source bundle.",
+    "app_sources_ref": "runtime/app.comaps.comaps.Sources/x86_64/stable",
+    "app_sources_commit": "d43cd62c0af63dd80bd38661e7bfef8a4206d018d67d8cc6917e1733a54de19e",
+    "app_sources_signature_verified": true,
+    "app_sources_layout": [
+      "downloads",
+      "git",
+      "manifest"
+    ]
+  }
+}

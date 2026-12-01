@@ -8,7 +8,7 @@ build_dir=$(cd -- "$build_dir" && pwd)
 [ "$(dpkg --print-architecture)" = amd64 ] || { echo 'Dieser Build ist für einen amd64-Buildhost vorgesehen.' >&2; exit 1; }
 . /etc/os-release
 [ "${ID:-}" = debian ] && [ "${VERSION_CODENAME:-}" = trixie ] || { echo 'Debian 13/trixie als Buildhost erforderlich.' >&2; exit 1; }
-for tool in lb debootstrap xorriso mksquashfs; do
+for tool in lb debootstrap xorriso mksquashfs chroot unshare; do
     command -v "$tool" >/dev/null || { echo "Buildwerkzeug fehlt: $tool" >&2; exit 1; }
 done
 python3 - "$build_dir" <<'PY'
@@ -26,6 +26,10 @@ dpkg-query -W -f='${binary:Package}\t${Version}\n' live-build debootstrap xorris
 sha256sum config/packages.chroot/*.deb > build-inputs.sha256
 lb config 2>&1 | tee configure.log
 lb build 2>&1 | tee build.log
+shopt -s nullglob
+images=(./*.iso)
+[ "${#images[@]}" -eq 1 ] || { echo 'Build lieferte nicht genau ein tatsächliches Installations-ISO.' >&2; exit 1; }
+test -s chroot/var/lib/offlinewerk/comaps-installed.json || { echo 'CoMaps ist nicht nachweisbar im Image enthalten.' >&2; exit 1; }
 artifacts=()
 for artifact in ./*.iso ./*.tar ./*.tar.gz ./*.tar.xz; do
     [ -f "$artifact" ] && artifacts+=("$artifact")
@@ -33,4 +37,4 @@ done
 [ "${#artifacts[@]}" -gt 0 ] || { echo 'Build lieferte keine erwarteten Image-Artefakte.' >&2; exit 1; }
 sha256sum -- "${artifacts[@]}" > SHA256SUMS
 printf 'Build beendet. ISO, Quellarchiv und SHA256SUMS liegen in %s\n' "$build_dir"
-printf 'Noch keine Freigabe: VM-Installation, Offline-Abnahme und X270-Hardwaretest erforderlich.\n'
+printf 'Installation, Offline-Betrieb und Zielhardware müssen am erzeugten Abbild geprüft werden.\n'

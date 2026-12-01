@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -172,6 +173,30 @@ class Manager:
                 self._navigation_process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=output,
                                                             stderr=output, start_new_session=True)
         return {"accepted": True, "message": "CoMaps wird mit der geprüften Weltgeneration geöffnet."}
+
+    def open_setup_tool(self, tool):
+        """Launch only fixed, local desktop tools in the logged-in user session."""
+        if not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
+            raise OfflineError("Bitte OfflineWerk in der grafischen Sitzung öffnen.", "desktop_required")
+        if tool == "disks":
+            command = ["gnome-disks"]
+            message = "Die Laufwerksverwaltung wird geöffnet. Wähle dort den gewünschten Datenträger."
+        elif tool == "cloud":
+            self.storage()  # No account secrets may fall back to the system disk.
+            command = ["xfce4-terminal", "--disable-server", "--execute", sys.executable, "-m", "offlinewerk"]
+            if self.config_path:
+                command.extend(["--config", str(self.config_path)])
+            command.append("rclone-config")
+            message = "Die geführte Cloud-Anmeldung wird in einem Terminal geöffnet."
+        else:
+            raise OfflineError("Unbekanntes Einrichtungsprogramm.", "invalid_request")
+        executable = shutil.which(command[0])
+        if not executable:
+            raise OfflineError("Das Einrichtungsprogramm fehlt. Bitte die OfflineWerk-Installation prüfen.", "tool_missing")
+        command[0] = executable
+        subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, start_new_session=True)
+        return {"accepted": True, "message": message}
 
     def files(self, relative="work"):
         store = self.storage()

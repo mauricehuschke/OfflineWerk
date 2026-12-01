@@ -1,6 +1,6 @@
 [Unit]
-Description=PrepBerlin verified world-map refresh
-Documentation=file:/usr/share/doc/offlinewerk/COMAPS.md
+Description=OfflineWerk verified world-map refresh
+Documentation=file:/usr/share/doc/offlinewerk/docs/COMAPS.md
 
 [Service]
 Type=oneshot

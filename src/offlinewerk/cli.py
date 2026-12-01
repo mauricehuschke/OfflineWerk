@@ -246,7 +246,7 @@ def configure_rclone(storage):
 
 
 def parser():
-    root = argparse.ArgumentParser(prog="offlinewerk", description="PrepBerlin – lokale Debian-Offlinesammlung")
+    root = argparse.ArgumentParser(prog="offlinewerk", description="OfflineWerk – lokale Debian-Offlinesammlung")
     root.add_argument("--version", action="version", version=__version__)
     root.add_argument("--config", type=Path, help="Abweichende lokale Hostzuordnung")
     commands = root.add_subparsers(dest="command", required=True)
@@ -282,7 +282,7 @@ def main(argv=None):
     args = parser().parse_args(argv)
     try:
         if os.getuid() == 0:
-            raise OfflineError("PrepBerlin als normaler Desktopbenutzer starten, nicht mit sudo.", "root_forbidden")
+            raise OfflineError("OfflineWerk als normaler Desktopbenutzer starten, nicht mit sudo.", "root_forbidden")
         if args.command == "serve":
             from .server import serve
             serve(args.config, args.port)
@@ -328,7 +328,7 @@ def main(argv=None):
         return 0 if result.get("ok", True) else 1
     except (OfflineError, OSError, subprocess.SubprocessError) as exc:
         if args.command != "storage-ready":
-            print(f"PrepBerlin: {exc}", file=sys.stderr)
+            print(f"OfflineWerk: {exc}", file=sys.stderr)
         return 1
     except KeyboardInterrupt:
         return 130

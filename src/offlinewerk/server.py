@@ -92,7 +92,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get("Sec-Fetch-Site") == "cross-site":
             raise OfflineError("Zugriffe fremder Webseiten sind nicht erlaubt.", "forbidden")
         if require_token and not hmac.compare_digest(self.headers.get("X-Offlinewerk-Token", ""), self.server.token):
-            raise OfflineError("Bitte die Oberfläche über den PrepBerlin-Startmenüeintrag öffnen.", "unauthorized")
+            raise OfflineError("Bitte die Oberfläche über den OfflineWerk-Startmenüeintrag öffnen.", "unauthorized")
         if mutate and self.headers.get("Content-Type", "").split(";")[0] != "application/json":
             raise OfflineError("JSON-Anfrage erforderlich.", "invalid_request")
 
@@ -194,6 +194,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def _post(self, path, body):
         manager = self.server.manager
+        if path in ("/api/setup/open-disks", "/api/cloud/configure"):
+            if body:
+                raise OfflineError("Diese Aktion erwartet keine Parameter.", "invalid_request")
+            return self._json(202, manager.open_setup_tool("disks" if path.endswith("open-disks") else "cloud"))
         if path == "/api/setup":
             return self._json(200, manager.setup(body))
         if path == "/api/sources":

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import contextlib
 import fcntl
+from functools import lru_cache
 import hashlib
 import json
 import os
@@ -22,18 +23,46 @@ APP_ID = "app.comaps.comaps"
 SHA256 = re.compile(r"[a-f0-9]{64}\Z")
 _PROBE_LOCK = threading.Lock()
 _PROBE_CACHE = None
+ARCHITECTURES = {"amd64": "x86_64", "arm64": "aarch64"}
 
 
-def load_profile():
-    installed = Path("/usr/share/offlinewerk/profiles/comaps.json")
-    source = Path(__file__).resolve().parents[2] / "profiles/comaps.json"
-    path = installed if installed.exists() else source
+@lru_cache(maxsize=1)
+def debian_architecture():
+    """The dpkg userspace architecture, independent of the kernel's uname."""
+    try:
+        probe = subprocess.run(["/usr/bin/dpkg", "--print-architecture"], capture_output=True,
+                               text=True, timeout=5, check=True)
+        architecture = probe.stdout.strip()
+        if architecture not in ARCHITECTURES:
+            raise ValueError("unsupported architecture")
+        return architecture
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        raise OfflineError("Dieses System hat keine unterstützte Debian-Architektur (amd64/arm64).", "runtime_architecture") from exc
+
+
+def profile_path_for_architecture(architecture):
+    if architecture not in ARCHITECTURES:
+        raise OfflineError("Für diese Architektur fehlt ein geprüftes CoMaps-Profil.", "runtime_architecture")
+    name = f"comaps-{architecture}.json"
+    installed = Path("/usr/share/offlinewerk/profiles") / name
+    source = Path(__file__).resolve().parents[2] / "profiles" / name
+    return installed if installed.exists() else source
+
+
+def load_profile(architecture=None):
+    architecture = architecture or debian_architecture()
+    path = profile_path_for_architecture(architecture)
     try:
         if path.stat().st_size > 64 * 1024:
             raise ValueError("profile too large")
         value = json.loads(path.read_text())
         if value.get("schema_version") != 1 or value.get("app_id") != APP_ID:
             raise ValueError("profile")
+        flatpak_arch = ARCHITECTURES[architecture]
+        if value.get("debian_arch") != architecture or value.get("flatpak_arch") != flatpak_arch:
+            raise ValueError("architecture")
+        if value.get("ref") != f"app/{APP_ID}/{flatpak_arch}/stable":
+            raise ValueError("application ref")
         if not SHA256.fullmatch(value.get("ostree_commit", "")):
             raise ValueError("commit")
         if not re.fullmatch(r"\d{4}\.\d{2}\.\d{2}", value.get("map_series", "")):
@@ -44,7 +73,7 @@ def load_profile():
         for component in components:
             if not isinstance(component, dict) or not SHA256.fullmatch(component.get("ostree_commit", "")):
                 raise ValueError("runtime commit")
-            if not re.fullmatch(r"runtime/[A-Za-z0-9._-]+/x86_64/[A-Za-z0-9._-]+", component.get("ref", "")):
+            if not re.fullmatch(r"runtime/[A-Za-z0-9._-]+/" + re.escape(flatpak_arch) + r"/[A-Za-z0-9._-]+", component.get("ref", "")):
                 raise ValueError("runtime ref")
         return value
     except (OSError, ValueError, TypeError, AttributeError) as exc:
@@ -62,11 +91,12 @@ def runtime_status(*, force=False):
         try:
             profile = load_profile()
             result.update(expected_commit=profile["ostree_commit"], series=profile["map_series"],
+                          debian_arch=profile["debian_arch"], flatpak_arch=profile["flatpak_arch"],
                           app_version=profile.get("app_version"), hardware_validated=False)
             executable = shutil.which("flatpak")
             if not executable:
-                raise OfflineError("Flatpak/CoMaps fehlt. Zuerst den kontrollierten CoMaps-Installer ausführen.", "runtime_missing")
-            references = [{"ref": APP_ID, "ostree_commit": profile["ostree_commit"]}, *profile["runtime_components"]]
+                raise OfflineError("Die im OfflineWerk-Abbild vorgesehene CoMaps-Laufzeit fehlt; Systemabbild prüfen.", "runtime_missing")
+            references = [{"ref": profile["ref"], "ostree_commit": profile["ostree_commit"]}, *profile["runtime_components"]]
             for index, reference in enumerate(references):
                 probe = subprocess.run([executable, "info", "--system", "--show-commit", reference["ref"]],
                                        capture_output=True, text=True, timeout=8, check=False)
@@ -208,7 +238,11 @@ def flatpak_command(profile, env, writable, snapshot, grants):
     executable = shutil.which("flatpak")
     if not executable:
         raise OfflineError("Flatpak fehlt.", "runtime_missing")
-    command = [executable, "run", "--system", "--arch=x86_64", "--branch=stable", "--die-with-parent", "--unshare=network", "--nofilesystem=host:reset"]
+    architecture = profile.get("debian_arch")
+    flatpak_arch = ARCHITECTURES.get(architecture)
+    if not flatpak_arch or profile.get("flatpak_arch") != flatpak_arch:
+        raise OfflineError("Ungültige CoMaps-Zielarchitektur.", "runtime_architecture")
+    command = [executable, "run", "--system", "--arch=" + flatpak_arch, "--branch=stable", "--die-with-parent", "--unshare=network", "--nofilesystem=host:reset"]
     for path in [writable, *grants]:
         if ":" in str(path):
             raise OfflineError("Der CoMaps-Mountpfad darf keinen Doppelpunkt enthalten.", "unsafe_path")

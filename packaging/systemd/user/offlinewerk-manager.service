@@ -1,6 +1,6 @@
 [Unit]
 Description=OfflineWerk local administration interface
-Documentation=file:/usr/share/doc/offlinewerk/INSTALL.md
+Documentation=file:/usr/share/doc/offlinewerk/docs/INSTALL.md
 After=graphical-session-pre.target
 StartLimitIntervalSec=60
 StartLimitBurst=3

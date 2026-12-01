@@ -157,6 +157,9 @@ input:disabled, select:disabled { background: var(--surface-soft); opacity: .65;
 .checkbox-line { display: flex; align-items: center; gap: 9px; font-size: 12px; cursor: pointer; }
 .checkbox-line input { flex-shrink: 0; }
 .setup-confirm { padding-top: 5px; padding-bottom: 18px; }
+.setup-disk-help { display: flex; align-items: flex-start; gap: 20px; }
+.setup-disk-help .info-note { margin: 0; flex: 1; }
+.setup-disk-help > .button { flex-shrink: 0; }
 .form-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .form-panel summary { cursor: pointer; font-size: 15px; font-weight: 650; }
 .form-panel[open] summary { margin-bottom: 14px; }
@@ -190,6 +193,13 @@ input:disabled, select:disabled { background: var(--surface-soft); opacity: .65;
 .empty-state p { font-size: 12px; color: var(--muted); margin: 0 auto; max-width: 600px; }
 .empty-note { font-size: 12px; color: var(--muted); padding: 14px 0; }
 .maps-panel p { max-width: 900px; }
+.library-opener { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 17px 20px; margin-bottom: 23px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.library-opener strong { display: block; font-size: 13px; }
+.library-opener span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+.library-opener .button { flex-shrink: 0; }
+.cloud-config-action { display: flex; align-items: center; gap: 18px; margin: -7px 0 24px; }
+.cloud-config-action p { font-size: 11px; line-height: 1.65; color: var(--muted); margin: 0; max-width: 650px; }
+.cloud-config-action .button { flex-shrink: 0; }
 .world-panel { border-color: #b7cfc2; border-top: 3px solid var(--accent); background: linear-gradient(120deg, #f8fbf7, #fff 60%); }
 .world-panel.world-ready { border-color: #8ebba6; }
 .world-heading h2 { font-size: 23px; letter-spacing: -.5px; }
@@ -314,6 +324,7 @@ input:disabled, select:disabled { background: var(--surface-soft); opacity: .65;
   .world-generation { padding: 15px; }
   .world-actions .button { flex: 1 1 40%; font-size: 11px; }
   .world-technical .source-meta { grid-template-columns: minmax(0,1fr); }
+  .setup-disk-help, .library-opener, .cloud-config-action { flex-direction: column; align-items: flex-start; gap: 13px; }
   .callout { flex-direction: column; align-items: flex-start; padding: 18px; gap: 14px; }
   .form-grid { grid-template-columns: minmax(0,1fr); gap: 15px; }
   .full-width { grid-column: auto; }

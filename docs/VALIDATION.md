@@ -1,67 +1,109 @@
-# Prüfung des ersten Entwicklungsstands
+# Prüfstand der OfflineWerk-Distribution
 
-Prüfdatum: **1. Dezember 2026**. Zielplattform: Debian 13/trixie amd64.
-Dieser Bericht gehört zum Quellstand des ersten Entwicklungs-PRs.
+Prüfdatum: **1. Dezember 2026**. Buildziele: `pc-amd64` und
+`raspberrypi-arm64` für Pi 4 Model B und Pi 5. Der Bericht beschreibt
+Quell- und Paketprüfungen. Es wurde hier kein vollständiges Betriebssystemabbild
+gebaut, gebootet oder auf einem Zielgerät installiert.
 
 ## Tatsächlich ausgeführt
 
 | Prüfung | Ergebnis |
-|---|---|
-| `PYTHONPATH=src python3 -m unittest discover -s tests -v` | **90 Tests erfolgreich** |
-| `bash scripts/check-build.sh` | Buildprüfungen und Shellsyntax erfolgreich |
-| `node --check` für Hauptoberfläche, Rasterkartenbetrachter und Browserharness | Erfolgreich |
-| Rootloser Build `bash scripts/build-deb.sh dist` | `.deb` erfolgreich erzeugt |
-| Paket zweimal aus demselben Quellbaum bauen und vergleichen | Im Buildtest byteidentisch |
-| Extrahierten tatsächlichen CLI-Wrapper aufrufen | Hilfe einschließlich Importkette funktioniert |
-| `systemd-analyze verify` | Units syntaktisch geprüft; Executable für Existenzprüfung auf lokalen Wrapper umgebogen |
-| Echter Loopback-HTTP-Server | Authentifizierung, Host/Origin, Dateifreigabe, fehlende HDD und Kartenendpunkte geprüft |
+| --- | --- |
+| Gesamte Python-Testsuite | **127 Tests erfolgreich**, keine übersprungenen Tests im dokumentierten Lauf |
+| `scripts/check-build.sh` | Shellsyntax und neun Paket-/Startprüfungen erfolgreich |
+| Rootloser Debian-Paketbau | `offlinewerk_0.1.0_all.deb` tatsächlich erzeugt |
+| Zwei Paketbauten aus identischem Quellbaum | Byteidentisch im Pakettest |
+| Extrahierter tatsächlicher CLI-Wrapper | Hilfe und Importkette funktionieren |
+| PC- und Pi-Gesamtbuild mit `--plan` | Tatsächlich ausgeführt; keine Dateien, Downloads oder privilegierten Änderungen |
+| Pi-Boardplan und beide CoMaps-Architekturpläne | Tatsächlich ausgeführt, ohne Installation |
+| Downloadexport | Mit ausdrücklich nicht bootfähigen Formatfixtures im temporären Testverzeichnis geprüft; echte SHA256-Werte berechnet |
+| HTML-Anwenderanleitungen | Mit offiziellem Python-Markdown 3.7 tatsächlich gerendert; relative Links geprüft |
+| JS-Syntax | Hauptoberfläche, Rasterkartenbetrachter und Browserharness erfolgreich geprüft |
+| systemd-Unit-Syntax | Benutzer-Units und Pi-Erststart-Unit geprüft; nur der Executable-Pfad für die lokale Existenzprüfung angepasst |
+| Lokaler HTTP-Server | Authentifizierung, Host/Origin, Dateifreigabe und neue Einrichtungsaktionen geprüft |
 | Echte Kernel-Dateisperren | Konkurrierende Datenjobs ausgeschlossen |
 | Echte OpenSSL-Ed25519-Verifikation | Gültige Signatur akzeptiert, manipulierte Daten zurückgewiesen |
-| Tatsächliches CoMaps-Manifest per HTTPS | Signatur, 1.161 eindeutige Dateien und 100.024.241.944 Byte bestätigt |
-| Tatsächlicher `WorldMapManager.plan()` gegen Anbieter | Nur Metadaten geladen; Plan erfolgreich gespeichert und geprüft |
+| Flathub-Metadaten beider Architekturen | Acht konkrete App-/Runtime-Commitobjekte und offizielle OpenPGP-Signaturen geprüft |
+| Eingebaute CoMaps-Metadaten | Hashkette bis Appversion, Kartenkatalog und Buildmanifest geprüft |
+| Raspberry-Pi-Basisreferenz | Offizieller Archivpfad, SHA256, `.info` und pi-gen-Revision anhand kleiner Originalmetadaten geprüft |
 
-Die 90 Tests umfassen 24 Content-/Cloud-/Importtests, 15 Storage-/Konfigurationstests,
-19 Weltkartentests, 13 HTTP-/Startertests, 6 CoMaps-Profil-/Runtimetests und
-13 Build-/Installertests. Sie verwenden für nicht vorhandene Hardware bewusst
-injizierte Mountinformationen. Das ist kein physischer USB-/LUKS-Test.
+Die 127 Tests umfassen 16 HTTP-/Startertests, 5 APT-Quelltests,
+9 Paket-/Starttests, 12 CoMaps-Installer-/Architekturtests, 24 Content-/Cloudtests,
+10 Distributions-/Exporttests, 6 Navigationstests, 11 Pi-Build-/Erststarttests,
+15 Storagetests und 19 Weltkartentests.
 
-Die reale Weltplanprobe verwendete ebenfalls ein ausdrücklich benanntes
-Storage-Testdouble. Die Produktionsprüfungen für UUID, echten Mountpunkt,
-externes Dateisystem und 20-GiB-Reserve wurden nicht abgeschaltet.
+Python-Markdown 3.7 wurde für die lokale Exportprüfung aus seinem offiziellen
+Quelltag verwendet. Auf dem Debian-13-Buildhost stellt `python3-markdown` die
+Bibliothek bereit; der manuelle CI-Workflow installiert dieses Paket ebenfalls.
+Keine Validierungsabhängigkeit wurde in das Laufzeitpaket eingeschleust.
 
-## Geprüfte Fehlerpfade
+## Wesentliche geprüfte Fehlerpfade
 
-Abgezogene/falsche/schreibgeschützte HDD, veränderte Mountinstanz, Symlinks,
-Pfadtraversal, parallele Schreibaufträge, fehlende Reserve, abgebrochene Downloads,
-ungültige Fortsetzungsbereiche, falsche Größen und Prüfsummen, unvollständiges
-Weltarchiv, beschädigte Metadaten, Stromausfall-ähnliche Commitfehler, fehlerhafte
-Rückkehr zur Vorversion, fehlende oder unpassende CoMaps-Runtime und unterbrochene
-Vorbereitung des CoMaps-Arbeitsprofils.
+- Fehlender, falscher, schreibgeschützter oder zwischenzeitlich ausgetauschter
+  Datenträger; Symlinks, Pfadtraversal und unzureichende Platzreserve.
+- Abgebrochene und beschädigte Downloads, ungültige Fortsetzungsbereiche,
+  unvollständiges Weltarchiv und fehlgeschlagene atomare Aktivierung.
+- Falsche Architektur, abweichende Runtime-Commits, veränderter
+  Repositorydeskriptor und manipuliertes eingebautes Quellmanifest.
+- Vorhandene Builddaten bleiben erhalten. Arbeitsverzeichnisse innerhalb der
+  erfassten Quellordner, überlappende Ausgabeordner und Symlinkpfade werden
+  abgelehnt. Ein Fehlertext oder fehlendes Image wird nicht zum Release.
+- Der Export verlangt passende Installationsquittungen, vollständige exakte
+  APT-Quellnachweise und existierende Quellarchive. Hardwaretests werden auch
+  bei erfolgreichem Export nicht als ausgeführt markiert.
+- Pi-Partitionslayout und Grenzen, native Architektur, entfernte
+  Image-Identitäten sowie eigene Benutzeranlage ohne Standardkennwort.
+- Erstbenutzernamen werden gegen Benutzerkonten und Gruppen geprüft. Eine
+  unterbrochene Anlage mit vorgemerkter gleichnamiger Gruppe erlaubt eine neue
+  Namenswahl und blockiert die Anmeldung nicht dauerhaft.
+- Die Laufwerksverwaltung lässt sich vor der Plattenbindung anfordern; die
+  Cloud-Anmeldung verlangt die Datenplatte. Fremde Webseiten und zusätzliche
+  Befehlsparameter werden vor einem Programmstart zurückgewiesen.
 
-## Noch nicht ausgeführt
+Storage- und Hardwareinformationen werden in den Quelltests gezielt injiziert.
+Prozessstarts zu grafischen Programmen werden in den HTTP-Tests abgefangen.
+Das ist kein physischer USB-/LUKS-Test und kein tatsächlich durchlaufener
+Cloud-Anmeldedialog.
 
-- Ein vollständiger MWM-Weltdownload und ein großer ZIM-Download.
-- Tatsächliches Flatpak-Pull/Deployment der App und Runtimes. Der Installer wurde
-  geprüft und sein Plan ausgeführt; die Zielmaschine wurde nicht verändert.
-- Vollständiger Debian-ISO-Build, Installer, Secure Boot, Legacy-Boot oder X270-Start.
-- Grafischer End-to-End-/Playwright-Lauf: Ein ausführbares Chromium fehlt in
-  dieser Umgebung; der Downloadversuch wurde mit HTTP 403 blockiert.
-- CoMaps-Rendering, reale Routenergebnisse, Höhenlinien, GPS-Positionierung oder
-  Sprachausgabe auf Linux.
-- Echte Cloud-Anmeldung, persönliche Dateiexporte und Wiederherstellung auf einer
-  zweiten physischen Platte.
-- GitHub Actions: Der Workflow ist manuell auslösbar, wurde für diesen Bericht
-  aber nicht auf GitHub ausgeführt.
+## Reale Weltarchiv-Metadatenprüfung
 
-Diese offenen Punkte verhindern die Einstufung als fertig abgenommenes
-Offlinesystem. [RELEASE_GATES.md](RELEASE_GATES.md) beschreibt die nächste Abnahme.
+Die vorher ausgeführte echte Adapterprobe bestätigte das signierte
+CoMaps-Weltmanifest mit **1.161 eindeutigen Dateien** und
+**100.024.241.944 Byte**. Dabei wurden ausschließlich Metadaten geladen und
+geprüft, keine vollständigen Kartenpakete. Die Mountinformationen der
+Adapterprobe stammten aus einem ausdrücklich benannten Testdouble; die
+Produktionsregeln wurden nicht abgeschaltet. Spätere Ausgaben können andere
+Größen haben.
 
-## Reale Quellenbelege
+## Noch offen
 
-- [Unabhängige Manifest- und OpenSSL-Prüfung](evidence/comaps-manifest-2026-12-01.json)
-- [Planprüfung mit dem tatsächlichen Adapter](evidence/comaps-adapter-plan-2026-12-01.json)
-- [CoMaps-Profil mit App- und Runtime-Commits](../profiles/comaps.json)
+- Erster vollständiger Debian-Live-ISO-Build und nativer arm64-Pi-Imagebuild.
+  Die aktuelle Umgebung hat keine nutzbaren Root-/Buildwerkzeuge und nur etwa
+  17 GiB freien Platz; der Gesamtbuilder verlangt mindestens 100 GiB.
+- Tatsächliches Flatpak-Pull und Deployment aller Programme/Runtimes im Image.
+- Boot und Installation des konkreten ISO in BIOS/UEFI, Secure Boot sowie
+  Erststart auf Pi 4 B und Pi 5.
+- Grafischer End-to-End-/Playwright-Lauf. Ein ausführbarer Browser fehlt hier;
+  der vorherige Chromium-Download scheiterte mit HTTP 403.
+- Vollständiger Weltkarten-/großer Wissensdownload, CoMaps-Rendering, Suche,
+  Routen, Höhenlinien, GNSS und Sprachausgabe ohne Netz auf der Zielhardware.
+- Echte Cloud-Anmeldung, persönliche Dateiexporte und Wiederherstellung auf
+  einem zweiten physischen Datenträger.
+- Vollständige korrespondierende Quellen der mitgelieferten Flatpak-App und
+  ihrer Runtimes. Der konkrete Befund steht in der CoMaps-Bauanleitung;
+  `release.json` bleibt ausdrücklich keine öffentliche Release-Freigabe.
+- GitHub Actions wurde für diesen Bericht nicht ausgeführt.
 
-Die großen Karten-/Wissensarchive und private Cloud-Dateien sind nicht im
-Repository enthalten. Die genannten Größen beziehen sich auf das überprüfte
-Anbietermanifest dieses Tages und können bei späteren Ausgaben abweichen.
+## Belege und nächste Abnahme
+
+- [Build und Downloadpaket](maintainers/BUILD.md)
+- [Raspberry-Pi-Build](maintainers/RASPBERRY_PI.md)
+- [CoMaps-Profile, Quellen und Buildprüfung](maintainers/COMAPS_BUILD.md)
+- [Architekturübergreifende Flathub-Metadatenprüfung](evidence/comaps-multiarch-2026-12-01.json)
+- [Unabhängige Weltmanifest- und OpenSSL-Prüfung](evidence/comaps-manifest-2026-12-01.json)
+- [Weltplanprüfung mit dem tatsächlichen Adapter](evidence/comaps-adapter-plan-2026-12-01.json)
+- [Abnahmeanforderungen](RELEASE_GATES.md)
+
+Große Binärabbilder, Karten-/Wissensarchive und private Cloud-Dateien gehören
+nicht in dieses Repository. Die Tests erzeugen keine Platzhalterabbilder, die
+als installierbare Downloads ausgegeben werden.

@@ -48,9 +48,11 @@ for source in ['install-comaps.sh', 'install-comaps.py']:
     shutil.copy2(repo/'scripts'/source, installers/source)
 docs = stage/'usr/share/doc/offlinewerk'
 docs.mkdir(parents=True)
-for source in ['README.md', 'LICENSE', 'docs/BUILD.md', 'docs/INSTALL.md', 'docs/COMAPS.md', 'docs/ARCHITECTURE.md', 'docs/RELEASE_GATES.md']:
+for source in ['README.md', 'LICENSE', 'docs/INSTALL.md', 'docs/COMAPS.md', 'catalogs/README.md']:
     if (repo/source).is_file():
-        shutil.copy2(repo/source, docs/Path(source).name)
+        target = docs/source
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(repo/source, target)
 if (repo/'LICENSE').is_file():
     shutil.copy2(repo/'LICENSE', docs/'copyright')
 for name in ['postinst', 'prerm']:

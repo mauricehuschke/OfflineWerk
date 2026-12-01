@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "target": "raspberrypi-arm64",
+  "architecture": "arm64",
+  "distribution": "trixie",
+  "models": ["Raspberry Pi 4 Model B", "Raspberry Pi 5"],
+  "minimum_ram_gib": 4,
+  "recommended_ram_gib": 8,
+  "boot_medium": "microSD",
+  "minimum_boot_medium_gb": 32,
+  "recommended_boot_medium_gb": 64,
+  "image_size_gib": 24,
+  "hardware_validated": false,
+  "base_source": {
+    "name": "Raspberry Pi OS Lite (64-bit), Debian 13 / trixie",
+    "release_date": "2026-11-30",
+    "url": "https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2026-11-30/2026-11-30-raspios-trixie-arm64-lite.img.xz",
+    "sha256": "a1237f5d966949f753d3aa645f3470beeabe7a392e647e6479b50aae33ed809d",
+    "checksum_url": "https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2026-11-30/2026-11-30-raspios-trixie-arm64-lite.img.xz.sha256",
+    "metadata_url": "https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2026-11-30/2026-11-30-raspios-trixie-arm64-lite.info",
+    "download_page": "https://www.raspberrypi.com/software/operating-systems/",
+    "builder_repository": "https://github.com/RPi-Distro/pi-gen",
+    "builder_commit": "af8df1c0e183ad3cdf015efa2be0c874f5b07edf",
+    "verification": "Pinned SHA256 obtained from the official HTTPS download page and checksum file; no separate vendor image signature asserted."
+  },
+  "runtime_profile": "comaps-arm64.json",
+  "observed_at": "2026-12-01"
+}

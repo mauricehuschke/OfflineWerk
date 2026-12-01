@@ -188,6 +188,9 @@
     byId('world-update').disabled = blocked || !available() || !!state.worldError || !world.plan || !world.plan.version || !(amount(world.plan.file_count) > 0);
     byId('world-rollback').disabled = blocked || !available() || !!state.worldError || !world.previous_path;
     byId('world-open').disabled = blocked || !available() || !worldReady();
+    var knowledgeAvailable = state.connected && available() && inventoryItems().some(function (item) { return item.kind === 'zim' && item.installed; });
+    byId('open-knowledge').setAttribute('aria-disabled', String(!knowledgeAvailable));
+    byId('open-knowledge').tabIndex = knowledgeAvailable ? 0 : -1;
     var mapAvailable = state.connected && available() && inventoryItems().some(function (item) { return item.kind === 'map' && item.installed; });
     byId('open-map').setAttribute('aria-disabled', String(!mapAvailable));
     byId('open-map').tabIndex = mapAvailable ? 0 : -1;
@@ -231,7 +234,7 @@
     setText('stat-storage', storage.available ? 'Verbunden' : (configured ? 'Nicht verfügbar' : 'Nicht eingerichtet'));
     setText('stat-storage-detail', storage.available
       ? text(storage.mount_path, 'Registrierte Datenplatte')
-      : text(storage.error, configured ? 'Datenplatte verbinden oder entsperren' : 'Externe HDD registrieren'));
+      : text(storage.error, configured ? 'Datenplatte verbinden oder entsperren' : 'Externe Datenplatte registrieren'));
     setText('stat-free', storage.available ? bytes(storage.free_bytes) : '—');
     setText('stat-capacity', storage.available ? 'von ' + bytes(storage.total_bytes) + ' Gesamtkapazität' : 'Kein verfügbarer Datenträger');
     setText('stat-last', date(status.last_update || state.inventory.last_update, true));
@@ -384,6 +387,7 @@
     if (name === 'files') loadFiles(state.filePath);
     if (name === 'health' && !state.health) loadHealth();
     if (name === 'library' && Date.now() - state.worldFetchedAt > 10000) loadWorld();
+    if (name === 'cloud') loadCloud();
   }
 
   function renderWorld() {
@@ -397,7 +401,7 @@
     var label;
     if (!available()) {
       label = 'Datenplatte erforderlich';
-      description = 'Verbinde und registriere die externe HDD, um den gespeicherten Weltarchivstand zu prüfen.';
+      description = 'Verbinde und registriere die externe Datenplatte, um den gespeicherten Weltarchivstand zu prüfen.';
     } else if (state.worldError) {
       label = 'Status nicht verfügbar';
       description = state.worldError + ' Ein zuvor angezeigter Bestand ist damit nicht erneut bestätigt.';
@@ -425,7 +429,7 @@
     setText('world-missing-bytes', bytes(data.missing_bytes));
     setText('world-compatibility', data.compatible === true
       ? 'Installierte CoMaps-Laufzeit: mit dieser Datenserie kompatibel.'
-      : text(data.compatibility_reason, 'Eine passende CoMaps-Laufzeit ist noch nicht bestätigt. Die App wird über die gesonderte Installationsanleitung eingerichtet.'));
+      : text(data.compatibility_reason, 'Eine passende CoMaps-Version ist noch nicht bestätigt. Sie gehört zum OfflineWerk-Abbild für dein Gerät; prüfe die Hinweise zu deiner installierten Version.'));
     setText('world-plan-heading', hasPlan ? 'Ausgabe ' + text(plan.version) : 'Noch kein Plan geprüft');
     setText('world-plan-count', count(plan.file_count));
     setText('world-plan-bytes', bytes(plan.total_bytes));
@@ -449,7 +453,7 @@
       if (!hasPlan && !hasActive) blockers.push('Zuerst den vollständigen Downloadplan prüfen.');
       if (!hasActive) blockers.push('Es ist noch keine vollständige Weltarchiv-Ausgabe aktiviert.');
       if (amount(data.missing_count) > 0) blockers.push(count(data.missing_count) + ' erforderliche Dateien fehlen im gemeldeten Bestand.');
-      if (data.compatible !== true) blockers.push(text(data.compatibility_reason, 'Eine passende CoMaps-Installation ist noch nicht bestätigt. Folge der separaten Installationsanleitung.'));
+      if (data.compatible !== true) blockers.push(text(data.compatibility_reason, 'Eine passende CoMaps-Version ist noch nicht bestätigt. Prüfe, ob du das OfflineWerk-Abbild für dein Gerät verwendest.'));
       if (!blockers.length) blockers.push('Der Server hat dieses Archiv noch nicht als bereit bestätigt.');
     }
     byId('world-blockers-wrap').hidden = !blockers.length;
@@ -542,6 +546,10 @@
     }
   }
 
+  async function openDisks() {
+    await mutation(function () { return api('/api/setup/open-disks', { method: 'POST', body: {} }); }, 'Der Startauftrag für die Laufwerksverwaltung wurde übergeben. Wähle dort deine externe Datenplatte und klicke anschließend hier auf „Neu suchen“.');
+  }
+
   function eligible(volume) {
     return volume.eligible === true && volume.writable !== false && volume.fstype === 'ext4' && !!volume.mount_path && !!volume.filesystem_uuid;
   }
@@ -550,7 +558,7 @@
     var container = byId('volumes-list');
     container.replaceChildren();
     if (!state.volumes.length) {
-      container.appendChild(make('p', 'empty-note', 'Keine geeigneten eingehängten Datenträger gefunden. Schließe deine HDD an, entsperre sie gegebenenfalls und hänge ihre ext4-Partition über die Laufwerksverwaltung ein.'));
+      container.appendChild(make('p', 'empty-note', 'Keine geeigneten eingehängten Datenträger gefunden. Schließe deine externe HDD oder SSD an, entsperre sie gegebenenfalls und hänge ihre ext4-Partition über die Laufwerksverwaltung ein.'));
     }
     state.volumes.forEach(function (volume, index) {
       var label = make('label', 'volume-card');
@@ -631,7 +639,7 @@
     if (!available() || !filtered.length || state.sourcesError) {
       var empty = make('div', 'empty-state');
       empty.append(make('h2', '', state.sourcesError ? 'Quellen nicht geladen' : (!available() ? 'Deine Datenplatte wird benötigt' : 'Keine Quellen in dieser Auswahl')));
-      empty.append(make('p', '', state.sourcesError || (!available() ? 'Verbinde und entsperre die registrierte HDD, um den gespeicherten Katalog zu öffnen.' : 'Du kannst eine andere Kategorie auswählen oder eine eigene geprüfte Quelle ergänzen.')));
+      empty.append(make('p', '', state.sourcesError || (!available() ? 'Verbinde und entsperre die registrierte Datenplatte, um den gespeicherten Katalog zu öffnen.' : 'Du kannst eine andere Kategorie auswählen oder eine eigene geprüfte Quelle ergänzen.')));
       container.appendChild(empty);
       applyControls();
       return;
@@ -790,17 +798,17 @@
     var intro = make('div');
     var configured = !!state.cloud.config_present && available();
     status.classList.toggle('callout-success', configured);
-    intro.appendChild(make('h2', '', configured ? 'rclone-Konfiguration vorhanden' : 'rclone-Zugang erforderlich'));
+    intro.appendChild(make('h2', '', configured ? 'Cloudzugang gespeichert' : 'Cloudzugang einrichten'));
     intro.appendChild(make('p', '', state.cloudError || (configured
       ? 'Vorhandene Konfiguration erkannt. Ob der Anbieter erreichbar und die Anmeldung gültig ist, zeigt erst der tatsächliche Abzug.'
-      : 'Richte deinen Anbieter mit rclone ein und speichere seine Konfiguration unter offlinewerk/config/rclone.conf auf der registrierten HDD. Die Installationsanleitung beschreibt diesen Schritt.')));
+      : 'Öffne „Cloudzugang einrichten“, um dich mit dem Anmeldeassistenten bei deinem Anbieter anzumelden. Die Zugangseinstellungen werden auf deiner registrierten Datenplatte gespeichert.')));
     status.appendChild(intro);
     var container = byId('cloud-profiles');
     container.replaceChildren();
     var profiles = list(state.cloud.profiles);
     if (!available() || !profiles.length || state.cloudError) {
       var empty = make('div', 'empty-state');
-      empty.append(make('h2', '', !available() ? 'Datenplatte erforderlich' : 'Noch keine Downloadaufträge'), make('p', '', state.cloudError || (!available() ? 'Cloud-Profile werden auf deiner externen HDD gespeichert.' : 'Trage einen eingerichteten rclone-Zugang in das Formular ein.')));
+      empty.append(make('h2', '', !available() ? 'Datenplatte erforderlich' : 'Noch keine Downloadaufträge'), make('p', '', state.cloudError || (!available() ? 'Cloud-Profile werden auf deiner externen Datenplatte gespeichert.' : 'Trage einen im Anmeldeassistenten eingerichteten Zugang in das Formular ein.')));
       container.appendChild(empty);
     }
     profiles.forEach(function (profile) {
@@ -811,7 +819,7 @@
       heading.append(title, badge(profile.enabled ? 'Ausgewählt' : 'Pausiert', profile.enabled ? 'good' : 'neutral'));
       var meta = make('dl', 'source-meta');
       sourceMeta(meta, 'Letzter Erfolg', profile.last_success ? date(profile.last_success) : 'Noch keiner');
-      sourceMeta(meta, 'Richtung', 'Cloud → lokale HDD');
+      sourceMeta(meta, 'Richtung', 'Cloud → Datenplatte');
       card.append(heading, meta);
       if (profile.last_error) card.appendChild(make('p', 'source-error', text(profile.last_error, 'Der letzte Abzug konnte nicht abgeschlossen werden.')));
       var actions = make('div', 'source-actions');
@@ -870,6 +878,10 @@
       byId('cloud-form').reset();
       await loadCloud();
     }
+  }
+
+  async function configureCloud() {
+    await mutation(function () { return api('/api/cloud/configure', { method: 'POST', body: {} }); }, 'Der Startauftrag für den Cloud-Anmeldeassistenten wurde übergeben. Schließe die Anmeldung im geöffneten Fenster ab und aktualisiere danach den Status dieser Seite.');
   }
 
   async function runCloud(ids) {
@@ -1151,6 +1163,7 @@
     byId('dismiss-notice').addEventListener('click', function () { byId('notice').hidden = true; });
     byId('refresh-all').addEventListener('click', refreshAll);
     byId('scan-volumes').addEventListener('click', loadVolumes);
+    byId('open-disks').addEventListener('click', openDisks);
     byId('setup-confirm').addEventListener('change', applyControls);
     byId('setup-form').addEventListener('submit', setup);
     byId('source-form').addEventListener('submit', addSource);
@@ -1162,11 +1175,13 @@
     byId('world-rollback').addEventListener('click', rollbackWorld);
     byId('world-open').addEventListener('click', openNavigation);
     byId('run-cloud').addEventListener('click', function () { runCloud(); });
+    byId('configure-cloud').addEventListener('click', configureCloud);
     byId('file-root').addEventListener('change', function () { loadFiles(byId('file-root').value + '/'); });
     byId('refresh-files').addEventListener('click', function () { loadFiles(state.filePath); });
     byId('copy-file-path').addEventListener('click', copyFilePath);
     byId('run-health').addEventListener('click', loadHealth);
     byId('open-map').addEventListener('click', function (event) { if (byId('open-map').getAttribute('aria-disabled') === 'true') event.preventDefault(); });
+    byId('open-knowledge').addEventListener('click', function (event) { if (byId('open-knowledge').getAttribute('aria-disabled') === 'true') event.preventDefault(); });
     byId('auth-form').addEventListener('submit', async function (event) {
       event.preventDefault();
       setToken(byId('auth-token').value);

@@ -1,5 +1,5 @@
 [Unit]
-Description=PrepBerlin monthly refresh of an existing world-map collection
+Description=OfflineWerk monthly refresh of an existing world-map collection
 
 [Timer]
 OnCalendar=*-*-01 20:00:00

@@ -1,6 +1,6 @@
 [Unit]
 Description=OfflineWerk one-way cloud download
-Documentation=file:/usr/share/doc/offlinewerk/INSTALL.md
+Documentation=file:/usr/share/doc/offlinewerk/docs/INSTALL.md
 
 [Service]
 Type=oneshot

@@ -1,0 +1,150 @@
+{
+  "observed_at": "2026-12-01",
+  "method": "OSTree commit hashes, official OpenPGP signatures and canonical Merkle-verified small metadata files; no runtime installation or hardware test",
+  "app_and_runtime_objects": [
+    {
+      "ref": "app/app.comaps.comaps/x86_64/stable",
+      "commit": "e5bb4ce694618aa10dec9bafcf48f33736238045c60354dd0d96cf1ce63e981f",
+      "sha256_verified": true,
+      "valid_signatures": [
+        "[GNUPG:] VALIDSIG 54A6CDDD8919FB204200D8AC562702E9E3ED7EE8 2026-11-16 1794819243 0 4 0 1 10 00 6E5C05D979C76DAF93C081354184DD4D907A7CAE"
+      ],
+      "subject": "Merge pull request #21 from flathub/zyphlar-patch-1 (4695e900263f)",
+      "metadata": "[Application]\nname=app.comaps.comaps\nruntime=org.kde.Platform/x86_64/6.11\nsdk=org.kde.Sdk/x86_64/6.11\ncommand=CoMaps\n\n[Context]\nshared=ipc;network;\nsockets=fallback-x11;wayland;\ndevices=dri;\nfilesystems=xdg-config/kdeglobals:ro;\n\n[Session Bus Policy]\ncom.canonical.AppMenu.Registrar=talk\norg.kde.kconfig.notify=talk\norg.kde.KGlobalSettings=talk\n\n[System Bus Policy]\norg.freedesktop.GeoClue2.*=talk\n\n[Extension app.comaps.comaps.Debug]\ndirectory=lib/debug\nautodelete=true\nno-autodownload=true\n\n[Build]\nbuilt-extensions=app.comaps.comaps.Debug;app.comaps.comaps.Sources;\n",
+      "files/share/metainfo/app.comaps.comaps.metainfo.xml": {
+        "object": "59c4e828cf84748dc5fc945e4e50506c266abcfd860683082b85bc768d76e1b7",
+        "canonical_hash_verified": true,
+        "size": 15374,
+        "sha256": "c51d9608c457c176e3fe076fc4cf86e93b672ada59f2e2a24bb2b14e83db7450"
+      },
+      "files/share/comaps/data/countries.txt": {
+        "object": "60b5d1cc7303f53a7a19ff23425031a475e1d103c0617a1dd799a2d4b7c5d359",
+        "canonical_hash_verified": true,
+        "size": 315504,
+        "sha256": "3313f6d86fcb4cd98f605bbc92d89b4b6a3dc3079f187ea999e0e1cbbd354998"
+      },
+      "files/manifest.json": {
+        "object": "8e54163825a43909b3c4924ea438564551599b4068fcbca19d38c37c255deb4f",
+        "canonical_hash_verified": true,
+        "size": 3388,
+        "sha256": "bb43e1f1251ec82335b72cd602b3c1d14bf7d9f62204228b8a70a8f2d0b8791b"
+      }
+    },
+    {
+      "ref": "runtime/org.kde.Platform/x86_64/6.11",
+      "commit": "2c059c881e5059ea801dc963cc970b83d775de03b98e9f570b31790e1f92ab5d",
+      "sha256_verified": true,
+      "valid_signatures": [
+        "[GNUPG:] VALIDSIG 54A6CDDD8919FB204200D8AC562702E9E3ED7EE8 2026-11-17 1794916919 0 4 0 1 10 00 6E5C05D979C76DAF93C081354184DD4D907A7CAE"
+      ],
+      "subject": "Export org.kde.Platform",
+      "metadata": "[Runtime]\nname = org.kde.Platform\nruntime = org.kde.Platform/x86_64/6.11\nsdk = org.kde.Sdk/x86_64/6.11\n\n[Environment]\nGI_TYPELIB_PATH = /app/lib/girepository-1.0\nGST_PLUGIN_SYSTEM_PATH = /app/lib/gstreamer-1.0:/usr/lib/extensions/gstreamer-1.0:/usr/lib/x86_64-linux-gnu/codecs-extra/lib/gstreamer-1.0:/usr/lib/x86_64-linux-gnu/gstreamer-1.0\nXDG_DATA_DIRS = /app/share:/usr/share:/usr/share/runtime/share:/run/host/user-share:/run/host/share\nALSA_CONFIG_DIR = /usr/share/alsa\nALSA_CONFIG_PATH = /usr/share/alsa/alsa-flatpak.conf\n__EGL_EXTERNAL_PLATFORM_CONFIG_DIRS = /etc/egl/egl_external_platform.d:/usr/lib/x86_64-linux-gnu/GL/egl/egl_external_platform.d:/usr/share/egl/egl_external_platform.d\nPYTHONUSERBASE = /var/data/python\nQT_PLUGIN_PATH = /app/lib/plugins:/usr/share/runtime/lib/plugins\nQML2_IMPORT_PATH = /app/lib/qml\nKDE_FORK_SLAVES = 1\n\n[Context]\nfilesystems = xdg-config/kdeglobals:ro;\n\n[Session Bus Policy]\ncom.canonical.AppMenu.Registrar = talk\norg.kde.kconfig.notify = talk\norg.kde.KGlobalSettings = talk\n\n[Extension org.kde.Platform.Locale]\ndirectory = share/runtime/locale\nautodelete = true\nlocale-subset = true\n\n[Extension org.kde.KStyle]\ndirectory = share/runtime/lib/plugins/\nsubdirectories = true\nno-autodownload = true\nversion = 6.11\nmerge-dirs = styles\nadd-ld-path = lib\ndownload-if = active-gtk-theme\n\n[Extension org.kde.PlatformInputContexts]\ndirectory = share/runtime/lib/plugins/\nsubdirectories = true\nautodelete = true\nno-autodownload = true\nversion = 6.11\nmerge-dirs = platforminputcontexts\nadd-ld-path = lib\n\n[Extension org.inqlude.WaylandDecoration]\ndirectory = share/runtime/lib/plugins/\nsubdirectories = true\nno-autodownload = true\nversion = 6.11\nmerge-dirs = wayland-decoration-client\nadd-ld-path = lib\n//TODO = This is currently only used for gnome platform plugin and should be its own extension point\ndownload-if = on-xdg-desktop-GNOME;on-xdg-desktop-GNOME-classic\n\n[Extension org.freedesktop.Platform.GL]\nversions = 25.08;25.08-extra;1.4\nversion = 1.4\ndirectory = lib/x86_64-linux-gnu/GL\nsubdirectories = true\nno-autodownload = true\nautodelete = false\nadd-ld-path = lib\nmerge-dirs = vulkan/icd.d;glvnd/egl_vendor.d;egl/egl_external_platform.d;OpenCL/vendors;lib/dri;lib/d3d;lib/gbm;vulkan/explicit_layer.d;vulkan/implicit_layer.d;vdpau\ndownload-if = active-gl-driver\nenable-if = active-gl-driver\nautoprune-unless = active-gl-driver\n\n[Extension org.freedesktop.Platform.GL.Debug]\nversions = 25.08;25.08-extra;1.4\nversion = 1.4\ndirectory = lib/debug/usr/lib/x86_64-linux-gnu/GL\nsubdirectories = true\nno-autodownload = true\nmerge-dirs = vulkan/icd.d;glvnd/egl_vendor.d;egl/egl_external_platform.d;OpenCL/vendors;lib/dri;lib/d3d;lib/gbm;vulkan/explicit_layer.d;vulkan/implicit_layer.d;vdpau\nenable-if = active-gl-driver\nautoprune-unless = active-gl-driver\n\n[Extension org.freedesktop.Platform.VulkanLayer]\nversion = 25.08\ndirectory = lib/extensions/vulkan\nsubdirectories = true\nno-autodownload = true\nmerge-dirs = share/vulkan/implicit_layer.d;share/vulkan/explicit_layer.d;\n\n[Extension org.freedesktop.Platform.Timezones]\ndirectory = share/zoneinfo\nversion = 25.08\n\n[Extension org.freedesktop.Platform.GStreamer]\ndirectory = lib/extensions/gstreamer-1.0\nsubdirectories = true\nno-autodownload = true\nversion = 25.08\n\n[Extension org.freedesktop.Platform.Icontheme]\ndirectory = share/runtime/share/icons\nsubdirectories = true\nno-autodownload = true\nversion = 1.0\n\n[Extension org.gtk.Gtk3theme]\ndirectory = share/runtime/share/themes\nsubdirectories = true\nsubdirectory-suffix = gtk-3.0\nno-autodownload = true\nversion = 3.22\ndownload-if = active-gtk-theme\n\n[Extension org.freedesktop.Platform.VAAPI.Intel]\ndirectory = lib/x86_64-linux-gnu/dri/intel-vaapi-driver\nautodelete = false\nno-autodownload = true\nadd-ld-path = lib\ndownload-if = have-intel-gpu\nautoprune-unless = have-intel-gpu\nversion = 25.08\n\n[Extension org.freedesktop.Platform.VAAPI.nvidia]\ndirectory = lib/x86_64-linux-gnu/dri/nvidia-vaapi-driver\nautodelete = false\nno-autodownload = true\nadd-ld-path = lib\ndownload-if = have-kernel-module-nvidia\nautoprune-unless = have-kernel-module-nvidia\nversion = 25.08\n\n[Extension org.freedesktop.Platform.codecs-extra]\ndirectory = lib/x86_64-linux-gnu/codecs-extra\nversion = 25.08-extra\nadd-ld-path = lib\nautodelete = true\n\n",
+      "files/manifest.json": {
+        "object": "ee1ef851489a62d7b4cae7ae58cd98f13a5e9cc8164d449dd6dd337f60098927",
+        "canonical_hash_verified": true,
+        "size": 742803,
+        "sha256": "827b58f9a935bd78b1e929111c1358dd9db140a547ba0d9b92d2a87da0c8d90c"
+      }
+    },
+    {
+      "ref": "runtime/org.freedesktop.Platform.GL.default/x86_64/25.08",
+      "commit": "faea141e54b9c74e75d571e3b001d6a80f2b6757221fd8f29b937ff2486ee2b9",
+      "sha256_verified": true,
+      "valid_signatures": [
+        "[GNUPG:] VALIDSIG 54A6CDDD8919FB204200D8AC562702E9E3ED7EE8 2026-11-16 1794853296 0 4 0 1 10 00 6E5C05D979C76DAF93C081354184DD4D907A7CAE"
+      ],
+      "subject": "2115980fc5ac9dcbe10665f4caf95a6a304434af",
+      "metadata": "[Runtime]\nname = org.freedesktop.Platform.GL.default\nruntime = org.freedesktop.Platform/x86_64/25.08\nsdk = org.freedesktop.Sdk/x86_64/25.08\n\n[ExtensionOf]\nref = runtime/org.freedesktop.Platform/x86_64/25.08\n\n",
+      "files/manifest.json": {
+        "error": "files/manifest.json"
+      }
+    },
+    {
+      "ref": "runtime/org.kde.Platform.Locale/x86_64/6.11",
+      "commit": "b8bf5b5bf2c90301a7067862a74daee53682e8cb25b64a1106ec92645b55290a",
+      "sha256_verified": true,
+      "valid_signatures": [
+        "[GNUPG:] VALIDSIG 54A6CDDD8919FB204200D8AC562702E9E3ED7EE8 2026-11-17 1794917240 0 4 0 1 10 00 6E5C05D979C76DAF93C081354184DD4D907A7CAE"
+      ],
+      "subject": "Export org.kde.Platform.Locale",
+      "metadata": "[Runtime]\nname = org.kde.Platform.Locale\n\n[ExtensionOf]\nref = runtime/org.kde.Platform/x86_64/6.11\n\n"
+    },
+    {
+      "ref": "app/app.comaps.comaps/aarch64/stable",
+      "commit": "81c5baf0edd50fc22ae4062862a2ca4681c486a7393b8addd73d1c9a80a31b2a",
+      "sha256_verified": true,
+      "valid_signatures": [
+        "[GNUPG:] VALIDSIG 54A6CDDD8919FB204200D8AC562702E9E3ED7EE8 2026-11-16 1794819239 0 4 0 1 10 00 6E5C05D979C76DAF93C081354184DD4D907A7CAE"
+      ],
+      "subject": "Merge pull request #21 from flathub/zyphlar-patch-1 (4695e900263f)",
+      "metadata": "[Application]\nname=app.comaps.comaps\nruntime=org.kde.Platform/aarch64/6.11\nsdk=org.kde.Sdk/aarch64/6.11\ncommand=CoMaps\n\n[Context]\nshared=ipc;network;\nsockets=fallback-x11;wayland;\ndevices=dri;\nfilesystems=xdg-config/kdeglobals:ro;\n\n[Session Bus Policy]\ncom.canonical.AppMenu.Registrar=talk\norg.kde.kconfig.notify=talk\norg.kde.KGlobalSettings=talk\n\n[System Bus Policy]\norg.freedesktop.GeoClue2.*=talk\n\n[Extension app.comaps.comaps.Debug]\ndirectory=lib/debug\nautodelete=true\nno-autodownload=true\n\n[Build]\nbuilt-extensions=app.comaps.comaps.Debug;",
+      "files/share/metainfo/app.comaps.comaps.metainfo.xml": {
+        "object": "59c4e828cf84748dc5fc945e4e50506c266abcfd860683082b85bc768d76e1b7",
+        "canonical_hash_verified": true,
+        "size": 15374,
+        "sha256": "c51d9608c457c176e3fe076fc4cf86e93b672ada59f2e2a24bb2b14e83db7450"
+      },
+      "files/share/comaps/data/countries.txt": {
+        "object": "60b5d1cc7303f53a7a19ff23425031a475e1d103c0617a1dd799a2d4b7c5d359",
+        "canonical_hash_verified": true,
+        "size": 315504,
+        "sha256": "3313f6d86fcb4cd98f605bbc92d89b4b6a3dc3079f187ea999e0e1cbbd354998"
+      },
+      "files/manifest.json": {
+        "object": "1436a6b09f65957c975e7f038e959a6a7f49fa3862727e19beceae4225223012",
+        "canonical_hash_verified": true,
+        "size": 3388,
+        "sha256": "f0955671fbbd654b5f55dc779de410197db9291d2a1d5042324842def0f7b816"
+      }
+    },
+    {
+      "ref": "runtime/org.kde.Platform/aarch64/6.11",
+      "commit": "2466a2e0700664d03fbe6a105c7fc198bea32618787154f1f2262d23fa1c0284",
+      "sha256_verified": true,
+      "valid_signatures": [
+        "[GNUPG:] VALIDSIG 54A6CDDD8919FB204200D8AC562702E9E3ED7EE8 2026-11-17 1794916949 0 4 0 1 10 00 6E5C05D979C76DAF93C081354184DD4D907A7CAE"
+      ],
+      "subject": "Export org.kde.Platform",
+      "metadata": "[Runtime]\nname = org.kde.Platform\nruntime = org.kde.Platform/aarch64/6.11\nsdk = org.kde.Sdk/aarch64/6.11\n\n[Environment]\nGI_TYPELIB_PATH = /app/lib/girepository-1.0\nGST_PLUGIN_SYSTEM_PATH = /app/lib/gstreamer-1.0:/usr/lib/extensions/gstreamer-1.0:/usr/lib/aarch64-linux-gnu/codecs-extra/lib/gstreamer-1.0:/usr/lib/aarch64-linux-gnu/gstreamer-1.0\nXDG_DATA_DIRS = /app/share:/usr/share:/usr/share/runtime/share:/run/host/user-share:/run/host/share\nALSA_CONFIG_DIR = /usr/share/alsa\nALSA_CONFIG_PATH = /usr/share/alsa/alsa-flatpak.conf\n__EGL_EXTERNAL_PLATFORM_CONFIG_DIRS = /etc/egl/egl_external_platform.d:/usr/lib/aarch64-linux-gnu/GL/egl/egl_external_platform.d:/usr/share/egl/egl_external_platform.d\nPYTHONUSERBASE = /var/data/python\nQT_PLUGIN_PATH = /app/lib/plugins:/usr/share/runtime/lib/plugins\nQML2_IMPORT_PATH = /app/lib/qml\nKDE_FORK_SLAVES = 1\n\n[Context]\nfilesystems = xdg-config/kdeglobals:ro;\n\n[Session Bus Policy]\ncom.canonical.AppMenu.Registrar = talk\norg.kde.kconfig.notify = talk\norg.kde.KGlobalSettings = talk\n\n[Extension org.kde.Platform.Locale]\ndirectory = share/runtime/locale\nautodelete = true\nlocale-subset = true\n\n[Extension org.kde.KStyle]\ndirectory = share/runtime/lib/plugins/\nsubdirectories = true\nno-autodownload = true\nversion = 6.11\nmerge-dirs = styles\nadd-ld-path = lib\ndownload-if = active-gtk-theme\n\n[Extension org.kde.PlatformInputContexts]\ndirectory = share/runtime/lib/plugins/\nsubdirectories = true\nautodelete = true\nno-autodownload = true\nversion = 6.11\nmerge-dirs = platforminputcontexts\nadd-ld-path = lib\n\n[Extension org.inqlude.WaylandDecoration]\ndirectory = share/runtime/lib/plugins/\nsubdirectories = true\nno-autodownload = true\nversion = 6.11\nmerge-dirs = wayland-decoration-client\nadd-ld-path = lib\n//TODO = This is currently only used for gnome platform plugin and should be its own extension point\ndownload-if = on-xdg-desktop-GNOME;on-xdg-desktop-GNOME-classic\n\n[Extension org.freedesktop.Platform.GL]\nversions = 25.08;25.08-extra;1.4\nversion = 1.4\ndirectory = lib/aarch64-linux-gnu/GL\nsubdirectories = true\nno-autodownload = true\nautodelete = false\nadd-ld-path = lib\nmerge-dirs = vulkan/icd.d;glvnd/egl_vendor.d;egl/egl_external_platform.d;OpenCL/vendors;lib/dri;lib/d3d;lib/gbm;vulkan/explicit_layer.d;vulkan/implicit_layer.d;vdpau\ndownload-if = active-gl-driver\nenable-if = active-gl-driver\nautoprune-unless = active-gl-driver\n\n[Extension org.freedesktop.Platform.GL.Debug]\nversions = 25.08;25.08-extra;1.4\nversion = 1.4\ndirectory = lib/debug/usr/lib/aarch64-linux-gnu/GL\nsubdirectories = true\nno-autodownload = true\nmerge-dirs = vulkan/icd.d;glvnd/egl_vendor.d;egl/egl_external_platform.d;OpenCL/vendors;lib/dri;lib/d3d;lib/gbm;vulkan/explicit_layer.d;vulkan/implicit_layer.d;vdpau\nenable-if = active-gl-driver\nautoprune-unless = active-gl-driver\n\n[Extension org.freedesktop.Platform.VulkanLayer]\nversion = 25.08\ndirectory = lib/extensions/vulkan\nsubdirectories = true\nno-autodownload = true\nmerge-dirs = share/vulkan/implicit_layer.d;share/vulkan/explicit_layer.d;\n\n[Extension org.freedesktop.Platform.Timezones]\ndirectory = share/zoneinfo\nversion = 25.08\n\n[Extension org.freedesktop.Platform.GStreamer]\ndirectory = lib/extensions/gstreamer-1.0\nsubdirectories = true\nno-autodownload = true\nversion = 25.08\n\n[Extension org.freedesktop.Platform.Icontheme]\ndirectory = share/runtime/share/icons\nsubdirectories = true\nno-autodownload = true\nversion = 1.0\n\n[Extension org.gtk.Gtk3theme]\ndirectory = share/runtime/share/themes\nsubdirectories = true\nsubdirectory-suffix = gtk-3.0\nno-autodownload = true\nversion = 3.22\ndownload-if = active-gtk-theme\n\n[Extension org.freedesktop.Platform.VAAPI.Intel]\ndirectory = lib/aarch64-linux-gnu/dri/intel-vaapi-driver\nautodelete = false\nno-autodownload = true\nadd-ld-path = lib\ndownload-if = have-intel-gpu\nautoprune-unless = have-intel-gpu\nversion = 25.08\n\n[Extension org.freedesktop.Platform.VAAPI.nvidia]\ndirectory = lib/aarch64-linux-gnu/dri/nvidia-vaapi-driver\nautodelete = false\nno-autodownload = true\nadd-ld-path = lib\ndownload-if = have-kernel-module-nvidia\nautoprune-unless = have-kernel-module-nvidia\nversion = 25.08\n\n[Extension org.freedesktop.Platform.codecs-extra]\ndirectory = lib/aarch64-linux-gnu/codecs-extra\nversion = 25.08-extra\nadd-ld-path = lib\nautodelete = true\n\n",
+      "files/manifest.json": {
+        "object": "ee1ef851489a62d7b4cae7ae58cd98f13a5e9cc8164d449dd6dd337f60098927",
+        "canonical_hash_verified": true,
+        "size": 742803,
+        "sha256": "827b58f9a935bd78b1e929111c1358dd9db140a547ba0d9b92d2a87da0c8d90c"
+      }
+    },
+    {
+      "ref": "runtime/org.freedesktop.Platform.GL.default/aarch64/25.08",
+      "commit": "aeba315b3c454bb07a8d7ba474814b53f5f3267870e6b8b17b5a787aca77bcde",
+      "sha256_verified": true,
+      "valid_signatures": [
+        "[GNUPG:] VALIDSIG 54A6CDDD8919FB204200D8AC562702E9E3ED7EE8 2026-11-16 1794853131 0 4 0 1 10 00 6E5C05D979C76DAF93C081354184DD4D907A7CAE"
+      ],
+      "subject": "2115980fc5ac9dcbe10665f4caf95a6a304434af",
+      "metadata": "[Runtime]\nname = org.freedesktop.Platform.GL.default\nruntime = org.freedesktop.Platform/aarch64/25.08\nsdk = org.freedesktop.Sdk/aarch64/25.08\n\n[ExtensionOf]\nref = runtime/org.freedesktop.Platform/aarch64/25.08\n\n",
+      "files/manifest.json": {
+        "error": "files/manifest.json"
+      }
+    },
+    {
+      "ref": "runtime/org.kde.Platform.Locale/aarch64/6.11",
+      "commit": "8d4739c47425495a31a6d5aa0f81a167386cd4e769929a8f35954d62bfdc96d9",
+      "sha256_verified": true,
+      "valid_signatures": [
+        "[GNUPG:] VALIDSIG 54A6CDDD8919FB204200D8AC562702E9E3ED7EE8 2026-11-17 1794916495 0 4 0 1 10 00 6E5C05D979C76DAF93C081354184DD4D907A7CAE"
+      ],
+      "subject": "Export org.kde.Platform.Locale",
+      "metadata": "[Runtime]\nname = org.kde.Platform.Locale\n\n[ExtensionOf]\nref = runtime/org.kde.Platform/aarch64/6.11\n\n"
+    }
+  ],
+  "app_sources_object": {
+    "commit": "d43cd62c0af63dd80bd38661e7bfef8a4206d018d67d8cc6917e1733a54de19e",
+    "sha256_verified": true,
+    "valid_signatures": [
+      "[GNUPG:] VALIDSIG 54A6CDDD8919FB204200D8AC562702E9E3ED7EE8 2026-11-16 1794819268 0 4 0 1 10 00 6E5C05D979C76DAF93C081354184DD4D907A7CAE"
+    ],
+    "subject": "Merge pull request #21 from flathub/zyphlar-patch-1 (4695e900263f)",
+    "metadata": "[Runtime]\nname=app.comaps.comaps.Sources\n"
+  },
+  "runtime_sources_complete": false
+}

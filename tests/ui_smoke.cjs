@@ -17,6 +17,8 @@ const model = {
   source: { id: 'fixture-wiki', title: 'Wikipedia <img src=x onerror=alert(1)>', kind: 'zim', provider: 'https', enabled: false, installed: false },
   world: { provider: 'CoMaps', series: 'fixture-series', version: null, active_path: null, previous_path: null, compatible: false, compatibility_reason: 'Passende CoMaps-Installation fehlt.', file_count: 0, count: 0, missing_count: 0, total_bytes: 0, present_bytes: 0, missing_bytes: 0, downloaded_count: 0, downloaded_bytes: 0, plan: null, ready: false },
   navigationStarts: 0,
+  disksOpens: 0,
+  cloudConfigOpens: 0,
   profiles: [],
   job: { running: false },
   healthChecks: 0,
@@ -45,6 +47,17 @@ const server = http.createServer(async (request, response) => {
         { mount_path: '/', filesystem_uuid: 'system', fstype: 'ext4', writable: true, eligible: false, label: 'Systemplatte', reason: 'Systempartition' },
         { mount_path: '/media/offline-data', filesystem_uuid: 'fixture-uuid', fstype: 'ext4', writable: true, eligible: true, label: 'Datenplatte', size_bytes: 2e12, free_bytes: 1.8e12 }
       ] });
+      if (url.pathname === '/api/setup/open-disks') {
+        assert.deepEqual(body, {});
+        model.disksOpens += 1;
+        return json(response, 202, { accepted: true });
+      }
+      if (url.pathname === '/api/cloud/configure') {
+        assert.deepEqual(body, {});
+        assert.equal(model.available, true);
+        model.cloudConfigOpens += 1;
+        return json(response, 202, { accepted: true });
+      }
       if (url.pathname === '/api/setup') {
         assert.deepEqual(body, { mount_path: '/media/offline-data', filesystem_uuid: 'fixture-uuid' });
         model.configured = model.available = true;
@@ -153,15 +166,20 @@ const server = http.createServer(async (request, response) => {
     assert.equal(model.received.length, 0, 'No data request before authentication');
     await page.goto(origin + '/#token=' + token);
     await page.locator('#view-setup').waitFor({ state: 'visible' });
+    assert.equal(await page.title(), 'OfflineWerk · Lokale Zentrale');
     await page.getByText('Datenplatte', { exact: true }).last().waitFor();
     assert.equal(new URL(page.url()).hash, '', 'Bootstrap token is removed from the URL');
     assert.equal(await page.locator('input[name="volume"]').first().isDisabled(), true, 'System partition cannot be selected');
+    await page.locator('#open-disks').click();
+    await page.waitForFunction(() => document.getElementById('notice-message').textContent.includes('Laufwerksverwaltung'));
+    assert.equal(model.disksOpens, 1, 'Disk management can be opened before a data disk is registered');
     await page.locator('input[name="volume"]').last().check();
     assert.equal(await page.locator('#setup-submit').isDisabled(), true, 'Registration requires explicit chosen disk confirmation');
     await page.locator('#setup-confirm').check();
     await page.locator('#setup-submit').click();
     await page.locator('#view-library').waitFor({ state: 'visible' });
     await page.locator('.source-card').first().waitFor();
+    assert.equal(await page.locator('#open-knowledge').getAttribute('aria-disabled'), 'true', 'Knowledge reader is unavailable without an installed archive');
     assert.equal(await page.locator('.source-card img').count(), 0, 'Source labels are never interpreted as HTML');
     assert.ok(await page.locator('.source-card').first().innerText().then(value => value.includes('<img src=x onerror=alert(1)>')));
     await page.locator('.source-card input[type="checkbox"]').check();
@@ -170,6 +188,7 @@ const server = http.createServer(async (request, response) => {
     await page.waitForFunction(() => document.getElementById('job-title').textContent.includes('läuft'));
     assert.equal(await page.locator('#update-content').isDisabled(), true, 'Content controls are blocked while a job runs');
     await page.waitForFunction(() => document.querySelector('.source-card').textContent.includes('Offline verfügbar'), { timeout: 10000 });
+    assert.equal(await page.locator('#open-knowledge').getAttribute('aria-disabled'), 'false', 'Installed knowledge archives expose the local reader');
     page.once('dialog', dialog => dialog.accept());
     await page.getByRole('button', { name: 'Vorversion', exact: true }).click();
     await page.waitForFunction(() => document.querySelector('.source-card').textContent.includes('fedcba0987654321'));
@@ -204,6 +223,9 @@ const server = http.createServer(async (request, response) => {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, 'World dashboard fits a small viewport');
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.locator('[data-view="cloud"]').click();
+    await page.locator('#configure-cloud').click();
+    await page.waitForFunction(() => document.getElementById('notice-message').textContent.includes('Cloud-Anmeldeassistenten'));
+    assert.equal(model.cloudConfigOpens, 1, 'Cloud configuration starts through the authenticated desktop endpoint');
     await page.locator('#cloud-id').fill('dokumente');
     await page.locator('#cloud-label').fill('Meine Dokumente');
     await page.locator('#cloud-remote').fill('mein-drive:Dokumente');
@@ -233,6 +255,7 @@ const server = http.createServer(async (request, response) => {
     await page.waitForFunction(() => document.getElementById('stat-storage').textContent === 'Nicht verfügbar');
     await page.locator('[data-view="library"]').click();
     assert.equal(await page.locator('#update-content').isDisabled(), true, 'Missing HDD disables mutations');
+    assert.equal(await page.locator('#open-knowledge').getAttribute('aria-disabled'), 'true', 'Missing data disk disables the knowledge link');
     assert.deepEqual(errors, [], 'No uncaught browser errors');
     assert.deepEqual(foreign, [], 'No external browser requests');
     await context.close();

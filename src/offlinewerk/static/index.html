@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Lokale Verwaltung deiner Offline-Bibliothek, Karten und persönlichen Dateien.">
-  <title>PrepBerlin · Lokale Zentrale</title>
+  <title>OfflineWerk · Lokale Zentrale</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
@@ -13,9 +13,9 @@
   <a class="skip-link" href="#main">Zum Inhalt</a>
   <div class="app-shell">
     <aside class="sidebar" aria-label="Hauptnavigation">
-      <a class="brand" href="/" aria-label="PrepBerlin Startseite">
+      <a class="brand" href="/" aria-label="OfflineWerk Startseite">
         <span class="brand-mark" aria-hidden="true">OW</span>
-        <span><strong>PrepBerlin</strong><small>OfflineWerk · Lokale Bibliothek</small></span>
+        <span><strong>OfflineWerk</strong><small>Deine lokale Bibliothek</small></span>
       </a>
       <div class="sidebar-label">ARBEITSBEREICH</div>
       <nav class="navigation">
@@ -28,7 +28,7 @@
       </nav>
       <div class="sidebar-note">
         <span class="tiny-label">BETRIEBSMODELL</span>
-        <strong>Programme intern.<br>Daten auf deiner HDD.</strong>
+        <strong>Dein Computer.<br>Deine Datenplatte.</strong>
         <p>Aktualisieren bei Verbindung. Nutzen auch ohne Internet.</p>
       </div>
       <div class="sidebar-footer">
@@ -40,7 +40,7 @@
 
     <div class="workspace">
       <header class="topbar">
-        <div class="topbar-context"><span class="local-pill">LOKAL</span><span>Debian Stable · SSD + externe HDD</span></div>
+        <div class="topbar-context"><span class="local-pill">LOKAL</span><span>System + externe Datenplatte</span></div>
         <button type="button" id="refresh-all" class="button button-quiet" title="Status neu laden">↻ <span>Aktualisieren</span></button>
       </header>
       <main id="main" tabindex="-1">
@@ -49,7 +49,7 @@
 
         <section id="auth-panel" class="panel auth-panel" aria-labelledby="auth-heading" hidden>
           <span class="eyebrow">LOKALER ZUGANG</span>
-          <h1 id="auth-heading">PrepBerlin öffnen</h1>
+          <h1 id="auth-heading">OfflineWerk öffnen</h1>
           <p>Öffne die Zentrale über den OfflineWerk-Starter auf deinem Desktop. Der Starter übergibt den lokalen Zugang für diese Sitzung.</p>
           <details>
             <summary>Zugangsschlüssel manuell verwenden</summary>
@@ -79,7 +79,7 @@
               <article class="stat-card"><span class="stat-label">Lokal verfügbare Quellen</span><strong id="stat-content">—</strong><span id="stat-selected" class="stat-detail">Bestand wird geprüft</span></article>
               <article class="stat-card"><span class="stat-label">Letzter erfolgreicher Lauf</span><strong id="stat-last" class="stat-date">Noch keiner</strong><span class="stat-detail">Erfolgreicher Lauf laut lokalem Bestand</span></article>
             </div>
-            <div id="overview-empty" class="callout" hidden><div><h2>Deine Bibliothek beginnt mit der Datenplatte.</h2><p>Registriere deine bereits vorbereitete externe HDD. Danach kannst du Quellen auswählen und eigene Dateien hinzufügen.</p></div><button type="button" class="button button-primary" data-go="setup">Einrichtung öffnen</button></div>
+            <div id="overview-empty" class="callout" hidden><div><h2>Deine Bibliothek beginnt mit der Datenplatte.</h2><p>Registriere deine bereits vorbereitete externe HDD oder SSD. Danach kannst du Quellen auswählen und eigene Dateien hinzufügen.</p></div><button type="button" class="button button-primary" data-go="setup">Einrichtung öffnen</button></div>
             <div class="two-columns">
               <article class="panel">
                 <div class="panel-heading"><h2>Dein Datenbestand</h2><button type="button" class="text-button" data-go="library">Quellen verwalten →</button></div>
@@ -87,37 +87,38 @@
                 <div class="panel-footnote">Die Auswahl einer Quelle lädt noch keine Inhalte herunter. Erst ein erfolgreicher Download macht sie offline verfügbar.</div>
               </article>
               <article class="panel">
-                <div class="panel-heading"><h2>Lokale Werkzeuge</h2><span class="badge badge-neutral">Auf der SSD</span></div>
+                <div class="panel-heading"><h2>Lokale Werkzeuge</h2><span class="badge badge-neutral">Auf dem Systemlaufwerk</span></div>
                 <ul id="tools-list" class="tools-list"><li class="empty-note">Werkzeuge werden geprüft.</li></ul>
               </article>
             </div>
-            <article class="principle-strip"><div class="principle-icon" aria-hidden="true">↺</div><div><h2>Ein brauchbarer Bestand bleibt erhalten.</h2><p>Neue Inhalte werden vor der Aktivierung geprüft. Vorhandene Versionen lassen sich wieder auswählen. Eine Sicherung auf einer zweiten Platte schützt zusätzlich vor dem Ausfall der Daten-HDD.</p></div></article>
+            <article class="principle-strip"><div class="principle-icon" aria-hidden="true">↺</div><div><h2>Ein brauchbarer Bestand bleibt erhalten.</h2><p>Neue Inhalte werden vor der Aktivierung geprüft. Vorhandene Versionen lassen sich wieder auswählen. Eine Sicherung auf einer zweiten Platte schützt zusätzlich vor dem Ausfall deiner Datenplatte.</p></div></article>
           </section>
 
           <section id="view-setup" class="view" aria-labelledby="setup-heading" hidden>
-            <div class="page-heading"><div><span class="eyebrow">EINRICHTUNGSASSISTENT</span><h1 id="setup-heading">Die Datenplatte verbinden.</h1><p>Die Einrichtung registriert einen vorhandenen Datenträger und legt dort die OfflineWerk-Ordner an.</p></div></div>
+            <div class="page-heading"><div><span class="eyebrow">EINRICHTUNGSASSISTENT</span><h1 id="setup-heading">Deinen Computer einrichten.</h1><p>Verbinde eine externe HDD oder SSD für Wissen, Karten und eigene Dateien. Die Einrichtung registriert den vorbereiteten Datenträger und legt dort deine OfflineWerk-Ordner an.</p></div></div>
             <ol class="steps" aria-label="Einrichtungsschritte"><li id="step-volume" class="current"><span>1</span>Datenträger</li><li id="step-content"><span>2</span>Inhalte auswählen</li><li id="step-check"><span>3</span>Offline prüfen</li></ol>
             <div id="registered-volume" class="callout callout-success" hidden><div><h2>Datenträger registriert</h2><p id="registered-description"></p></div><button type="button" class="button button-primary" data-go="library">Inhalte auswählen →</button></div>
             <article class="panel">
               <div class="panel-heading"><div><h2>Verfügbare Datenträger</h2><p class="muted">Die Partition muss eingehängt, beschreibbar und als ext4 formatiert sein.</p></div><button type="button" id="scan-volumes" class="button button-secondary">Neu suchen</button></div>
-              <p class="info-note">Eine verschlüsselte Platte zuerst über die Laufwerksverwaltung entsperren. Diese Einrichtung führt keine Formatierung durch.</p>
+              <div class="setup-disk-help"><p class="info-note">Die Datenplatte muss als ext4 vorbereitet und eingehängt sein. Eine verschlüsselte Platte zuerst in der Laufwerksverwaltung entsperren. OfflineWerk formatiert keine Datenträger.</p><button type="button" id="open-disks" class="button button-secondary" data-mutation-action>Laufwerksverwaltung öffnen ↗</button></div>
               <div id="volumes-list" class="volumes-list"><p class="empty-note">Datenträger werden gesucht, sobald du die Einrichtung öffnest.</p></div>
               <form id="setup-form">
                 <label class="checkbox-line setup-confirm"><input id="setup-confirm" type="checkbox" required><span>Ich möchte den ausgewählten Datenträger für meinen OfflineWerk-Bestand verwenden.</span></label>
-                <div class="form-actions"><button type="submit" id="setup-submit" class="button button-primary" disabled>Datenträger registrieren</button><span class="muted">Die Registrierung prüft Mountpunkt und UUID.</span></div>
+                <div class="form-actions"><button type="submit" id="setup-submit" class="button button-primary" disabled>Datenträger registrieren</button><span class="muted">OfflineWerk prüft Identität und Schreibzugriff.</span></div>
               </form>
             </article>
             <div class="two-columns">
-              <article class="panel"><span class="eyebrow">AUF DER SSD</span><h2>Das austauschbare System</h2><p>Debian, Desktop, Programme und Laufzeiten bleiben intern. Die Hostkonfiguration merkt sich die Identität deiner Datenplatte.</p></article>
-              <article class="panel"><span class="eyebrow">AUF DER HDD</span><h2>Dein dauerhafter Bestand</h2><p>Wissensarchive, Karten, Cloud-Abzüge und Arbeitsdateien liegen gemeinsam mit den Inhaltskonfigurationen auf dem registrierten Datenträger.</p></article>
+              <article class="panel"><span class="eyebrow">AUF DEM SYSTEMLAUFWERK</span><h2>Computer und Programme</h2><p>Das Betriebssystem und deine Programme liegen auf dem Systemlaufwerk. OfflineWerk merkt sich, welche externe Datenplatte zu deinem Bestand gehört.</p></article>
+              <article class="panel"><span class="eyebrow">AUF DER DATENPLATTE</span><h2>Dein dauerhafter Bestand</h2><p>Wissensarchive, Karten, Cloud-Abzüge und Arbeitsdateien liegen auf dem registrierten externen Datenträger. Auch ein Ersatzcomputer kann diesen Bestand wieder übernehmen.</p></article>
             </div>
           </section>
 
           <section id="view-library" class="view" aria-labelledby="library-heading" hidden>
             <div class="page-heading"><div><span class="eyebrow">QUELLEN &amp; VERSIONEN</span><h1 id="library-heading">Wissen &amp; Karten.</h1><p>Wähle die Inhalte, die du mitnehmen möchtest. Ihr tatsächlicher Downloadstand bleibt sichtbar.</p></div><button type="button" id="update-content" class="button button-primary" data-storage-action>Ausgewählte aktualisieren ↓</button></div>
             <div id="library-unavailable" class="callout" hidden><div><h2>Datenplatte erforderlich</h2><p id="library-unavailable-text">Verbinde und registriere zuerst deine Datenplatte.</p></div><button type="button" class="button button-secondary" data-go="setup">Zur Einrichtung</button></div>
+            <div class="library-opener"><div><strong>Deine Wissensbibliothek</strong><span>Bereits geladene Archive lokal lesen und durchsuchen.</span></div><a id="open-knowledge" class="button button-secondary" href="http://127.0.0.1:8091" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">Wissen öffnen ↗</a></div>
             <article id="world-panel" class="panel world-panel" aria-labelledby="world-heading">
-              <div class="panel-heading world-heading"><div><span class="eyebrow">WELTWEITE OFFLINE-NAVIGATION</span><h2 id="world-heading">CoMaps · die Welt auf deiner HDD</h2><p>Freie Vektorkarten für Suche, Routen und Topografie. Die Linux-App läuft auf der SSD; Karten und persönliches Profil bleiben auf der Datenplatte.</p></div><span id="world-badge" class="badge badge-neutral">Noch nicht geprüft</span></div>
+              <div class="panel-heading world-heading"><div><span class="eyebrow">WELTWEITE OFFLINE-NAVIGATION</span><h2 id="world-heading">CoMaps · die Welt auf deiner Datenplatte</h2><p>Freie Vektorkarten für Suche, Routen und Topografie. Die Linux-App liegt auf dem Systemlaufwerk; Karten und persönliches Profil bleiben auf deiner externen Datenplatte.</p></div><span id="world-badge" class="badge badge-neutral">Noch nicht geprüft</span></div>
               <p id="world-description" class="world-description" role="status">Der tatsächliche Archivstand wurde noch nicht abgefragt.</p>
               <div class="world-grid">
                 <section class="world-generation" aria-labelledby="world-active-heading"><span class="eyebrow">AKTIVER BESTAND</span><h3 id="world-active-heading">Noch keine Ausgabe bestätigt</h3><dl class="world-metrics"><div><dt>Vorhandene Dateien</dt><dd id="world-active-count">—</dd></div><div><dt>Vorhandene Daten</dt><dd id="world-present-bytes">—</dd></div><div><dt>Fehlende Dateien</dt><dd id="world-missing-count">—</dd></div><div><dt>Fehlender Umfang</dt><dd id="world-missing-bytes">—</dd></div></dl><p id="world-compatibility" class="world-note">Die passende CoMaps-Laufzeit ist noch nicht bestätigt.</p></section>
@@ -126,7 +127,7 @@
               <div id="world-blockers-wrap" class="world-blockers"><h3>Noch erforderlich</h3><ul id="world-blockers"><li>Verbinde die registrierte Datenplatte und prüfe den Archivstand.</li></ul></div>
               <p id="world-last-error" class="world-error" hidden></p>
               <div class="world-actions"><button type="button" id="world-plan" class="button button-secondary" data-storage-action>1. Plan prüfen</button><button type="button" id="world-update" class="button button-primary" data-storage-action disabled>2. Weltarchiv laden ↓</button><button type="button" id="world-rollback" class="button button-secondary" data-storage-action disabled>Vorversion aktivieren</button><button type="button" id="world-open" class="button button-secondary" data-storage-action disabled>CoMaps öffnen ↗</button></div>
-              <p class="world-note world-footer">Ein Downloadplan oder abgeschlossene Teildownloads sind noch kein einsatzbereites Weltarchiv. Erst ein vollständig geprüftes Archiv mit passender CoMaps-Version wird freigegeben. Der Start über PrepBerlin verwendet dein HDD-Profil und sperrt der App den Netzwerkzugriff. GPS und reale Routen prüfst du anschließend am Gerät.</p>
+              <p class="world-note world-footer">Ein Downloadplan oder abgeschlossene Teildownloads sind noch kein einsatzbereites Weltarchiv. Erst ein vollständig geprüftes Archiv mit passender CoMaps-Version wird freigegeben. Der Start über OfflineWerk verwendet deine Einstellungen auf der Datenplatte und sperrt der App den Netzwerkzugriff. GPS und reale Routen prüfst du anschließend am Gerät.</p>
               <details class="world-technical"><summary>Ausgaben und Speicherpfade</summary><dl id="world-details" class="source-meta"><div><dt>Archivstatus</dt><dd>Noch nicht abgefragt</dd></div></dl></details>
             </article>
             <div class="toolbar"><div class="filter-group" role="group" aria-label="Quellen filtern"><button type="button" class="filter-button active" data-filter="all" aria-pressed="true">Alle Quellen</button><button type="button" class="filter-button" data-filter="knowledge" aria-pressed="false">Wissen</button><button type="button" class="filter-button" data-filter="map" aria-pressed="false">Karten</button></div><span id="sources-count" class="muted">—</span></div>
@@ -149,8 +150,9 @@
           </section>
 
           <section id="view-cloud" class="view" aria-labelledby="cloud-heading" hidden>
-            <div class="page-heading"><div><span class="eyebrow">PERSÖNLICHE DATEN</span><h1 id="cloud-heading">Deine Cloud. Lokal verfügbar.</h1><p>Neue und geänderte Dateien werden auf die HDD kopiert. Überschriebene Fassungen werden getrennt aufbewahrt.</p></div><button type="button" id="run-cloud" class="button button-primary" data-storage-action>Cloud-Abzüge starten ↓</button></div>
+            <div class="page-heading"><div><span class="eyebrow">PERSÖNLICHE DATEN</span><h1 id="cloud-heading">Deine Cloud. Lokal verfügbar.</h1><p>Neue und geänderte Dateien werden auf die Datenplatte kopiert. Überschriebene Fassungen werden getrennt aufbewahrt.</p></div><button type="button" id="run-cloud" class="button button-primary" data-storage-action>Cloud-Abzüge starten ↓</button></div>
             <div id="cloud-config-status" class="callout"><div><h2>Zugänge werden geprüft</h2><p>Die rclone-Konfiguration liegt auf deiner Datenplatte.</p></div></div>
+            <div class="cloud-config-action"><button type="button" id="configure-cloud" class="button button-secondary" data-storage-action>Cloudzugang einrichten ↗</button><p>Öffnet den textgeführten Anmeldeassistenten in einem eigenen Fenster. Melde dich dort beim Anbieter an und aktualisiere danach den Status dieser Seite.</p></div>
             <div id="cloud-profiles" class="sources-grid"><div class="empty-state"><h2>Noch keine Cloud-Profile</h2><p>Lege zunächst deinen Anbieter mit rclone an. Danach kannst du hier einen Downloadauftrag einrichten.</p></div></div>
             <article class="panel form-panel"><h2>Downloadauftrag hinzufügen</h2><p>Verwende einen bereits eingerichteten rclone-Zugang, zum Beispiel <code>mein-drive:Dokumente</code>. Kennwörter oder Zugriffstoken werden hier nicht eingegeben.</p>
               <form id="cloud-form" class="form-grid">
@@ -169,7 +171,7 @@
             <article class="panel files-panel">
               <div class="files-toolbar"><label for="file-root" class="sr-only">Datenbereich</label><select id="file-root"><option value="work">Arbeitsdateien</option><option value="cloud">Cloud-Abzüge</option><option value="knowledge">Wissensarchive</option><option value="maps">Karten</option></select><nav id="file-breadcrumb" class="breadcrumbs" aria-label="Ordnerpfad"></nav><button type="button" id="refresh-files" class="button button-quiet">↻ Neu laden</button></div>
               <div class="table-wrap"><table class="file-table"><caption class="sr-only">Lokale Dateien und Unterordner</caption><thead><tr><th scope="col">Name</th><th scope="col">Typ</th><th scope="col" class="align-right">Größe</th><th scope="col"><span class="sr-only">Aktion</span></th></tr></thead><tbody id="file-list"><tr><td colspan="4" class="empty-note">Noch kein Verzeichnis geladen.</td></tr></tbody></table></div>
-              <div class="panel-footnote">Große Dateien bleiben auf der HDD: Ab 64 MiB zeigt die Zentrale ihren lokalen Pfad, statt eine weitere Kopie durch den Browser zu laden.</div>
+              <div class="panel-footnote">Große Dateien bleiben auf der Datenplatte: Ab 64 MiB zeigt die Zentrale ihren lokalen Pfad, statt eine weitere Kopie durch den Browser zu laden.</div>
             </article>
             <div id="file-local-path" class="callout" hidden><div><h2>Im lokalen Dateimanager öffnen</h2><p id="file-local-path-text" class="mono"></p></div><button type="button" id="copy-file-path" class="button button-secondary">Pfad kopieren</button></div>
           </section>
@@ -178,10 +180,10 @@
             <div class="page-heading"><div><span class="eyebrow">PRÜFEN STATT VERMUTEN</span><h1 id="health-heading">Bereit für offline?</h1><p>Die technische Prüfung zeigt, welche Voraussetzungen erfüllt sind und wo noch etwas fehlt.</p></div><button type="button" id="run-health" class="button button-primary">Prüfung starten</button></div>
             <article id="health-summary" class="health-summary"><span class="health-symbol" aria-hidden="true">?</span><div><h2>Noch nicht geprüft</h2><p>Starte die Prüfung für den aktuellen Datenträger und die installierten Werkzeuge.</p></div></article>
             <div id="health-checks" class="checks-list"></div>
-            <article class="panel"><h2>Die praktische Offline-Abnahme gehört dazu.</h2><p>Trenne Internet und Heimnetz, starte den Laptop neu und öffne Wissen, Karten und persönliche Dateien. Stelle anschließend eine ältere Datei in einem separaten Ordner wieder her. Eine technische Statusanzeige ersetzt diesen Test nicht.</p><p class="muted">Dieser Entwicklungsstand ist noch keine Abnahme deines ThinkPads, des ISO-Starts oder deiner Cloud-Exporte.</p></article>
+            <article class="panel"><h2>Probiere deinen Computer ohne Internet aus.</h2><p>Trenne Internet und Heimnetz, starte deinen Computer neu und öffne Wissen, Karten und persönliche Dateien. Stelle anschließend eine ältere Datei in einem separaten Ordner wieder her. Eine technische Statusanzeige ersetzt diesen Test nicht.</p><p class="muted">Prüfe deinen eigenen Computer und deine ausgewählten Inhalte, bevor du dich unterwegs oder bei einem Netzausfall darauf verlässt.</p></article>
           </section>
         </div>
-        <footer class="main-footer"><span>PrepBerlin · Development Preview</span><span>Kein externer Dienst für diese Oberfläche erforderlich.</span></footer>
+        <footer class="main-footer"><span>OfflineWerk · Vorabversion</span><span>Kein externer Dienst für diese Oberfläche erforderlich.</span></footer>
       </main>
     </div>
   </div>

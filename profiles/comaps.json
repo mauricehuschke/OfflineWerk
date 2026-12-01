@@ -23,7 +23,7 @@
   "source_tag": "v2026.11.07-16",
   "app_version": "2026.11.07",
   "map_series": "2026.10.27",
-  "flatpak_remote": "prepberlin-flathub",
+  "flatpak_remote": "offlinewerk-flathub",
   "repository_url": "https://dl.flathub.org/repo/",
   "repository_descriptor": "flathub.flatpakrepo",
   "repository_descriptor_sha256": "3371dd250e61d9e1633630073fefda153cd4426f72f4afa0c3373ae2e8fea03a",
@@ -31,7 +31,6 @@
   "gpg_primary_fingerprint": "6E5C05D979C76DAF93C081354184DD4D907A7CAE",
   "installed_receipt": "/var/lib/offlinewerk/comaps-installed.json",
   "observed_at": "2026-12-01",
-  "manual_install_only": true,
   "hardware_validated": false,
   "evidence": {
     "download": "https://www.comaps.app/download/",
@@ -39,8 +38,39 @@
     "flathub_manifest": "https://github.com/flathub/app.comaps.comaps/blob/master/app.comaps.comaps.yml",
     "source": "https://codeberg.org/comaps/comaps/src/tag/v2026.11.07-16",
     "source_license": "Apache-2.0",
-    "map_license": "ODbL-1.0; additional data attributions in upstream copyright.html"
+    "map_license": "ODbL-1.0; additional data attributions in upstream copyright.html",
+    "flathub_app_ref": "https://dl.flathub.org/repo/refs/heads/app/app.comaps.comaps/x86_64/stable",
+    "app_commit_object": "https://dl.flathub.org/repo/objects/e5/bb4ce694618aa10dec9bafcf48f33736238045c60354dd0d96cf1ce63e981f.commit",
+    "app_commit_signatures": "https://dl.flathub.org/repo/objects/e5/bb4ce694618aa10dec9bafcf48f33736238045c60354dd0d96cf1ce63e981f.commitmeta",
+    "source_extensions": "https://docs.flathub.org/docs/for-users/rebuilding"
   },
   "countries_public_key_hex": "91c0a9f6aa182371f047e256ab46489211acc2b51b13197fbe8c94eaa9749c7b",
-  "base_map_version": 261105
+  "base_map_version": 261105,
+  "debian_arch": "amd64",
+  "flatpak_arch": "x86_64",
+  "image_build_installation": true,
+  "metadata_verified": {
+    "observed_at": "2026-12-01",
+    "method": "OSTree commit SHA256, official detached OpenPGP signature and canonical Merkle-verified small files",
+    "signing_subkey_fingerprint": "54A6CDDD8919FB204200D8AC562702E9E3ED7EE8",
+    "primary_fingerprint": "6E5C05D979C76DAF93C081354184DD4D907A7CAE",
+    "app_version": "2026.11.07",
+    "countries_sha256": "3313f6d86fcb4cd98f605bbc92d89b4b6a3dc3079f187ea999e0e1cbbd354998"
+  },
+  "source_lock": {
+    "embedded_manifest": "comaps-amd64.build-manifest.json",
+    "sha256": "bb43e1f1251ec82335b72cd602b3c1d14bf7d9f62204228b8a70a8f2d0b8791b",
+    "ostree_file_object": "8e54163825a43909b3c4924ea438564551599b4068fcbca19d38c37c255deb4f",
+    "manifest_build_runtime_commit": "fb23e178d082b117df7924f9a84710992ec233ebc007385feb85d349c4c81415",
+    "corresponding_source_complete": false,
+    "note": "This is the actual embedded build manifest, not the complete corresponding-source payload. Runtime sources require a separate release source bundle.",
+    "app_sources_ref": "runtime/app.comaps.comaps.Sources/x86_64/stable",
+    "app_sources_commit": "d43cd62c0af63dd80bd38661e7bfef8a4206d018d67d8cc6917e1733a54de19e",
+    "app_sources_signature_verified": true,
+    "app_sources_layout": [
+      "downloads",
+      "git",
+      "manifest"
+    ]
+  }
 }

@@ -28,7 +28,6 @@ from pathlib import Path
 from .content import CHUNK, now, read_json
 from .errors import OfflineError
 
-PROFILE_PATH = Path("/usr/share/offlinewerk/profiles/comaps.json")
 RECEIPT_PATH = Path("/var/lib/offlinewerk/comaps-installed.json")
 META_URL = "https://cdn-us-1.comaps.app/meta/maps.json"
 MAP_BASES = ("https://cdn-fi-1.comaps.app", "https://mapgen-fi-1.comaps.app")
@@ -197,8 +196,10 @@ class WorldMapManager:
     def __init__(self, storage, *, http=None, profile_path=None, receipt_path=None, verifier=None, runtime_probe=None):
         self.storage = storage
         self.http = http or WorldHTTPClient()
-        source_profile = Path(__file__).resolve().parents[2] / "profiles/comaps.json"
-        self.profile_path = Path(profile_path) if profile_path is not None else (PROFILE_PATH if PROFILE_PATH.exists() else source_profile)
+        if profile_path is None:
+            from .navigation import debian_architecture, profile_path_for_architecture
+            profile_path = profile_path_for_architecture(debian_architecture())
+        self.profile_path = Path(profile_path)
         self.receipt_path = Path(receipt_path) if receipt_path is not None else RECEIPT_PATH
         self.verifier = verifier or verify_ed25519
         self.runtime_probe = runtime_probe

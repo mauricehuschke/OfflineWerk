@@ -1,0 +1,24 @@
+[Unit]
+Description=OfflineWerk local first-user setup
+After=local-fs.target systemd-user-sessions.service systemd-vconsole-setup.service
+Before=display-manager.service getty@tty1.service
+ConditionPathExists=!/var/lib/offlinewerk/firstboot-complete
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/offlinewerk/raspberrypi-firstboot
+StandardInput=tty-force
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+RemainAfterExit=yes
+TimeoutStartSec=infinity
+Restart=on-failure
+RestartSec=3
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

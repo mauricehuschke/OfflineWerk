@@ -73,6 +73,32 @@ class HTTPIntegration(VolumeFixture):
         self.assertEqual(self.request("/api/setup", body={}, headers={"Content-Type": "text/plain"})[0], 400)
         self.assertEqual(self.request("/api/setup", body={"unknown": True})[0], 400)
 
+    def test_setup_tools_require_auth_and_reject_command_arguments(self):
+        with mock.patch("offlinewerk.manager.subprocess.Popen") as spawn:
+            for path in ("/api/setup/open-disks", "/api/cloud/configure"):
+                self.assertEqual(self.request(path, token=False, body={})[0], 403)
+                self.assertEqual(self.request(path, body={"command": "anything"})[0], 400)
+            spawn.assert_not_called()
+
+    def test_disk_setup_opens_without_bound_storage_but_cloud_requires_it(self):
+        self.missing = True
+        with mock.patch.dict("os.environ", {"DISPLAY": ":test"}), \
+             mock.patch("offlinewerk.manager.shutil.which", side_effect=lambda name: "/usr/bin/" + name), \
+             mock.patch("offlinewerk.manager.subprocess.Popen") as spawn:
+            self.assertEqual(self.request("/api/setup/open-disks", body={})[0], 202)
+            self.assertEqual(spawn.call_args.args[0], ["/usr/bin/gnome-disks"])
+            self.assertEqual(self.request("/api/cloud/configure", body={})[0], 400)
+            self.assertEqual(spawn.call_count, 1)
+
+    def test_cloud_setup_uses_fixed_terminal_command_and_registered_config(self):
+        with mock.patch.dict("os.environ", {"DISPLAY": ":test"}), \
+             mock.patch("offlinewerk.manager.shutil.which", side_effect=lambda name: "/usr/bin/" + name), \
+             mock.patch("offlinewerk.manager.subprocess.Popen") as spawn:
+            self.assertEqual(self.request("/api/cloud/configure", body={})[0], 202)
+            command = spawn.call_args.args[0]
+            self.assertEqual(command[:3], ["/usr/bin/xfce4-terminal", "--disable-server", "--execute"])
+            self.assertEqual(command[-3:], ["--config", str(self.host), "rclone-config"])
+
     def test_only_public_regular_files_are_downloadable(self):
         target = self.storage.safe_path("work/notes.txt")
         target.write_text("offline notes")

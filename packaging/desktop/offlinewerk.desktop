@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=PrepBerlin
+Name=OfflineWerk
 Comment=Wissen, Karten und persönliche Dateien offline verwalten
 Exec=offlinewerk open
 Icon=offlinewerk

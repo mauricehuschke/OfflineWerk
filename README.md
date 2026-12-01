@@ -1,179 +1,68 @@
-# PrepBerlin
+# OfflineWerk
 
-Ein Debian-basiertes Offlinesystem für ein ThinkPad X270 mit 8 GB RAM,
-128-GB-System-SSD und externer 2-TB-Datenplatte. Ziel ist eine dauerhaft nutzbare
-Sammlung aus **Weltkarten mit Offline-Routing und Topografie, Wissensarchiven und
-eigenen Dateien**. Solange Internet verfügbar ist, lassen sich neue Inhalte
-vorbereiten. Bereits geprüfte Fassungen bleiben bei fehlgeschlagenen Updates erhalten.
+**Dein eigener Offline-Computer für Wissen, Weltkarten und persönliche Dateien.**
 
-**Stand: Entwicklungsvorschau 0.1.0, kein abgenommenes Rettungs- oder Navigationssystem.**
-Der Quellbaum enthält eine lauffähige Verwaltungsanwendung, Tests, ein baubares
-Debian-Paket und eine Debian-Live-Buildkonfiguration. Ein vollständiger ISO-Build,
-der Weltkartendownload, die reale grafische Bedienung und die Abnahme auf dem X270
-sind noch auszuführen. Diese Grenzen sind in [RELEASE_GATES](docs/RELEASE_GATES.md)
-konkret beschrieben.
+OfflineWerk ist ein Linux-System auf Debian-Basis, das du auf einem geeigneten eigenen Computer installierst. Solange Internet verfügbar ist, lädst du deine Inhalte herunter. Danach kannst du sie auch ohne Internetverbindung benutzen. Programme liegen auf dem Systemlaufwerk; dein großer Datenbestand bleibt auf einer getrennten externen HDD oder SSD.
 
-## Kein Debian-Fork nötig
+## Verfügbarkeit
 
-Debian 13 **trixie** mit Xfce liefert Kernel, Desktop, Python und die üblichen
-Werkzeuge aus den signierten Debian-Quellen. Dieses Repository pflegt die eigene
-Integrationsschicht, Paketierung, Startdateien, Quellenauswahl und Buildrezepte.
-Der interne Paket- und Befehlsname lautet `offlinewerk`, der Produktname PrepBerlin.
+**OfflineWerk 0.1.0 ist eine Vorabversion. Es gibt derzeit noch kein auf echter Hardware freigegebenes Installationsabbild zum Herunterladen.** Verwende diese Fassung noch nicht als einzige Informations- oder Navigationsquelle für einen Netzausfall.
 
-CoMaps ist die begründete Ausnahme bei den Anwendungsruntimes: Der native
-Linux-Client wird aus der offiziellen Flathub-Veröffentlichung mit festgelegten
-Commits bereitgestellt. App und benötigte Laufzeit liegen auf der SSD. Seine
-Karten und persönlichen Einstellungen liegen auf der HDD. Ein neuer CoMaps-
-Programmstand wird nicht durch einen Inhaltsdownload installiert.
+Ein ZIP-Archiv des Repositorys oder ein als „Source code“ bezeichnetes Downloadarchiv ist kein Installationsmedium. Wenn ein installierbares Abbild freigegeben wird, werden sein Gerätetyp, sein Freigabestand und die zugehörige Prüfsumme ausdrücklich angegeben. Bis dahin steht hier kein Installationsdownload bereit.
 
-## Funktionsumfang
+## Was du damit machen kannst
 
-| Bereich | Implementierter Weg | Verbleibender Nachweis |
-|---|---|---|
-| Einrichtung | Lokale Weboberfläche; bereits eingehängte externe ext4-Partition anhand UUID und eigener Kennung registrieren | Reale HDD-/LUKS-/Suspend-Abnahme |
-| Weltkarten | CoMaps-MWM-Weltarchiv, signierter Katalog, vollständige Generation vor Aktivierung, vorherige Generation behalten | Gesamtdownload, Linux-Darstellung, grenzüberschreitendes Routing und Topografie praktisch testen |
-| Zusätzliche Karten | Verifizierter Raster-MBTiles-Import und lokaler Browserbetrachter | Eigene Karten und Zoomabdeckung prüfen |
-| Wissen | Kiwix-OPDS-Katalog, exakte Metalink-Größe/SHA-256, ZIM-Prüfung, lokaler Kiwix-Server | Gewählte große Archive einmal vollständig laden und ohne Netzwerk lesen |
-| Cloud-Dateien | `rclone copy` vom Anbieter auf HDD, geänderte Vorgängerdateien pro Lauf aufbewahren | Anbieter konfigurieren, dienstspezifische Exporte und Wiederherstellung testen |
-| Eigene Dateien | Lokaler Dateibrowser, Office-/Karten-/Dateimanagerstarter mit HDD-Pfaden | Repräsentative Dokumente offline öffnen |
-| Updates | Getrennte User-Dienste und Zeitpläne; atomare Inhaltsaktivierung; Betriebssystemupdates getrennt | Stromabbruch und volle HDD am Zielsystem testen |
-
-Die Oberfläche verwendet keine CDNs, externen Schriften oder Onlinedienste.
-Die Dienste binden ausschließlich an `127.0.0.1`: Verwaltung auf Port 8090,
-Kiwix auf 8091. Die Verwaltungs-API verwendet einen lokalen Sitzungsschlüssel.
-Alle Verwaltungsdienste laufen als normaler Desktopbenutzer.
-
-### Welt heißt alle angebotenen Regionen
-
-Die neue Anforderung ist ein **vollständiges Weltarchiv**, keine automatische
-Beschränkung auf Deutschland oder Europa. Der CoMaps-Adapter berücksichtigt alle
-eindeutigen Regionen einschließlich `World` und `WorldCoasts` desselben signierten
-Katalogs. Eine vollständige Generation ist die Aktivierungseinheit.
-
-Am 1. Dezember 2026 wurde das signierte Manifest der Serie `2026.10.27`, Ausgabe
-`261122`, live geprüft: **1.161 eindeutige Dateien, 100.024.241.944 Byte**, also
-100,02 GB beziehungsweise 93,15 GiB. Der Katalog enthält einige mehrfach
-zugeordnete Regionen; sie werden nicht mehrfach heruntergeladen.
-[Prüfbeleg mit Quellen und Manifest-Hash](docs/evidence/comaps-manifest-2026-12-01.json).
-Das ist eine Auswertung von Metadaten, kein bereits erfolgter 100-GB-Download.
-
-Für eine vollständige neue Generation zusätzlich zur bisherigen sind derzeit
-rund 200 GB Kartenplatz plus Reserve einzuplanen. Der tatsächliche Bedarf wird
-vor einem Download neu berechnet. Ältere Fassungen werden nicht automatisch
-entfernt. Eine 2-TB-HDD bietet dafür grundsätzlich Platz; Cloud-Daten,
-Wissensarchive und Anzahl alter Fassungen bestimmen die verbleibende Kapazität.
-
-OSM-Weltabdeckung bedeutet nicht, dass jeder Weg oder jede Adresse vollständig
-erfasst ist. Höhenlinien sind von den verfügbaren Höhenquellen abhängig; dies
-ist kein weltweit lückenloses amtliches Topokartenwerk. Satellitenbilder,
-Live-Verkehr, aktuelle Sperrungen und externe Bilder gehören nicht zum
-Offlinearchiv. Für Positionsnavigation braucht der Laptop einen nachgewiesen
-offline funktionierenden GNSS-Empfänger. Die Linux-Ausgabe von CoMaps hat noch
-nicht den gesamten Funktionsumfang der Mobilversionen.
-
-## Speicheraufteilung
-
-| SSD | Externe HDD |
+| Bereich | Dein Offline-Bestand |
 |---|---|
-| Debian, Xfce, Python, installierte Programme | Wissensarchive, Weltkarten und Zusatzkarten |
-| CoMaps/Flatpak-App und Laufzeiten | Cloud-Abzüge und Arbeitsdateien |
-| systemd-User-Units und Desktopstarter | Inhaltskonfiguration, Status und frühere Fassungen |
-| Kleine Hostzuordnung unter `~/.config/offlinewerk/host.json` | Verwaltete Anwendungsprofile und Caches |
-| Flüchtiger Sitzungsschlüssel im Laufzeitverzeichnis | Wiederherstellungsinformationen, Download-Staging |
+| Wissen | Ausgewählte Wissensarchive herunterladen und mit Kiwix lokal lesen und durchsuchen, beispielsweise die deutschsprachige Wikipedia. |
+| Weltkarten | Das vollständige angebotene CoMaps-Weltarchiv vorbereiten und in CoMaps mit Offline-Suche, Routenplanung und topografischen Informationen verwenden. |
+| Zusätzliche Karten | Eigene passende Rasterkarten im Browser betrachten. Dieser Zusatzbetrachter bietet keine Routenberechnung. |
+| Persönliche Dateien | Dokumente auf der Datenplatte ablegen und mit den mitgelieferten Programmen öffnen. |
+| Cloud-Kopien | Dateien aus eingerichteten Cloud-Zugängen auf deine Datenplatte kopieren und dort auch ohne Anmeldung beim Anbieter lesen. |
+| Aktualisierung | Neue Inhalte bei bestehender Internetverbindung laden, ihren Status sehen und bei verwalteten Archiven zu einer aufbewahrten Vorversion zurückkehren. |
 
-Die HDD wird nicht anhand eines wechselnden `/dev/sdX`-Namens erkannt. Vor
-Zugriffen werden die Dateisystem-UUID, die tatsächliche Mountinstanz und die
-Bibliothekskennung geprüft. Fehlt die Platte, gibt es keinen Ersatzordner auf
-der SSD. Die Erstprüfung ermittelt die USB-/Wechselgerätezuordnung; laufende
-Dateiübertragungen prüfen anschließend die Kernel-Mountinstanz ohne tausende
-zusätzliche Geräteabfrageprozesse.
+Die Programme gehören in das passende OfflineWerk-Installationsabbild. Große Karten- und Wissensbestände werden bei der Ersteinrichtung separat heruntergeladen. Die Auswahl einer Quelle allein macht ihren Inhalt noch nicht offline verfügbar.
 
-Das Installationssystem formatiert keine Datenplatte automatisch. Das
-unterstützte Datenformat ist **ext4**, optional nach manuellem LUKS-Entsperren.
-Eine einzelne HDD entkoppelt die Daten vom Laptop, ist aber keine zweite Sicherung.
-`restic` ist als Werkzeug vorgesehen; ein externes Sicherungsziel und eine
-automatische Restic-Richtlinie sind noch nicht eingerichtet.
+## Für welche Geräte ist OfflineWerk vorgesehen?
 
-## Schnellstart für die Entwicklung
+| Gerät | Vorgesehene Ausgabe | Aktueller Stand |
+|---|---|---|
+| 64-Bit-PC oder Laptop mit Intel- oder AMD-Prozessor | PC-Installationsabbild auf Debian 13 | In Vorbereitung; noch keine allgemeine Hardwarefreigabe. |
+| Raspberry Pi 4 Model B oder Raspberry Pi 5 mit mindestens 4 GB RAM | Eigenes 64-Bit-Abbild auf Raspberry Pi OS 13 | In Vorbereitung; noch kein auf diesen Geräten geprüftes Abbild. |
 
-Ohne Paketinstallation, ohne sudo und ohne externe Python-Abhängigkeiten:
+Das PC-Abbild ist nicht für ARM-Computer bestimmt. Andere Raspberry-Pi-Modelle, beliebige ARM-Geräte und Apple-Silicon-Macs sind durch diese Liste nicht abgedeckt. Prüfe vor dem Installieren immer die Geräteliste der konkreten Veröffentlichung.
 
-```bash
-PYTHONPATH=src python3 -m unittest discover -s tests -v
-PYTHONPATH=src python3 -m offlinewerk --config /tmp/prepberlin-host.json serve
-```
+Für einen PC sind **8 GB RAM** und **128 GB Systemlaufwerk** ein sinnvoller Ausgangspunkt. Für den Raspberry Pi sind **mindestens 4 GB RAM** und eine **microSD-Karte mit mindestens 32 GB** vorgesehen; empfohlen sind 8 GB RAM und 64 GB microSD. Hinzu kommt jeweils eine **externe Datenplatte**, für einen größeren Bestand beispielsweise mit **2 TB**. Beim Raspberry Pi brauchst du außerdem ein passendes Netzteil sowie Bildschirm, Tastatur und Maus. Diese Ausstattung ist keine Garantie für jedes Gerät oder jede Datensammlung. Für die Ersteinrichtung und neue Inhalte benötigst du Internet.
 
-Der Server zeigt zunächst die echte, noch nicht konfigurierte Einrichtung. Er
-legt keine simulierte HDD an. Für den grafischen Zugriff in einem zweiten
-Terminal desselben Desktopbenutzers:
+## So richtest du deinen Offline-Computer ein
 
-```bash
-PYTHONPATH=src python3 -m offlinewerk --config /tmp/prepberlin-host.json open
-```
+Sobald ein passendes freigegebenes Abbild vorliegt:
 
-Der Starter liest den kurzlebigen Sitzungsschlüssel, öffnet Firefox und verwendet
-nach der HDD-Einrichtung ein Profil auf dem Datenträger. Ein beim Setup benötigtes
-temporäres Browserprofil wird beim Wechsel verworfen. Die Konfigurationsdatei im
-Beispiel ist nur eine lokale Laufwerkszuordnung, keine Datenbank.
+1. **Geräteausgabe auswählen.** Nimm das Abbild für deinen PC oder dein ausdrücklich unterstütztes Raspberry-Pi-Modell und prüfe seine mitgelieferte Prüfsumme.
+2. **System installieren.** Beim PC startest du vom Installationsstick und wählst das Systemlaufwerk. Beim Raspberry Pi schreibst du dessen eigenes Abbild auf das dafür vorgesehene Systemmedium. Sichere vorhandene Daten vorher; das Schreiben eines Abbilds überschreibt das gewählte Medium.
+3. **Datenplatte verbinden.** Verwende eine separate, beschreibbare externe HDD oder SSD mit ext4. Eine verschlüsselte Platte musst du zuerst entsperren. Der OfflineWerk-Assistent formatiert keine Datenträger.
+4. **OfflineWerk öffnen.** Starte „OfflineWerk“ im Anwendungsmenü und registriere die vorbereitete Datenplatte im Einrichtungsassistenten.
+5. **Bestand herunterladen.** Wähle Wissensarchive, prüfe den Weltkartenplan und richte bei Bedarf deine Cloud-Zugänge ein. Warte auf die tatsächlich bestätigten Downloads.
+6. **Ohne Internet ausprobieren.** Trenne die Netzwerkverbindungen, starte neu und öffne Wissen, Karten und wichtige Dokumente. Plane auch eine Route, die du später wirklich benötigen würdest.
 
-## Bauen und installieren
+Die [Anleitung zu Installation, Ersteinrichtung und Nutzung](docs/INSTALL.md) führt durch diese Schritte. Die [Hinweise zu den Inhaltsquellen](catalogs/README.md) erklären, welche Inhalte sich automatisch aktualisieren lassen.
 
-```bash
-bash scripts/build-deb.sh dist
-```
+## Was du vor dem ersten großen Download wissen solltest
 
-Das erstellt `dist/offlinewerk_0.1.0_all.deb` ohne root und ohne Netzwerk.
-Installation, Erststart und Dienste: [INSTALL](docs/INSTALL.md).
-ISO-Build in einer separaten Debian-13-VM: [BUILD](docs/BUILD.md).
-CoMaps-Bereitstellung und Weltarchiv: [WORLD_MAPS](docs/WORLD_MAPS.md).
+**Plane Platz für neue und vorherige Ausgaben ein.** Der Weltkartenplan zeigt dir vor dem Laden die aktuelle Dateizahl und Gesamtgröße. Ein Update kann vorübergehend Platz für mehrere vollständige Ausgaben benötigen. Wissensarchive und Cloud-Dateien kommen hinzu. Frühere Fassungen werden nicht automatisch entfernt.
 
-Wichtige Befehle nach der Installation:
+**Cloud-Kopien laufen in eine Richtung.** OfflineWerk lädt vom Anbieter auf deine Datenplatte. Lokale Bearbeitungen werden nicht zurück in die Cloud hochgeladen. Cloud-Dokumente, Notizbücher und Fotodienste können besondere Exporte benötigen; öffne einige wichtige Dateien probeweise ohne Internet.
 
-```bash
-offlinewerk status
-offlinewerk doctor
-offlinewerk update
-offlinewerk rclone-config
-offlinewerk cloud-sync
-offlinewerk world plan
-offlinewerk world update
-offlinewerk world status
-offlinewerk app navigation
-```
+**Karten haben inhaltliche Grenzen.** Offline-Suche und Routen beruhen auf den gespeicherten Daten. Aktueller Verkehr, neue Sperrungen und eine lückenlose Erfassung jedes Weges oder jeder Adresse sind damit nicht zugesichert. Topografische Informationen ersetzen kein weltweit vollständiges amtliches Kartenwerk. Für eine laufende Standortanzeige benötigt dein Computer einen passenden, tatsächlich offline funktionierenden GPS-/GNSS-Empfänger.
 
-Die Quellen und Cloud-Aufträge werden in der lokalen Oberfläche ausgewählt.
-Der Weltkartenplan zeigt vor dem Download Dateizahl und Gesamtgröße. Die
-Cloud-Zugangsdaten werden ausschließlich im interaktiven rclone-Assistenten
-auf der Datenplatte gespeichert. Keine Geheimnisse, privaten Dateien,
-Kartenarchive oder ISOs gehören in Git.
+**Eine Datenplatte ist noch keine zweite Sicherung.** Bewahre unersetzliche Dokumente zusätzlich auf einem anderen Datenträger auf. Schließe Programme und wirf die Datenplatte sauber aus, bevor du sie abziehst.
 
-## Stabilität und Pflege
+## Im Alltag
 
-- Ein fester Debian-Codename verhindert einen unbeabsichtigten Distributionswechsel.
-- Debian-Sicherheitsupdates bleiben berücksichtigt. Das Live-Profil installiert
-  sie bei Netzbetrieb ohne automatischen Neustart; reguläre Systemupdates sind geplant.
-- Datenupdates ersetzen keine installierten Programme. Programm- und
-  Kartenformat-Kompatibilität werden getrennt geprüft.
-- Ein fehlgeschlagener, unvollständiger oder falsch gehashter Download wird nicht aktiv.
-- Neue ausführbare Plugins werden nicht aus Inhaltskatalogen geladen.
-- Ein Inhalts-Rollback ist implementiert. Ein atomarer A/B-Rollback des gesamten
-  Betriebssystems ist kein Bestandteil dieser Version.
-- Timer laufen nach der Benutzeranmeldung. Ausgeschaltete Geräte aktualisieren nichts.
+Öffne „OfflineWerk“, verbinde deine Datenplatte und sieh in der Übersicht nach, ob sie verfügbar ist. Unter **„Wissen & Karten“** öffnest du die Wissensbibliothek und CoMaps. Unter **„Cloud-Abzüge“** prüfst du deine Kopieraufträge, unter **„Eigene Dateien“** deinen lokalen Bestand.
 
-Eine Zusage »100 % stabil« wäre unseriös. Die Freigabe erfolgt über konkrete
-Prüfungen mit getrenntem Netzwerk, realer Hardware und nachvollziehbarem Bestand.
+Automatische Aktualisierungen benötigen ein eingeschaltetes Gerät, eine angemeldete Sitzung, die verfügbare Datenplatte und für neue Downloads Internet. Ein fehlgeschlagener Download wird nicht als neue verfügbare Archivfassung angezeigt. Nutze **„Bereitschaft prüfen“** und wiederhole deinen praktischen Test ohne Netzwerk nach wichtigen Änderungen.
 
-## Dokumentation und Lizenz
+## Lizenz und Quellen
 
-- [Architektur](docs/ARCHITECTURE.md)
-- [Build und reproduzierbare Eingaben](docs/BUILD.md)
-- [Installation und Bedienung](docs/INSTALL.md)
-- [Weltkarten, Topografie und Navigation](docs/WORLD_MAPS.md)
-- [Freigabe- und Abnahmekriterien](docs/RELEASE_GATES.md)
-- [Quellenkatalog und Integrität](catalogs/README.md)
-
-Der eigene Integrationscode steht unter der [MIT-Lizenz](LICENSE). Debian-Pakete,
-CoMaps, OpenStreetMap und Wissensarchive behalten ihre jeweiligen Lizenzen und
-Quellen-/Attributionspflichten. Der Name und die Identität von CoMaps werden
-beibehalten. Git ist für Quellcode, Konfiguration und Prüfbelege zuständig;
-der große und persönliche Datenbestand bleibt auf der externen HDD.
+OfflineWerk selbst steht unter der [MIT-Lizenz](LICENSE). Die mitgelieferten Programme sowie Karten, Wissensarchive und andere Inhalte behalten ihre eigenen Lizenzen und Quellenangaben. Diese Hinweise bleiben auch bei einer Weitergabe des Systems oder seiner Inhalte maßgeblich.
