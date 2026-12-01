@@ -35,7 +35,7 @@ class DistributionTests(unittest.TestCase):
             self.assertTrue(plan["image"].endswith(suffix))
             self.assertEqual(plan["product"], "OfflineWerk OS")
             self.assertEqual(plan["hardware_qualification"], "unqualified")
-            self.assertFalse(plan["successor_contract"]["runtime_enabled"])
+            self.assertTrue(plan["successor_contract"]["runtime_enabled"])
             self.assertFalse(work.exists())
             self.assertFalse(output.exists())
 
@@ -174,7 +174,7 @@ class DistributionTests(unittest.TestCase):
         self.assertFalse(manifest["public_release_ready"])
         self.assertEqual(manifest["product"], "OfflineWerk OS")
         self.assertEqual(manifest["hardware_candidates"], ["thinkpad-x270"])
-        self.assertFalse(manifest["successor_contract"]["runtime_enabled"])
+        self.assertTrue(manifest["successor_contract"]["runtime_enabled"])
         self.assertEqual(manifest["validation"]["branding_receipt"], "checked")
         for name in ("hardware-targets.json", "platform-contract-v2.json"):
             self.assertEqual((output / "metadata" / name).read_bytes(), (ROOT / "profiles" / name).read_bytes())
@@ -218,7 +218,7 @@ class DistributionTests(unittest.TestCase):
         profiles.mkdir(parents=True)
         mutations = [("hardware", "public_release_approved", True), ("target", "hardware_validated", True),
                      ("target", "artifact_sha256", "a" * 64), ("target", "qualification_status", "qualified"),
-                     ("contract", "runtime_enabled", True), ("contract", "replaces_current_contract", True)]
+                     ("contract", "runtime_enabled", False), ("contract", "implemented_capabilities", []), ("contract", "replaces_current_contract", True)]
         for kind, field, value in mutations:
             with self.subTest(kind=kind, field=field):
                 hardware, contract = copy.deepcopy(original_hardware), copy.deepcopy(original_contract)
@@ -256,7 +256,7 @@ class DistributionTests(unittest.TestCase):
         builder.export_download("pc-amd64", result, self.base, output, source)
         builder.checksums(output)
         guides = list((output / "guide").glob("*.html"))
-        self.assertEqual(len(guides), 6)
+        self.assertEqual(len(guides), 8)
         pages = [*guides, output / "index.html", output / "index.de.html"]
         for page in pages:
             parser = Links()

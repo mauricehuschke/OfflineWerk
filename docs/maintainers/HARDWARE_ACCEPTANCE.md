@@ -148,6 +148,6 @@ remain independent requirements. In particular, the existing
 for bundled Flatpak applications and runtimes. Neither this register nor a future
 hardware pass closes that requirement.
 
-The [inactive successor contract](PLATFORM_CONTRACT.md) defines proposed
+The [staged successor contract](PLATFORM_CONTRACT.md) defines proposed
 application and data boundaries. This document contains the maintained technical
 qualification criteria, not the separate operational milestone schedule.

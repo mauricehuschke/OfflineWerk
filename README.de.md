@@ -12,6 +12,8 @@ OfflineWerk OS ist ein Linux-System auf Debian-Basis, das du auf einem geeignete
 
 Ein ZIP-Archiv des Repositorys oder ein als „Source code“ bezeichnetes Downloadarchiv ist kein Installationsmedium. Wenn ein installierbares Abbild freigegeben wird, werden sein Gerätetyp, sein Freigabestand und die zugehörige Prüfsumme ausdrücklich angegeben. Bis dahin steht hier kein Installationsdownload bereit.
 
+Öffne dein gemeinsames Dashboard über den OfflineWerk-Starter. Dort wechselst du zwischen Englisch und Deutsch, prüfst die Datenplatte und öffnest deine Anwendungen. Nach der Zuordnung einer bestehenden Platte wählst du **Anwendungsdaten vorbereiten**; vorhandene Sammlungen bleiben erhalten. Die [Dashboard-Anleitung](docs/DASHBOARD.de.md) erklärt den Ablauf.
+
 ## Was du damit machen kannst
 
 | Bereich | Dein Offline-Bestand |

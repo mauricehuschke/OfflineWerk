@@ -1,22 +1,10 @@
-# OfflineWerk platform contract v2 — inactive design
+# OfflineWerk platform contract v2 — staged implementation
 
 English | [Deutsch](PLATFORM_CONTRACT.de.md)
 
-**This is an implementation boundary for future work, not an enabled platform
-version.** The current manager remains governed by the
-[existing implementation contract](../CONTRACT.md). Its JSON state, host binding,
-local authentication, user-session services and prohibition on formatting remain
-unchanged. This document introduces no runtime dependency, application registry,
-SQLite migration, signing service or new HTTP endpoint.
+The [active implementation contract](../CONTRACT.md) describes the currently usable behavior. The application registry, bilingual dashboard and explicit migration to layout v2 with per-application SQLite databases are implemented; see [application platform](APP_PLATFORM.md). Other requirements in this document remain targets until their implementation and evidence exist.
 
-The machine-readable declaration is
-[platform-contract-v2.json](../../profiles/platform-contract-v2.json). It records
-`status: design-only`, `runtime_enabled: false` and
-`replaces_current_contract: false`. The existing package/build pipeline includes
-profiles as data; merely shipping this file does not activate it. A future
-implementation must explicitly replace the relevant active contract and include
-the required migration and acceptance evidence. The operational milestone tracker
-is maintained outside this repository.
+The [machine-readable declaration](../../profiles/platform-contract-v2.json) uses `status: partial-implementation`, `runtime_enabled: true`, an explicit `implemented_capabilities` list and `replaces_current_contract: false`. This enables only the listed implemented capabilities. It does not replace hardware acceptance or public-release approval. Operational milestone tracking remains outside the repository.
 
 ## 1. Independent components and version dimensions
 
@@ -82,7 +70,7 @@ owns a separate account inventory and change cursor. The reserved paths are
 `apps/<app-id>/state/state.sqlite`,
 `apps/<app-id>/packs/<pack-id>/<version>/` and
 `apps/<connector-id>/instances/<connection-id>/` below the registered root.
-They are future destinations, not paths that this change creates on a user's HDD.
+Layout v2 creates the application and library directories only after explicit migration; later connector and pack writers use their declared subdirectories.
 
 No application writes another application's database. Shared search uses defined
 read interfaces and rebuildable indexes. Database ownership does not promise
@@ -179,7 +167,7 @@ privilege authorization and immediate identity/ancestry revalidation. It must
 reject system devices and ambiguous or busy storage. It must expose specific
 operations rather than a root shell or arbitrary command execution.
 
-The future shared UI and Three.js resources must work without remote fonts,
+The shared UI and future Three.js resources must work without remote fonts,
 scripts, models, license lookups or decoders. Essential functions retain an
 accessible 2D/text path. Native applications remain separate integrations.
 Instructional content, 3D geometry, animation and translations each need their
@@ -201,7 +189,7 @@ An implementation adopting any part of this design must provide:
    devices or optional features.
 
 Partial implementation must state which capabilities are active and which remain
-design-only. Merely changing `runtime_enabled` in a declaration cannot satisfy
+unqualified for public release. Merely changing `runtime_enabled` in a declaration cannot satisfy
 these conditions. Product identity and appearance are described separately in
 the [branding guide](BRANDING.md); neither branding nor a successful package
 build establishes platform or hardware qualification.

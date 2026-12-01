@@ -13,7 +13,7 @@ Standardhintergrund und Anmeldegestaltung an und erhält die Kennungen der
 Debian-basierten Grundlage. Die Installation des Anwendungspakets auf einem
 vorhandenen Desktop wendet diese Abbildeinstellungen nicht an. Die
 [Hardware-Abnahmematrix](HARDWARE_ACCEPTANCE.de.md) enthält ungeprüfte Kandidaten;
-der [Plattform-Nachfolgevertrag](PLATFORM_CONTRACT.de.md) bleibt ein inaktiver Entwurf.
+der [Plattform-Nachfolgevertrag](PLATFORM_CONTRACT.de.md) verzeichnet die ausdrücklich implementierten Vorschaufunktionen.
 
 ## Ein Einstieg, zwei Geräteklassen
 
@@ -148,7 +148,7 @@ Ein erfolgreicher Lauf erzeugt das echte ISO beziehungsweise Pi-Abbild und:
 keine visuelle oder Startabnahme. Der Export verlangt einen Nachweis, der zu Ziel,
 Paketversion und enthaltenen Gestaltungsquellen passt. Die exportierten Hardware-
 und Nachfolgevertragsdeklarationen behalten ihren ungeprüften beziehungsweise
-inaktiven Zustand. Das PC-Quellarchiv heißt `offlinewerk-source.tar.xz` und verwendet
+schrittweisen Umsetzungsstand. Das PC-Quellarchiv heißt `offlinewerk-source.tar.xz` und verwendet
 das Präfix `offlinewerk/`.
 
 Nach den unten genannten Prüfungen kann der gesamte Ausgabeordner unverändert

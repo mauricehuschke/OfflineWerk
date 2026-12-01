@@ -68,7 +68,7 @@ def version():
 
 
 def foundation_metadata(target):
-    """Describe reviewed candidates and an inactive contract, never qualification."""
+    """Describe reviewed candidates and implemented preview capabilities, never qualification."""
     hardware = json.loads((ROOT / "profiles/hardware-targets.json").read_text())
     contract = json.loads((ROOT / "profiles/platform-contract-v2.json").read_text())
     if (not isinstance(hardware, dict) or hardware.get("schema_version") != 1 or hardware.get("product_id") != "offlinewerk"
@@ -86,12 +86,15 @@ def foundation_metadata(target):
                              or item.get("evidence") != [] for item in candidates):
         raise BuildError("Ein Kandidatenprofil darf keine Hardwareabnahme behaupten.")
     if (not isinstance(contract, dict) or contract.get("schema_version") != 1 or contract.get("contract_id") != "offlinewerk-platform-v2"
-            or contract.get("status") != "design-only" or contract.get("runtime_enabled") is not False
+            or contract.get("status") != "partial-implementation" or contract.get("runtime_enabled") is not True
+            or not isinstance(contract.get("implemented_capabilities"), list)
+            or not {"application-registry", "application-state", "layout-v2", "dashboard", "bilingual-controls"}.issubset(contract["implemented_capabilities"])
             or contract.get("replaces_current_contract") is not False):
-        raise BuildError("Der Plattform-Nachfolgevertrag darf noch nicht als aktiv ausgeliefert werden.")
+        raise BuildError("Die deklarierte Plattform muss zu den implementierten Funktionen passen.")
     return {"hardware_candidates": [item["id"] for item in candidates],
             "hardware_qualification": "unqualified",
-            "successor_contract": {"id": contract["contract_id"], "status": "design-only", "runtime_enabled": False}}
+            "successor_contract": {"id": contract["contract_id"], "status": contract["status"], "runtime_enabled": True,
+                                   "implemented_capabilities": contract["implemented_capabilities"]}}
 
 
 def verify_branding_receipt(path, target):
@@ -326,6 +329,8 @@ GUIDES = (
     ("README.de.md", "README.de.html", "de"),
     ("docs/INSTALL.md", "INSTALL.html", "en"),
     ("docs/INSTALL.de.md", "INSTALL.de.html", "de"),
+    ("docs/DASHBOARD.md", "DASHBOARD.html", "en"),
+    ("docs/DASHBOARD.de.md", "DASHBOARD.de.html", "de"),
     ("catalogs/README.md", "CONTENT.html", "en"),
     ("catalogs/README.de.md", "CONTENT.de.html", "de"),
 )

@@ -1,0 +1,64 @@
+/* Real server + real SQLite, with a disposable injected USB volume identity. */
+'use strict';
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const fs=require('node:fs/promises');
+const {spawn}=require('node:child_process');
+const readline=require('node:readline');
+const {chromium}=require(require.resolve('playwright',{paths:[process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES||'',process.cwd()]}));
+const root=path.resolve(__dirname,'..');
+const source=`import json,sys
+sys.path[:0]=['src','tests']
+from test_storage import VolumeFixture
+from offlinewerk.config import save_config
+from offlinewerk.manager import Manager
+from offlinewerk.server import LocalServer
+from unittest import mock
+from types import SimpleNamespace
+space=mock.patch('offlinewerk.storage.shutil.disk_usage',return_value=SimpleNamespace(total=200*1024**3,free=100*1024**3,used=100*1024**3));space.start()
+fixture=VolumeFixture('runTest');fixture.setUp()
+host=fixture.base/'host.json';save_config(fixture.storage,host)
+server=LocalServer(0,Manager(host,storage_factory=lambda:fixture.storage,volumes=lambda:[]),'browser-test-local-session')
+print(json.dumps({'port':server.server_address[1],'token':server.token}),flush=True)
+try: server.serve_forever()
+finally: server.server_close();fixture.doCleanups()
+`;
+(async()=>{
+ const child=spawn('python3',['-u','-c',source],{cwd:root,env:process.env,stdio:['ignore','pipe','pipe']});
+ let stderr='';child.stderr.on('data',d=>stderr+=d);
+ const started=await new Promise((resolve,reject)=>{const reader=readline.createInterface({input:child.stdout});reader.once('line',line=>{try{resolve(JSON.parse(line));}catch(e){reject(e);}});child.once('exit',()=>reject(new Error(stderr)));});
+ let browser;
+ try{
+  browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+  const context=await browser.newContext({locale:'en-GB',viewport:{width:1366,height:900}}),errors=[],external=[];
+  await context.route('**/*',route=>{const url=new URL(route.request().url());if(!['127.0.0.1','localhost'].includes(url.hostname)){external.push(url.origin);return route.abort();}return route.continue();});
+  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(`http://127.0.0.1:${started.port}/#token=${started.token}`);
+  await page.getByRole('heading',{name:'Everything you keep. Ready when you need it.'}).waitFor();
+  assert.equal(new URL(page.url()).hash,'');
+  await page.getByRole('button',{name:'Prepare application data',exact:true}).click();
+  await page.getByText('Application data is ready.',{exact:true}).waitFor();
+  await page.locator('#navigation').getByRole('link',{name:'Knowledge',exact:true}).click();
+  await page.getByLabel('Title',{exact:true}).fill('Water <img src=x onerror=alert(1)>');
+  await page.getByLabel('Note',{exact:true}).fill('My local checklist');
+  await page.getByRole('button',{name:'Save',exact:true}).click();
+  await page.getByRole('heading',{name:'Water <img src=x onerror=alert(1)>',exact:true}).waitFor();
+  assert.equal(await page.locator('.record img').count(),0);
+  await page.reload();
+  await page.getByRole('heading',{name:'Water <img src=x onerror=alert(1)>',exact:true}).waitFor();
+  await page.locator('#navigation').getByRole('link',{name:'Overview',exact:true}).click();
+  await page.getByLabel('Search your saved records',{exact:true}).fill('water');
+  await page.getByRole('button',{name:'Search',exact:true}).click();
+  await page.getByRole('heading',{name:'Water <img src=x onerror=alert(1)>',exact:true}).waitFor();
+  await fs.mkdir(path.join(root,'artifacts'),{recursive:true});
+  await page.screenshot({path:path.join(root,'artifacts/m1-dashboard-en.png'),fullPage:true});
+  await page.locator('#language').selectOption('de');
+  await page.getByRole('heading',{name:'Was du aufbewahrst. Wenn du es brauchst.',exact:true}).waitFor();
+  assert.equal(await page.locator('html').getAttribute('lang'),'de');
+  await page.setViewportSize({width:390,height:844});
+  await page.screenshot({path:path.join(root,'artifacts/m1-dashboard-de-mobile.png'),fullPage:true});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No horizontal document overflow');
+  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+  console.log('Dashboard browser acceptance passed: real API, migration, SQLite persistence, search, XSS-safe text, EN/DE, mobile, no external requests.');
+ }finally{if(browser)await browser.close();child.kill('SIGTERM');}
+})().catch(error=>{console.error(error);process.exitCode=1;});
