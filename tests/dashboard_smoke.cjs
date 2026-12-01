@@ -17,6 +17,12 @@ from unittest import mock
 from types import SimpleNamespace
 space=mock.patch('offlinewerk.storage.shutil.disk_usage',return_value=SimpleNamespace(total=200*1024**3,free=100*1024**3,used=100*1024**3));space.start()
 fixture=VolumeFixture('runTest');fixture.setUp()
+import wave,math,struct
+music=fixture.storage.safe_path('library/music');music.mkdir(parents=True,exist_ok=True)
+with wave.open(str(music/'offline-test.wav'),'wb') as audio:
+ audio.setparams((1,2,8000,0,'NONE','not compressed'));audio.writeframes(b''.join(struct.pack('<h',int(2000*math.sin(2*math.pi*220*i/8000))) for i in range(8000*12)))
+fixture.storage.safe_path('work/read-me.txt').write_text('<script>literal preview</script>')
+
 host=fixture.base/'host.json';save_config(fixture.storage,host)
 server=LocalServer(0,Manager(host,storage_factory=lambda:fixture.storage,volumes=lambda:[]),'browser-test-local-session')
 print(json.dumps({'port':server.server_address[1],'token':server.token}),flush=True)
@@ -67,6 +73,30 @@ finally: server.server_close();fixture.doCleanups()
   assert.equal(await page.getByRole('button',{name:'Apply verified bundle',exact:true}).isDisabled(),true);
   await page.getByText('No approved publisher key is enrolled.',{exact:false}).waitFor();
   await page.locator('#navigation').getByRole('link',{name:'Overview',exact:true}).click();
+  await page.locator('#navigation').getByRole('link',{name:'Media',exact:true}).click();
+  await page.getByRole('button',{name:'Index files',exact:true}).click();
+  const song=page.locator('section, article').filter({has:page.getByRole('heading',{name:'offline-test.wav',exact:true})}).last();
+  await song.getByLabel('Select',{exact:true}).check();
+  await page.getByLabel('Collection title',{exact:true}).fill('Offline favorites');
+  await page.getByRole('button',{name:'Save selected files',exact:true}).click();
+  await page.getByRole('heading',{name:'Offline favorites',exact:true}).waitFor();
+  await song.getByRole('button',{name:'Open',exact:true}).click();
+  await page.waitForFunction(()=>Number.isFinite(document.querySelector('audio')?.duration));
+  assert.ok(await page.locator('audio').evaluate(audio=>Math.abs(audio.duration-12)<.1));
+  assert.ok(await page.locator('audio').evaluate(audio=>audio.getBoundingClientRect().height>=40),'Audio controls are visibly sized');
+  await page.locator('audio').evaluate(async audio=>{audio.currentTime=5;await audio.play();audio.pause();});
+  await page.waitForTimeout(500);
+  await page.reload();
+  await page.getByRole('heading',{name:'Offline favorites',exact:true}).waitFor();
+  await page.getByRole('button',{name:'Open collection',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector('audio')?.currentTime>=4.9);
+  await fs.mkdir(path.join(root,'artifacts'),{recursive:true});
+  await page.screenshot({path:path.join(root,'artifacts/m4-media-player.png'),fullPage:true});
+  await page.locator('#navigation').getByRole('link',{name:'Files',exact:true}).click();
+  await page.getByLabel('Library folder',{exact:true}).selectOption('work');
+  await page.locator('li').filter({has:page.getByText('read-me.txt',{exact:true})}).getByRole('button',{name:'Open',exact:true}).click();
+  await page.locator('pre').filter({hasText:'<script>literal preview</script>'}).waitFor();
+  await page.locator('#navigation').getByRole('link',{name:'Overview',exact:true}).click();
   await fs.mkdir(path.join(root,'artifacts'),{recursive:true});
   await page.screenshot({path:path.join(root,'artifacts/m1-dashboard-en.png'),fullPage:true});
   await page.locator('#language').selectOption('de');
@@ -76,6 +106,6 @@ finally: server.server_close();fixture.doCleanups()
   await page.screenshot({path:path.join(root,'artifacts/m1-dashboard-de-mobile.png'),fullPage:true});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No horizontal document overflow');
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-  console.log('Dashboard browser acceptance passed: real API, migration, SQLite persistence, search, XSS-safe text, EN/DE, mobile, no external requests.');
+  console.log('Dashboard browser acceptance passed: real API, migration, SQLite persistence, search, XSS-safe text, vault, update trust, actual media playback/seek/resume/playlists, file preview, EN/DE, mobile, no external requests.');
  }finally{if(browser)await browser.close();child.kill('SIGTERM');}
 })().catch(error=>{console.error(error);process.exitCode=1;});

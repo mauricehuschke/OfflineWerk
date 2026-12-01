@@ -87,6 +87,10 @@
     "safe-eject",
     "signed-components",
     "offline-component-bundles",
-    "component-recovery"
+    "component-recovery",
+    "media-library",
+    "bounded-media-streaming",
+    "native-media-launch",
+    "shared-file-browser"
   ]
 }

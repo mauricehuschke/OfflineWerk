@@ -64,3 +64,5 @@ python3-gi
 polkitd
 mate-polkit
 pkexec
+python3-pil
+ffmpeg

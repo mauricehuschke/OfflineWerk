@@ -24,6 +24,7 @@ Open your common dashboard with the OfflineWerk launcher. Switch between English
 | Personal files | Store documents on the data drive and open them with the included applications. |
 | Cloud copies | Copy files from configured cloud accounts to your data drive and read them there without signing in to the provider. |
 | Updates | Download new content while connected to the internet, check its status, and return to a retained previous version of a managed archive. |
+| Media | Browse local music, pictures and videos, save playlists/albums and playback positions, and open compatible files in the browser or installed VLC. |
 
 The applications belong in the appropriate OfflineWerk installation image. Large map and knowledge collections are downloaded separately during initial setup. Selecting a source does not, by itself, make its content available offline.
 

@@ -24,6 +24,7 @@ Ein ZIP-Archiv des Repositorys oder ein als „Source code“ bezeichnetes Downl
 | Persönliche Dateien | Dokumente auf der Datenplatte ablegen und mit den mitgelieferten Programmen öffnen. |
 | Cloud-Kopien | Dateien aus eingerichteten Cloud-Zugängen auf deine Datenplatte kopieren und dort auch ohne Anmeldung beim Anbieter lesen. |
 | Aktualisierung | Neue Inhalte bei bestehender Internetverbindung laden, ihren Status sehen und bei verwalteten Archiven zu einer aufbewahrten Vorversion zurückkehren. |
+| Medien | Lokale Musik, Bilder und Videos durchsuchen, Wiedergabelisten/Alben und Abspielpositionen speichern und passende Dateien im Browser oder installierten VLC öffnen. |
 
 Die Programme gehören in das passende OfflineWerk-Installationsabbild. Große Karten- und Wissensbestände werden bei der Ersteinrichtung separat heruntergeladen. Die Auswahl einer Quelle allein macht ihren Inhalt noch nicht offline verfügbar.
 

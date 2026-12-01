@@ -37,7 +37,7 @@ APPLICATIONS = (
     ("files", "Files", "Dateien", "Your local documents and records", "Deine lokalen Dokumente und Einträge", True, False),
     ("knowledge", "Knowledge", "Wissen", "Knowledge archives and bookmarks", "Wissensarchive und Lesezeichen", True, True),
     ("maps", "Maps", "Karten", "Map collections and native navigation", "Kartensammlungen und native Navigation", True, True),
-    ("media", "Media", "Medien", "Music, pictures and video collections", "Musik-, Bilder- und Videosammlungen", False, True),
+    ("media", "Media", "Medien", "Music, pictures and video collections", "Musik-, Bilder- und Videosammlungen", True, True),
     ("cloud", "Cloud2OfflineWerk", "Cloud2OfflineWerk", "Local copies of cloud and NAS files", "Lokale Kopien von Cloud- und NAS-Dateien", True, True),
     ("first-aid", "First aid", "Erste Hilfe", "Reviewed emergency and learning content", "Geprüfte Notfall- und Lerninhalte", False, True),
     ("preparedness", "Preparedness", "Vorsorge", "Household plans and inventories", "Haushaltspläne und Vorräte", False, False),
