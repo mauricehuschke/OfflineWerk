@@ -22,10 +22,17 @@ music=fixture.storage.safe_path('library/music');music.mkdir(parents=True,exist_
 with wave.open(str(music/'offline-test.wav'),'wb') as audio:
  audio.setparams((1,2,8000,0,'NONE','not compressed'));audio.writeframes(b''.join(struct.pack('<h',int(2000*math.sin(2*math.pi*220*i/8000))) for i in range(8000*12)))
 fixture.storage.safe_path('work/read-me.txt').write_text('<script>literal preview</script>')
+import io,zipfile
+from PIL import Image
+photo=io.BytesIO();Image.new('RGB',(32,16),(40,120,90)).save(photo,format='PNG')
+archive_path=fixture.storage.safe_path('work/takeout-browser-001.zip')
+with zipfile.ZipFile(archive_path,'w') as archive:
+ archive.writestr('Takeout/Google Photos/Photos from 2026/picture.png',photo.getvalue())
+ archive.writestr('Takeout/Google Photos/Photos from 2026/picture.png.json',json.dumps({'title':'picture.png','photoTakenTime':{'timestamp':'1767225600'}}))
 
 host=fixture.base/'host.json';save_config(fixture.storage,host)
 server=LocalServer(0,Manager(host,storage_factory=lambda:fixture.storage,volumes=lambda:[]),'browser-test-local-session')
-print(json.dumps({'port':server.server_address[1],'token':server.token}),flush=True)
+print(json.dumps({'port':server.server_address[1],'token':server.token,'archive':str(archive_path)}),flush=True)
 try: server.serve_forever()
 finally: server.server_close();fixture.doCleanups()
 `;
@@ -102,6 +109,19 @@ finally: server.server_close();fixture.doCleanups()
   await page.getByText('No independently approved clinical edition is available.',{exact:true}).waitFor();
   await page.getByRole('button',{name:'Emergency information',exact:true}).click();
   await page.getByText('EU emergency number: 112',{exact:true}).waitFor();
+  await page.locator('#navigation').getByRole('link',{name:'Photo imports',exact:true}).click();
+  await page.getByLabel('Import account ID',{exact:true}).fill('photos-browser');
+  await page.getByLabel('Export ID',{exact:true}).fill('browser-baseline');
+  await page.getByLabel('Absolute archive paths, one per line; optionally part|path',{exact:true}).fill('1|'+started.archive);
+  await page.getByLabel('Total parts declared by the export',{exact:true}).fill('1');
+  await page.getByLabel('I checked the export scope and downloaded all declared parts',{exact:true}).check();
+  await page.getByRole('button',{name:'Preview selected parts',exact:true}).click();
+  await page.getByText('1: '+started.archive,{exact:false}).waitFor();
+  await page.getByRole('button',{name:'Import and verify',exact:true}).click();
+  await page.waitForFunction(async token=>{const r=await fetch('/api/status',{headers:{'X-Offlinewerk-Token':token}});return !(await r.json()).job.running;},started.token);
+  await page.getByRole('button',{name:'Refresh import state',exact:true}).click();
+  await page.getByText('Declared export verified locally',{exact:true}).waitFor();
+  await page.screenshot({path:path.join(root,'artifacts/m7-photo-import.png'),fullPage:true});
   await page.locator('#navigation').getByRole('link',{name:'Overview',exact:true}).click();
   await page.locator('#navigation').getByRole('link',{name:'Media',exact:true}).click();
   await page.getByRole('button',{name:'Index files',exact:true}).click();
@@ -136,6 +156,6 @@ finally: server.server_close();fixture.doCleanups()
   await page.screenshot({path:path.join(root,'artifacts/m1-dashboard-de-mobile.png'),fullPage:true});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No horizontal document overflow');
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-  console.log('Dashboard browser acceptance passed: real API, migration, SQLite persistence, search, XSS-safe text, vault, update trust, cloud connection persistence, instruction installation/progress/clinical-gate views, actual media playback/seek/resume/playlists, file preview, EN/DE, mobile, no external requests.');
+  console.log('Dashboard browser acceptance passed: real API, migration, SQLite persistence, search, XSS-safe text, vault, update trust, cloud connection persistence, instruction installation/progress/clinical-gate views, actual Takeout ZIP import/metadata, actual media playback/seek/resume/playlists, file preview, EN/DE, mobile, no external requests.');
  }finally{if(browser)await browser.close();child.kill('SIGTERM');}
 })().catch(error=>{console.error(error);process.exitCode=1;});

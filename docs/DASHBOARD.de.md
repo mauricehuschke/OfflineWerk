@@ -79,6 +79,12 @@ Aufgaben überstehen Neustarts; der Tresor muss weiterhin manuell entsperrt werd
 Bestehende alte Cloud-Aufgaben und ihre Klartextkonfiguration werden nicht
 automatisch migriert oder verschlüsselt.
 
+**Fotoimporte** öffnet den [Google-Photos-Archivimporter](PHOTO_IMPORT.de.md).
+Gib heruntergeladene Takeout-Teile und ihren deklarierten Umfang an, prüfe die
+Abdeckung und erhalte Originale zusammen mit ihren Metadaten.
+[Weitere Cloud- und NAS-Dienste](NAS_PROVIDERS.de.md) nutzen den gemeinsamen
+geführten Verbindungsablauf.
+
 **Dateien**, **Wissen**, **Karten** und **Medien** haben jetzt gemeinsame
 Dashboard-Ansichten. Verwende [Dateien](FILES.de.md) zum Durchsuchen und Ansehen
 deiner Sammlungen und [Medien](MEDIA.de.md) für Wiedergabe, Untertitel,
