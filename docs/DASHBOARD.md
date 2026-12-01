@@ -63,6 +63,12 @@ remain available if WebGL 2 fails. See [3D illustrations](3D_GUIDES.md).
 
 ## Independent updates
 
+Under **Updates → Show component versions**, check the software on this computer,
+even when the data drive is absent. Missing or incompatible packages are listed
+separately. A source checkout is labelled explicitly; it does not prove that those
+versions are installed as Debian packages. Removing an application does not erase
+its personal records from the data drive.
+
 Open **Updates** to inspect signed local bundles, download an approved release,
 apply compatible components or resume an interrupted transaction. The first
 release requires administrator enrollment of a verified publisher key.
@@ -94,6 +100,11 @@ world-map management, legacy cloud copies and the extra raster-map viewer.
 Your local session carries across.
 
 ## A missing drive or connection
+
+**Offline help** opens the English or German HTML guides included with the core
+package. Reading them needs neither the data drive nor internet access. If the
+private browser or credential vault is blocked, follow [memory protection](MEMORY_POLICY.md)
+and run `offlinewerk memory-policy` to see the failed checks.
 
 The dashboard and help remain reachable when the drive is absent. Personal
 records and collections remain unavailable until the correct drive returns.

@@ -3,6 +3,7 @@ Description=OfflineWerk verified world-map refresh
 Documentation=file:/usr/share/doc/offlinewerk/docs/COMAPS.md
 
 [Service]
+LimitCORE=0
 Type=oneshot
 ExecCondition=/usr/bin/offlinewerk storage-ready
 ExecStart=/usr/bin/offlinewerk world refresh

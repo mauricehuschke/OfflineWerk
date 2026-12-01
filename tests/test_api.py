@@ -90,14 +90,14 @@ class HTTPIntegration(VolumeFixture):
             self.assertEqual(self.request("/api/cloud/configure", body={})[0], 400)
             self.assertEqual(spawn.call_count, 1)
 
-    def test_cloud_setup_uses_fixed_terminal_command_and_registered_config(self):
+    def test_cloud_setup_uses_fixed_private_browser_view_and_registered_config(self):
         with mock.patch.dict("os.environ", {"DISPLAY": ":test"}), \
              mock.patch("offlinewerk.manager.shutil.which", side_effect=lambda name: "/usr/bin/" + name), \
              mock.patch("offlinewerk.manager.subprocess.Popen") as spawn:
             self.assertEqual(self.request("/api/cloud/configure", body={})[0], 202)
             command = spawn.call_args.args[0]
-            self.assertEqual(command[:3], ["/usr/bin/xfce4-terminal", "--disable-server", "--execute"])
-            self.assertEqual(command[-3:], ["--config", str(self.host), "rclone-config"])
+            self.assertEqual(command[1:3], ["-m", "offlinewerk"])
+            self.assertEqual(command[-5:], ["--config", str(self.host), "open", "--view", "cloud"])
 
     def test_only_public_regular_files_are_downloadable(self):
         target = self.storage.safe_path("work/notes.txt")
@@ -124,7 +124,7 @@ class HTTPIntegration(VolumeFixture):
     def test_corrupt_last_job_does_not_crash_server_or_stick_running(self):
         self.storage.safe_path("state/last-job.json").write_text("[]")
         self.assertEqual(self.request("/api/status")[0], 200)
-        with mock.patch("offlinewerk.manager.ContentManager.update", return_value={"ok": True, "results": []}):
+        with mock.patch("offlinewerk.content.ContentManager.update", return_value={"ok": True, "results": []}):
             self.manager._job["running"] = True
             self.manager._run_job(self.storage, "content", [])
         self.assertFalse(self.manager._job["running"])
@@ -199,7 +199,7 @@ class LauncherBoundaries(VolumeFixture):
         current.write_bytes(b"current")
         inv = {"items": [{"kind": "zim", "active_path": "knowledge/test/current.zim"},
                          {"kind": "map", "active_path": "knowledge/test/old.zim"}]}
-        with mock.patch("offlinewerk.cli.ContentManager.inventory", return_value=inv):
+        with mock.patch("offlinewerk.content.ContentManager.inventory", return_value=inv):
             self.assertEqual(active_zim_paths(self.storage), [str(current)])
 
     def test_storage_ready_returns_failure_without_creating_data(self):

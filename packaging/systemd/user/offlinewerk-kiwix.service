@@ -5,6 +5,7 @@ StartLimitIntervalSec=60
 StartLimitBurst=3
 
 [Service]
+LimitCORE=0
 Type=simple
 # The supervisor waits safely for configuration/HDD and restarts the reader
 # after active archives change. It must also start before the first setup.

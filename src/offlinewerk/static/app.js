@@ -798,17 +798,18 @@
     var intro = make('div');
     var configured = !!state.cloud.config_present && available();
     status.classList.toggle('callout-success', configured);
-    intro.appendChild(make('h2', '', configured ? 'Cloudzugang gespeichert' : 'Cloudzugang einrichten'));
+    intro.appendChild(make('h2', '', configured ? 'Bisherige Cloud-Konfiguration vorhanden' : 'Cloud-Verbindungen im Dashboard einrichten'));
     intro.appendChild(make('p', '', state.cloudError || (configured
-      ? 'Vorhandene Konfiguration erkannt. Ob der Anbieter erreichbar und die Anmeldung gültig ist, zeigt erst der tatsächliche Abzug.'
-      : 'Öffne „Cloudzugang einrichten“, um dich mit dem Anmeldeassistenten bei deinem Anbieter anzumelden. Die Zugangseinstellungen werden auf deiner registrierten Datenplatte gespeichert.')));
+      ? 'Bisherige rclone-Konfiguration erkannt. Sie wird durch den neuen Zugangstresor nicht automatisch verschlüsselt. Bestehende Aufträge bleiben hier verfügbar.'
+      : 'Öffne Cloud2OfflineWerk im Dashboard für neue verschlüsselte Verbindungen, Erstsicherung und inkrementelle Abzüge.')));
+    var modern = make('a', 'button secondary', 'Cloud2OfflineWerk öffnen'); modern.href='/dashboard#app=cloud'; intro.appendChild(modern);
     status.appendChild(intro);
     var container = byId('cloud-profiles');
     container.replaceChildren();
     var profiles = list(state.cloud.profiles);
     if (!available() || !profiles.length || state.cloudError) {
       var empty = make('div', 'empty-state');
-      empty.append(make('h2', '', !available() ? 'Datenplatte erforderlich' : 'Noch keine Downloadaufträge'), make('p', '', state.cloudError || (!available() ? 'Cloud-Profile werden auf deiner externen Datenplatte gespeichert.' : 'Trage einen im Anmeldeassistenten eingerichteten Zugang in das Formular ein.')));
+      empty.append(make('h2', '', !available() ? 'Datenplatte erforderlich' : 'Noch keine Downloadaufträge'), make('p', '', state.cloudError || (!available() ? 'Cloud-Profile werden auf deiner externen Datenplatte gespeichert.' : 'Neue Verbindungen richtest du im Dashboard ein. Dieses Formular verwaltet vorhandene rclone-Konfigurationen.')));
       container.appendChild(empty);
     }
     profiles.forEach(function (profile) {

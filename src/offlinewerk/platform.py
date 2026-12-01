@@ -71,12 +71,19 @@ def _language(language):
 def registry(language="en"):
     """Return packaged application declarations, without requiring a data disk."""
     language = _language(language)
+    from .runtime_components import snapshot
+    inventory = snapshot()
+    installed = {item['app_id']: item for item in inventory['components'] if item['type'] == 'application'}
+    unavailable = {item.get('app_id'): item for item in inventory['unavailable']}
     return [
         {"id": app_id, "title": de if language == "de" else en,
          "description": desc_de if language == "de" else desc_en,
-         "route": "/dashboard#app=" + app_id, "component_version": __version__,
+         "route": "/dashboard#app=" + app_id, "component_version": installed.get(app_id, {}).get('version'),
+         "package": installed.get(app_id, {}).get('package', 'offlinewerk-app-' + app_id),
+         "installation_mode": inventory['mode'],
+         "component_error": unavailable.get(app_id, {}).get('code') if app_id not in installed else None,
          "state_schema_version": STATE_SCHEMA_VERSION, "read_schema_range": [1, 1],
-         "write_schema_range": [1, 1], "implemented": implemented,
+         "write_schema_range": [1, 1], "implemented": implemented and app_id in installed,
          "content_required": content_required, "capabilities": ["records", "search", "backup"],
          "database_path": f"apps/{app_id}/state/state.sqlite"}
         for app_id, en, de, desc_en, desc_de, implemented, content_required in APPLICATIONS
@@ -416,17 +423,19 @@ class AppPlatform:
         apps = registry(language)
         state = self.status()
         for app in apps:
-            if not state["ready"]:
+            if not app['implemented']:
+                readiness = 'not_installed'
+            elif not state["ready"]:
                 readiness = "migration_required" if state["migration_required"] else "unavailable"
             else:
                 readiness = "ready" if app["implemented"] else "not_installed"
             app.update(readiness=readiness, database_ready=state["ready"],
                        content_readiness="not_assessed" if app["content_required"] else "not_required",
-                       reason=state["error_code"] if not state["ready"] else None)
-            if state['ready'] and app['id'] in {'preparedness', 'outdoors', 'repair', 'first-aid'}:
+                       reason=app['component_error'] if not app['implemented'] else state["error_code"] if not state["ready"] else None)
+            if app['implemented'] and state['ready'] and app['id'] in {'preparedness', 'outdoors', 'repair', 'first-aid'}:
                 try:
-                    from .instructions import InstructionLibrary
-                    collection = InstructionLibrary(self.storage).catalog(app['id'], language)
+                    from .optional import load_module
+                    collection = load_module('instructions').InstructionLibrary(self.storage).catalog(app['id'], language)
                     app['content_readiness'] = ('incomplete' if collection['unavailable'] else
                         'review_due' if any(p['review']['status'] == 'review-due' for p in collection['packs']) else
                         'ready' if collection['packs'] else 'not_installed')

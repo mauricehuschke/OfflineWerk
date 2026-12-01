@@ -103,8 +103,8 @@ Der Plan funktioniert ohne root, ohne Netzwerk und ohne Imagezugriff:
 ./scripts/build-raspberry-pi.sh --plan
 ```
 
-Baue zunächst das aktuelle OfflineWerk-Paket. Danach starte den Imagebau mit
-dem tatsächlich erzeugten Paketpfad, beispielsweise:
+Baue zunächst den vollständigen OfflineWerk-Komponentensatz in ein neues
+Verzeichnis. Übergebe dieses einschließlich Nachweis und Quellarchiv an den Imagebau:
 
 ```bash
 ./scripts/build-deb.sh /srv/offlinewerk/packages
@@ -112,10 +112,11 @@ dem tatsächlich erzeugten Paketpfad, beispielsweise:
 sudo ./scripts/build-raspberry-pi.sh \
   --workdir /srv/offlinewerk/pi-work \
   --output /srv/offlinewerk/pi-output \
-  --deb /srv/offlinewerk/packages/offlinewerk_0.1.0_all.deb
+  --packages /srv/offlinewerk/packages
 ```
 
-Der angegebene Versionsname ist an die tatsächliche Paketversion anzupassen.
+Alle 17 deklarierten Pakete müssen vorhanden sein und ihren erfassten Bytes entsprechen.
+Die alte Form `--deb` mit einem Einzelpaket wird seit 0.2.0 abgewiesen.
 Optional nimmt `--profile /absoluter/pfad/raspberrypi-arm64.json` ein anderes
 bewusst überprüftes Boardprofil an. Mit
 `--base-image /absoluter/pfad/zur/offiziellen.img.xz` lässt sich ein vorhandener
@@ -205,6 +206,8 @@ freischalten; dabei sind die eigenen neu erzeugten Hostschlüssel zu verwenden.
 | `base_source` | Herstellerarchiv, feste Prüfsumme, Metadaten-/Quellreferenzen |
 | `packages_inventory` | Tatsächlich installiertes dpkg-Inventar |
 | `runtime_receipt` | Tatsächliche CoMaps-/Runtimeinstallation im Zielimage |
+| `component_receipt`, `component_package_receipt`, `component_source_receipt` | Prüfung installierter Komponenten/Dateien, vollständiger Paketsatz und sein genauer Quellstand |
+| `component_packages_dir`, `memory_policy_receipt` | Tatsächliche unabhängig veröffentlichbare Pakete und ausschließlich Image-bezogener Speicherkonfigurationsnachweis |
 | `source_artifacts` | Separate APT- und OfflineWerk-Quellarchive |
 | `source_inventory` | Exakte Quellversionen, Copyright-Dateien und SHA256-Inventar |
 | `hardware_validated`, `boot_validated` | Bleiben `false`, bis separate Abnahmebelege vorliegen |
@@ -223,9 +226,10 @@ erzwingt APT-Signatur-/Gültigkeitsprüfung und liest `${source:Package}` sowie
 `${source:Version}` aus dpkg. Damit wird beispielsweise ein binärer
 Neu-Buildsuffix `+b1` nicht fälschlich als Quellversion übernommen. Für jede
 benötigte Version muss anschließend die passende `.dsc` vorhanden sein.
-Fehlende Quellversionen werden nicht durch neuere Versionen ersetzt. Das eigene
-Paket `offlinewerk` ist explizit ausgenommen und durch das danebenliegende
-Projektquellarchiv abgedeckt.
+Fehlende Quellversionen werden nicht durch neuere Versionen ersetzt. Nur die
+17 ausdrücklich deklarierten OfflineWerk-Pakete sind ausgenommen; ihr genaues
+korrespondierendes Quellarchiv samt Nachweis ist dafür erforderlich. Ein Präfix
+allein befreit kein unbekanntes Paket von der Quellpflicht.
 
 `raspberrypi-apt-sources.tar.xz` umfasst auch die tatsächlich installierten
 Raspberry-Pi-Kernel-/Firmware-Quellpakete und die Copyright-Nachweise der

@@ -5,6 +5,7 @@ Before=display-manager.service getty@tty1.service
 ConditionPathExists=!/var/lib/offlinewerk/firstboot-complete
 
 [Service]
+LimitCORE=0
 Type=oneshot
 ExecStart=/usr/lib/offlinewerk/raspberrypi-firstboot
 StandardInput=tty-force

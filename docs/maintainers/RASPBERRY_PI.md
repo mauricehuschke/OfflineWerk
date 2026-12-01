@@ -99,8 +99,8 @@ The plan runs without root, network access, or access to an image:
 ./scripts/build-raspberry-pi.sh --plan
 ```
 
-Build the current OfflineWerk package first. Then start the image build using
-the actual path of the package produced, for example:
+Build the complete OfflineWerk component set into a new directory first. Then
+pass that directory, including its receipt and source archive, to the image build:
 
 ```bash
 ./scripts/build-deb.sh /srv/offlinewerk/packages
@@ -108,10 +108,11 @@ the actual path of the package produced, for example:
 sudo ./scripts/build-raspberry-pi.sh \
   --workdir /srv/offlinewerk/pi-work \
   --output /srv/offlinewerk/pi-output \
-  --deb /srv/offlinewerk/packages/offlinewerk_0.1.0_all.deb
+  --packages /srv/offlinewerk/packages
 ```
 
-Adjust the version in the example to match the actual package version.
+All 17 declared packages must be present and match their recorded bytes.
+The old single-package `--deb` form is rejected from 0.2.0 onwards.
 Optionally, `--profile /absoluter/pfad/raspberrypi-arm64.json` accepts another
 board profile that you have deliberately reviewed.
 `--base-image /absoluter/pfad/zur/offiziellen.img.xz` reuses an existing base-image
@@ -200,6 +201,8 @@ package. It contains:
 | `base_source` | Vendor archive, pinned checksum, and metadata/source references |
 | `packages_inventory` | Actual installed dpkg inventory |
 | `runtime_receipt` | Actual CoMaps and runtime installation in the target image |
+| `component_receipt`, `component_package_receipt`, `component_source_receipt` | Installed component/file verification, the complete package set and its exact source snapshot |
+| `component_packages_dir`, `memory_policy_receipt` | Actual independently releasable packages and image-only memory configuration evidence |
 | `source_artifacts` | Separate APT and OfflineWerk source archives |
 | `source_inventory` | Exact source versions, copyright files, and SHA256 inventory |
 | `hardware_validated`, `boot_validated` | Remain `false` until separate validation evidence exists |
@@ -218,9 +221,9 @@ enforces APT signature and validity checks, and reads `${source:Package}` and
 `${source:Version}` from dpkg. For example, this prevents a binary rebuild
 suffix such as `+b1` from being mistaken for part of the source version. The
 matching `.dsc` must then be present for every required version. Missing source
-versions are not replaced with newer versions. The project's own `offlinewerk`
-package is explicitly excluded and covered by the accompanying project source
-archive.
+versions are not replaced with newer versions. Only the 17 explicitly declared
+OfflineWerk packages are excluded, with their exact corresponding source
+archive and receipt required. A prefix alone cannot exempt an unknown package.
 
 `raspberrypi-apt-sources.tar.xz` also includes the source packages for the
 Raspberry Pi kernels and firmware actually installed, together with the binary

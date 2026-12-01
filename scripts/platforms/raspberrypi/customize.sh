@@ -30,12 +30,17 @@ apt-get -o APT::Get::AllowUnauthenticated=false -o Acquire::AllowInsecureReposit
 # an image build step, never an unattended update of a user's installation.
 apt-get --yes -o APT::Get::AllowUnauthenticated=false full-upgrade
 mapfile -t packages < <(sed '/^[[:space:]]*#/d; /^[[:space:]]*$/d' /opt/offlinewerk-build/packages)
-apt-get --yes -o APT::Get::AllowUnauthenticated=false install "${packages[@]}" /opt/offlinewerk-build/offlinewerk.deb
+apt-get --yes -o APT::Get::AllowUnauthenticated=false install "${packages[@]}" /opt/offlinewerk-build/debs/*.deb
 
 python3 /usr/share/offlinewerk/scripts/apply-image-branding.py \
     --target raspberrypi-arm64 --version "$(dpkg-query -W -f='${Version}' offlinewerk)" \
     --image-context systemd-nspawn --apply
 cp /usr/share/offlinewerk/build/branding.json /opt/offlinewerk-evidence/branding.json
+python3 /usr/share/offlinewerk/scripts/apply-memory-policy.py \
+    --target raspberrypi-arm64 --image-context systemd-nspawn --apply
+cp /usr/share/offlinewerk/build/memory-policy.json /opt/offlinewerk-evidence/memory-policy.json
+cp /opt/offlinewerk-build/component-packages.json /usr/share/offlinewerk/build/component-packages.json
+cp /opt/offlinewerk-build/component-source-inputs.json /usr/share/offlinewerk/build/component-source-inputs.json
 
 install -d -m 755 /usr/lib/offlinewerk /etc/lightdm/lightdm.conf.d /etc/systemd/system/lightdm.service.d
 install -m 755 /opt/offlinewerk-build/firstboot.py /usr/lib/offlinewerk/raspberrypi-firstboot
@@ -100,6 +105,8 @@ install -d -m 1777 /run/lock
 python3 /usr/share/offlinewerk/scripts/install-comaps.py --profile /usr/share/offlinewerk/profiles/comaps-arm64.json --apply
 cp /var/lib/offlinewerk/comaps-installed.json /opt/offlinewerk-evidence/runtime-receipt.json
 /usr/bin/offlinewerk --help >/dev/null
+python3 /usr/share/offlinewerk/scripts/component-inventory.py --output /opt/offlinewerk-evidence/components.json
+cp /opt/offlinewerk-evidence/components.json /usr/share/offlinewerk/build/components.json
 python3 /opt/offlinewerk-build/collect-apt-sources.py --output /opt/offlinewerk-evidence/apt-sources
 
 update-initramfs -u -k all

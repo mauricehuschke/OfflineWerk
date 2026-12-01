@@ -10,10 +10,10 @@ Sammlung aus **Weltkarten mit Offline-Routing und Topografie, Wissensarchiven un
 eigenen Dateien**. Solange Internet verfügbar ist, lassen sich neue Inhalte
 vorbereiten. Bereits geprüfte Fassungen bleiben bei fehlgeschlagenen Updates erhalten.
 
-**Stand: Entwicklungsvorschau 0.1.0, kein abgenommenes Rettungs- oder Navigationssystem.**
-Der Quellbaum enthält eine lauffähige Verwaltungsanwendung, Tests, ein baubares
-Debian-Paket und eine Debian-Live-Buildkonfiguration. Ein vollständiger ISO-Build,
-der Weltkartendownload, die reale grafische Bedienung und die Abnahme auf dem X270
+**Stand: Entwicklungsvorschau 0.2.0, kein abgenommenes Rettungs- oder Navigationssystem.**
+Der Quellbaum enthält eine Verwaltungsanwendung, Tests, 17 baubare Komponentenpakete
+und PC-/Pi-Buildkonfigurationen. Tatsächliche lokale Browsertests sind bestanden;
+ein vollständiger Systemimagebau, der Weltkartendownload, der ausgelieferte Desktop und die Abnahme auf dem X270
 sind noch auszuführen. Diese Grenzen sind in [RELEASE_GATES](../RELEASE_GATES.de.md)
 konkret beschrieben.
 
@@ -102,7 +102,8 @@ automatische Restic-Richtlinie sind noch nicht eingerichtet.
 
 ## Schnellstart für die Entwicklung
 
-Ohne Paketinstallation, ohne sudo und ohne externe Python-Abhängigkeiten:
+Mit installierten deklarierten Debian-Python-Abhängigkeiten, ohne Installation
+des Projektpakets und ohne sudo:
 
 ```bash
 PYTHONPATH=src python3 -m unittest discover -s tests -v
@@ -117,9 +118,9 @@ Terminal desselben Desktopbenutzers:
 PYTHONPATH=src python3 -m offlinewerk --config /tmp/offlinewerk-host.json open
 ```
 
-Der Starter liest den kurzlebigen Sitzungsschlüssel, öffnet Firefox und verwendet
-nach der HDD-Einrichtung ein Profil auf dem Datenträger. Ein beim Setup benötigtes
-temporäres Browserprofil wird beim Wechsel verworfen. Die Konfigurationsdatei im
+Der Starter liest den kurzlebigen Sitzungsschlüssel und öffnet Firefox mit einem
+privaten Profil auf geprüftem temporärem RAM-Speicher. Private Starts setzen eine
+bestandene aktuelle Speicherprüfung voraus. Die Konfigurationsdatei im
 Beispiel ist nur eine lokale Laufwerkszuordnung, keine Datenbank.
 
 ## Bauen und installieren
@@ -128,7 +129,10 @@ Beispiel ist nur eine lokale Laufwerkszuordnung, keine Datenbank.
 bash scripts/build-deb.sh dist
 ```
 
-Das erstellt `dist/offlinewerk_0.1.0_all.deb` ohne root und ohne Netzwerk.
+Verwende ein neues oder leeres Verzeichnis `dist`. Der Befehl erzeugt alle 17
+getrennt versionierten Pakete, `packages.json` und ihr genaues Quellarchiv ohne
+root oder Netzwerkzugriff. [Komponentenpakete](COMPONENT_PACKAGES.de.md) erklärt
+Zuständigkeiten und signierte Bündel für unabhängige Updates.
 Installation, Erststart und Dienste: [INSTALL](../INSTALL.de.md).
 ISO-Build in einer separaten Debian-13-VM: [BUILD](BUILD.de.md).
 CoMaps-Bereitstellung und Weltarchiv: [WORLD_MAPS](../WORLD_MAPS.de.md).

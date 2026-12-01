@@ -667,6 +667,8 @@ class MediaLibrary:
                 "collection_references": "old-id-retained-as-unavailable; update the affected playlist or album"}
 
     def native(self, identity, application="vlc"):
+        from .memory_policy import require_private_memory
+        require_private_memory()
         row = self.get(identity)
         programs = {"vlc": "/usr/bin/vlc", "office": "/usr/bin/libreoffice", "files": "/usr/bin/thunar"}
         if application not in programs:

@@ -296,6 +296,39 @@ def version_compare(a, operator, b):
     return result.returncode == 0
 
 
+def installed_components(local=None, host=None):
+    """Use actual configured Debian packages, not historical install receipts.
+
+    A source checkout is deliberately not an installed dependency. Receipts
+    retain rollback/replay authority even when the corresponding package has
+    since been removed by the administrator.
+    """
+    from .runtime_components import installed_versions
+    result = {key: dict(value) for key, value in (local or {}).get('installed', {}).items()
+              if value.get('type') == 'content'}
+    for key, value in installed_versions().items():
+        if not value.get('package_installed'):
+            continue
+        if key in result:
+            fail('Content and executable component IDs must be distinct.', 'component_identity')
+        receipt = (host or {}).get('installed', {}).get(key, {})
+        current = dict(value)
+        if receipt.get('version') == value['version'] and receipt.get('package') == value['package']:
+            current = {**receipt, **current}
+        result[key] = current
+    return result
+
+
+def historical_floor(item, *states):
+    for state in states:
+        previous = state.get('installed', {}).get(item['id'])
+        if previous:
+            if previous.get('type') != item['type']:
+                fail('A component ID cannot change between content and executable types.', 'component_identity')
+            if version_compare(item['version'], 'lt', previous['version']):
+                fail('Automatic component downgrade is prohibited.', 'unsafe_rollback')
+
+
 def compatible(item, installed, *, arch, core_api=1, layout=2, schema=1):
     if arch not in item["architectures"] and "all" not in item["architectures"]:
         fail("The component targets a different processor architecture.", "component_incompatible")
@@ -312,6 +345,8 @@ def compatible(item, installed, *, arch, core_api=1, layout=2, schema=1):
     if not isinstance(capabilities, list) or not all(isinstance(value, str) for value in capabilities) or not set(capabilities) <= {"sqlite-app-state-v1", "data-layout-v2", "ed25519-components-v1", "local-http-v1"}:
         fail("A required component capability is unavailable.", "component_incompatible")
     previous = installed.get(item["id"])
+    if previous and previous.get('type') != item['type']:
+        fail('A component ID cannot change between content and executable types.', 'component_identity')
     if previous and version_compare(item["version"], "lt", previous["version"]):
         fail("Automatic component downgrade is prohibited.", "unsafe_rollback")
     dependencies = item.get("dependencies", [])
@@ -399,13 +434,13 @@ class ComponentUpdater:
         except OfflineError as exc:
             trust_status, key_count = exc.code, 0
         host = self._host_state()
-        installed = {**state["installed"], **host["installed"]}
+        installed = installed_components(state, host)
         revoked = [*state["revoked"], *host["revoked"]]
         for item in installed.values():
             item["withdrawn"] = any(r["id"] == item["id"] and r["version"] == item["version"] for r in revoked)
         journal = self.storage.safe_path("system/updates/transaction.json")
         pending = decode(read_regular(journal)) if journal.exists() else None
-        return {"schema_version": 1, "repository": REPOSITORY, "trust": trust_status, "enrolled_keys": key_count, "installed": list(installed.values()), "pending": pending, "restart_required": any(v.get("restart_required", False) for v in host["installed"].values())}
+        return {"schema_version": 1, "repository": REPOSITORY, "trust": trust_status, "enrolled_keys": key_count, "installed": list(installed.values()), "pending": pending, "restart_required": any(v.get("restart_required", False) for v in installed.values())}
 
     def inspect_bundle(self, bundle_dir):
         self.storage.validate()
@@ -416,9 +451,10 @@ class ComponentUpdater:
         _sequence_check(signed, local)
         if any(item["type"] in CODE_TYPES for item in [*signed["components"], *signed.get("revoked", [])]):
             _sequence_check(signed, host)
-        installed = {**local["installed"], **host["installed"]}
+        installed = installed_components(local, host)
         # Manifest order defines a supported dependency installation order.
         for item in signed["components"]:
+            historical_floor(item, local, host)
             compatible(item, installed, arch=self.arch, schema=_database_schema(self.storage, item["app_id"]))
             if any(r["id"] == item["id"] and r["version"] == item["version"] for r in [*local["revoked"], *host["revoked"]]):
                 fail("This component version has been withdrawn.", "component_revoked")
@@ -517,8 +553,8 @@ class ComponentUpdater:
 
     def _validate_instruction_content(self, item, payload):
         if item.get('app_id') == 'first-aid' or item.get('id', '').startswith('guide-'):
-            from .instructions import validate_instruction_payload
-            validate_instruction_payload(item, payload, review_trust=self.instruction_trust, trust_owner=self.trust_owner,
+            from .optional import load_module
+            load_module('instructions').validate_instruction_payload(item, payload, review_trust=self.instruction_trust, trust_owner=self.trust_owner,
                                          now=self.now, validate=self.storage.validate)
 
     def _activate_content(self, item, payload, transaction):
@@ -841,13 +877,14 @@ def install_code_bundle(bundle_dir, *, trust_store=TRUST_PATH, host_state=HOST_S
         _sequence_check(signed, state)
         arch_result = runner(["/usr/bin/dpkg", "--print-architecture"], check=True, capture_output=True, text=True, timeout=15)
         arch = arch_result.stdout.strip()
-        installed = dict(state["installed"])
+        installed = installed_components(host=state)
         protected = staging / uuid.uuid4().hex
         protected.mkdir(mode=0o700, parents=True)
         env = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LANG": "C.UTF-8", "DEBIAN_FRONTEND": "noninteractive"}
         artifacts = []
         try:
             for item in code:
+                historical_floor(item, state)
                 compatible(item, installed, arch=arch)
                 if any(r["id"] == item["id"] and r["version"] == item["version"] for r in state["revoked"]):
                     fail("The requested executable version is withdrawn.", "component_revoked")

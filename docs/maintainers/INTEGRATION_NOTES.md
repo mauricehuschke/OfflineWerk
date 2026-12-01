@@ -10,11 +10,11 @@ with offline routing and topography, knowledge archives, and personal files**
 that remains usable over time. New content can be prepared while internet
 access is available. Previously verified versions are preserved when updates fail.
 
-**Status: development preview 0.1.0, not an accepted rescue or navigation system.**
-The source tree contains a working management application, tests, a buildable
-Debian package, and a Debian Live build configuration. A complete ISO build,
-the world map download, actual graphical operation, and acceptance testing on
-the X270 still need to be performed. These limitations are detailed in
+**Status: development preview 0.2.0, not an accepted rescue or navigation system.**
+The source tree contains a management application, tests, 17 buildable component
+packages, and PC/Pi build configurations. Real local browser checks have passed;
+a complete system-image build, the world map download, shipped desktop operation
+and acceptance testing on the X270 still need to be performed. These limits are detailed in
 [RELEASE_GATES](../RELEASE_GATES.md).
 
 ## No Debian fork required
@@ -101,7 +101,8 @@ automatic Restic policy have not yet been configured.
 
 ## Development quick start
 
-Without package installation, sudo, or external Python dependencies:
+With the declared Debian Python dependencies installed, without installing the
+project package or using sudo:
 
 ```bash
 PYTHONPATH=src python3 -m unittest discover -s tests -v
@@ -116,9 +117,9 @@ as the same desktop user:
 PYTHONPATH=src python3 -m offlinewerk --config /tmp/offlinewerk-host.json open
 ```
 
-The launcher reads the short-lived session key, opens Firefox, and uses a
-profile on the data drive after HDD setup. A temporary browser profile needed
-during setup is discarded when switching. The configuration file in this
+The launcher reads the short-lived session key and opens Firefox with a private
+profile on verified temporary RAM storage. Private launches require the current
+memory-policy check to pass. The configuration file in this
 example is only a local drive mapping, not a database.
 
 ## Building and installing
@@ -127,7 +128,10 @@ example is only a local drive mapping, not a database.
 bash scripts/build-deb.sh dist
 ```
 
-This creates `dist/offlinewerk_0.1.0_all.deb` without root or network access.
+Use a new or empty `dist` directory. This creates all 17 separately versioned
+packages, `packages.json` and their exact source archive without root or network
+access. See [component packages](COMPONENT_PACKAGES.md) for ownership and signed
+independent-update bundles.
 Installation, first launch, and services: [INSTALL](../INSTALL.md).
 ISO build in a separate Debian 13 VM: [BUILD](BUILD.md).
 CoMaps deployment and world archive: [WORLD_MAPS](../WORLD_MAPS.md).

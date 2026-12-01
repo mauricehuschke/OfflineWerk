@@ -121,6 +121,8 @@ class CloudManager:
                 raise
 
     def run(self, profile_ids=None):
+        from .memory_policy import require_private_memory
+        require_private_memory()
         with self.storage.lock():
             profiles = {item["id"]: item for item in self._profiles()}
             if profile_ids is not None and (not isinstance(profile_ids, list) or len(profile_ids) > 100):

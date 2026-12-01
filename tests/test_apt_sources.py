@@ -47,6 +47,27 @@ class AptSourceTests(unittest.TestCase):
             dsc.write_text("-----BEGIN PGP SIGNED MESSAGE-----\nHash: SHA256\n\nSource: example\nVersion: 1.2-3\n")
             collector.verify_source_versions(temp, [("example", "1.2-3")])
 
+    def test_split_packages_use_only_explicit_own_source_identities(self):
+        raw = ("installed\tlibexample:arm64\t1.2-3+b1\texample\t1.2-3\tarm64\n"
+               "installed\tofflinewerk-app-media\t0.2.1\tofflinewerk\t0.2.0\tall\n"
+               "installed\tofflinewerk-connector-library\t0.2.0\tofflinewerk\t0.2.0\tall\n")
+        packages, sources = collector.installed_inventory(raw)
+        self.assertEqual(sources, [("example", "1.2-3")])
+        self.assertTrue(packages[1]["own_source"])
+        self.assertTrue(packages[2]["own_source"])
+        self.assertEqual(packages[1]["binary_version"], "0.2.1")
+        with self.assertRaises(ValueError):
+            collector.installed_inventory(raw.replace("offlinewerk-app-media", "offlinewerk-app-unlisted"))
+        with self.assertRaises(ValueError):
+            collector.installed_inventory(raw.replace("\tofflinewerk\t0.2.0", "\tother-source\t0.2.0", 1))
+
+    def test_unknown_prefix_is_not_an_own_source_exemption(self):
+        raw = ("installed\tofflinewerk-unlisted\t1.0\tunrelated-project\t1.0\tall\n"
+               "installed\tofflinewerk\t0.2.0\tofflinewerk\t0.2.0\tall\n")
+        packages, sources = collector.installed_inventory(raw)
+        self.assertFalse(packages[0]["own_source"])
+        self.assertEqual(sources, [("unrelated-project", "1.0")])
+
     def test_source_enable_is_idempotent_in_build_directory(self):
         with tempfile.TemporaryDirectory() as temp:
             apt = Path(temp)

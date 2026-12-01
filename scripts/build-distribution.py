@@ -7,6 +7,7 @@ import ast
 from datetime import datetime, timezone
 import hashlib
 import html
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -43,7 +44,7 @@ TARGETS = {
         "build_packages": ["curl", "xz-utils", "util-linux", "e2fsprogs", "parted", "dosfstools", "systemd-container", "fdisk"],
     },
 }
-COMMON_PACKAGES = ["python3", "python3-markdown", "dpkg-dev", "ca-certificates", "debian-archive-keyring", "gnupg", "git", "xz-utils"]
+COMMON_PACKAGES = ["python3", "python3-markdown", "python3-cryptography", "dpkg-dev", "ca-certificates", "debian-archive-keyring", "gnupg", "git", "xz-utils"]
 
 
 class BuildError(Exception):
@@ -56,6 +57,13 @@ def sha256(path):
         while chunk := handle.read(4 * 1024 * 1024):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def load_script(name):
+    spec = importlib.util.spec_from_file_location("offlinewerk_distribution_" + name.replace("-", "_"), ROOT / "scripts" / (name + ".py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def version():
@@ -292,7 +300,12 @@ def pc_build(workdir):
             "base_source": {"distribution": "trixie", "mirror": "https://deb.debian.org/debian/"},
             "packages_inventory": str(inventory), "runtime_receipt": str(receipt),
             "branding_receipt": str(live / "chroot/usr/share/offlinewerk/build/branding.json"),
-            "source_artifacts": list(map(str, [*sources, apt_sources])),
+            "component_receipt": str(live / "chroot/usr/share/offlinewerk/build/components.json"),
+            "memory_policy_receipt": str(live / "chroot/usr/share/offlinewerk/build/memory-policy.json"),
+            "component_package_receipt": str(live / "component-packages/packages.json"),
+            "component_packages_dir": str(live / "component-packages"),
+            "component_source_receipt": str(live / "component-packages/source-inputs.json"),
+            "source_artifacts": list(map(str, [*sources, apt_sources, live / "component-packages/offlinewerk-components-source.tar.xz"])),
             "source_inventory": str(live / "chroot/var/tmp/offlinewerk-apt-sources/inventory.json"),
             "apt_source_status": "exact-installed-versions-collected"}
 
@@ -300,12 +313,10 @@ def pc_build(workdir):
 def pi_build(workdir):
     packages = workdir / "packages"
     command([ROOT / "scripts/build-deb.sh", packages], log=workdir / "build.log")
-    debs = list(packages.glob("offlinewerk_*_all.deb"))
-    if len(debs) != 1:
-        raise BuildError("Genau ein OfflineWerk-Paket wird erwartet.")
+    load_script("build-components").validate_package_set(packages, ROOT)
     output = workdir / "pi-image"
     command([ROOT / "scripts/build-raspberry-pi.sh", "--workdir", workdir / "pi-work",
-             "--output", output, "--deb", debs[0]], log=workdir / "build.log")
+             "--output", output, "--packages", packages], log=workdir / "build.log")
     return json.loads((output / "image-result.json").read_text())
 
 
@@ -324,38 +335,7 @@ def check_image(path, target):
         raise BuildError("Buildausgabe hat nicht das erwartete Imageformat.")
 
 
-GUIDES = (
-    ("README.md", "README.html", "en"),
-    ("README.de.md", "README.de.html", "de"),
-    ("docs/INSTALL.md", "INSTALL.html", "en"),
-    ("docs/INSTALL.de.md", "INSTALL.de.html", "de"),
-    ("docs/DASHBOARD.md", "DASHBOARD.html", "en"),
-    ("docs/DASHBOARD.de.md", "DASHBOARD.de.html", "de"),
-    ("docs/FILES.md", "FILES.html", "en"),
-    ("docs/FILES.de.md", "FILES.de.html", "de"),
-    ("docs/MEDIA.md", "MEDIA.html", "en"),
-    ("docs/MEDIA.de.md", "MEDIA.de.html", "de"),
-    ("docs/CLOUD_CONNECTIONS.md", "CLOUD_CONNECTIONS.html", "en"),
-    ("docs/CLOUD_CONNECTIONS.de.md", "CLOUD_CONNECTIONS.de.html", "de"),
-    ("docs/INSTRUCTIONS.md", "INSTRUCTIONS.html", "en"),
-    ("docs/INSTRUCTIONS.de.md", "INSTRUCTIONS.de.html", "de"),
-    ("docs/PHOTO_IMPORT.md", "PHOTO_IMPORT.html", "en"),
-    ("docs/PHOTO_IMPORT.de.md", "PHOTO_IMPORT.de.html", "de"),
-    ("docs/NAS_PROVIDERS.md", "NAS_PROVIDERS.html", "en"),
-    ("docs/NAS_PROVIDERS.de.md", "NAS_PROVIDERS.de.html", "de"),
-    ("docs/3D_GUIDES.md", "3D_GUIDES.html", "en"),
-    ("docs/3D_GUIDES.de.md", "3D_GUIDES.de.html", "de"),
-    ("docs/WORLD_MAPS.md", "WORLD_MAPS.html", "en"),
-    ("docs/WORLD_MAPS.de.md", "WORLD_MAPS.de.html", "de"),
-    ("docs/STORAGE_LIFECYCLE.md", "STORAGE_LIFECYCLE.html", "en"),
-    ("docs/STORAGE_LIFECYCLE.de.md", "STORAGE_LIFECYCLE.de.html", "de"),
-    ("docs/COMPONENT_UPDATES.md", "COMPONENT_UPDATES.html", "en"),
-    ("docs/COMPONENT_UPDATES.de.md", "COMPONENT_UPDATES.de.html", "de"),
-    ("docs/maintainers/COMPONENT_UPDATES.md", "COMPONENT_ADMIN.html", "en"),
-    ("docs/maintainers/COMPONENT_UPDATES.de.md", "COMPONENT_ADMIN.de.html", "de"),
-    ("catalogs/README.md", "CONTENT.html", "en"),
-    ("catalogs/README.de.md", "CONTENT.de.html", "de"),
-)
+GUIDES = tuple(load_script("offline-guides").guide_sources(ROOT))
 
 
 def language_suffix(language):
@@ -420,36 +400,22 @@ code{{overflow-wrap:anywhere}}section{{background:white;border:1px solid #d5ded2
 
 def render_guides(output):
     try:
-        import markdown
-    except ImportError as exc:
-        raise BuildError("python3-markdown fehlt im Buildsystem; --install-build-deps verwenden.") from exc
-    destinations = {(ROOT / source).resolve(): name for source, name, _ in GUIDES}
-    destinations[(ROOT / "LICENSE").resolve()] = "../sources/OfflineWerk-LICENSE"
-    for relative, name, language in GUIDES:
-        source = ROOT / relative
-        suffix = language_suffix(language)
-        # Resolve against the source document, not against its exported name:
-        # README.md also exists inside catalogs/, and language links are local.
-        def rewrite_link(match):
-            address = html.unescape(match.group(2))
-            url = urlsplit(address)
-            if url.scheme or url.netloc or not url.path:
-                return match.group(0)
-            destination = (source.parent / unquote(url.path)).resolve()
-            if destination not in destinations:
-                raise BuildError(f"User guide links to content missing from the offline HTML export: {relative}: {address}")
-            address = urlunsplit(("", "", destinations[destination], url.query, url.fragment))
-            return match.group(1) + html.escape(address, quote=True) + '"'
-        rendered = markdown.markdown(source.read_text(), extensions=["markdown.extensions.tables", "markdown.extensions.fenced_code", "markdown.extensions.toc"],
-                                     extension_configs={"markdown.extensions.toc": {"slugify": lambda value, _: re.sub(r"[^\w -]", "", value.lower()).replace(" ", "-")}})
-        rendered = re.sub(r'(\b(?:href|src)=")([^"]*)"', rewrite_link, rendered)
-        title, content = ("Guide", "Content") if language == "en" else ("Anleitung", "Inhalte")
-        page = f'<!doctype html><html lang="{language}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OfflineWerk · {title}</title><style>body{{font:18px/1.6 system-ui,sans-serif;max-width:60rem;margin:3rem auto;padding:0 1rem;color:#142c2b}}table{{border-collapse:collapse;width:100%;font-size:.9em}}td,th{{border:1px solid #ccd5d0;padding:.6rem;text-align:left}}a{{color:#125d4d}}pre{{overflow:auto;padding:1rem;background:#edf2ee}}code{{overflow-wrap:anywhere}}</style><nav><a href="../index{suffix}.html">Download</a> · <a href="INSTALL{suffix}.html">Installation</a> · <a href="CONTENT{suffix}.html">{content}</a></nav><main>' + rendered + '</main></html>'
-        (output / "guide" / name).write_text(page)
+        load_script("offline-guides").render(ROOT, Path(output) / "guide", download=True)
+    except (ImportError, ValueError) as error:
+        raise BuildError("Offline documentation could not be rendered: " + str(error)) from error
 
 
-def source_notice(language="en"):
+
+def source_notice(language="en", complete=False):
     language_suffix(language)
+    verified = ("The source intake verified the supplied archive bytes against every installed Flatpak commit and the pinned Three.js archive. "
+                "Independent review of corresponding-source completeness, licence notices and build instructions remains required. "
+                if complete else "Sources for the pinned Flatpak app/runtimes and bundled Three.js are still missing from the verified source intake. "
+                "Public redistribution is blocked until those exact artifacts are collected and reviewed. ")
+    verified_de = ("Die Quellannahme hat die bereitgestellten Archivbytes an jeden installierten Flatpak-Commit und das festgelegte Three.js-Archiv gebunden. "
+                   "Eine unabhängige Prüfung der korrespondierenden Quellen, Lizenzhinweise und Bauanleitungen bleibt erforderlich. "
+                   if complete else "Die Quellen der festgelegten Flatpak-App/Runtimes und des enthaltenen Three.js fehlen noch in der geprüften Quellannahme. "
+                   "Die öffentliche Weitergabe ist bis zur Sammlung und Prüfung dieser genauen Artefakte blockiert. ")
     if language == "en":
         return (
             "# Sources and licences\n\nEnglish | [Deutsch](SOURCES.de.md)\n\n"
@@ -457,10 +423,8 @@ def source_notice(language="en"):
             "OfflineWerk's source code and the operating system sources collected during the build are in `sources`. "
             "Package versions, the pinned CoMaps profile and its installation receipt are in `metadata`. "
             "Installed Debian packages provide their licence notices under `/usr/share/doc`.\n\n"
-            "The automatic export does not yet demonstrate that all corresponding sources are available. "
-            "Before public redistribution, the sources of the pinned Flatpak app and its runtimes in particular "
-            "must be added and checked against their licence terms. A project URL does not replace this source provision. "
-            "The exact status is recorded in `release.json`.\n\n"
+            + verified + "A project URL does not replace source provision. "
+            "The exact receipts and blockers are in `metadata/source-closure.json`; image status is in `release.json`.\n\n"
             "Maps and knowledge archives are downloaded separately; their licences and provenance are recorded in the respective catalogue.\n")
     return (
         "# Quellen und Lizenzen\n\n[English](SOURCES.md) | Deutsch\n\n"
@@ -468,14 +432,65 @@ def source_notice(language="en"):
         "Die OfflineWerk-Quellen und mit dem Build erfassten Betriebssystemquellen liegen im Ordner `sources`. "
         "Paketversionen, das festgelegte CoMaps-Profil und dessen Installationsnachweis liegen in `metadata`. "
         "Die installierten Debian-Pakete bringen ihre Lizenzhinweise unter `/usr/share/doc` mit.\n\n"
-        "Der automatische Export belegt noch keine vollständige Bereitstellung aller korrespondierenden Quellen. "
-        "Vor öffentlicher Weitergabe müssen insbesondere die Quellen der festgelegten Flatpak-App und ihrer Runtimes "
-        "ergänzt und mit den Lizenzbedingungen abgeglichen werden. Eine Projekt-URL ersetzt diese Quellbereitstellung nicht. "
-        "Der genaue Status steht in `release.json`.\n\n"
+        + verified_de + "Eine Projekt-URL ersetzt die Quellbereitstellung nicht. "
+        "Die genauen Nachweise und Sperrgründe stehen in `metadata/source-closure.json`, der Abbildstatus in `release.json`.\n\n"
         "Karten und Wissensarchive werden separat geladen; deren Lizenzen und Herkunft stehen im jeweiligen Katalog.\n")
 
 
-def export_download(target, result, workdir, output, source):
+def build_receipts(target, result, apt_inventory):
+    """Check real image-produced receipts before creating the download bundle."""
+    declarations = json.loads((ROOT / "profiles/component-packages.json").read_text())
+    component_path = Path(result.get("component_receipt", ""))
+    memory_path = Path(result.get("memory_policy_receipt", ""))
+    source_path = Path(result.get("component_source_receipt", ""))
+    package_path = Path(result.get("component_package_receipt", ""))
+    if any(path.is_symlink() or not path.is_file() for path in (component_path, memory_path, source_path, package_path)):
+        raise BuildError("Image component, memory policy or exact own-source receipts are missing.")
+    components = load_script("component-inventory").verify_receipt(json.loads(component_path.read_text()), declarations)
+    if components.get("profile_sha256") != sha256(ROOT / "profiles/component-packages.json"):
+        raise BuildError("Installed components do not match the reviewed package profile bytes.")
+    own = json.loads(source_path.read_text())
+    package_set = json.loads(package_path.read_text())
+    if (own.get("schema_version") != 1 or own.get("source_package") != "offlinewerk" or own.get("source_version") != version()
+            or package_set.get("complete") is not True or package_set.get("source") != own
+            or package_set.get("profile_sha256") != components["profile_sha256"]):
+        raise BuildError("The component package source receipt is inconsistent.")
+    package_dir = Path(result.get("component_packages_dir", ""))
+    for package in package_set.get("packages", []):
+        filename = package.get("file", "")
+        artifact = package_dir / filename
+        if (not filename or Path(filename).name != filename or artifact.is_symlink() or not artifact.is_file()
+                or artifact.stat().st_size != package.get("bytes") or sha256(artifact) != package.get("sha256")):
+            raise BuildError("A separately releasable component package is missing or changed.")
+    if {package.get("id") for package in package_set.get("packages", [])} != set(declarations["required_image_components"]):
+        raise BuildError("The image's independently releasable package artifacts are incomplete.")
+    artifacts = [Path(path) for path in result.get("source_artifacts", [])]
+    matches = [path for path in artifacts if path.name == own.get("archive")]
+    if len(matches) != 1 or not matches[0].is_file() or matches[0].is_symlink() or sha256(matches[0]) != own.get("sha256") or matches[0].stat().st_size != own.get("bytes"):
+        raise BuildError("The exact source archive used by the installed component packages is missing.")
+    for entry in components["components"]:
+        source = entry["manifest"].get("source", {})
+        if source.get("archive_sha256") != own["sha256"] or source.get("tree_sha256") != own.get("tree_sha256") or source.get("source_version") != version():
+            raise BuildError("An installed component was built from a different source snapshot.")
+    apt = json.loads(Path(apt_inventory).read_text())
+    if apt.get("own_source_receipt") != own or set(apt.get("excluded_own_source_packages", [])) != {entry["package"] for entry in declarations["components"]}:
+        raise BuildError("APT source collection did not bind every declared own package to its exact source snapshot.")
+    memory = json.loads(memory_path.read_text())
+    if (memory.get("schema_version") != 1 or memory.get("policy_version") != 1 or memory.get("target") != target
+            or memory.get("scope") != "image-configuration-only" or memory.get("status") != "configured"
+            or memory.get("runtime_validated") is not False or memory.get("hardware_validated") is not False
+            or memory.get("swap_policy") != "zram-without-persistent-writeback" or memory.get("hibernation") != "disabled"
+            or memory.get("crash_dump_storage") != "disabled" or memory.get("host_swap_commands_executed") is not False):
+        raise BuildError("Image memory policy receipt is missing, inconsistent or claims runtime acceptance.")
+    recorded = {entry["path"]: entry.get("sha256") for entry in memory.get("configuration", [])}
+    templates = ROOT / "packaging/image-policy"
+    for path in templates.rglob("*"):
+        if path.is_file() and recorded.get("/" + path.relative_to(templates).as_posix()) != sha256(path):
+            raise BuildError("The image did not receive the reviewed memory-policy templates.")
+    return components, memory, own
+
+
+def export_download(target, result, workdir, output, source, runtime_sources=None):
     profile = TARGETS[target]
     foundation = foundation_metadata(target)
     if result.get("architecture") != profile["architecture"]:
@@ -504,6 +519,14 @@ def export_download(target, result, workdir, output, source):
     apt_inventory = Path(result["source_inventory"])
     if json.loads(apt_inventory.read_text()).get("complete") is not True:
         raise BuildError("Die korrespondierenden APT-Quellen sind noch unvollständig.")
+    components, memory, own = build_receipts(target, result, apt_inventory)
+    source_intake, supplied_receipt = None, None
+    if runtime_sources is not None:
+        intake = load_script("runtime-source-bundle")
+        runtime_sources = Path(runtime_sources).absolute()
+        supplied_receipt = intake.read_json(runtime_sources / "receipt.json")
+        provenance = intake.read_json(ROOT / "src/offlinewerk/static/vendor/three/0.180.0/PROVENANCE.json")
+        source_intake = intake.verify(supplied_receipt, runtime_sources, runtime, provenance)
     name = f"offlinewerk-{version()}-{target}.{profile['format']}"
     (output / "sources").mkdir()
     (output / "metadata").mkdir()
@@ -512,6 +535,21 @@ def export_download(target, result, workdir, output, source):
     shutil.copyfile(packages, output / "metadata/packages.tsv")
     shutil.copyfile(receipt, output / "metadata/comaps-installed.json")
     shutil.copyfile(branding_path, output / "metadata/branding.json")
+    write_json(output / "metadata/components.json", components)
+    write_json(output / "metadata/memory-policy.json", memory)
+    write_json(output / "metadata/component-source-inputs.json", own)
+    shutil.copyfile(result["component_package_receipt"], output / "metadata/component-packages.json")
+    shutil.copyfile(ROOT / "profiles/component-packages.json", output / "metadata/component-profile.json")
+    (output / "packages").mkdir()
+    package_set = json.loads(Path(result["component_package_receipt"]).read_text())
+    component_artifacts = []
+    for entry in package_set["packages"]:
+        destination = output / "packages" / entry["file"]
+        shutil.copyfile(Path(result["component_packages_dir"]) / entry["file"], destination)
+        if sha256(destination) != entry["sha256"] or destination.stat().st_size != entry["bytes"]:
+            raise BuildError("A component package changed while being copied into the download bundle.")
+        component_artifacts.append({"id": entry["id"], "package": entry["package"], "version": entry["version"],
+                                    "file": destination.relative_to(output).as_posix(), "sha256": entry["sha256"], "size_bytes": entry["bytes"]})
     for declaration in ("hardware-targets.json", "platform-contract-v2.json"):
         shutil.copyfile(ROOT / "profiles" / declaration, output / "metadata" / declaration)
     shutil.copyfile(apt_inventory, output / "metadata/apt-source-inventory.json")
@@ -533,6 +571,28 @@ def export_download(target, result, workdir, output, source):
             raise BuildError(f"Doppelter Quellarchivname: {artifact.name}")
         shutil.copyfile(artifact, dest)
         source_files.append({"file": dest.relative_to(output).as_posix(), "sha256": sha256(dest), "size_bytes": dest.stat().st_size})
+    if source_intake:
+        destination = output / "sources/runtime"
+        destination.mkdir()
+        for entry in source_intake["files"]:
+            origin = runtime_sources / entry["file"]
+            dest = destination / entry["file"]
+            shutil.copyfile(origin, dest)
+            if sha256(dest) != entry["sha256"] or dest.stat().st_size != entry["bytes"]:
+                raise BuildError("A source artifact changed while being copied to the release bundle.")
+            source_files.append({"file": dest.relative_to(output).as_posix(), "sha256": entry["sha256"], "size_bytes": entry["bytes"]})
+        write_json(output / "metadata/runtime-source-receipt.json", supplied_receipt)
+        write_json(output / "metadata/runtime-source-verification.json", source_intake)
+    blockers = [] if source_intake else [
+        {"id": "comaps-flatpak-sources", "reason": "Exact app/runtime source archives, notices and build instructions have not passed source intake."},
+        {"id": "three-corresponding-source", "reason": "The complete pinned Three.js source archive has not passed source intake."}]
+    closure = {"schema_version": 1, "status": "complete" if source_intake else "incomplete", "blockers": blockers,
+               "verification_scope": "exact-identities-and-artifact-bytes", "independent_semantic_review_required": True,
+               "own_source": {"status": "complete", "archive": own["archive"], "sha256": own["sha256"], "tree_sha256": own["tree_sha256"],
+                              "packages": [entry["manifest"]["package"] for entry in components["components"]]},
+               "apt_sources": {"status": "complete", "inventory_sha256": sha256(apt_inventory), "exact_installed_versions": True},
+               "third_party": source_intake["third_party"] if source_intake else [{"id": item["id"], "status": "incomplete"} for item in blockers]}
+    write_json(output / "metadata/source-closure.json", closure)
     manifest = {
         "schema_version": 1, "product": PRODUCT, "product_id": "offlinewerk", "version": version(), "channel": "development-preview",
         **foundation,
@@ -544,7 +604,9 @@ def export_download(target, result, workdir, output, source):
                           "download_pages": {"en": "index.html", "de": "index.de.html"},
                           "installation_guides": {"en": "guide/INSTALL.html", "de": "guide/INSTALL.de.html"}},
         "sources": source_files, "apt_source_status": "exact-installed-versions-collected",
-        "flatpak_source_status": "corresponding-source-bundle-required-before-public-redistribution",
+        "components": component_artifacts,
+        "flatpak_source_status": "exact-commit-source-artifacts-collected-review-required" if source_intake else "corresponding-source-bundle-required-before-public-redistribution",
+        "source_closure_status": closure["status"],
         "validation": {"image_format": "checked", "runtime_installation_receipt": "present", "branding_receipt": "checked",
                        "boot": "not-performed-by-builder", "installed_offline_stack": "not-performed-by-builder",
                        "hardware": "not-performed-by-builder"},
@@ -552,7 +614,7 @@ def export_download(target, result, workdir, output, source):
     write_json(output / "release.json", manifest)
     for language in ("en", "de"):
         suffix = language_suffix(language)
-        (output / f"SOURCES{suffix}.md").write_text(source_notice(language))
+        (output / f"SOURCES{suffix}.md").write_text(source_notice(language, complete=bool(source_intake)))
         (output / f"index{suffix}.html").write_text(download_page(manifest, language))
     return manifest
 
@@ -573,6 +635,7 @@ def main(argv=None):
     parser.add_argument("--plan", action="store_true", help="Buildplan anzeigen, nichts anlegen oder herunterladen")
     parser.add_argument("--install-build-deps", action="store_true", help="Buildwerkzeuge per signiertem APT im Buildsystem installieren")
     parser.add_argument("--signing-key", help="Vorhandenen GPG-Schlüssel für SHA256SUMS verwenden")
+    parser.add_argument("--runtime-sources", type=Path, help="Quellannahme-Verzeichnis mit receipt.json und genauen Flatpak-/Three.js-Quellartefakten")
     args = parser.parse_args(argv)
     try:
         workdir, output = empty_destination(args.workdir), empty_destination(args.output)
@@ -595,7 +658,7 @@ def main(argv=None):
         ROOT = freeze_source(source, workdir)
         result = pc_build(workdir) if args.target == "pc-amd64" else pi_build(workdir)
         write_json(workdir / "image-result.json", result)
-        export_download(args.target, result, workdir, output, source)
+        export_download(args.target, result, workdir, output, source, runtime_sources=args.runtime_sources)
         checksums(output, args.signing_key)
         (output / ".offlinewerk-build-in-progress").unlink()
         print(f"\nAbbild und Downloadseite gebaut: {output / 'index.html'}")

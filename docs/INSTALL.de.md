@@ -2,200 +2,198 @@
 
 [English](INSTALL.md) | Deutsch
 
-Diese Anleitung führt dich vom passenden Installationsabbild bis zu einem tatsächlich offline nutzbaren Bestand. OfflineWerk ist für eigene geeignete Computer vorgesehen. Wissen, Karten und persönliche Dateien liegen auf einer getrennten externen Datenplatte.
+OfflineWerk bewahrt Wissen, Karten, eigene Dateien und Anwendungseinträge auf einer getrennten externen Datenplatte auf. Betriebssystem und Programme laufen auf dem Systemlaufwerk. Diese Anleitung führt dich von der Auswahl eines Abbilds bis zur Prüfung deines eigenen Bestands ohne Netzwerkverbindung.
 
-**Aktueller Stand:** Es gibt noch kein auf echter Hardware freigegebenes Installationsabbild. Die folgenden Schritte beschreiben den vorgesehenen Weg für ein passendes freigegebenes Abbild. Ein Quellcodearchiv oder ein einzelnes Anwendungspaket ersetzt dieses vollständige Installationsmedium nicht.
+**Aktueller Stand:** Noch kein Installationsabbild ist durch Tests auf echter Hardware freigegeben. Die folgenden Installationsschritte beschreiben den vorgesehenen Ablauf für ein geeignetes, freigegebenes Abbild. Ein Quellarchiv oder einzelnes Anwendungspaket ist kein vollständiges Installationsmedium. Auch eine installierte Anwendung bedeutet noch nicht, dass ihre Offline-Inhalte vorhanden sind.
 
-## 1. Das passende Gerät und Abbild wählen
+## 1. Das richtige Gerät und Abbild wählen
 
-| Dein Gerät | Benötigtes Abbild | Was du beachten musst |
+| Dein Gerät | Vorgesehenes Abbild | Worauf du achten musst |
 |---|---|---|
-| 64-Bit-PC oder Laptop mit Intel- oder AMD-Prozessor | OfflineWerk-PC-Abbild auf Debian 13 | Der Computer muss zur Geräteliste der konkreten Veröffentlichung passen. |
+| 64-Bit-PC oder Laptop mit Intel- oder AMD-Prozessor | OfflineWerk-PC-Abbild auf Debian 13 | Beachte die Geräteliste der konkreten Veröffentlichung. Ein ThinkPad X270 mit 8 GB RAM und 128-GB-SSD ist eine vorgesehene Ausgangskonfiguration, noch keine Hardwarefreigabe. |
 | Raspberry Pi 4 Model B oder Raspberry Pi 5 mit mindestens 4 GB RAM | Eigenes OfflineWerk-Raspberry-Pi-Abbild auf Raspberry Pi OS 13, 64 Bit | Das PC-Abbild funktioniert hier nicht. Andere Pi-Modelle sind bisher nicht vorgesehen. |
 
-Für beide Gerätefamilien ist die praktische Hardwareprüfung noch offen. Ein vorgesehenes Modell ist deshalb noch keine bestätigte Freigabe. Verwende immer die Hinweise zur konkreten Veröffentlichung.
+Für einen PC sind **8 GB RAM** und eine **128-GB-System-SSD** ein sinnvoller Ausgangspunkt. Für einen Pi verwende mindestens **4 GB RAM** und eine **32-GB-microSD-Karte**; empfohlen sind **8 GB RAM** und **64 GB microSD**. Die Hardwareabnahme steht für beide Familien noch aus.
 
-Für einen PC sind **8 GB RAM** und eine **128-GB-System-SSD** ein sinnvoller Ausgangspunkt. Für den Raspberry Pi sind **mindestens 4 GB RAM** und eine **microSD-Karte mit mindestens 32 GB** vorgesehen; empfohlen sind **8 GB RAM** und **64 GB microSD**. Eine **externe Datenplatte mit 2 TB** bietet bei beiden Gerätefamilien Platz für einen größeren Bestand. Der Raspberry Pi benötigt außerdem ein ausreichend versorgendes Netzteil und gegebenenfalls eine eigene Stromversorgung für die externe Datenplatte.
-
-Halte außerdem Bildschirm, Tastatur, Maus und eine Internetverbindung für die erste Einrichtung bereit. Wenn du später deinen Standort auf der Karte sehen möchtest, brauchst du zusätzlich einen nachweislich mit deinem Gerät funktionierenden GPS-/GNSS-Empfänger.
+Eine **externe HDD oder SSD mit 2 TB** bietet Platz für einen größeren Bestand. Der Platzbedarf hängt von Archiven, persönlichen Dateien und aufbewahrten Ausgaben ab; Updates benötigen zusätzlichen Arbeitsbereich. Ein Pi braucht ein ausreichend versorgendes Netzteil und gegebenenfalls eine eigene Stromversorgung für die Datenplatte. Halte Bildschirm, Tastatur, Maus und Internet für die Ersteinrichtung bereit. Eine laufende Standortanzeige benötigt außerdem einen kompatiblen GPS-/GNSS-Empfänger.
 
 ## 2. Systemabbild prüfen und auf ein Startmedium schreiben
 
 Sobald ein freigegebenes Abbild vorliegt:
 
-1. Lade die ausdrücklich für dein Gerät bezeichnete Abbilddatei und ihre zugehörige SHA-256-Prüfsumme herunter.
-2. Vergleiche die Prüfsumme der heruntergeladenen Datei mit dem veröffentlichten Wert. Verwende dafür die Prüfsummenfunktion eines geeigneten Dateiprogramms. Bei einer Abweichung verwendest du die Datei nicht.
-3. Sichere vorhandene Daten auf dem Medium, das du beschreiben möchtest.
-4. Öffne dein Programm zum Schreiben von Systemabbildern. Wähle die heruntergeladene Datei als eigenes Abbild und anschließend das richtige Zielmedium.
-5. Prüfe Modell und Größe des Ziels, bevor du den Schreibvorgang bestätigst. Das Schreiben überschreibt dieses Medium.
-6. Lass den Vorgang einschließlich einer angebotenen Schreibprüfung vollständig fertig werden und wirf das Medium sauber aus.
+1. Lade das ausdrücklich für dein Gerät bezeichnete Abbild und seine veröffentlichte SHA-256-Prüfsumme herunter. Vergleiche die Datei mit diesem vertrauenswürdigen veröffentlichten Wert über die Prüfsummenfunktion deines Dateiprogramms. Verwende keine Datei mit abweichender Prüfsumme.
+2. Sichere das Zielmedium. Wähle im Abbild-Schreibprogramm das heruntergeladene eigene Abbild und das richtige Ziel. Prüfe Modell und Größe: Das Schreiben überschreibt dieses Medium.
+3. Lass Schreiben und Prüfung fertig werden und wirf das Medium sauber aus.
 
-**PC:** Verwende einen USB-Installationsstick, der groß genug für das Abbild ist. Die spätere externe Datenplatte bleibt während der Systeminstallation abgesteckt.
+**PC:** Verwende einen ausreichend großen USB-Installationsstick. Die externe Datenplatte bleibt während der Betriebssysteminstallation abgesteckt.
 
-**Raspberry Pi:** Schreibe das eigene Pi-Abbild auf eine ausreichend große microSD-Karte. Dieses Medium wird anschließend zum Systemlaufwerk des Pi. Wenn du Raspberry Pi Imager verwendest, wähle das heruntergeladene eigene Abbild und überspringe dessen Betriebssystem-Anpassungen für Benutzerkonto oder Fernzugriff; dein Konto wird beim ersten Start am Gerät eingerichtet. Die externe Platte für deine Bibliothek ist ein zweites, getrenntes Laufwerk.
+**Pi:** Schreibe das eigene Pi-Abbild auf die microSD-Karte, die zum Systemlaufwerk wird. Überspringe in Raspberry Pi Imager die Betriebssystem-Anpassungen für Benutzerkonten oder Fernzugriff; dein Konto legst du beim ersten Start lokal an. Die Bibliothek gehört auf eine zweite, getrennte Platte.
 
 ## 3. OfflineWerk starten
 
 ### Auf einem PC oder Laptop
 
-1. Starte den Computer vom Installationsstick. Wähle ihn dazu gegebenenfalls im Startmenü deines Computers.
-2. Folge dem Installationsprogramm. Prüfe insbesondere Sprache, Tastatur, Benutzerkonto und das gewählte Systemlaufwerk.
-3. Die Installation kann ein vorhandenes Betriebssystem und dessen Dateien überschreiben. Bestätige nur ein Laufwerk, dessen Inhalt du vorher gesichert hast und das du als OfflineWerk-Systemlaufwerk verwenden willst.
-4. Starte nach der Installation vom Systemlaufwerk neu und melde dich am Desktop an.
-5. Verbinde erst jetzt deine externe Datenplatte.
+1. Starte vom Installationsstick und folge dem Installationsprogramm. Prüfe Sprache, Tastatur, Konto und gewählte Systemplatte.
+2. Bestätige die Installation nur auf der vorgesehenen Systemplatte, deren Inhalt du gesichert hast. Die Installation kann deren vorhandenes Betriebssystem und Dateien überschreiben.
+3. Wähle eine Aufteilung **ohne Swap-Partition oder Swap-Datei auf einem Datenträger**. Die vorgesehene OfflineWerk-Speicherrichtlinie verwendet bei Bedarf komprimierten RAM und deaktiviert Ruhezustand und Speicherabbilder.
+4. Starte vom Systemlaufwerk neu, melde dich am Desktop an und verbinde die externe Datenplatte.
 
 ### Auf einem Raspberry Pi
 
-1. Setze die beschriebene microSD-Karte in den vorgesehenen Raspberry Pi ein.
-2. Schließe Bildschirm, Tastatur, Maus, Netzwerk und Stromversorgung an.
-3. Der lokale OfflineWerk-Erststartassistent fragt auf dem angeschlossenen Bildschirm nach einem neuen Benutzernamen und einem eigenen Kennwort. Es gibt kein allgemeines Standardkonto und kein Standardkennwort.
-4. Melde dich anschließend an der grafischen Xfce-Anmeldung mit diesem Konto an. Der OfflineWerk-Einrichtungsassistent öffnet sich nach der Anmeldung automatisch.
-5. Verbinde die getrennte externe Datenplatte und fahre mit dem nächsten Abschnitt fort. Ein Fernzugriff wird durch diese Einrichtung nicht automatisch aktiviert.
+1. Setze die vorbereitete microSD-Karte ein und schließe Bildschirm, Tastatur, Maus, Netzwerk und Stromversorgung an.
+2. Wähle im lokalen Erststartassistenten einen Benutzernamen und ein Kennwort. Es gibt kein allgemeines Standardkonto und kein Standardkennwort.
+3. Melde dich an der grafischen Xfce-Anmeldung an. Das Dashboard öffnet sich nach der Anmeldung; verbinde die externe Datenplatte. Ein Fernzugriff wird dadurch nicht automatisch eingeschaltet.
 
-CoMaps, die Wissensanzeige und die üblichen Arbeitsprogramme gehören zum passenden OfflineWerk-Abbild. Eine eigene CoMaps-Installation über Terminalbefehle ist kein normaler Einrichtungsschritt. Zeigt ein Abbild eine fehlende oder unpassende CoMaps-Version, prüfe zuerst seine Freigabehinweise und die gewählte Geräteausgabe.
+### Das Dashboard öffnen
+
+Öffne bei Bedarf **OfflineWerk** aus dem Anwendungsmenü. Wähle oben unter **Sprache** Englisch oder Deutsch. Beginne unter **Datenplatte** und öffne danach Anwendungen über die **Übersicht**. Die [Dashboard-Hilfe](DASHBOARD.de.md) erklärt die Statusanzeigen.
+
+CoMaps, die lokale Wissensanzeige und die üblichen Arbeitsprogramme gehören zum passenden Abbild. Bei einer fehlenden Anwendung oder unpassenden CoMaps-Version prüfst du dessen Freigabehinweise und Geräteausgabe.
+
+Der private Dashboard-Browser und der Tresor setzen die unterstützte Speicherrichtlinie voraus. Bei einer bestehenden Debian-Installation können persistenter Swap, Ruhezustand oder Speicherabbild-Einstellungen den Start verhindern. Lass die gemeldeten Einstellungen administrativ korrigieren und starte vor dem nächsten Versuch neu. OfflineWerk ändert nicht automatisch Partitionen oder schaltet bestehenden Swap ab. Diese Richtlinie schützt entschlüsselte Werte nicht vor einem Administrator, der das laufende System untersucht.
 
 ## 4. Deine Datenplatte vorbereiten
 
-OfflineWerk verwendet eine **separate externe HDD oder SSD mit ext4**. Die Platte muss eingehängt und für deinen angemeldeten Benutzer beschreibbar sein. Eine bereits geeignete Datenplatte kannst du ohne neue Formatierung weiterverwenden.
+Verwende eine getrennte externe **ext4-USB-Platte**, die eingehängt und für deinen Desktop-Benutzer beschreibbar ist. Die Systemplatte ist kein Ersatz. Wähle den Ablauf für deine Situation.
 
-1. Öffne **„OfflineWerk“** im Anwendungsmenü und wechsle zur **„Einrichtung“**.
-2. Wähle bei Bedarf **„Laufwerksverwaltung öffnen“**.
-3. Erkenne deine externe Platte anhand von Modell, Größe und gegebenenfalls Seriennummer. Verwechsle sie nicht mit dem Systemlaufwerk.
-4. Ist die Platte bereits als ext4 eingerichtet, hänge sie ein. Eine verschlüsselte Platte musst du zuvor mit ihrem Kennwort entsperren.
-5. Falls sie erst vorbereitet werden muss, prüfe zuerst eine unabhängige Sicherung. Öffne im Dashboard **Datenplatte → Physische Datenträger prüfen**, kontrolliere die gewählte Platte und gib ihre genaue Löschbestätigung ein. Folge [Datenträgereinrichtung und Wiederherstellung](STORAGE_LIFECYCLE.de.md). Das Formatieren löscht alle Partitionen auf dieser physischen Platte; es beginnt niemals ohne diese Bestätigung im Hintergrund.
-6. Prüfe im Dateimanager, ob du auf der Platte einen Ordner anlegen und wieder entfernen kannst. Falls der Schreibzugriff fehlt, kläre die Zugriffsrechte, bevor du fortfährst.
-7. Kehre zu OfflineWerk zurück und klicke **„Neu suchen“**.
+### Eine bestehende Platte registrieren
 
-Die zusätzliche Verschlüsselung ist optional. Bewahre ihr Kennwort und nötige Wiederherstellungsinformationen unabhängig vom Computer und von dieser Platte sicher auf. Ein ext4-Datenträger ist für die Nutzung unter Linux gedacht; er wird dadurch nicht automatisch unter Windows lesbar.
+1. Hänge die externe ext4-Platte im Desktop-Dateimanager ein. Entsperre sie vorher, falls du bereits Datenträgerverschlüsselung verwendest. Prüfe, ob du einen Testordner erstellen und wieder entfernen kannst.
+2. Wähle unter **Datenplatte** den Knopf **Datenträger suchen**. Vergleiche Einhängepunkt, Dateisystem-UUID und Größe mit deiner Platte.
+3. Wähle **Diese Platte verwenden**. Die Registrierung erhält vorhandene Dateien und formatiert die Platte nicht.
+4. Wähle **Anwendungsdaten vorbereiten**. Das erstellt oder migriert ausdrücklich die Anwendungsordner und Datenbanken auf der registrierten Platte. Bestehende Sammlungen bleiben erhalten. Verbinde nach einer Unterbrechung dieselbe Platte und versuche es erneut; ein unbekanntes neueres Layout benötigt eine kompatible OfflineWerk-Version.
 
-### Platte registrieren
+Ein vorhandener OfflineWerk-Bestand kann auf einem anderen kompatiblen Rechner registriert werden. Verhindert ein fremder Ordner namens `offlinewerk` die Übernahme, beachte vor Änderungen [Datenträgereinrichtung und Wiederherstellung](STORAGE_LIFECYCLE.de.md).
 
-Wähle im Assistenten die passende angebotene Datenplatte. Lies den angezeigten Namen und Pfad, setze die Bestätigung und klicke **„Datenträger registrieren“**.
+### Eine Platte vorbereiten, die formatiert werden muss
 
-OfflineWerk prüft den Datenträger und legt seine Ordner an. Die Registrierung formatiert die Platte nicht. Ein internes Systemlaufwerk wird nicht als Ersatz akzeptiert. Wird keine geeignete Platte angeboten, erklärt die Anzeige die erkannten Hindernisse.
+**Dabei werden alle Partitionen und Daten des ausgewählten physischen Datenträgers gelöscht.** Öffne zuerst deine unabhängige Sicherung, um sie zu prüfen.
 
-Wenn die registrierte Platte später fehlt oder gesperrt ist, bleibt der Bestand als nicht verfügbar gekennzeichnet. Schließe dieselbe Platte an, entsperre sie gegebenenfalls und aktualisiere den Status.
+1. Schließe Programme, die das Ziel verwenden, und hänge dessen Partitionen in der Desktop-Laufwerksverwaltung aus.
+2. Wähle unter **Datenplatte** zuerst **Physische Datenträger prüfen** und bei der richtigen Platte **Vorbereitung ansehen**. Prüfe Modell, Seriennummer/WWN, Größe und Partitionen.
+3. Tippe die angezeigte Bestätigung exakt ein und wähle **Diese Platte löschen und vorbereiten**. Bestätige die gesonderte Betriebssystemautorisierung. Der Plan läuft nach fünf Minuten ab. **Ohne Löschen abbrechen** verwirft die Vorschau; eine bereits gestartete Formatierung lässt sich damit nicht rückgängig machen.
+4. Lass die Platte bis zum Ende der Prüfungen verbunden. Wähle **Vorbereitete/wiederhergestellte Platte verwenden** und anschließend **Anwendungsdaten vorbereiten**.
+
+Die Vorbereitung erstellt GPT und eine ext4-Partition. Sie aktiviert keine vollständige Datenträgerverschlüsselung und löscht nicht jeden alten Sektor sicher. Kläre vor dem Fortfahren, warum eine Platte abgelehnt, belegt oder nicht eindeutig identifizierbar ist. Siehe die [vollständige Datenträgeranleitung](STORAGE_LIFECYCLE.de.md).
+
+### Den Zugangstresor anlegen
+
+Wähle unter **Datenplatte → Portabler Zugangstresor** den Knopf **Tresor anlegen** und eine eigene Passphrase mit mindestens 12 Zeichen. Bewahre eine Wiederherstellungskopie getrennt auf; eine vergessene Passphrase lässt sich nicht zurücksetzen. Wähle später **Entsperren**, bevor du Cloud-Importe einrichtest oder startest. Jede neue Sitzung muss manuell entsperrt werden; ungenutzte Sitzungen sperren sich wieder.
+
+Der Tresor schützt Zugangsdaten der Anbieter. Er verschlüsselt keine Fotos, Dokumente, ganze Datenträger oder alten Cloud-Konfigurationsdateien. Bereits importierte eigene Dateien kannst du bei gesperrtem Tresor lesen.
+
+### Vorhandene Dateien übernehmen
+
+Trage unter **Vorhandene Dateien übernehmen** ein **Absolutes Quellverzeichnis** und eine **Neue Importkennung** ein und wähle **Importieren und prüfen**. Eine geprüfte Kopie erscheint unter `offlinewerk/library/imports/<import-id>/`; die Quelle bleibt erhalten. Verwende ein getrenntes Quellverzeichnis und eine neue Kennung und halte genügend Platz für die Kopie frei. Ein früherer Import wird dabei nicht stillschweigend zusammengeführt oder ersetzt.
 
 ## 5. Wissen herunterladen und öffnen
 
-1. Öffne **„Wissen & Karten“**.
-2. Wähle die gewünschten Wissensarchive aus. Lade beim ersten Durchlauf zunächst eine überschaubare Auswahl, deren Nutzen du beurteilen kannst.
-3. Klicke **„Ausgewählte aktualisieren“** oder **„Jetzt laden“** an einer Quelle.
-4. Warte auf den erfolgreichen Download und die Prüfung. Lass die Datenplatte angeschlossen und den Computer eingeschaltet.
-5. Klicke **„Wissen öffnen“**. Die lokale Kiwix-Bibliothek öffnet sich in einem eigenen Browserfenster oder Tab.
-6. Suche nach bekannten Begriffen und öffne einige Artikel einschließlich benötigter Bilder.
+1. Öffne **Wissen**. Wähle für weitere Quellen **Sammlungen und Quellen einrichten**. Das öffnet die bisherige Sammlungsseite, derzeit auf Deutsch. Deren Bereich **Wissen & Karten** enthält **Eigene geprüfte Quelle hinzufügen**. Folge [Inhaltsquellen](../catalogs/README.de.md).
+2. Wähle zurück unter **Wissen** für ein Archiv **Dieses Archiv aktualisieren** oder markiere **Bei Aktualisierungen berücksichtigen** und wähle **Aktive Wissenssammlungen aktualisieren**.
+3. Lass die Platte verbunden und warte auf erfolgreichen Download und Prüfung.
+4. Wähle **Lokales Kiwix öffnen**, suche bekannte Begriffe und öffne Artikel einschließlich benötigter Bilder.
 
-Ein Archiv ist nicht schon deshalb vorhanden, weil du es ausgewählt hast. Die Oberfläche zeigt den tatsächlichen Bestand und den letzten erfolgreichen Lauf. Eine neue Ausgabe ersetzt die bisherige geprüfte Fassung erst nach erfolgreicher Prüfung.
+Das Auswählen eines Archivs lädt es nicht herunter. Prüfe die tatsächlich installierte Ausgabe und die letzte erfolgreiche Aktualisierung. Bei fehlgeschlagenen Downloads bleibt die bisherige geprüfte Ausgabe verfügbar. **Sammlungen und Quellen einrichten** führt zu diesen Quellen- und Weltkartenfunktionen; die Ersteinrichtung der Platte erfolgt unter **Datenplatte**.
 
 ## 6. Die vollständigen Weltkarten vorbereiten
 
-Im oberen Bereich von **„Wissen & Karten“** findest du die CoMaps-Weltkartenverwaltung.
+Öffne **Karten**. Wähle für den ausführlichen ersten Downloadplan **Sammlungen und Quellen einrichten** und anschließend **Wissen & Karten** auf der deutschen Sammlungsseite.
 
-1. Klicke **„1. Plan prüfen“**. OfflineWerk ermittelt die verfügbare Ausgabe, alle zugehörigen Dateien und den geplanten Gesamtumfang.
-2. Prüfe die Größenangabe und den freien Platz deiner Datenplatte. Für ein Update wird zusätzlich zur bisherigen Ausgabe Platz für die neue Fassung benötigt.
-3. Klicke **„2. Weltarchiv laden“** und lasse den Auftrag fertig laufen. Das kann bei einer vollständigen Weltkarte lange dauern.
-4. Beobachte den aktiven Bestand und die vorbereiteten Dateien der nächsten Ausgabe getrennt. Auch ein vollständig gefüllter Fortschrittsbalken ist noch keine Freigabe.
-5. Warte auf **„Weltarchiv bereit“** und öffne anschließend **„CoMaps öffnen“**. Alternativ steht der Menüeintrag **„OfflineWerk Navigation“** zur Verfügung.
-6. Probiere die Orts- und Adresssuche, die für dich wichtigen Darstellungen und mehrere echte Routen ohne Netzwerk aus.
+1. Wähle **1. Plan prüfen**. Kontrolliere die vorgesehene Ausgabe, alle Dateien und den Gesamtumfang. Halte zusätzlich zur bisherigen Ausgabe Platz für die neue frei.
+2. Wähle **2. Weltarchiv laden** und lasse Download und Prüfung fertig werden. Ein abgeschlossener Plan oder Fortschrittsbalken allein bedeutet noch kein bereites Archiv.
+3. Warte auf **Weltarchiv bereit**. Kehre zu **Karten** zurück und wähle **CoMaps-Navigation öffnen**; im Desktop-Menü gibt es außerdem **OfflineWerk Navigation**.
+4. Prüfe Orts-/Adresssuche, benötigte Kartendarstellungen und mehrere echte Routen ohne Netzwerkverbindung.
 
-Das Weltarchiv umfasst alle angebotenen Regionen derselben Ausgabe. OfflineWerk reduziert den Umfang nicht stillschweigend auf eine einzelne Region. CoMaps wird mit den gespeicherten Karten und deinem Profil auf der Datenplatte gestartet; dabei wird der Netzwerkzugriff der App gesperrt.
+Spätere Aktualisierungen kannst du unter **Karten** auch mit **Weltaktualisierung planen** und **Geplantes Archiv herunterladen** durchführen. Das Archiv enthält alle angebotenen Regionen derselben Ausgabe. CoMaps verwendet gespeicherte Karten und Profil auf deiner Datenplatte; sein Netzwerkzugriff ist gesperrt.
 
-Die Linux-App und gespeicherte Kartendaten ersetzen keine aktuellen Verkehrsinformationen. Kartenabdeckung und topografische Angaben können regional unterschiedlich sein. Ohne geeigneten GPS-/GNSS-Empfänger kannst du Karten ansehen und Routen planen, erhältst aber nicht automatisch eine laufende Standortanzeige.
+Abdeckung und topografische Details unterscheiden sich regional. Diese Karten liefern keine aktuellen Verkehrsinformationen. Ohne geeigneten GPS-/GNSS-Empfänger ergeben Kartenansicht und Routenplanung keine laufende Standortanzeige.
 
 ### Zusätzliche Rasterkarten
 
-Der Bereich **„Rasterkarten im Browser“** ergänzt CoMaps um passende eigene Raster-MBTiles. Er bietet weder Adresssuche noch Routenberechnung. Hinweise zu eigenen Downloadquellen und den Grenzen lokaler Importe findest du unter [Inhaltsquellen](../catalogs/README.de.md).
+**Lokale Rasterkarten öffnen** zeigt kompatible Raster-MBTiles. Das ergänzt CoMaps und bietet keine Adresssuche oder Routenberechnung. Ergänze geprüfte Quellen über die Sammlungsverwaltung; siehe [Inhaltsquellen](../catalogs/README.de.md).
 
-## 7. Cloud-Dateien lokal sichern
+## 7. Cloud-Dateien und Fotoexporte lokal sichern
 
-Öffne **Cloud2OfflineWerk** im Dashboard. Cloud-Quellen benötigen für neue Importe
-Internet; ein erreichbares NAS im LAN funktioniert auch ohne öffentliches Internet.
+### Cloud2OfflineWerk
 
-1. Bereite unter **Datenplatte** die Anwendungsdaten vor und erstelle oder
-   entsperre deinen verschlüsselten Zugangsdaten-Tresor.
-2. Wähle in **Cloud2OfflineWerk** den Dienst, einen erkennbaren Anzeigenamen und
-   eine dauerhafte Verbindungs-ID. Trage das gewählte rclone-Remote und den Ordner
-   ein, beispielsweise `family:Documents`.
-3. Lasse die Zeitplanung während der Prüfung ausgeschaltet. Wähle
-   **rclone-Assistent öffnen** oder importiere ausdrücklich eine vorhandene
-   ausgewählte rclone-Konfiguration. Eine neue OAuth-Anmeldung verwendet einen
-   zweiten vertrauenswürdigen Rechner mit Browser und rclone; das Terminal fragt
-   das zurückgegebene Token verdeckt ab.
-4. Wähle **Importieren / Änderungen prüfen**, kontrolliere das tatsächliche
-   Ergebnis und Ausnahmen und öffne repräsentative Dateien offline.
-5. Aktiviere geplante Importe nach der Prüfung. Sie warten auf das manuelle
-   Entsperren des Tresors und eine erreichbare Quelle; Aufgaben und Kontrollpunkte
-   überstehen einen Neustart.
+Cloud-Quellen benötigen für neue Importe eine Verbindung; ein erreichbares NAS im LAN funktioniert auch ohne öffentliches Internet.
 
-Die [Cloud- und NAS-Anleitung](CLOUD_CONNECTIONS.de.md) beschreibt Google
-Drive/Docs, OneDrive, Synology, Autorisierung, Wiederholungen und Konfliktauflösung.
-Unterstützte Google Docs/Sheets/Slides erhalten getrennte bearbeitbare und
-PDF-Kopien. Nicht unterstützte Objekte bleiben Ausnahmen; ein Dateiimport belegt
-keinen vollständigen Konto-Snapshot.
+1. Erstelle oder entsperre den Tresor unter **Datenplatte**.
+2. Wähle unter **Cloud2OfflineWerk → Verbindung hinzufügen** Dienst, Anzeigename und dauerhafte Verbindungs-ID. Trage das gewählte rclone-Remote und den Ordner ein, beispielsweise `family:Documents`, und wähle **Verbindung speichern**. Lasse geplante Importe während der ersten Prüfung ausgeschaltet.
+3. Wähle **rclone-Assistent öffnen** oder für das gewählte Remote **Vorhandene rclone-Konfiguration importieren**. Eine neue OAuth-Autorisierung verwendet einen zweiten vertrauenswürdigen Rechner mit Browser und rclone; folge dem Assistenten und gib das zurückgegebene Token an dessen verdeckter Abfrage ein.
+4. Wähle **Importieren / Änderungen prüfen**. Prüfe Ergebnis, Ausnahmen und Konflikte und öffne repräsentative Dateien offline.
+5. Wähle nach der Importprüfung **Zeitplan aktivieren**. Geplante Aufgaben benötigen die Datenplatte, eine erreichbare Quelle, eine angemeldete Sitzung und einen manuell entsperrten Tresor. **Fortsetzen / erneut versuchen** setzt unterbrochene Aufgaben fort.
 
-Übertragungen laufen von der Quelle zur Datenplatte. Lokale Änderungen werden
-als Konflikte erhalten; entfernte Löschungen erzeugen lokale Vermerke, ohne das
-Archiv zu löschen. Alte Kopien bleiben erhalten: Plane Platz für Verlauf und
-neue Dateien ein.
+Die [Cloud-Anleitung](CLOUD_CONNECTIONS.de.md) und [weiteren Cloud-/NAS-Dienste](NAS_PROVIDERS.de.md) erklären die anbieterspezifische Einrichtung. Unterstützte Google Docs/Sheets/Slides erhalten getrennte bearbeitbare und PDF-Kopien. Nicht unterstützte Objekte bleiben Ausnahmen; ein Dateiimport belegt keinen vollständigen Konto-Snapshot. Lokale Änderungen und frühere Kopien bleiben erhalten; entfernte Löschungen löschen das lokale Archiv nicht. Plane Platz für diesen Verlauf ein.
 
-Bestehende Cloud-Aufgaben unter **Sammlungen und Quellen einrichten** bleiben mit
-ihrer bisherigen Konfiguration verfügbar. Sie werden nicht automatisch migriert
-oder verschlüsselt. Importiere nur das gewählte Remote in den neuen Tresor,
-prüfe die neue Verbindung und ihre Wiederherstellung und lege anschließend den
-alten Zeitplan und die alte Konfiguration bewusst still.
+Alte Cloud-Zeitpläne und Klartextkonfigurationen werden nicht automatisch migriert oder verschlüsselt. Importiere das gewählte Remote in den Tresor, prüfe die neue Verbindung und Wiederherstellung und lege die alte Konfiguration und den alten Zeitplan anschließend bewusst still.
 
-## 8. Eigene Dateien verwenden
+### Google-Photos-Exporte
 
-Unter **„Eigene Dateien“** kannst du Arbeitsdateien, Cloud-Kopien, Wissensarchive und Karten durchsuchen. Kleine Dateien lassen sich über den Browser herunterladen. Bei großen Dateien zeigt OfflineWerk den lokalen Pfad, damit der Browser keine zusätzliche große Kopie anlegt.
+Öffne **Fotoimporte** oder unter Cloud2OfflineWerk **Google-Photos-Exporte importieren**. Das importiert bereits heruntergeladene Google-Takeout-Archive; deine Google-Fotobibliothek wird dadurch nicht automatisch angefordert oder heruntergeladen.
 
-Nutze zum Hinzufügen und Bearbeiten den Menüeintrag **„OfflineWerk Dateien“** und deine gewohnten Programme. **„OfflineWerk Dokumente“** öffnet die vorgesehene Office-Anwendung. Speichere persönliche Arbeiten bewusst auf deiner Datenplatte.
+Lade jeden Teil eines Exports herunter. Trage absolute Pfade, angegebene Gesamtzahl, eine dauerhafte Importkonto-Kennung mit Präfix `photos-` und eine neue Exportkennung ein. Wähle für einen vollständigen ersten Export **Vollständiger Ausgangsbestand** und anschließend **Gewählte Teile ansehen**. Setze die Umfangsbestätigung erst nach Prüfung der ausgewählten Alben und aller angegebenen Teile und wähle dann **Importieren und prüfen**. Ein späterer **Folgeexport** benötigt außerdem die vorherige Exportkennung und denselben Umfang.
 
-Die vorgesehenen nativen OfflineWerk-Starter verwenden die Datenplatte für Profile und Arbeitsbereiche. Der Dashboard-Browser verwendet ein privates temporäres RAM-Profil, damit er die Datenplatte sicher aushängen kann. Kleine Browserdownloads verschwinden beim Schließen dieses Browsers; speichere bleibende Kopien mit den verwalteten Dateiwerkzeugen. Zusätzlich selbst installierte oder direkt über allgemeine Systemeinträge gestartete Programme können eigene Speicherorte verwenden. Prüfe beim Speichern den gewählten Ordner.
+Fehlende Teile, ungeklärte Metadaten oder nicht unterstützte Dateien bleiben als unvollständig sichtbar. Identische Originale werden dedupliziert und lokale Änderungen erhalten. Die Prüfung umfasst den angegebenen Export, nicht den aktuellen Inhalt deines gesamten Google-Kontos. [Fotoimporte](PHOTO_IMPORT.de.md) erklärt alle Felder und Wiederholungsregeln.
+
+## 8. Dateien, Medien und interaktive Anleitungen verwenden
+
+### Dateien und Medien
+
+Durchsuche unter **Dateien** die Bibliothek, nutze Vorschauen, **Dokument öffnen** oder **Enthaltenden Ordner öffnen**. Die nativen Menüeinträge heißen derzeit auch auf Englisch **OfflineWerk Dateien** und **OfflineWerk Dokumente**. Speichere Dokumente unter `offlinewerk/library/documents/` und Musik, Bilder sowie Videos unter `library/music/`, `library/pictures/` und `library/videos/` innerhalb desselben Verzeichnisses `offlinewerk/`.
+
+Wähle unter **Medien** den Knopf **Dateien erfassen** und setze eine unvollständige Erfassung fort. Durchsuche den entstandenen Index, markiere Dateien und wähle **Ausgewählte Dateien speichern** für eine Wiedergabeliste oder ein Album. **In VLC öffnen** startet den installierten Player, wenn der Browser ein Format nicht abspielen kann. Fotos und Cloud-Importe erscheinen über ihre öffentlichen Dateiordner. Siehe [Dateien](FILES.de.md) und [Medien](MEDIA.de.md).
+
+Der Dashboard-Browser verwendet temporären RAM-Speicher. Kleine Browserdownloads verschwinden beim Schließen; speichere bleibende Kopien mit den verwalteten Dateiwerkzeugen. Andere Programme können andere Speicherorte wählen; kontrolliere deshalb immer das Ziel. Bearbeite verwaltete Archiv-/Kartenausgaben oder Anwendungsdatenbanken nicht von Hand.
+
+### Interaktive Übungsanleitungen
+
+Öffne **Vorsorge**, **Draußen** oder **Reparatur und Energie** und wähle **Mitgelieferte Übungsanleitungen installieren**. Das installiert die gelieferten zweisprachigen Anleitungen ohne Internet auf der Datenplatte. Öffne eine Lektion, arbeite Schritte und Checklisten durch und wähle **Übung speichern** für Notizen und Fortschritt.
+
+**Optionale 3D-Abbildung zeigen** öffnet, wo vorhanden, die lokale schematische Ansicht. Texte, Checklisten und Notizen bleiben ohne 3D-Unterstützung nutzbar. Die Anleitungen behandeln Haushaltsplanung für Ausfälle, Zelt-/Tarpübungen, Knoten, erlaubte Übungen mit Feuer im Freien und Gerätesicherheit; ihre Grenzen sowie Quellen-/Prüfdaten gehören zu jeder Lektion.
+
+**Erste Hilfe** trennt **Lernen** und **Notfallinformationen**. Es wird kein freigegebenes medizinisches Paket mitgeliefert. Ein Körperschema ist keine Behandlungsanleitung; medizinische Ausgaben bleiben bis zu bestandenen unabhängigen Freigaben gesperrt. Siehe [interaktive Anleitungen](INSTRUCTIONS.de.md).
 
 ## 9. Aktualisieren und Platz im Blick behalten
 
-Die voreingestellte Pflege prüft ausgewählte Wissensquellen wöchentlich und ein eingerichtetes Weltarchiv monatlich. Cloud2OfflineWerk prüft fällige Verbindungen etwa alle fünf Minuten anhand ihres eigenen Intervalls; nach Anmeldung oder manuellem Entsperren erfolgt bei entsprechender Auswahl ebenfalls eine Prüfung. Alte Cloud-Zeitpläne laufen weiterhin täglich. Ein ausgeschalteter Computer aktualisiert nichts. Erforderlich sind eine angemeldete Sitzung, die verfügbare Datenplatte und eine erreichbare Quelle; neue Cloud-Aufgaben benötigen zusätzlich den entsperrten Tresor.
+Die Wissens- und Kartenfunktionen aktualisieren ihre ausgewählten Sammlungen. Die voreingestellten Zeitpläne prüfen Wissen wöchentlich und ein eingerichtetes Weltarchiv monatlich. Cloud2OfflineWerk prüft fällige Verbindungen nach deinen Intervallen. Ein ausgeschalteter Rechner, eine nicht verfügbare Platte, ein gesperrter Tresor oder eine unerreichbare Quelle verhindern die jeweilige Aufgabe. Prüfe Fehler und wiederhole den Vorgang, sobald die Voraussetzungen stimmen.
 
-Wenn ein Termin wegen einer fehlenden oder gesperrten Platte ausfällt, kannst du nach dem Verbinden manuell aktualisieren. Das spätere Einstecken allein startet nicht zwangsläufig sofort den zuvor ausgelassenen Auftrag.
+**Updates** verwaltet getrennte Versionen für Anwendungen, Konnektoren und Inhalte. Verwende für eine freigegebene Veröffentlichung **Auf Datenplatte herunterladen** oder trage das absolute Verzeichnis eines vollständigen, per USB mitgebrachten Pakets ein. Wähle **Ohne Installation prüfen** vor **Geprüftes Paket anwenden**. Softwareinstallation verlangt Administratorautorisierung; folge einer Aufforderung zum Neustart der Sitzung.
 
-Während eines laufenden großen Auftrags sind weitere Schreibaktionen gesperrt. Fehler bleiben sichtbar. Ein fehlgeschlagener Archivdownload ersetzt keine vorherige geprüfte Fassung.
+Diese Entwicklungsversion liefert keinen Projekt-Freigabeschlüssel und verspricht keine bereits veröffentlichten signierten Pakete. `trust_unconfigured` bedeutet, dass zuerst ein Administrator einen unabhängig geprüften Herausgeberschlüssel hinterlegen muss. Das Betriebssystemabbild bleibt eine eigene Veröffentlichung. Siehe [Anwendungs- und Inhaltsupdates](COMPONENT_UPDATES.de.md).
 
-**„Vorversion“** an einer Quelle und **„Vorversion aktivieren“** beim Weltarchiv stellen eine aufbewahrte Ausgabe wieder bereit. Die Prüfung eines großen Weltarchivs kann lange dauern. Frühere Fassungen belegen weiterhin Platz und werden nicht automatisch entfernt.
-
-Die Inhaltsknöpfe betreffen deine Bibliothek. Für das Betriebssystem und Programme gelten die Systemaktualisierungen und Freigabehinweise deiner OfflineWerk-Ausgabe. Prüfe nach größeren Änderungen deine wichtigsten Offline-Funktionen erneut.
+Halte Platz für aktive Inhalte, neue Ausgaben, aufbewahrte Versionen und unabhängige Sicherungen frei. Fehlgeschlagene Downloads aktivieren keine unvollständigen Ausgaben. **Vorheriges Archiv verwenden** unter **Karten** kann eine aufbewahrte Weltausgabe wieder aktivieren; alte Ausgaben belegen weiter Platz. Lösche während einer Aufgabe keine Sammlungsdateien.
 
 ## 10. Deinen Bestand ohne Netzwerk prüfen
 
-Führe diesen Test nach der Ersteinrichtung und nach wichtigen Änderungen aus:
+Nach Ersteinrichtung und wichtigen Änderungen:
 
-1. Trenne WLAN, Netzwerkkabel und gegebenenfalls andere Internetverbindungen.
-2. Starte den Computer vollständig neu.
-3. Verbinde und entsperre die Datenplatte.
-4. Öffne „OfflineWerk“ und führe **„Bereitschaft prüfen“** aus.
-5. Öffne Wissensartikel, wichtige eigene Dokumente und einige Cloud-Kopien.
-6. Starte CoMaps, suche relevante Orte und plane mindestens eine benötigte Route.
-7. Prüfe bei Bedarf den tatsächlichen Empfang deines GPS-/GNSS-Geräts.
-8. Probiere eine aufbewahrte Vorversion oder die Wiederherstellung einer wichtigen Datei aus einer unabhängigen Sicherung.
+1. Trenne WLAN, Netzwerkkabel und weitere Netzwerkverbindungen und starte den Rechner neu.
+2. Verbinde die registrierte Datenplatte und hänge sie ein. Öffne **OfflineWerk**, prüfe **Übersicht** und einzelne Anwendungen. Der Zugangstresor wird für neue authentifizierte Importe benötigt, nicht zum Lesen vorhandener Dateien.
+3. Öffne Wissensartikel, wichtige Dokumente, Cloud-Kopien und importierte Fotos. Spiele Musik/Video ab, einschließlich einer Datei in VLC.
+4. Öffne eine Übungsanleitung, speichere eine Notiz und öffne sie erneut. Probiere benötigte optionale 3D-Abbildungen aus.
+5. Starte CoMaps, suche relevante Orte und plane eine benötigte Route. Prüfe den tatsächlichen GPS-/GNSS-Empfänger, falls du einen verwendest.
+6. Prüfe eine getrennte Wiederherstellungskopie einer wichtigen Datei aus deiner unabhängigen Sicherung.
 
-Die technische Prüfung und „Weltarchiv bereit“ bestätigen jeweils begrenzte Voraussetzungen. Entscheidend für deinen Alltag ist, ob deine eigenen Inhalte und Geräte ohne Netzwerk funktionieren.
+Ein lokaler Bereitschaftsstatus belegt nur seine konkreten Prüfungen. Entscheidend ist, ob Inhalte und Geräte bei diesem echten Offline-Test funktionieren. Halte das Systemdatum für Update- und Freigabeablaufprüfungen korrekt.
 
 ## Häufige Probleme
 
 | Anzeige oder Problem | Nächster Schritt |
 |---|---|
-| Datenplatte fehlt | Anschließen, gegebenenfalls entsperren und einhängen; anschließend den Status aktualisieren. |
-| Platte kann nicht ausgewählt werden | Externen Anschluss, ext4-Format, Einhängung und Schreibzugriff prüfen. Die Systemplatte wird nicht als Datenplatte übernommen. |
-| Weltarchiv ist noch nicht bereit | Fehlende Dateien, letzten Fehler und die angezeigte CoMaps-Kompatibilität prüfen. Ein abgeschlossener Plan ist noch kein Download. |
-| „CoMaps öffnen“ bleibt gesperrt | Vollständigen Bestand und passende Geräteausgabe prüfen. Bei einer fehlenden App die Hinweise zur installierten OfflineWerk-Ausgabe beachten. |
-| Download ist fehlgeschlagen | Internetverbindung, verfügbaren Speicher und Fehlertext prüfen; danach erneut starten. Die vorherige geprüfte Archivfassung bleibt aktiv. |
-| Cloud-Anmeldung funktioniert nicht mehr | In Cloud2OfflineWerk den Tresor entsperren, bei Bedarf den rclone-Assistenten erneut öffnen und die blockierte Aufgabe fortsetzen. |
-| Wissensbibliothek enthält keine Bücher | Mindestens ein ausgewähltes Archiv vollständig herunterladen und prüfen lassen; anschließend „Wissen öffnen“. |
-| Speicher wird knapp | Keine weiteren großen Downloads starten. Vorhandene und ältere Fassungen sowie persönliche Sicherungen bewusst prüfen; nicht während eines Auftrags löschen. |
+| Platte fehlt oder kann nicht ausgewählt werden | Richtige externe Platte, ext4, Einhängung und Schreibzugriff prüfen, dann **Datenträger suchen**. Formatiere niemals eine vorhandene Bibliothek, um eine fehlende Einhängung zu beheben. |
+| Anwendung fordert Vorbereitung | Unter **Datenplatte** auf der registrierten Platte **Anwendungsdaten vorbereiten** wählen. |
+| Tresor/privater Browser durch Speicherrichtlinie gesperrt | Gemeldete Swap-, Ruhezustands- oder Speicherabbild-Einstellungen administrativ korrigieren lassen und neu starten; die Prüfung nicht umgehen. |
+| Wissensbibliothek ist leer | Ein Archiv herunterladen und prüfen lassen, dann **Lokales Kiwix öffnen**. |
+| Weltarchiv oder CoMaps nicht verfügbar | Fehlende Dateien, Kompatibilität und gewählte Geräteausgabe prüfen. Ein abgeschlossener Plan ist kein abgeschlossener Download. |
+| Cloud-Aufgabe oder Fotoimport unvollständig | Ausnahmen lesen. Cloud-Zugang entsperren/erneuern, fehlende Exportteile bereitstellen oder dokumentiertes Wiederholungsverfahren verwenden. |
+| Mediensuche findet Dateien nicht | **Dateien erfassen** und unvollständige Erfassung fortsetzen; gewählten Ordner und Filter prüfen. |
+| Speicher wird knapp | Keine neuen großen Downloads starten und aufbewahrte Versionen sowie Sicherungen nach Ende laufender Aufgaben prüfen. |
 
 ## Datenplatte abziehen oder auf einem Ersatzgerät verwenden
 
-Beende laufende Aufträge und Programme, die die Datenplatte verwenden. Wirf die Platte anschließend über den Desktop sauber aus, bevor du sie abziehst.
+Beende Aufgaben und native Programme mit Zugriff auf die Platte, einschließlich VLC und ungespeicherter Dokumente. Wähle unter **Datenplatte** den Knopf **Sperren und sicher aushängen** und warte vor dem Abziehen auf Erfolg. Eine belegte Platte wird abgelehnt; kläre die gemeldete Nutzung, statt das Entfernen zu erzwingen.
 
-Für einen Ersatzcomputer brauchst du ein passendes OfflineWerk-System mit den erforderlichen Programmen. Verbinde und entsperre dort die vorhandene Platte und registriere sie erneut. Eine Neuformatierung ist für die Übernahme des bestehenden Bestands nicht vorgesehen. Zugriffsrechte und unterstützte Datenformate müssen zur bisherigen Einrichtung passen.
+Nutze für Sicherungen **Unabhängige Sicherung und Wiederherstellung** mit einem neuen Verzeichnis auf einer **zweiten physischen ext4-USB-Platte**. Wähle **Sicherung erstellen**, danach **Sicherung prüfen**. **Getrennt wiederherstellen** erzeugt einen getrennten geretteten Bestand, ohne neuere Änderungen zu überschreiben. Die vollständige Wiederherstellung auf eine leere Ersatzplatte hat eine zusätzliche Bestätigung; folge [Datenträgereinrichtung und Wiederherstellung](STORAGE_LIFECYCLE.de.md).
 
-Halte deshalb auch ein geeignetes Installationsmedium unabhängig vom Internet bereit. Eine einzige Datenplatte schützt nicht vor ihrem eigenen Defekt; bewahre unersetzliche Dateien zusätzlich auf einem zweiten Datenträger auf.
+Ein Ersatzcomputer benötigt ein kompatibles OfflineWerk-System und passende Programme. Registriere dort die vorhandene Datenplatte ohne Formatierung; erhalte ihre Bibliotheksidentität und verwende die ursprüngliche Tresorpassphrase. Halte Installationsmedium und unersetzliche Dateien auf einem unabhängigen zweiten Gerät bereit. Eine Datenplatte schützt nicht vor ihrem eigenen Defekt.

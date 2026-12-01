@@ -14,8 +14,22 @@ from offlinewerk.storage import Storage, register_volume, RESERVE_BYTES, _mount_
 import offlinewerk.storage as storage_module
 
 
+def qualified_memory_patch():
+    """Inject a synthetic supported host; never claim physical memory evidence."""
+    return mock.patch('offlinewerk.memory_policy.LinuxMemoryProbe.snapshot', return_value={
+        'errors': [], 'swaps': 'Filename Type Size Used Priority', 'fstab': '',
+        'cmdline': '', 'resume': '0:0', 'power_state': 'freeze mem disk',
+        'sleep': {'allowhibernation': 'no', 'allowhybridsleep': 'no', 'allowsuspendthenhibernate': 'no'},
+        'core_limit': (0, 0), 'coredump': {'storage': 'none', 'processsizemax': '0'},
+        'core_pattern': 'core', 'suid_dumpable': '0', 'zram': {},
+    })
+
+
 class VolumeFixture(unittest.TestCase):
     def setUp(self):
+        memory = qualified_memory_patch()
+        memory.start()
+        self.addCleanup(memory.stop)
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.base = Path(self.temporary.name)

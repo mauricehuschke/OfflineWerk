@@ -3,6 +3,7 @@ Description=OfflineWerk verified knowledge and map update
 Documentation=file:/usr/share/doc/offlinewerk/docs/INSTALL.md
 
 [Service]
+LimitCORE=0
 Type=oneshot
 ExecCondition=/usr/bin/offlinewerk storage-ready
 ExecStart=/usr/bin/offlinewerk update

@@ -8,7 +8,7 @@ OfflineWerk OS is a Debian-based Linux system that you install on a suitable com
 
 ## Availability
 
-**OfflineWerk OS 0.1.0 is a preview release. There is currently no installation image approved through testing on real hardware available to download.** Do not yet rely on this version as your only source of information or navigation during an internet outage.
+**OfflineWerk OS 0.2.0 is a preview release. There is currently no installation image approved through testing on real hardware available to download.** Do not yet rely on this version as your only source of information or navigation during an internet outage.
 
 A ZIP archive of the repository, or a download labelled “Source code”, is not installation media. When an installable image is released, its intended devices, validation status, and checksum will be stated explicitly. Until then, no installation download is available here.
 

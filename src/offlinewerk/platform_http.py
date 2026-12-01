@@ -21,6 +21,12 @@ def get(handler, path, query):
     manager = handler.server.manager
     if path == "/api/platform/status":
         value = AppPlatform(optional_storage(manager)).status()
+    elif path == '/api/components/runtime':
+        from .runtime_components import snapshot
+        value = snapshot()
+    elif path == '/api/frontend':
+        from .runtime_components import frontend
+        value = {'frontends': frontend()}
     elif path == "/api/apps":
         value = {"apps": AppPlatform(optional_storage(manager)).apps(language(query))}
     elif path == "/api/search":

@@ -11,18 +11,18 @@ import mimetypes
 import os
 from pathlib import Path
 import secrets
+import re
 import sqlite3
 import tempfile
 import time
 from urllib.parse import unquote, urlsplit, parse_qs, quote
 
-from .content import ContentManager
-from .cloud import CloudManager
 from .errors import OfflineError
 from .manager import Manager
-from . import maps
+from .optional import load_module
 
 STATIC = Path(__file__).parent / "static"
+GUIDES = Path('/usr/share/offlinewerk/guide')
 
 
 def token_path():
@@ -66,7 +66,7 @@ class Handler(BaseHTTPRequestHandler):
         # Do not log personal filenames, request bodies or authentication tokens.
         pass
 
-    def _headers(self, code, mime="application/json; charset=utf-8", length=None):
+    def _headers(self, code, mime="application/json; charset=utf-8", length=None, *, policy=None):
         self._response_started = True
         self.send_response(code)
         self.send_header("Content-Type", mime)
@@ -74,7 +74,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("X-Frame-Options", "DENY")
-        self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
+        self.send_header("Content-Security-Policy", policy or "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
         if length is not None:
             self.send_header("Content-Length", str(length))
 
@@ -150,12 +150,46 @@ class Handler(BaseHTTPRequestHandler):
                             "/import-view.js": "import-view.js",
                             "/app.js": "app.js", "/style.css": "style.css",
                             "/map": "map.html", "/map.js": "map.js", "/map.css": "map.css"}
-            from . import scene3d
-            static_paths.update(scene3d.STATIC_FILES)
+            scene3d = load_module('scene3d', required=False)
+            if scene3d is not None:
+                static_paths.update(scene3d.STATIC_FILES)
+            from .platform import APP_IDS
+            app_assets = {f'/apps/{app}.js': f'apps/{app}.js' for app in APP_IDS if app != 'dashboard'}
+            static_paths.update(app_assets)
+            guide = not post and re.fullmatch(r'/guide/[A-Za-z0-9][A-Za-z0-9_.-]{0,159}\.html', path) is not None
             media_lease = not post and path.startswith('/stream/') and self._media_cookie_valid()
-            self._authorize(require_token=post or (path not in static_paths and not media_lease), mutate=post)
+            self._authorize(require_token=post or (path not in static_paths and not media_lease and not guide), mutate=post)
+            if guide:
+                file = GUIDES / path.removeprefix('/guide/')
+                if file.is_symlink() or not file.is_file() or file.stat().st_size > 32 * 1024 * 1024:
+                    raise OfflineError('This offline guide is not installed.', 'not_found')
+                data = file.read_bytes()
+                self._headers(200, 'text/html; charset=utf-8', len(data), policy="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'")
+                self.end_headers()
+                self.wfile.write(data)
+                return
             if not post and path in static_paths:
                 file = STATIC / static_paths[path]
+                if path in app_assets and not file.exists():
+                    from .runtime_components import source_wrapper
+                    wrapper = source_wrapper(path)
+                    if wrapper is not None:
+                        data = wrapper.encode('utf-8')
+                        self._headers(200, 'text/javascript; charset=utf-8', len(data))
+                        self.end_headers()
+                        self.wfile.write(data)
+                        return
+                if not file.is_file():
+                    if static_paths[path] == 'dashboard.html':
+                        data = ('<!doctype html><html lang="en"><meta charset="utf-8"><title>OfflineWerk</title>'
+                                '<h1>OfflineWerk</h1><p>The core is running. Install the offlinewerk-app-dashboard package to open the workspace.</p>'
+                                '<p lang="de">Der Kern läuft. Installiere das Paket offlinewerk-app-dashboard, um den Arbeitsbereich zu öffnen.</p>'
+                                '<p><a href="/guide/INSTALL.html">Offline help</a> · <a href="/guide/INSTALL.de.html">Offline-Hilfe</a></p></html>').encode('utf-8')
+                        self._headers(200, 'text/html; charset=utf-8', len(data))
+                        self.end_headers()
+                        self.wfile.write(data)
+                        return
+                    raise OfflineError('This application asset is not installed.', 'not_found')
                 data = file.read_bytes()
                 self._headers(200, mimetypes.guess_type(file)[0] or "text/plain", len(data))
                 self.end_headers()
@@ -188,24 +222,27 @@ class Handler(BaseHTTPRequestHandler):
                 return
             self._json(400, {"error": "Daten konnten nicht gelesen werden; bitte Laufwerk und Quelle prüfen.", "code": "io_error"})
 
+    def _optional_route(self, post, path, value):
+        # Fixed SSD modules only; never derive import names from request data.
+        routes = (
+            (('/api/connection-providers', '/api/connections', '/api/cloud-jobs', '/api/cloud-reconcile'), 'cloud_http', 'post' if post else 'get'),
+            (('/api/instructions/',), 'instruction_http', 'post' if post else 'get'),
+            (('/api/imports/photos/',), 'import_http', 'post' if post else 'get'),
+            (('/api/3d/', '/stream/3d/'), 'scene3d', 'handle_post' if post else 'handle_get'),
+            (('/api/library/', '/api/media', '/stream/'), 'media_http', 'handle_post' if post else 'handle_get'),
+        )
+        for prefixes, name, method in routes:
+            if path.startswith(prefixes):
+                return getattr(load_module(name), method)(self, path, value)
+        return False
+
     def _get(self, path, query):
         manager = self.server.manager
         from . import platform_http
         if platform_http.get(self, path, query):
             return
-        from . import storage_http, updates_http, media_http, cloud_http
-        if cloud_http.get(self, path, query):
-            return
-        from . import instruction_http
-        if instruction_http.get(self, path, query):
-            return
-        from . import import_http
-        if import_http.get(self, path, query):
-            return
-        from . import scene3d
-        if scene3d.handle_get(self, path, query):
-            return
-        if media_http.handle_get(self, path, query):
+        from . import storage_http, updates_http
+        if self._optional_route(False, path, query):
             return
         if updates_http.get(self, path, query):
             return
@@ -213,20 +250,25 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == "/api/status":
             return self._json(200, manager.status())
+        if path == '/api/help/index':
+            # Read-only HTML shipped on the system disk, never HDD uploads.
+            pages = [{'file': file.name, 'url': '/guide/' + file.name}
+                     for file in sorted(GUIDES.glob('*.html')) if not file.is_symlink() and file.is_file()
+                     and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,159}\.html', file.name)]
+            return self._json(200, {'available': bool(pages), 'pages': pages})
         if path == "/api/volumes":
             return self._json(200, {"volumes": manager.volume_probe()})
         if path == "/api/health":
             return self._json(200, manager.health())
         if path == "/api/world":
-            from .worldmaps import WorldMapManager
-            return self._json(200, WorldMapManager(manager.storage()).status())
+            return self._json(200, load_module('worldmaps').WorldMapManager(manager.storage()).status())
         if path == "/api/catalog":
-            return self._json(200, {"sources": ContentManager(manager.storage()).catalog()})
+            return self._json(200, {"sources": load_module('content').ContentManager(manager.storage()).catalog()})
         if path == "/api/inventory":
-            return self._json(200, ContentManager(manager.storage()).inventory())
+            return self._json(200, load_module('content').ContentManager(manager.storage()).inventory())
         if path == "/api/cloud":
             store = manager.storage()
-            return self._json(200, {"profiles": CloudManager(store).list_profiles(),
+            return self._json(200, {"profiles": load_module('cloud').CloudManager(store).list_profiles(),
                                     "config_present": store.safe_path("config/rclone.conf").is_file()})
         if path == "/api/files":
             return self._json(200, manager.files(query.get("path", ["work"])[0]))
@@ -244,12 +286,12 @@ class Handler(BaseHTTPRequestHandler):
                     self.wfile.write(data)
             return
         if path == "/api/maps":
-            return self._json(200, {"maps": maps.map_items(manager.storage())})
+            return self._json(200, {"maps": load_module('maps').map_items(manager.storage())})
         pieces = path.strip("/").split("/")
         if len(pieces) == 4 and pieces[:2] == ["api", "maps"] and pieces[3] == "meta":
-            return self._json(200, maps.metadata(manager.storage(), pieces[2]))
+            return self._json(200, load_module('maps').metadata(manager.storage(), pieces[2]))
         if len(pieces) == 7 and pieces[:2] == ["api", "maps"] and pieces[3] == "tiles":
-            data, mime = maps.tile(manager.storage(), pieces[2], *map(int, pieces[4:]))
+            data, mime = load_module('maps').tile(manager.storage(), pieces[2], *map(int, pieces[4:]))
             self._headers(200, mime, len(data))
             self.end_headers()
             self.wfile.write(data)
@@ -261,21 +303,10 @@ class Handler(BaseHTTPRequestHandler):
         from . import platform_http
         if platform_http.post(self, path, body):
             return
-        from . import storage_http, updates_http, media_http, cloud_http
-        if cloud_http.post(self, path, body):
-            return
-        from . import instruction_http
-        if instruction_http.post(self, path, body):
-            return
-        from . import import_http
-        if import_http.post(self, path, body):
-            return
-        from . import scene3d
-        if scene3d.handle_post(self, path, body):
-            return
+        from . import storage_http, updates_http
         if path == "/api/media/session":
             return self._media_session(body)
-        if media_http.handle_post(self, path, body):
+        if self._optional_route(True, path, body):
             return
         if updates_http.post(self, path, body):
             return
@@ -288,7 +319,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/setup":
             return self._json(200, manager.setup(body))
         if path == "/api/sources":
-            return self._json(200, ContentManager(manager.storage()).save_source(body))
+            return self._json(200, load_module('content').ContentManager(manager.storage()).save_source(body))
         if path == "/api/update":
             return self._json(202, manager.start_job("content", body.get("ids")))
         if path == "/api/cloud/run":
@@ -296,7 +327,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/rollback":
             return self._json(200, manager.rollback(body.get("id")))
         if path == "/api/cloud":
-            return self._json(200, CloudManager(manager.storage()).save_profile(body))
+            return self._json(200, load_module('cloud').CloudManager(manager.storage()).save_profile(body))
         if path in ("/api/world/plan", "/api/world/update", "/api/world/rollback"):
             kind = "world-" + path.rsplit("/", 1)[1]
             return self._json(202, manager.start_job(kind))
@@ -308,6 +339,8 @@ class Handler(BaseHTTPRequestHandler):
 def serve(config_path=None, port=8090):
     if os.getuid() == 0:
         raise OfflineError("Der Manager darf nicht als root laufen.", "root_forbidden")
+    from .memory_policy import harden_process
+    harden_process()
     server = LocalServer(port, Manager(config_path))
     write_token(server.token)
     server.manager.schedule_connection_check(on_login=True)

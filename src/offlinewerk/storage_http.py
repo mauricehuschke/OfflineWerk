@@ -15,7 +15,11 @@ def get(handler, path, query):
     if path == "/api/storage/devices":
         value = manager.provisioner().discover()
     elif path == "/api/vault/status":
-        value = manager.vault().status()
+        from .memory_policy import status
+        memory = status()
+        if not memory['qualified']:
+            manager.lock_vault()
+        value = {**manager.vault().status(), 'memory_policy': memory}
     else:
         return False
     handler._json(200, value)
