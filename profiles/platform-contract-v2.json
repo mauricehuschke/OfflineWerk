@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "contract_id": "offlinewerk-platform-v2",
+  "contract_version": 2,
+  "status": "design-only",
+  "runtime_enabled": false,
+  "replaces_current_contract": false,
+  "current_contract": "docs/CONTRACT.md",
+  "specification": "docs/maintainers/PLATFORM_CONTRACT.md",
+  "product_id": "offlinewerk",
+  "component_types": ["core", "application", "connector", "content"],
+  "version_dimensions": [
+    "distribution_release",
+    "component_version",
+    "core_api_major",
+    "state_schema_version",
+    "content_version",
+    "content_schema_version",
+    "data_layout_version"
+  ],
+  "storage": {
+    "executables": "system-disk",
+    "personal_state": "registered-external-volume",
+    "content": "registered-external-volume",
+    "credentials": "registered-external-volume-encrypted-vault",
+    "missing_volume_policy": "block-data-access-no-internal-fallback",
+    "database_ownership": "one-per-application-and-per-connector-instance",
+    "database_network_filesystems": "prohibited",
+    "browser_storage": "rebuildable-cache-only",
+    "application_state_template": "apps/<app-id>/state/state.sqlite",
+    "content_template": "apps/<app-id>/packs/<pack-id>/<version>/",
+    "connector_template": "apps/<connector-id>/instances/<connection-id>/",
+    "host_secret_default": "manual-unlock-ram-only",
+    "optional_ssd_emergency_content": "explicit-consent-only-not-implemented"
+  },
+  "compatibility": {
+    "architectures": ["amd64", "arm64", "all"],
+    "state_read_write_ranges": "required-before-activation",
+    "content_reader_range": "required-before-activation",
+    "unknown_required_capability": "reject",
+    "writable_disk_plugins": "prohibited",
+    "content_executable_installers": "prohibited",
+    "cross_application_database_writes": "prohibited"
+  },
+  "update_policy": {
+    "component_channels": "independent-with-shared-verifier",
+    "transports": ["signed-project-releases", "validated-offline-bundles"],
+    "system_packages": "apt-signature-verification-preserved",
+    "content_signer_can_install_code": false,
+    "expired_metadata": "block-new-update-not-installed-content",
+    "downgrade": "explicit-compatible-recovery-only",
+    "personal_state_rewind": "never-automatic",
+    "automatic_os_ab_rollback": "not-implemented"
+  },
+  "activation_requirements": [
+    "reviewed-runtime-implementation",
+    "reviewed-active-contract-update",
+    "legacy-layout-and-state-migration",
+    "consistent-backup-and-restore-evidence",
+    "compatibility-and-failure-path-tests",
+    "bilingual-end-user-instructions",
+    "target-specific-offline-acceptance"
+  ]
+}

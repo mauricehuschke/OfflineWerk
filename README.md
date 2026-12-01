@@ -1,14 +1,14 @@
-# OfflineWerk
+# OfflineWerk OS
 
 English | [Deutsch](README.de.md)
 
 **Your own offline computer for knowledge, world maps, and personal files.**
 
-OfflineWerk is a Debian-based Linux system that you install on a suitable computer of your own. Download your content while an internet connection is available, then use it without one. Applications live on the system drive; your large data collection stays on a separate external HDD or SSD.
+OfflineWerk OS is a Debian-based Linux system that you install on a suitable computer of your own. Download your content while an internet connection is available, then use it without one. Applications live on the system drive; your large data collection stays on a separate external HDD or SSD.
 
 ## Availability
 
-**OfflineWerk 0.1.0 is a preview release. There is currently no installation image approved through testing on real hardware available to download.** Do not yet rely on this version as your only source of information or navigation during an internet outage.
+**OfflineWerk OS 0.1.0 is a preview release. There is currently no installation image approved through testing on real hardware available to download.** Do not yet rely on this version as your only source of information or navigation during an internet outage.
 
 A ZIP archive of the repository, or a download labelled “Source code”, is not installation media. When an installable image is released, its intended devices, validation status, and checksum will be stated explicitly. Until then, no installation download is available here.
 

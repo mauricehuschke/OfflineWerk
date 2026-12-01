@@ -1,5 +1,9 @@
 #!/bin/sh
 set -eu
+# Branding is an image-construction step, never a package post-install action.
+/usr/bin/python3 /usr/share/offlinewerk/scripts/apply-image-branding.py \
+    --target pc-amd64 --version "$(dpkg-query -W -f='${Version}' offlinewerk)" \
+    --image-context live-build --apply
 # The installed system receives this deployment together with the live root.
 # The image build fails on missing payloads, wrong architecture or bad signatures.
 /usr/bin/python3 /usr/share/offlinewerk/scripts/install-comaps.py \

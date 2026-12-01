@@ -13,7 +13,7 @@ import unittest
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location("prepberlin_comaps_installer", ROOT/'scripts/install-comaps.py')
+SPEC = importlib.util.spec_from_file_location("offlinewerk_comaps_installer", ROOT/'scripts/install-comaps.py')
 INSTALLER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(INSTALLER)
 

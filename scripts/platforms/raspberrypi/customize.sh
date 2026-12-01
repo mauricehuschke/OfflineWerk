@@ -32,6 +32,11 @@ apt-get --yes -o APT::Get::AllowUnauthenticated=false full-upgrade
 mapfile -t packages < <(sed '/^[[:space:]]*#/d; /^[[:space:]]*$/d' /opt/offlinewerk-build/packages)
 apt-get --yes -o APT::Get::AllowUnauthenticated=false install "${packages[@]}" /opt/offlinewerk-build/offlinewerk.deb
 
+python3 /usr/share/offlinewerk/scripts/apply-image-branding.py \
+    --target raspberrypi-arm64 --version "$(dpkg-query -W -f='${Version}' offlinewerk)" \
+    --image-context systemd-nspawn --apply
+cp /usr/share/offlinewerk/build/branding.json /opt/offlinewerk-evidence/branding.json
+
 install -d -m 755 /usr/lib/offlinewerk /etc/lightdm/lightdm.conf.d /etc/systemd/system/lightdm.service.d
 install -m 755 /opt/offlinewerk-build/firstboot.py /usr/lib/offlinewerk/raspberrypi-firstboot
 install -m 644 /opt/offlinewerk-build/offlinewerk-firstboot.service /etc/systemd/system/offlinewerk-firstboot.service

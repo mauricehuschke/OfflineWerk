@@ -11,6 +11,12 @@ Python standard library; no pip/npm dependencies for the running manager. Packag
 This contract defines the implementation boundaries. The architecture and
 acceptance documentation also record what has actually been verified.
 
+The [successor platform contract](maintainers/PLATFORM_CONTRACT.md) is a separate,
+inactive design declaration. It does not activate SQLite application state,
+formatting, modular updates or boot-time cloud jobs, and does not replace this
+implementation contract. [Hardware acceptance](maintainers/HARDWARE_ACCEPTANCE.md)
+defines the evidence needed before qualifying any target.
+
 ## Operating model
 
 Unprivileged local user, systemd USER units. Manager at 127.0.0.1:8090, Kiwix separately at 127.0.0.1:8091. The GUI opens a local browser with a bootstrap token in the URL fragment; the token resides only in local /run/user/UID (or a temporary fallback), not in the HDD manifest. The API requires `X-Offlinewerk-Token` and Origin/Host validation. No root web interface. Automation starts after login when the HDD is available. Operation before login requires separate acceptance testing later.

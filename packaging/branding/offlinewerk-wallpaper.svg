@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <title>OfflineWerk OS — evergreen landscape</title>
+  <desc>A quiet evergreen background with contour lines and the OfflineWerk book mark. All artwork is local vector geometry.</desc>
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102724"/>
+      <stop offset="0.58" stop-color="#173d35"/>
+      <stop offset="1" stop-color="#245148"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.73" cy="0.49" r="0.75">
+      <stop offset="0" stop-color="#8ac9af" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#8ac9af" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#ground)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+  <g fill="none" stroke="#8ac9af" stroke-width="1.5" opacity="0.16">
+    <path d="M783-80C671 45 790 188 973 193s221 107 203 216-26 135 118 183 178 105 127 220 65 235 241 300"/>
+    <path d="M839-79C734 42 832 145 1005 151s255 134 222 260-13 100 118 143 205 128 153 261 42 208 212 281"/>
+    <path d="M898-77C801 30 869 104 1041 111s292 153 240 302 4 66 120 102 230 151 177 303 23 189 188 264"/>
+    <path d="M958-79C866 20 912 63 1077 71s329 178 295 291-92 112-11 138 127 26 181 114 60 162 25 245 75 158 170 184"/>
+    <path d="M1020-80C942-1 955 23 1115 31s356 191 308 326-43 92 52 125 145 48 193 150 45 160 31 228 80 136 155 150"/>
+    <path d="M1090-81C1005-8 1043-21 1155-10s384 194 316 369 37 69 99 104 146 81 167 178 4 156 14 219 80 105 151 110"/>
+    <path d="M1170-82C1120-35 1212-44 1302 3s267 202 225 357 21 91 99 136 137 138 139 224 7 172 110 190"/>
+  </g>
+  <path d="M0 958C313 908 409 972 673 918s438-35 657 27 419 63 590-16v151H0z" fill="#102724" opacity="0.28"/>
+  <g transform="translate(1110 726)">
+    <rect width="88" height="88" rx="22" fill="#173d35" stroke="#8ac9af" stroke-opacity="0.65" stroke-width="1.5"/>
+    <g transform="translate(0 1) scale(1.375)">
+      <path d="M16 20h13a7 7 0 0 1 7 7v24a9 9 0 0 0-7-4H16z" fill="#d5eddf"/>
+      <path d="M48 20H35a7 7 0 0 0-7 7v24a9 9 0 0 1 7-4h13z" fill="#8ac9af"/>
+      <path d="M32 29v17M39 28h5M39 34h5" stroke="#173d35" stroke-width="2"/>
+    </g>
+    <text x="115" y="53" fill="#e6f2e9" font-family="DejaVu Sans, sans-serif" font-size="47" font-weight="600" letter-spacing="-1.6">OfflineWerk</text>
+    <text x="117" y="82" fill="#a8cabc" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" letter-spacing="5">OS</text>
+  </g>
+</svg>

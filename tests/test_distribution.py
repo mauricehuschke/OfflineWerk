@@ -1,5 +1,6 @@
 """Exercise build boundaries and the real release exporter without building an OS."""
 import importlib.util
+import copy
 import io
 import json
 from pathlib import Path
@@ -32,6 +33,9 @@ class DistributionTests(unittest.TestCase):
             plan = json.loads(result.stdout)
             self.assertEqual(plan["architecture"], arch)
             self.assertTrue(plan["image"].endswith(suffix))
+            self.assertEqual(plan["product"], "OfflineWerk OS")
+            self.assertEqual(plan["hardware_qualification"], "unqualified")
+            self.assertFalse(plan["successor_contract"]["runtime_enabled"])
             self.assertFalse(work.exists())
             self.assertFalse(output.exists())
 
@@ -127,8 +131,22 @@ class DistributionTests(unittest.TestCase):
         (self.base / "source-inputs.json").write_text('{}\n')
         apt_inventory = self.base / "apt-source-inventory.json"
         apt_inventory.write_text('{"complete": true}\n')
+        brand_manifest = ROOT / "packaging/branding/manifest.json"
+        brand = json.loads(brand_manifest.read_text())
+        branding = self.base / "branding.json"
+        # A receipt fixture exercises export verification, not real boot/display.
+        branding.write_text(json.dumps({
+            "schema_version": 1, "product": "OfflineWerk OS", "target": "pc-amd64",
+            "version": builder.version(), "scope": "image-configuration-only",
+            "brand_revision": brand["revision"], "manifest_sha256": builder.sha256(brand_manifest),
+            "asset_sha256": {item["path"]: item["sha256"] for item in brand["assets"]},
+            "base_os_release": {"ID": "debian", "VERSION_ID": "13", "VERSION_CODENAME": "trixie"},
+            "base_os_release_sha256": "a" * 64,
+            "wallpaper": "/usr/share/backgrounds/offlinewerk/offlinewerk-wallpaper.svg",
+            "user_wallpaper_preferences": "unchanged"}))
         result = {"image": str(self.image_fixture()), "architecture": "amd64",
                   "packages_inventory": str(packages), "runtime_receipt": str(receipt),
+                  "branding_receipt": str(branding),
                   "source_inventory": str(apt_inventory), "source_artifacts": []}
         output = self.base / "output"
         output.mkdir()
@@ -154,6 +172,13 @@ class DistributionTests(unittest.TestCase):
             self.assertEqual(builder.sha256(output / name), digest)
         self.assertEqual(manifest["validation"]["boot"], "not-performed-by-builder")
         self.assertFalse(manifest["public_release_ready"])
+        self.assertEqual(manifest["product"], "OfflineWerk OS")
+        self.assertEqual(manifest["hardware_candidates"], ["thinkpad-x270"])
+        self.assertFalse(manifest["successor_contract"]["runtime_enabled"])
+        self.assertEqual(manifest["validation"]["branding_receipt"], "checked")
+        for name in ("hardware-targets.json", "platform-contract-v2.json"):
+            self.assertEqual((output / "metadata" / name).read_bytes(), (ROOT / "profiles" / name).read_bytes())
+        self.assertEqual((output / "metadata/branding.json").read_bytes(), Path(result["branding_receipt"]).read_bytes())
         self.assertIn(manifest["image"]["file"], (output / "index.html").read_text())
         self.assertTrue((output / "sources" / source.name).is_file())
         self.assertEqual(manifest["documentation"]["default_language"], "en")
@@ -161,11 +186,48 @@ class DistributionTests(unittest.TestCase):
         self.assertIn('<html lang="en">', (output / "index.html").read_text())
         self.assertIn('<html lang="de">', (output / "index.de.html").read_text())
         self.assertIn('Download OfflineWerk', (output / "index.html").read_text())
-        self.assertIn('OfflineWerk herunterladen', (output / "index.de.html").read_text())
+        self.assertIn('OfflineWerk OS herunterladen', (output / "index.de.html").read_text())
         self.assertIn('[Deutsch](SOURCES.de.md)', (output / "SOURCES.md").read_text())
         self.assertIn('[English](SOURCES.md)', (output / "SOURCES.de.md").read_text())
         for relative, _, _ in builder.GUIDES:
             self.assertEqual((output / "guide" / relative).read_bytes(), (ROOT / relative).read_bytes())
+
+    def test_export_rejects_missing_or_mismatched_branding_before_writing(self):
+        result, output, source = self.export_fixture()
+        path = Path(result["branding_receipt"])
+        original = json.loads(path.read_text())
+        changes = [{"target": "raspberrypi-arm64"}, {"product": "Debian"}, {"version": "999"},
+                   {"manifest_sha256": "0" * 64}, {"asset_sha256": {}},
+                   {"base_os_release": {"ID": "other", "VERSION_ID": "13", "VERSION_CODENAME": "trixie"}}]
+        for change in changes:
+            with self.subTest(change=change):
+                path.write_text(json.dumps({**original, **change}))
+                with self.assertRaises(builder.BuildError):
+                    builder.export_download("pc-amd64", result, self.base, output, source)
+                self.assertEqual(list(output.iterdir()), [])
+        path.unlink()
+        with self.assertRaises(builder.BuildError):
+            builder.export_download("pc-amd64", result, self.base, output, source)
+        self.assertEqual(list(output.iterdir()), [])
+
+    def test_candidate_profiles_cannot_activate_future_runtime_or_claim_acceptance(self):
+        original_hardware = json.loads((ROOT / "profiles/hardware-targets.json").read_text())
+        original_contract = json.loads((ROOT / "profiles/platform-contract-v2.json").read_text())
+        root = self.base / "candidate"
+        profiles = root / "profiles"
+        profiles.mkdir(parents=True)
+        mutations = [("hardware", "public_release_approved", True), ("target", "hardware_validated", True),
+                     ("target", "artifact_sha256", "a" * 64), ("target", "qualification_status", "qualified"),
+                     ("contract", "runtime_enabled", True), ("contract", "replaces_current_contract", True)]
+        for kind, field, value in mutations:
+            with self.subTest(kind=kind, field=field):
+                hardware, contract = copy.deepcopy(original_hardware), copy.deepcopy(original_contract)
+                item = hardware if kind == "hardware" else hardware["targets"][0] if kind == "target" else contract
+                item[field] = value
+                (profiles / "hardware-targets.json").write_text(json.dumps(hardware))
+                (profiles / "platform-contract-v2.json").write_text(json.dumps(contract))
+                with mock.patch.object(builder, "ROOT", root), self.assertRaises(builder.BuildError):
+                    builder.foundation_metadata("pc-amd64")
 
     def test_missing_source_does_not_finish_release(self):
         result, output, source = self.export_fixture()

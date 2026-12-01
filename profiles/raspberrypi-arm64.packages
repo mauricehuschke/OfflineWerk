@@ -1,6 +1,8 @@
 # Debian 13 / Raspberry Pi OS Trixie arm64. Board kernel/firmware comes from
 # the verified official base image and its signed Raspberry Pi repository.
 task-xfce-desktop
+desktop-base
+librsvg2-common
 lightdm
 lightdm-gtk-greeter
 dbus-user-session

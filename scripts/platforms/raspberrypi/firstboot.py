@@ -100,7 +100,7 @@ def main():
         raise ValueError("Unsicherer Ersteinrichtungspfad")
     if COMPLETE.exists():
         return 0
-    print("\nOfflineWerk – erste Anmeldung\n")
+    print("\nOfflineWerk OS – erste Anmeldung\n")
     print("Lege jetzt deinen lokalen Benutzer und ein eigenes Kennwort an.")
     print("Die Einrichtung funktioniert ohne Netzwerk. SSH ist ausgeschaltet.\n")
     name = choose_username()

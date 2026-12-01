@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="112" viewBox="0 0 520 112">
+  <title>OfflineWerk OS</title>
+  <desc>The OfflineWerk book mark and product name, on a transparent background.</desc>
+  <rect x="8" y="12" width="88" height="88" rx="22" fill="#173d35"/>
+  <g transform="translate(8 13) scale(1.375)">
+    <path d="M16 20h13a7 7 0 0 1 7 7v24a9 9 0 0 0-7-4H16z" fill="#d5eddf"/>
+    <path d="M48 20H35a7 7 0 0 0-7 7v24a9 9 0 0 1 7-4h13z" fill="#8ac9af"/>
+    <path d="M32 29v17M39 28h5M39 34h5" stroke="#173d35" stroke-width="2"/>
+  </g>
+  <text x="121" y="66" fill="#173d35" font-family="DejaVu Sans, sans-serif" font-size="47" font-weight="600" letter-spacing="-1.6">OfflineWerk</text>
+  <text x="123" y="94" fill="#477466" font-family="DejaVu Sans, sans-serif" font-size="15" letter-spacing="5">OS</text>
+</svg>

@@ -8,6 +8,13 @@ is available under [Installation](../INSTALL.md).
 [Building with Docker](DOCKER_BUILD.md) describes the prepared Debian build
 environment for Docker on Linux and Docker Desktop with WSL 2.
 
+The image build applies the [OfflineWerk OS identity](BRANDING.md), including the
+default background and sign-in appearance, while preserving the Debian-family
+base identifiers. Installing the application package onto an existing desktop
+does not apply these image settings. The [hardware acceptance matrix](HARDWARE_ACCEPTANCE.md)
+contains unqualified candidates; the [successor platform contract](PLATFORM_CONTRACT.md)
+remains an inactive design declaration.
+
 ## One entry point, two device classes
 
 `scripts/build-distribution.sh` creates an installable image and a matching
@@ -137,6 +144,12 @@ A successful run produces the actual ISO or Pi image together with:
 | `metadata/` | Package inventory, runtime evidence, and build inputs |
 | `sources/` | Project sources and collected operating system sources |
 | `SOURCES.md`, `SOURCES.de.md` | License and source status in English and German |
+
+`metadata/branding.json` records image configuration and asset hashes, not a
+visual or boot acceptance result. Export requires a receipt matching the target,
+package version and included branding sources. The exported hardware and
+successor-contract declarations retain their unqualified/inactive state. The
+PC source archive uses `offlinewerk-source.tar.xz` and the `offlinewerk/` prefix.
 
 After completing the checks below, the entire output directory can be copied
 unchanged to a static HTTPS web server. No Node.js, Python, or PHP backend is

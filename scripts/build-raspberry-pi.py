@@ -456,6 +456,12 @@ def verify_image_root(root, disk_id):
         raise ValueError("Hersteller-Dateisystemvergrößerung ist nicht aktiviert")
     if not (root / "etc/xdg/autostart/offlinewerk.desktop").is_file():
         raise ValueError("OfflineWerk-Wizardautostart fehlt")
+    branding_path = root / "usr/share/offlinewerk/build/branding.json"
+    if not branding_path.is_file():
+        raise ValueError("OfflineWerk OS Branding-Nachweis fehlt")
+    branding = json.loads(branding_path.read_text())
+    if branding.get("product") != "OfflineWerk OS" or branding.get("target") != "raspberrypi-arm64":
+        raise ValueError("Branding-Nachweis gehört nicht zum Pi-Abbild")
     if not (root / "var/lib/offlinewerk/comaps-installed.json").is_file():
         raise ValueError("CoMaps wurde nicht in das Image eingebettet")
     receipt = json.loads((root / "var/lib/offlinewerk/comaps-installed.json").read_text())
@@ -576,6 +582,7 @@ def build(args, profile):
     for source, name in ((evidence / "apt-sources/packages.tsv", "packages.tsv"),
                          (evidence / "apt-sources/inventory.json", "source-inventory.json"),
                          (evidence / "runtime-receipt.json", "runtime-receipt.json"),
+                         (evidence / "branding.json", "branding.json"),
                          (evidence / "base.info", "base.info")):
         shutil.copyfile(source, output / name)
     artifacts = sorted(path for path in output.iterdir() if path.is_file())
@@ -585,6 +592,7 @@ def build(args, profile):
         "image": str(image), "image_path": str(image), "image_sha256": sha256(image), "image_bytes": image.stat().st_size,
         "raw_image_bytes": target_size, "models": profile["models"], "base_source": profile["base_source"],
         "packages_inventory": str(output / "packages.tsv"), "runtime_receipt": str(output / "runtime-receipt.json"),
+        "branding_receipt": str(output / "branding.json"),
         "source_artifacts": [str(source_archive), str(own_archive)],
         "source_inventory": str(output / "source-inventory.json"),
         "hardware_validated": False, "boot_validated": False, "build_status": "image-built",

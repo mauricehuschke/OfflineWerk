@@ -13,8 +13,8 @@
     {
       "english": "README.md",
       "german": "README.de.md",
-      "english_sha256": "ed86ad2987e7052bc1c56f433c0c7fce11d09fb61a64101148527e37822b3ed9",
-      "german_sha256": "b1d020f3914c8f7d25dd6cf012182bc825793e382a64014defd72aed8f6aabd1"
+      "english_sha256": "e78d144893cf5173ba93a233ff0ad19d10373badbd5473fbf6fb48a6eb7882b1",
+      "german_sha256": "c80b6255143b243b68b0b72d30cc5d6df8cb210d255782c7e22c9fd5ae7bd62e"
     },
     {
       "english": "catalogs/README.md",
@@ -37,8 +37,8 @@
     {
       "english": "docs/CONTRACT.md",
       "german": "docs/CONTRACT.de.md",
-      "english_sha256": "369ae5fcd9751d150e5444e68512e9af64026d676aeb6c3755eb568173dd135f",
-      "german_sha256": "0728e829153d5160a0fbe72031f4ec756446ebfc351ea5aeb4a8e92553da9075"
+      "english_sha256": "f8255ff49b9220b095b961aba6af9476aedc23296580900b80011b524f570262",
+      "german_sha256": "ad94df246310780115c48f56a6b520801ff2a44fe147a520e967565ed60b71b3"
     },
     {
       "english": "docs/INSTALL.md",
@@ -65,10 +65,16 @@
       "german_sha256": "07cbf9ed33e890d685314266f4f822e08e6f3ead8834f64601583edcc86314d4"
     },
     {
+      "english": "docs/maintainers/BRANDING.md",
+      "german": "docs/maintainers/BRANDING.de.md",
+      "english_sha256": "5c7bfab723cea15bfac061ada491fdcb1866223f7bf21114dd8b6bdc96b73e04",
+      "german_sha256": "725c9443fbfc0efe54cf5d4498ce7bc23199142136b27d0e80ea0db185e6ea05"
+    },
+    {
       "english": "docs/maintainers/BUILD.md",
       "german": "docs/maintainers/BUILD.de.md",
-      "english_sha256": "f20fc3ddcef68885639919e7dd7e87d549d1cff88b64e25c6545f18e9e7143e6",
-      "german_sha256": "d2d2b302aa3c68a83f741993eedc786eba04230a7a156240e06898bd32669ec3"
+      "english_sha256": "0540f2ccc6b871aaac2badaa13b916ba6f8b21cd9a84546ce8cafdafbce9da22",
+      "german_sha256": "3da06eb356bb8931426640bba80dadb952ec98f947b840cc07977901b43f7a21"
     },
     {
       "english": "docs/maintainers/COMAPS_BUILD.md",
@@ -89,10 +95,22 @@
       "german_sha256": "6debc0d128153cfb4faac36c09dee7318894957730a2e302a04ae4630c3178b6"
     },
     {
+      "english": "docs/maintainers/HARDWARE_ACCEPTANCE.md",
+      "german": "docs/maintainers/HARDWARE_ACCEPTANCE.de.md",
+      "english_sha256": "abfce224c668d413b773a5c95958a4be9c5b8f1690c9013c9154cd042e76f7af",
+      "german_sha256": "888bb508541983ea4826b5a6dbee039f05df7e646b53a8627c9632f9df27f95e"
+    },
+    {
       "english": "docs/maintainers/INTEGRATION_NOTES.md",
       "german": "docs/maintainers/INTEGRATION_NOTES.de.md",
-      "english_sha256": "9a99fd9eb9aa534cce5fe002f0d38930a6a6050429e95c5816441e8690a345dc",
-      "german_sha256": "e60adbeb1cb12ed1bdc89d108a792bcc35bc27bdfbc14be58b8336de54e911ba"
+      "english_sha256": "d72ed128012952d09d15287fd365cac351ed218f54ef06faa723426b7cc58a4d",
+      "german_sha256": "a0dc2a13f57de8c366a816c0555f1c084cdfefb5458e5b25340174621af49ed3"
+    },
+    {
+      "english": "docs/maintainers/PLATFORM_CONTRACT.md",
+      "german": "docs/maintainers/PLATFORM_CONTRACT.de.md",
+      "english_sha256": "9eaf7afe4e057f9377db94f03fe56baba751ae3500b984ad6708f289456e6649",
+      "german_sha256": "370edcd29ecd8cee99d5aa170081944e127cec0552c55fe5e8c84e40e5a63ed1"
     },
     {
       "english": "docs/maintainers/RASPBERRY_PI.md",

@@ -106,7 +106,7 @@ Ohne Paketinstallation, ohne sudo und ohne externe Python-Abhängigkeiten:
 
 ```bash
 PYTHONPATH=src python3 -m unittest discover -s tests -v
-PYTHONPATH=src python3 -m offlinewerk --config /tmp/prepberlin-host.json serve
+PYTHONPATH=src python3 -m offlinewerk --config /tmp/offlinewerk-host.json serve
 ```
 
 Der Server zeigt zunächst die echte, noch nicht konfigurierte Einrichtung. Er
@@ -114,7 +114,7 @@ legt keine simulierte HDD an. Für den grafischen Zugriff in einem zweiten
 Terminal desselben Desktopbenutzers:
 
 ```bash
-PYTHONPATH=src python3 -m offlinewerk --config /tmp/prepberlin-host.json open
+PYTHONPATH=src python3 -m offlinewerk --config /tmp/offlinewerk-host.json open
 ```
 
 Der Starter liest den kurzlebigen Sitzungsschlüssel, öffnet Firefox und verwendet
