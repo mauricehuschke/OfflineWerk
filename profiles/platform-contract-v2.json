@@ -95,6 +95,9 @@
     "guided-cloud-connections",
     "durable-connector-jobs",
     "manual-headless-authorization",
-    "conflict-preserving-imports"
+    "conflict-preserving-imports",
+    "interactive-instructions",
+    "versioned-learning-progress",
+    "clinical-approval-gate"
   ]
 }

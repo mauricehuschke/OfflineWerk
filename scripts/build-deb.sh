@@ -51,7 +51,7 @@ if (repo/'catalogs').exists():
 shutil.copytree(repo/'profiles', stage/'usr/share/offlinewerk/profiles')
 installers = stage/'usr/share/offlinewerk/scripts'
 installers.mkdir(parents=True)
-for source in ['install-comaps.sh', 'install-comaps.py', 'apply-image-branding.py', 'component-release.py']:
+for source in ['install-comaps.sh', 'install-comaps.py', 'apply-image-branding.py', 'component-release.py', 'instruction-review.py']:
     shutil.copy2(repo/'scripts'/source, installers/source)
 docs = stage/'usr/share/doc/offlinewerk'
 docs.mkdir(parents=True)
@@ -67,10 +67,12 @@ shutil.copytree(repo/'packaging', docs/'packaging')
 (docs/'scripts').mkdir()
 shutil.copy2(repo/'scripts/apply-image-branding.py', docs/'scripts/apply-image-branding.py')
 shutil.copy2(repo/'scripts/component-release.py', docs/'scripts/component-release.py')
+shutil.copy2(repo/'scripts/instruction-review.py', docs/'scripts/instruction-review.py')
 trust = stage/'etc/offlinewerk/components-trust.json'
 trust.parent.mkdir(parents=True, exist_ok=True)
 shutil.copy2(repo/'profiles/components-trust.json', trust)
-(metadata/'conffiles').write_text('/etc/offlinewerk/components-trust.json\n')
+shutil.copy2(repo/'profiles/instruction-trust.json', trust.parent/'instruction-trust.json')
+(metadata/'conffiles').write_text('/etc/offlinewerk/components-trust.json\n/etc/offlinewerk/instruction-trust.json\n')
 if (repo/'LICENSE').is_file():
     shutil.copy2(repo/'LICENSE', docs/'copyright')
 for name in ['postinst', 'prerm', 'postrm']:

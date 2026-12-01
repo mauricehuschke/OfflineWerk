@@ -85,7 +85,8 @@ class PlatformTests(VolumeFixture):
             self.assertTrue(self.storage.safe_path(directory).is_dir())
         self.assertTrue(self.platform.status()["ready"])
         apps = {app["id"]: app for app in self.platform.apps()}
-        self.assertEqual(apps["first-aid"]["readiness"], "not_installed")
+        self.assertEqual(apps["first-aid"]["readiness"], "ready")
+        self.assertEqual(apps["first-aid"]["content_readiness"], "not_installed")
         self.assertEqual(apps["maps"]["content_readiness"], "not_assessed")
 
     def test_migration_is_idempotent_and_preserves_new_personal_edits(self):

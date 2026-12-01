@@ -1,0 +1,492 @@
+{
+  "schema_version": 1,
+  "id": "guide-preparedness-basics",
+  "app_id": "preparedness",
+  "version": "1.0.0",
+  "safety_class": "nonclinical",
+  "title": {
+    "en": "Household preparedness practice",
+    "de": "Vorsorgeübungen für den Haushalt"
+  },
+  "summary": {
+    "en": "Plans, contacts and a maintainable supply inventory.",
+    "de": "Pläne, Kontakte und ein pflegbarer Vorratsbestand."
+  },
+  "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/mauricehuschke/OfflineWerk/blob/main/LICENSE",
+    "attribution": "Original text and exercises: OfflineWerk contributors, 2026. Referenced organizations do not endorse this pack.",
+    "notice": "MIT License\n\nCopyright (c) 2026 OfflineWerk contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+  },
+  "provenance": {
+    "kind": "original",
+    "authors": [
+      "OfflineWerk contributors"
+    ],
+    "created_at": "2026-12-01",
+    "note": {
+      "en": "Original bilingual learning text and exercises. Linked sources support specific safety constraints; their pages and images are not redistributed.",
+      "de": "Eigene zweisprachige Lerntexte und Übungen. Verlinkte Quellen stützen einzelne Sicherheitsgrenzen; ihre Seiten und Bilder werden nicht weiterverteilt."
+    }
+  },
+  "review": {
+    "status": "original-draft",
+    "reviewed_at": "2026-12-01",
+    "review_due": "2027-12-01",
+    "note": {
+      "en": "Original practice guide with paired English/German drafting review. Independent subject-specialist review is pending. No clinical approval or practical certification is claimed.",
+      "de": "Eigene Übungsanleitung mit gemeinsamer Prüfung des englischen und deutschen Entwurfs. Unabhängige Fachprüfung steht aus. Keine medizinische Freigabe und kein praktischer Befähigungsnachweis."
+    }
+  },
+  "references": [
+    {
+      "id": "bbk-power",
+      "title": {
+        "en": "Power outage preparedness",
+        "de": "Vorsorge bei Stromausfall"
+      },
+      "url": "https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Stromausfall/stromausfall_node.html",
+      "checked_at": "2026-12-01",
+      "use": "reference-only"
+    },
+    {
+      "id": "eu-112",
+      "title": {
+        "en": "European emergency number 112",
+        "de": "Europäische Notrufnummer 112"
+      },
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/112",
+      "checked_at": "2026-12-01",
+      "use": "reference-only"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "household-outage-plan",
+      "title": {
+        "en": "Make a household outage plan",
+        "de": "Einen Haushaltsplan für Ausfälle erstellen"
+      },
+      "summary": {
+        "en": "Turn a list of essential everyday tasks into a plan you can use without the internet.",
+        "de": "Erstelle aus den wichtigen Alltagsaufgaben einen Plan, der ohne Internet nutzbar ist."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "This is a planning exercise. Do not disconnect essential equipment, disable alarms or switch off the building supply to simulate an outage.",
+        "de": "Dies ist eine Planungsübung. Trenne keine lebenswichtigen Geräte, schalte keine Melder ab und unterbrich zur Simulation nicht die Hausversorgung."
+      },
+      "steps": [
+        {
+          "id": "dependencies",
+          "title": {
+            "en": "List dependencies",
+            "de": "Abhängigkeiten aufschreiben"
+          },
+          "text": {
+            "en": "Draw four columns: task, usual equipment, what fails without power/network, and your alternative. Include lighting, communication, door access, food preparation and getting home. Ask each household member what they rely on.",
+            "de": "Zeichne vier Spalten: Aufgabe, übliches Gerät, Ausfall ohne Strom/Netz und Alternative. Erfasse Licht, Kommunikation, Türzugang, Essensvorbereitung und Heimweg. Frage jede Person im Haushalt nach ihren Abhängigkeiten."
+          }
+        },
+        {
+          "id": "alternatives",
+          "title": {
+            "en": "Choose workable alternatives",
+            "de": "Praktikable Alternativen wählen"
+          },
+          "text": {
+            "en": "Assign one simple alternative to each task: a battery lamp, a printed contact sheet, a physical key, or food that needs no powered preparation. Mark any unresolved dependency rather than assuming it will work.",
+            "de": "Ordne jeder Aufgabe eine einfache Alternative zu: Batterielampe, gedruckte Kontaktliste, mechanischer Schlüssel oder Lebensmittel ohne stromabhängige Zubereitung. Markiere ungeklärte Abhängigkeiten, statt ihre Funktion anzunehmen."
+          }
+        },
+        {
+          "id": "roles",
+          "title": {
+            "en": "Agree responsibilities",
+            "de": "Verantwortlichkeiten vereinbaren"
+          },
+          "text": {
+            "en": "Choose who retrieves the light kit, who checks official information, and who contacts agreed neighbours. Keep a second person familiar with each role. Put the plan and the required objects where everyone can reach them.",
+            "de": "Vereinbart, wer das Lichtset holt, behördliche Informationen prüft und vereinbarte Nachbarn kontaktiert. Eine zweite Person soll jede Aufgabe kennen. Bewahrt Plan und benötigte Gegenstände für alle erreichbar auf."
+          }
+        },
+        {
+          "id": "rehearsal",
+          "title": {
+            "en": "Run a tabletop rehearsal",
+            "de": "Eine Trockenübung durchführen"
+          },
+          "text": {
+            "en": "Leave essential services running. Read out an imaginary evening outage and walk through each action using the printed plan. Open a saved map and this guide with the laptop network disabled. Record which item, password or instruction was missing.",
+            "de": "Lass notwendige Versorgung weiterlaufen. Geht einen gedachten abendlichen Ausfall anhand des Papierplans durch. Öffne eine gespeicherte Karte und diese Anleitung bei deaktiviertem Laptop-Netzwerk. Notiere fehlende Gegenstände, Passwörter oder Hinweise."
+          }
+        },
+        {
+          "id": "review",
+          "title": {
+            "en": "Repair the gaps",
+            "de": "Lücken schließen"
+          },
+          "text": {
+            "en": "Give each gap an owner and a review date. Replace unclear directions with specific locations or names. Repeat the rehearsal after a move, a household change or replacement of important equipment.",
+            "de": "Ordne jeder Lücke eine verantwortliche Person und einen Prüftermin zu. Ersetze unklare Hinweise durch konkrete Orte oder Namen. Wiederhole die Übung nach Umzug, Haushaltsänderungen oder Austausch wichtiger Geräte."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "paper",
+          "text": {
+            "en": "Paper and pen",
+            "de": "Papier und Stift"
+          }
+        },
+        {
+          "id": "light",
+          "text": {
+            "en": "Working battery lamp",
+            "de": "Funktionierende Batterielampe"
+          }
+        },
+        {
+          "id": "map",
+          "text": {
+            "en": "Saved local map and contact sheet",
+            "de": "Gespeicherte Umgebungskarte und Kontaktblatt"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "written",
+          "text": {
+            "en": "Each essential task has an alternative or an explicitly recorded gap.",
+            "de": "Jede notwendige Aufgabe hat eine Alternative oder eine ausdrücklich notierte Lücke."
+          }
+        },
+        {
+          "id": "tested",
+          "text": {
+            "en": "The plan can be found and read without an internet connection.",
+            "de": "Der Plan ist ohne Internetverbindung auffindbar und lesbar."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "rehearse",
+          "prompt": {
+            "en": "How should you rehearse the plan?",
+            "de": "Wie übst du den Plan?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Use an imagined outage while essential services stay on.",
+                "de": "Mit einem gedachten Ausfall bei weiterlaufender notwendiger Versorgung."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Switch off all building power without preparation.",
+                "de": "Die gesamte Hausversorgung ohne Vorbereitung abschalten."
+              }
+            }
+          ],
+          "answer": "a",
+          "explanation": {
+            "en": "A rehearsal should reveal dependencies without creating an actual emergency.",
+            "de": "Eine Übung soll Abhängigkeiten zeigen, ohne einen echten Notfall zu erzeugen."
+          }
+        }
+      ],
+      "references": [
+        "bbk-power"
+      ],
+      "tags": {
+        "en": [
+          "blackout",
+          "household"
+        ],
+        "de": [
+          "Stromausfall",
+          "Haushalt"
+        ]
+      }
+    },
+    {
+      "id": "contacts-and-meeting-points",
+      "title": {
+        "en": "Keep contacts and meeting points usable",
+        "de": "Kontakte und Treffpunkte nutzbar halten"
+      },
+      "summary": {
+        "en": "Prepare a small paper contact card and a clear way to reunite if messages stop working.",
+        "de": "Bereite eine kleine Kontaktkarte aus Papier und einen klaren Treffplan bei Nachrichtenausfall vor."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Agree locations and sharing with the people concerned. Keep personal contact details private. Do not make test calls to emergency numbers.",
+        "de": "Vereinbare Orte und Weitergabe mit den betroffenen Personen. Bewahre persönliche Kontaktdaten geschützt auf. Führe keine Testanrufe bei Notrufnummern durch."
+      },
+      "steps": [
+        {
+          "id": "contacts",
+          "title": {
+            "en": "Write the contact card",
+            "de": "Kontaktkarte schreiben"
+          },
+          "text": {
+            "en": "Write household contacts, one agreed contact outside your immediate area, and useful local service contacts. Add the date and describe who each number belongs to. Keep a paper copy with each person who needs it.",
+            "de": "Notiere Haushaltskontakte, einen vereinbarten Kontakt außerhalb deiner unmittelbaren Umgebung und nützliche örtliche Dienste. Ergänze Datum und Zuständigkeit jeder Nummer. Jede Person, die sie braucht, erhält eine Papierkopie."
+          }
+        },
+        {
+          "id": "meeting",
+          "title": {
+            "en": "Choose two meeting options",
+            "de": "Zwei Treffmöglichkeiten wählen"
+          },
+          "text": {
+            "en": "Agree one nearby meeting place and a second option if the first is inaccessible. Describe the exact entrance or landmark, access needs and a realistic waiting/check-in arrangement. Do not require anyone to cross a closed or dangerous area.",
+            "de": "Vereinbart einen nahen Treffpunkt und eine zweite Möglichkeit, falls der erste unerreichbar ist. Beschreibt Eingang oder Orientierungspunkt, Zugangsbedürfnisse und einen realistischen Warte-/Meldeablauf. Niemand soll dafür gesperrte oder gefährliche Bereiche durchqueren."
+          }
+        },
+        {
+          "id": "route",
+          "title": {
+            "en": "Mark the route offline",
+            "de": "Weg offline markieren"
+          },
+          "text": {
+            "en": "Locate both places on the saved map and mark a route on paper. Walk the ordinary route in daylight when conditions are safe. Save any address or access detail that the map did not make clear.",
+            "de": "Finde beide Orte auf der gespeicherten Karte und markiere den Weg auf Papier. Gehe den normalen Weg bei Tageslicht und sicheren Bedingungen ab. Halte Adressen oder Zugangshinweise fest, die auf der Karte unklar waren."
+          }
+        },
+        {
+          "id": "practice",
+          "title": {
+            "en": "Check the plan together",
+            "de": "Plan gemeinsam prüfen"
+          },
+          "text": {
+            "en": "Ask another household member to find the card and explain the meeting plan back to you. Correct ambiguities. Update numbers after changes. In an immediate emergency in the EU, 112 reaches emergency services; an outage plan cannot guarantee working telephone networks.",
+            "de": "Bitte eine andere Person, die Karte zu finden und den Treffplan mit eigenen Worten zu erklären. Korrigiert Unklarheiten. Aktualisiert geänderte Nummern. Bei einem akuten Notfall in der EU erreicht die 112 den Rettungsdienst; ein Ausfallplan garantiert keine funktionierenden Telefonnetze."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "cards",
+          "text": {
+            "en": "Small cards and pen",
+            "de": "Kleine Karten und Stift"
+          }
+        },
+        {
+          "id": "map",
+          "text": {
+            "en": "Printed or saved map",
+            "de": "Gedruckte oder gespeicherte Karte"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "agreed",
+          "text": {
+            "en": "The meeting points and fallback have been agreed.",
+            "de": "Treffpunkte und Alternative sind vereinbart."
+          }
+        },
+        {
+          "id": "copies",
+          "text": {
+            "en": "The necessary people hold readable paper copies.",
+            "de": "Die benötigten Personen besitzen lesbare Papierkopien."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "access",
+          "prompt": {
+            "en": "What makes a meeting point useful?",
+            "de": "Was macht einen Treffpunkt brauchbar?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "An agreed exact place, accessible route and fallback.",
+                "de": "Ein vereinbarter genauer Ort, erreichbarer Weg und eine Alternative."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A place only one person knows by a nickname.",
+                "de": "Ein Ort, den nur eine Person unter einem Spitznamen kennt."
+              }
+            }
+          ],
+          "answer": "a",
+          "explanation": {
+            "en": "A plan works when others can interpret it without asking you online.",
+            "de": "Ein Plan funktioniert, wenn andere ihn ohne Online-Nachfrage verstehen."
+          }
+        }
+      ],
+      "references": [
+        "eu-112"
+      ],
+      "tags": {
+        "en": [
+          "contacts",
+          "meeting point"
+        ],
+        "de": [
+          "Kontakte",
+          "Treffpunkt"
+        ]
+      }
+    },
+    {
+      "id": "inventory-and-rotation",
+      "title": {
+        "en": "Make a small rotating supply inventory",
+        "de": "Einen kleinen Vorrat mit Rotation erfassen"
+      },
+      "summary": {
+        "en": "Know what you already have, where it is and what needs replacing.",
+        "de": "Wisse, was vorhanden ist, wo es liegt und was ersetzt werden muss."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Follow product storage and use instructions. This lesson does not establish food safety after refrigeration fails or make untreated water safe.",
+        "de": "Beachte Lager- und Gebrauchshinweise der Produkte. Diese Anleitung beurteilt keine Lebensmittelsicherheit nach Kühlungsausfall und macht unbehandeltes Wasser nicht sicher."
+      },
+      "steps": [
+        {
+          "id": "categories",
+          "title": {
+            "en": "Sort by everyday function",
+            "de": "Nach Alltagsfunktion ordnen"
+          },
+          "text": {
+            "en": "Start with light, communication, drinking water, ordinary shelf-stable food, hygiene and warmth. Include supplies for household members and pets according to their normal needs. Inventory existing items before buying more.",
+            "de": "Beginne mit Licht, Kommunikation, Trinkwasser, gewöhnlichen haltbaren Lebensmitteln, Hygiene und Wärme. Berücksichtige Personen und Haustiere nach ihrem üblichen Bedarf. Erfasse vorhandene Dinge vor weiteren Käufen."
+          }
+        },
+        {
+          "id": "record",
+          "title": {
+            "en": "Record quantity and location",
+            "de": "Menge und Lagerort erfassen"
+          },
+          "text": {
+            "en": "For each item write a description, quantity, unit, storage place and the date that needs your attention. Record batteries by type and check that they match the devices. Keep instructions with equipment.",
+            "de": "Notiere Bezeichnung, Menge, Einheit, Lagerort und das zu beachtende Datum je Artikel. Erfasse Batterietypen und prüfe die passende Gerätegröße. Bewahre Anleitungen bei den Geräten auf."
+          }
+        },
+        {
+          "id": "rotate",
+          "title": {
+            "en": "Create a rotation shelf",
+            "de": "Rotationsplatz einrichten"
+          },
+          "text": {
+            "en": "Put items due for ordinary use first in an obvious place and keep replacements behind them. Mark damaged packaging or questionable items for review; do not hide them in the reserve. Use products according to their labels.",
+            "de": "Stelle zuerst im Alltag zu verbrauchende Artikel gut sichtbar nach vorn und Ersatz dahinter. Markiere beschädigte Verpackungen oder fragliche Artikel zur Prüfung; verstecke sie nicht im Vorrat. Verwende Produkte entsprechend ihrer Kennzeichnung."
+          }
+        },
+        {
+          "id": "audit",
+          "title": {
+            "en": "Check a small sample",
+            "de": "Eine kleine Stichprobe prüfen"
+          },
+          "text": {
+            "en": "Find three items using only the inventory. Test a lamp with its matching batteries and read a device manual offline. Correct the list immediately when something is used. Set a recurring household review date.",
+            "de": "Finde drei Artikel nur anhand der Liste. Prüfe eine Lampe mit passenden Batterien und lies eine Geräteanleitung offline. Korrigiere den Bestand unmittelbar nach einer Entnahme. Vereinbare einen regelmäßigen Prüftermin."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "list",
+          "text": {
+            "en": "Inventory sheet or OfflineWerk notes",
+            "de": "Bestandsblatt oder OfflineWerk-Notizen"
+          }
+        },
+        {
+          "id": "labels",
+          "text": {
+            "en": "Labels and pen",
+            "de": "Etiketten und Stift"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "locations",
+          "text": {
+            "en": "Items have quantities, locations and relevant dates.",
+            "de": "Artikel besitzen Mengen, Lagerorte und relevante Daten."
+          }
+        },
+        {
+          "id": "sample",
+          "text": {
+            "en": "A sample can be located and used as intended.",
+            "de": "Eine Stichprobe ist auffindbar und bestimmungsgemäß nutzbar."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "rotation",
+          "prompt": {
+            "en": "What is the next step after using an inventory item?",
+            "de": "Was folgt auf die Entnahme eines erfassten Artikels?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Update its quantity and plan a replacement if needed.",
+                "de": "Menge aktualisieren und nötigenfalls Ersatz planen."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Leave the list unchanged until the next outage.",
+                "de": "Die Liste bis zum nächsten Ausfall unverändert lassen."
+              }
+            }
+          ],
+          "answer": "a",
+          "explanation": {
+            "en": "An inventory describes available supplies, not the amount once purchased.",
+            "de": "Ein Bestand beschreibt verfügbare Vorräte, nicht die irgendwann gekaufte Menge."
+          }
+        }
+      ],
+      "references": [],
+      "tags": {
+        "en": [
+          "supplies",
+          "inventory"
+        ],
+        "de": [
+          "Vorräte",
+          "Bestand"
+        ]
+      }
+    }
+  ]
+}
