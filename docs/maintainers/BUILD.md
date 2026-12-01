@@ -8,6 +8,11 @@ is available under [Installation](../INSTALL.md).
 [Building with Docker](DOCKER_BUILD.md) describes the prepared Debian build
 environment for Docker on Linux and Docker Desktop with WSL 2.
 
+The [platform expansion plan](PLATFORM_PLAN.md) describes proposed applications,
+independent updates, data-disk provisioning, content and cloud integration. It is
+a future design and does not change the available features or release status
+described in this build guide.
+
 ## One entry point, two device classes
 
 `scripts/build-distribution.sh` creates an installable image and a matching
