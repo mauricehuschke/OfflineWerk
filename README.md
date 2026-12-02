@@ -23,6 +23,8 @@ Open your common dashboard with the OfflineWerk launcher. Switch between English
 | Additional maps | View your own compatible raster maps in the browser. This additional viewer does not calculate routes. |
 | Personal files | Store documents on the data drive and open them with the included applications. |
 | Cloud2OfflineWerk | Set up Google Drive/Docs, OneDrive or Synology WebDAV, keep credentials in your encrypted vault, and review scheduled imports and local-edit conflicts. |
+| More cloud and NAS services | Connect Nextcloud, WebDAV, Dropbox, S3-compatible storage, SMB or SFTP through the same guided import workflow. |
+| Photo exports | Import Google Takeout parts, reconcile JSON metadata and keep later exports with visible coverage and missing-part checks. |
 | Updates | Download new content while connected to the internet, check its status, and return to a retained previous version of a managed archive. |
 | Media | Browse local music, pictures and videos, save playlists/albums and playback positions, and open compatible files in the browser or installed VLC. |
 | Practical guides | Install ten bilingual guides for preparedness, tent/tarp setup, simple knots, a permitted campfire and equipment planning; save checklists and personal notes per edition. |
@@ -64,6 +66,12 @@ The [installation, setup, and usage guide](docs/INSTALL.md) walks you through th
 **Maps have limits.** Offline searches and routes use the stored data. They do not guarantee current traffic information, new closures, or complete coverage of every path and address. Topographic information does not replace a complete set of official maps of the world. To show your current position continuously, your computer needs a suitable GPS/GNSS receiver that actually works offline.
 
 **One data drive is not a second backup.** Keep an additional copy of irreplaceable documents on another storage device. Close applications and safely eject the data drive before disconnecting it.
+
+The [photo-import guide](docs/PHOTO_IMPORT.md) explains how to supply complete
+or incremental Google Photos exports. OfflineWerk imports the archives you
+provide; it does not automatically request Takeout exports or prove the current
+account is fully backed up. See [additional cloud and NAS services](docs/NAS_PROVIDERS.md)
+for provider-specific setup and limits.
 
 ## Everyday use
 

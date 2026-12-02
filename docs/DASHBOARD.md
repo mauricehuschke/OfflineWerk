@@ -73,6 +73,11 @@ manual authorization, Google document exports and coverage limits. Jobs survive
 restarts; the vault still requires manual unlock. Existing legacy cloud jobs
 and their plaintext configuration are not automatically migrated or encrypted.
 
+**Photo imports** opens the [Google Photos archive importer](PHOTO_IMPORT.md).
+Supply downloaded Takeout parts and their declared scope, inspect coverage and
+retain the originals alongside their metadata. [Additional cloud and NAS services](NAS_PROVIDERS.md)
+share the guided connection workflow.
+
 **Files**, **Knowledge**, **Maps** and **Media** now have shared dashboard views.
 Use [Files](FILES.md) to browse and preview your collections, and [Media](MEDIA.md)
 for playback, subtitles, playlists and albums. Knowledge opens the local Kiwix

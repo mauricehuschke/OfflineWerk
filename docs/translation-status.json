@@ -13,8 +13,8 @@
     {
       "english": "README.md",
       "german": "README.de.md",
-      "english_sha256": "dd55a0b727fa8d3f6c938a6c7cff345773188ae00219652beee288076344d47b",
-      "german_sha256": "e793a20067a057290b288966de83a647e2b7c5aaedd74c12fbb8f776a0c290be"
+      "english_sha256": "7e6dd985bcd5689e94ddd259f32bb22a799036dadbb4ac7bcc0e60a830c0ac23",
+      "german_sha256": "5fcca0182601dcaac7f22c6248cab622210fa8d6aba1d49c054459f15fed8908"
     },
     {
       "english": "catalogs/README.md",
@@ -55,8 +55,8 @@
     {
       "english": "docs/DASHBOARD.md",
       "german": "docs/DASHBOARD.de.md",
-      "english_sha256": "7e1de053868248eec6a8d145a33bea6451b75551523a655dbf64d235558a4131",
-      "german_sha256": "1cf0b9e8c73fb78ae18b3967ac5b1a38b3ec6e3ad2c89c0ad413506b00ecb018"
+      "english_sha256": "4b61c918908429196f4a8c570275b6f133f9ec5ad7d74634063682f29d8fb1a3",
+      "german_sha256": "493d274a9243db58659ce1c40f20c741922d8afe9214ccaa9097d40752b7b518"
     },
     {
       "english": "docs/FILES.md",
@@ -81,6 +81,18 @@
       "german": "docs/MEDIA.de.md",
       "english_sha256": "d6e26b53ce8cea9086ec20dd3c65b4a8a5c89b76bc26944ab6f851876f17e512",
       "german_sha256": "0da6bc9386d6819881907373329546b93fb15bb1df986eae139d8c2914b964ca"
+    },
+    {
+      "english": "docs/NAS_PROVIDERS.md",
+      "german": "docs/NAS_PROVIDERS.de.md",
+      "english_sha256": "1338507a341286b3fb0000e2cef3377609be3f61084ff05b178650d590a71b61",
+      "german_sha256": "3ed525ce57e87668facddf7bbe82863e63b28c1d96ab91054ed50b400f6baddf"
+    },
+    {
+      "english": "docs/PHOTO_IMPORT.md",
+      "german": "docs/PHOTO_IMPORT.de.md",
+      "english_sha256": "ebedb5bf17209fbf3b1f66148c8d2b78a07c9d3ec2b95d35155982ef9dbc251a",
+      "german_sha256": "f1aaed9b27a194120b7d3b157ed8e6ed4a0e8a6c4a3801b91beac83917a02ca7"
     },
     {
       "english": "docs/RELEASE_GATES.md",

@@ -98,6 +98,9 @@
     "conflict-preserving-imports",
     "interactive-instructions",
     "versioned-learning-progress",
-    "clinical-approval-gate"
+    "clinical-approval-gate",
+    "verified-photo-export-imports",
+    "photo-metadata-reconciliation",
+    "additional-nas-cloud-providers"
   ]
 }

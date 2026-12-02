@@ -23,6 +23,8 @@ Ein ZIP-Archiv des Repositorys oder ein als „Source code“ bezeichnetes Downl
 | Zusätzliche Karten | Eigene passende Rasterkarten im Browser betrachten. Dieser Zusatzbetrachter bietet keine Routenberechnung. |
 | Persönliche Dateien | Dokumente auf der Datenplatte ablegen und mit den mitgelieferten Programmen öffnen. |
 | Cloud2OfflineWerk | Google Drive/Docs, OneDrive oder Synology WebDAV einrichten, Zugangsdaten im verschlüsselten Tresor behalten und geplante Importe sowie Konflikte mit lokalen Änderungen prüfen. |
+| Weitere Cloud- und NAS-Dienste | Nextcloud, WebDAV, Dropbox, S3-kompatiblen Speicher, SMB oder SFTP über denselben geführten Importablauf verbinden. |
+| Fotoexporte | Google-Takeout-Teile importieren, JSON-Metadaten zuordnen und Folgeexporte mit sichtbarer Abdeckung und Prüfung fehlender Teile aufbewahren. |
 | Aktualisierung | Neue Inhalte bei bestehender Internetverbindung laden, ihren Status sehen und bei verwalteten Archiven zu einer aufbewahrten Vorversion zurückkehren. |
 | Medien | Lokale Musik, Bilder und Videos durchsuchen, Wiedergabelisten/Alben und Abspielpositionen speichern und passende Dateien im Browser oder installierten VLC öffnen. |
 | Praktische Anleitungen | Zehn zweisprachige Anleitungen für Vorsorge, Zelt/Tarp, einfache Knoten, ein erlaubtes Lagerfeuer und Geräteplanung installieren; Checklisten und eigene Notizen je Ausgabe speichern. |
@@ -64,6 +66,13 @@ Die [Anleitung zu Installation, Ersteinrichtung und Nutzung](docs/INSTALL.de.md)
 **Karten haben inhaltliche Grenzen.** Offline-Suche und Routen beruhen auf den gespeicherten Daten. Aktueller Verkehr, neue Sperrungen und eine lückenlose Erfassung jedes Weges oder jeder Adresse sind damit nicht zugesichert. Topografische Informationen ersetzen kein weltweit vollständiges amtliches Kartenwerk. Für eine laufende Standortanzeige benötigt dein Computer einen passenden, tatsächlich offline funktionierenden GPS-/GNSS-Empfänger.
 
 **Eine Datenplatte ist noch keine zweite Sicherung.** Bewahre unersetzliche Dokumente zusätzlich auf einem anderen Datenträger auf. Schließe Programme und wirf die Datenplatte sauber aus, bevor du sie abziehst.
+
+Die [Fotoimport-Anleitung](docs/PHOTO_IMPORT.de.md) erklärt, wie du vollständige
+oder inkrementelle Google-Photos-Exporte bereitstellst. OfflineWerk importiert
+die gelieferten Archive; es fordert Takeout-Exporte nicht automatisch an und
+belegt keine vollständige Sicherung des aktuellen Kontos. Siehe
+[weitere Cloud- und NAS-Dienste](docs/NAS_PROVIDERS.de.md) für Einrichtung und
+Grenzen der einzelnen Anbieter.
 
 ## Im Alltag
 

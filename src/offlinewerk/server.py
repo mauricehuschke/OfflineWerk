@@ -147,6 +147,7 @@ class Handler(BaseHTTPRequestHandler):
                             "/storage-view.js": "storage-view.js", "/updates-view.js": "updates-view.js", "/media-view.js": "media-view.js",
                             "/cloud-view.js": "cloud-view.js",
                             "/instructions-view.js": "instructions-view.js",
+                            "/import-view.js": "import-view.js",
                             "/app.js": "app.js", "/style.css": "style.css",
                             "/map": "map.html", "/map.js": "map.js", "/map.css": "map.css"}
             media_lease = not post and path.startswith('/stream/') and self._media_cookie_valid()
@@ -195,6 +196,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         from . import instruction_http
         if instruction_http.get(self, path, query):
+            return
+        from . import import_http
+        if import_http.get(self, path, query):
             return
         if media_http.handle_get(self, path, query):
             return
@@ -257,6 +261,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         from . import instruction_http
         if instruction_http.post(self, path, body):
+            return
+        from . import import_http
+        if import_http.post(self, path, body):
             return
         if path == "/api/media/session":
             return self._media_session(body)
