@@ -576,6 +576,10 @@ def export_download(target, result, workdir, output, source, runtime_sources=Non
         destination = output / "guide" / guide
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / guide, destination)
+    # Keep relative image links usable in the exported Markdown copies.
+    image_assets = ROOT / "docs/images"
+    if image_assets.is_dir():
+        shutil.copytree(image_assets, output / "guide/docs/images", dirs_exist_ok=True)
     render_guides(output)
     shutil.copyfile(ROOT / "LICENSE", output / "sources/OfflineWerk-LICENSE")
     all_sources = [source, *map(Path, result.get("source_artifacts", []))]

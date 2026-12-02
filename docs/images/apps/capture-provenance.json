@@ -1,0 +1,1644 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-12-02T07:21:21.100Z",
+  "source_sha": "0aceb3ad72f5d4a467b4d868e8429423ce8dc50c",
+  "product_tree_sha256": "4d7b2310964ce28f9a567e11a54dbd047abb0a532f1c56b9c37bea0faca99380",
+  "product_paths": [
+    "src",
+    "profiles",
+    "catalogs",
+    "packaging"
+  ],
+  "browser": {
+    "name": "Chromium",
+    "version": "158.0.8127.0",
+    "playwright_version": "1.62.1",
+    "headless": true,
+    "args": [
+      "--no-sandbox",
+      "--disable-dev-shm-usage",
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader"
+    ],
+    "rendering": "SwiftShader software WebGL; not a physical GPU"
+  },
+  "viewport": {
+    "width": 1366,
+    "height": 900
+  },
+  "fixture": {
+    "fixture": "tests.test_storage.VolumeFixture",
+    "synthetic": [
+      "USB mount identity",
+      "200 GiB capacity / 100 GiB free",
+      "qualified memory-policy probe",
+      "personal notes and partial practice records",
+      "generated PNGs, WAV and WebM test pattern",
+      "Takeout-style ZIP",
+      "unauthorized disabled cloud connections"
+    ],
+    "real": [
+      "LocalServer",
+      "Manager",
+      "SQLite databases",
+      "AppPlatform migration",
+      "bundled original practice guides",
+      "media indexing",
+      "photo archive verification and import",
+      "local HTTP UI"
+    ],
+    "no_live_accounts": true,
+    "network_policy": "non-loopback socket connections blocked",
+    "source_files_unchanged": true
+  },
+  "screenshots": [
+    {
+      "file": "dashboard.png",
+      "language": "en",
+      "view": "dashboard",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "bytes": 115926,
+      "sha256": "2d8409e2ab58ce737b5e3a10e861cb3434d65762cebc53c0ff02266edacdd4a8",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=dashboard"
+    },
+    {
+      "file": "knowledge.png",
+      "language": "en",
+      "view": "knowledge",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "bytes": 107230,
+      "sha256": "17b231586ad0b4e8afcbf9c190fa54d9181781b8f640fc382add0eb0cda0974e",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=knowledge"
+    },
+    {
+      "file": "maps.png",
+      "language": "en",
+      "view": "maps",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "bytes": 104574,
+      "sha256": "95792e1ce073b94399db6d1305565a8d177e819f5ac740734085e2387537992c",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=maps"
+    },
+    {
+      "file": "files.png",
+      "language": "en",
+      "view": "files",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "bytes": 93750,
+      "sha256": "4091e7809b8971c1ad927ebd0969f7cbfbdd9e8749853c7dd2bf9abba13b369d",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=files"
+    },
+    {
+      "file": "media.png",
+      "language": "en",
+      "view": "media",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 906
+      },
+      "bytes": 146123,
+      "sha256": "fdf7b4bd67a461404ce6819792c0d087e48a5bd07f65456ed7792916a5d59587",
+      "scenes": [],
+      "playback": {
+        "duration": 6,
+        "position": 2.0622,
+        "width": 640,
+        "height": 360,
+        "frames": 29,
+        "error": null
+      },
+      "url": "/dashboard#app=media"
+    },
+    {
+      "file": "cloud.png",
+      "language": "en",
+      "view": "cloud",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "bytes": 127291,
+      "sha256": "d1457ffea364a98269f45e4ccbf3aa445b56bbabc59c877bea5b83a88a4543ca",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=cloud"
+    },
+    {
+      "file": "imports.png",
+      "language": "en",
+      "view": "imports",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 723
+      },
+      "bytes": 76425,
+      "sha256": "e6046c0c6b652663cd8a6dbdc552e37af0f54197fbeed8786b65ce31554ff4d7",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=imports"
+    },
+    {
+      "file": "preparedness.png",
+      "language": "en",
+      "view": "preparedness",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 508
+      },
+      "bytes": 138677,
+      "sha256": "92cd12c8b8b663c49ba180a134d2712621b549085fc7db9f1053cb84a7cc2230",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=preparedness&guide=guide-preparedness-basics&lesson=household-outage-plan&mode=learning"
+    },
+    {
+      "file": "outdoors.png",
+      "language": "en",
+      "view": "outdoors",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 508
+      },
+      "bytes": 135917,
+      "sha256": "ae4287e918fcbb4c52289c4d70bb103cd7941f2c298c0fd6d9e183d0d12c8e4e",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=outdoors&guide=guide-outdoors-basics&lesson=tent-and-tarp-practice&mode=learning"
+    },
+    {
+      "file": "repair.png",
+      "language": "en",
+      "view": "repair",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 508
+      },
+      "bytes": 153290,
+      "sha256": "ea2007492dd6d651d4a1c590dace3efd810fe5e8ce40ec477718fd2f3b411647",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=repair&guide=guide-repair-basics&lesson=equipment-triage&mode=learning"
+    },
+    {
+      "file": "firstaid.png",
+      "language": "en",
+      "view": "firstaid",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "bytes": 118436,
+      "sha256": "642fa5bcdbdc60a6da6c1e497432ca69cd23539ba0b01cff2b29b15bdabf9490",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=first-aid"
+    },
+    {
+      "file": "three.png",
+      "language": "en",
+      "view": "three",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 279
+      },
+      "bytes": 108123,
+      "sha256": "75de12241430bd7dd222e0ddcb4aaef23f03707e9bc598c716142cfd8b247dee",
+      "scenes": [
+        {
+          "sceneId": "body-orientation",
+          "step": "arms",
+          "mode": "webgl",
+          "reason": "ready",
+          "disposed": false,
+          "lost": false,
+          "restores": 0,
+          "photoReady": false,
+          "yaw": 0,
+          "pitch": 0.12,
+          "distance": 3.8,
+          "fov": 75,
+          "frames": 3,
+          "drawCalls": 17,
+          "triangles": 1652,
+          "geometries": 17,
+          "textures": 0,
+          "width": 1030,
+          "height": 430,
+          "texturePixels": 0,
+          "disposedGeometries": 0,
+          "disposedMaterials": 0,
+          "disposedTextures": 0,
+          "pixelRatio": 1,
+          "activeViewers": 1,
+          "actual_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        }
+      ],
+      "playback": null,
+      "url": "/dashboard#app=three"
+    },
+    {
+      "file": "updates.png",
+      "language": "en",
+      "view": "updates",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "bytes": 127832,
+      "sha256": "408c174f24e054e3ccf5ecefe6f0a8f9d58e0d7cb7452954bae6c6dd849bfab2",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=updates"
+    },
+    {
+      "file": "storage.png",
+      "language": "en",
+      "view": "storage",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "bytes": 113262,
+      "sha256": "81d968f90bbec62cb940899b84514c0a2ce600db9d0547bb4b5c5239f6060cb3",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=setup"
+    },
+    {
+      "file": "dashboard.de.png",
+      "language": "de",
+      "view": "dashboard",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "bytes": 122912,
+      "sha256": "737a10d00f7bfac4cb631f0d4c46726e93611c2f1e6fa0fec00254aaa0ea9719",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=dashboard"
+    },
+    {
+      "file": "knowledge.de.png",
+      "language": "de",
+      "view": "knowledge",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "bytes": 111348,
+      "sha256": "e9c87f08c7f6f9691a992b5e07716fbc45a830738d54ef89d2d5cfe881b36737",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=knowledge"
+    },
+    {
+      "file": "maps.de.png",
+      "language": "de",
+      "view": "maps",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "bytes": 104888,
+      "sha256": "e968a5745fa696843c248830eabd2253f0ec3c739b83ce4fc79fcbe408da8c45",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=maps"
+    },
+    {
+      "file": "files.de.png",
+      "language": "de",
+      "view": "files",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "bytes": 95787,
+      "sha256": "56723f67394fe377ab2fcbab7a8734eb14e1b2b1fbac9ae98c770fe59f879c7c",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=files"
+    },
+    {
+      "file": "media.de.png",
+      "language": "de",
+      "view": "media",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 906
+      },
+      "bytes": 152011,
+      "sha256": "28eae58a148911fb7ae0b238812486ebf73c73fa4dd48f01d2a3aab3a885d478",
+      "scenes": [],
+      "playback": {
+        "duration": 6,
+        "position": 2.0662,
+        "width": 640,
+        "height": 360,
+        "frames": 57,
+        "error": null
+      },
+      "url": "/dashboard#app=media"
+    },
+    {
+      "file": "cloud.de.png",
+      "language": "de",
+      "view": "cloud",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "bytes": 136119,
+      "sha256": "01cad56747cb9d4adf012029530cc90506bc154a575d716c755b9e757e961543",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=cloud"
+    },
+    {
+      "file": "imports.de.png",
+      "language": "de",
+      "view": "imports",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 772
+      },
+      "bytes": 77375,
+      "sha256": "aa2ddee3f50eb6a0593abd8ee75189fea789db8fb6ab919d047f9bd84a6f0178",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=imports"
+    },
+    {
+      "file": "preparedness.de.png",
+      "language": "de",
+      "view": "preparedness",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 508
+      },
+      "bytes": 151182,
+      "sha256": "4a097bf2904eb7334caff7d76ff57d0d0c0593558380ef1d0d3e5e9702dcea56",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=preparedness&guide=guide-preparedness-basics&lesson=household-outage-plan&mode=learning"
+    },
+    {
+      "file": "outdoors.de.png",
+      "language": "de",
+      "view": "outdoors",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 508
+      },
+      "bytes": 153759,
+      "sha256": "4c994d847690a6a3022b584692297fa0536744f25e06f36c79e33d75d5df2f31",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=outdoors&guide=guide-outdoors-basics&lesson=tent-and-tarp-practice&mode=learning"
+    },
+    {
+      "file": "repair.de.png",
+      "language": "de",
+      "view": "repair",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 508
+      },
+      "bytes": 154657,
+      "sha256": "c928c327a71ed3ce3cca1b4a19abbfc1b56ad7111eaf35b57b5c3825b11f8c01",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=repair&guide=guide-repair-basics&lesson=equipment-triage&mode=learning"
+    },
+    {
+      "file": "firstaid.de.png",
+      "language": "de",
+      "view": "firstaid",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "bytes": 116818,
+      "sha256": "f9acbeaf4bb8b1a0d4ffa3153f250fafe0b0990cb9a2cf3a12b9226a97c9b233",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=first-aid"
+    },
+    {
+      "file": "three.de.png",
+      "language": "de",
+      "view": "three",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 279
+      },
+      "bytes": 119838,
+      "sha256": "fbadda810d580e787e9f27b3942fa90a3f48b4cd0c39e6166b4f07dea5c2de38",
+      "scenes": [
+        {
+          "sceneId": "body-orientation",
+          "step": "arms",
+          "mode": "webgl",
+          "reason": "ready",
+          "disposed": false,
+          "lost": false,
+          "restores": 0,
+          "photoReady": false,
+          "yaw": 0,
+          "pitch": 0.12,
+          "distance": 3.8,
+          "fov": 75,
+          "frames": 3,
+          "drawCalls": 17,
+          "triangles": 1652,
+          "geometries": 17,
+          "textures": 0,
+          "width": 1030,
+          "height": 430,
+          "texturePixels": 0,
+          "disposedGeometries": 0,
+          "disposedMaterials": 0,
+          "disposedTextures": 0,
+          "pixelRatio": 1,
+          "activeViewers": 1,
+          "actual_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        }
+      ],
+      "playback": null,
+      "url": "/dashboard#app=three"
+    },
+    {
+      "file": "updates.de.png",
+      "language": "de",
+      "view": "updates",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "bytes": 127150,
+      "sha256": "2e97377809197d4cb94d06a8cc7998425611eb621f08bbdfe0c1defa55ab16b4",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=updates"
+    },
+    {
+      "file": "storage.de.png",
+      "language": "de",
+      "view": "storage",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "bytes": 124435,
+      "sha256": "f669c8561ecb73147d7e2a15c63100a34542eab67c219c48d33c5fbdb5a3f9fb",
+      "scenes": [],
+      "playback": null,
+      "url": "/dashboard#app=setup"
+    }
+  ],
+  "external_requests": [],
+  "backend_external_requests": [],
+  "local_requests": [
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/dashboard.css"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/dashboard.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/brand.svg"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/storage-view.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/updates-view.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/native-updates-view.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/frontend"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/apps/files.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/media-view.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/apps/knowledge.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/apps/maps.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/apps/media.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/apps/cloud.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/cloud-view.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/import-view.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/apps/preparedness.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/instructions-view.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/apps/outdoors.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/apps/repair.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/apps/first-aid.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/scene3d-view.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/scene3d-models.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/status"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/platform/status"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/apps"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/dashboard"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/dashboard.css"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/dashboard.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/brand.svg"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/storage-view.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/updates-view.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/native-updates-view.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/frontend"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/apps/files.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/media-view.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/apps/knowledge.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/apps/maps.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/apps/media.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/apps/cloud.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/cloud-view.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/import-view.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/apps/preparedness.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/instructions-view.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/apps/outdoors.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/apps/repair.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/apps/first-aid.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/scene3d-view.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/scene3d-models.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/status"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/platform/status"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/apps"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/inventory"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/apps/knowledge/records"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/world"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/maps"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/apps/maps/records"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/library/browse"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/library/browse"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/library/browse"
+    },
+    {
+      "language": "en",
+      "method": "POST",
+      "path": "/api/media/register"
+    },
+    {
+      "language": "en",
+      "method": "POST",
+      "path": "/api/media/session"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/media/file-821e3373e961ada4cddbc2db732369241c0730c3e61ee40e/preview"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/media/status"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/media"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/media"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/media/collections"
+    },
+    {
+      "language": "en",
+      "method": "POST",
+      "path": "/api/media/register"
+    },
+    {
+      "language": "en",
+      "method": "POST",
+      "path": "/api/media/session"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/media/file-569724aee63cbd9886b025360bc7bb8dbf2378da6466dfe7/resume"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/stream/file-569724aee63cbd9886b025360bc7bb8dbf2378da6466dfe7"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/media/file-569724aee63cbd9886b025360bc7bb8dbf2378da6466dfe7/subtitles"
+    },
+    {
+      "language": "en",
+      "method": "POST",
+      "path": "/api/media/session"
+    },
+    {
+      "language": "en",
+      "method": "POST",
+      "path": "/api/media/session"
+    },
+    {
+      "language": "en",
+      "method": "POST",
+      "path": "/api/media/resume"
+    },
+    {
+      "language": "en",
+      "method": "POST",
+      "path": "/api/media/resume"
+    },
+    {
+      "language": "en",
+      "method": "POST",
+      "path": "/api/media/session"
+    },
+    {
+      "language": "en",
+      "method": "POST",
+      "path": "/api/media/resume"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/connection-providers"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/connections"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/cloud-jobs"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/imports/photos/status"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/imports/photos/status"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/instructions/lesson"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/instructions/lesson"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/instructions/lesson"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/instructions/emergency"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/instructions/catalog"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/3d/scenes"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/3d/scenes/body-orientation"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/scene3d.css"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/vendor/three/0.180.0/three.module.min.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/vendor/three/0.180.0/three.core.min.js"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/components/runtime"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/components/status"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/components/policy"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/native-updates/status"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/volumes"
+    },
+    {
+      "language": "en",
+      "method": "GET",
+      "path": "/api/vault/status"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/dashboard.css"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/dashboard.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/brand.svg"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/storage-view.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/updates-view.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/native-updates-view.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/frontend"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/apps/files.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/media-view.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/apps/knowledge.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/apps/maps.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/apps/media.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/apps/cloud.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/cloud-view.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/import-view.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/apps/preparedness.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/instructions-view.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/apps/outdoors.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/apps/repair.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/apps/first-aid.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/scene3d-view.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/scene3d-models.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/status"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/platform/status"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/apps"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/dashboard"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/dashboard.css"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/dashboard.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/brand.svg"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/storage-view.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/updates-view.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/native-updates-view.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/frontend"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/apps/files.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/media-view.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/apps/knowledge.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/apps/maps.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/apps/media.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/apps/cloud.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/cloud-view.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/import-view.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/apps/preparedness.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/instructions-view.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/apps/outdoors.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/apps/repair.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/apps/first-aid.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/scene3d-view.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/scene3d-models.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/status"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/platform/status"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/apps"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/inventory"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/apps/knowledge/records"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/world"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/maps"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/apps/maps/records"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/library/browse"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/library/browse"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/library/browse"
+    },
+    {
+      "language": "de",
+      "method": "POST",
+      "path": "/api/media/register"
+    },
+    {
+      "language": "de",
+      "method": "POST",
+      "path": "/api/media/session"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/media/file-821e3373e961ada4cddbc2db732369241c0730c3e61ee40e/preview"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/media/status"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/media"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/media"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/media/collections"
+    },
+    {
+      "language": "de",
+      "method": "POST",
+      "path": "/api/media/register"
+    },
+    {
+      "language": "de",
+      "method": "POST",
+      "path": "/api/media/session"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/media/file-569724aee63cbd9886b025360bc7bb8dbf2378da6466dfe7/resume"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/stream/file-569724aee63cbd9886b025360bc7bb8dbf2378da6466dfe7"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/media/file-569724aee63cbd9886b025360bc7bb8dbf2378da6466dfe7/subtitles"
+    },
+    {
+      "language": "de",
+      "method": "POST",
+      "path": "/api/media/session"
+    },
+    {
+      "language": "de",
+      "method": "POST",
+      "path": "/api/media/resume"
+    },
+    {
+      "language": "de",
+      "method": "POST",
+      "path": "/api/media/session"
+    },
+    {
+      "language": "de",
+      "method": "POST",
+      "path": "/api/media/resume"
+    },
+    {
+      "language": "de",
+      "method": "POST",
+      "path": "/api/media/session"
+    },
+    {
+      "language": "de",
+      "method": "POST",
+      "path": "/api/media/resume"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/connection-providers"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/connections"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/cloud-jobs"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/imports/photos/status"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/imports/photos/status"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/instructions/lesson"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/instructions/lesson"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/instructions/lesson"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/instructions/emergency"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/instructions/catalog"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/3d/scenes"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/3d/scenes/body-orientation"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/scene3d.css"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/vendor/three/0.180.0/three.module.min.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/vendor/three/0.180.0/three.core.min.js"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/components/runtime"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/components/status"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/components/policy"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/native-updates/status"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/volumes"
+    },
+    {
+      "language": "de",
+      "method": "GET",
+      "path": "/api/vault/status"
+    }
+  ],
+  "ui_errors": [],
+  "limits": [
+    "Source checkout, not an installed distribution or physical USB drive.",
+    "No real cloud account, native Kiwix archive, world map archive, VLC process or hardware acceptance.",
+    "Practice guides retain their original-draft status; no independently approved clinical guide is added.",
+    "No DOM edits, CSS injections, response substitutions or image retouching."
+  ],
+  "scripts": [
+    {
+      "file": "scripts/capture-readme.cjs",
+      "sha256": "ec787f54dfd99586e4fd7f2a1adb33deda3b65f9918e209ba133d91afcea8980"
+    },
+    {
+      "file": "scripts/readme-demo.py",
+      "sha256": "ff8e89854684b1a7852e343522d7c85a3eba5d26ee55124d81a9bce72b7a2a07"
+    }
+  ]
+}

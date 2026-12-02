@@ -2,91 +2,138 @@
 
 [English](README.md) | Deutsch
 
-**Dein eigener Offline-Computer für Wissen, Weltkarten und persönliche Dateien.**
+**Dein Wissen, deine Karten und deine persönlichen Dateien — gemeinsam auf deinem eigenen Offline-Computer.**
 
-OfflineWerk OS ist ein Linux-System auf Debian-Basis, das du auf einem geeigneten eigenen Computer installierst. Solange Internet verfügbar ist, lädst du deine Inhalte herunter. Danach kannst du sie auch ohne Internetverbindung benutzen. Programme liegen auf dem Systemlaufwerk; dein großer Datenbestand bleibt auf einer getrennten externen HDD oder SSD.
+OfflineWerk bringt deine Sammlungen in ein lokales Dashboard. Solange eine Verbindung besteht, bereitest du sie vor. Danach kannst du ohne öffentliches Internet lesen, hören, schauen und arbeiten. Die Programme liegen auf dem Systemlaufwerk; Dokumente, heruntergeladene Sammlungen, App-Einträge und Medien bleiben auf einer getrennten externen HDD oder SSD.
 
-## Verfügbarkeit
+> **Vorabversion 0.2.1:** Es gibt derzeit noch kein auf echter Hardware freigegebenes Installationsabbild zum Herunterladen. Die folgenden Screenshots zeigen die tatsächlich laufende Vorabversion mit erzeugten Beispieldaten; ihre Sammlungen und Gerätezustände gehören zu dieser Demonstration.
 
-**OfflineWerk OS 0.2.1 ist eine Vorabversion. Es gibt derzeit noch kein auf echter Hardware freigegebenes Installationsabbild zum Herunterladen.** Verwende diese Fassung noch nicht als einzige Informations- oder Navigationsquelle für einen Netzausfall.
+![OfflineWerk-Übersicht auf Deutsch mit Datenplattenstatus, Suche nach gespeicherten Einträgen und Anwendungskarten](docs/images/apps/dashboard.de.png)
 
-Ein ZIP-Archiv des Repositorys oder ein als „Source code“ bezeichnetes Downloadarchiv ist kein Installationsmedium. Wenn ein installierbares Abbild freigegeben wird, werden sein Gerätetyp, sein Freigabestand und die zugehörige Prüfsumme ausdrücklich angegeben. Bis dahin steht hier kein Installationsdownload bereit.
+**Ein gemeinsamer Einstieg:** Prüfe deine Datenplatte, sieh die aktuelle Aufgabe, öffne eine App und wechsle zwischen Deutsch und Englisch. Die Suche findet deine gespeicherten App-Einträge; Wissensarchive haben ihre eigene Suche in Kiwix. Siehe [Dashboard verwenden](docs/DASHBOARD.de.md).
 
-Öffne dein gemeinsames Dashboard über den OfflineWerk-Starter. Dort wechselst du zwischen Englisch und Deutsch, prüfst die Datenplatte und öffnest deine Anwendungen. Nach der Zuordnung einer bestehenden Platte wählst du **Anwendungsdaten vorbereiten**; vorhandene Sammlungen bleiben erhalten. Die [Dashboard-Anleitung](docs/DASHBOARD.de.md) erklärt den Ablauf.
+## Wofür du OfflineWerk nutzen kannst
 
-## Was du damit machen kannst
+| Wenn du es brauchst | Was du vorbereitest | Welche Apps du verwendest |
+| --- | --- | --- |
+| Dein Internetanschluss zu Hause fällt aus | Handbücher, Haushaltsnotizen, heruntergeladene Lesestoffe und eine lokale Mediensammlung | Dateien, Wissen, Vorsorge und Medien |
+| Du bist außerhalb zuverlässiger Netzabdeckung unterwegs | Heruntergeladene Karten, Tournotizen und Anleitungen für deine eigene Ausrüstung | Karten, Draußen, Dateien und 3D-Beispiele |
+| Du möchtest deine Unterlagen unabhängig vom Cloudzugang öffnen | Ausgewählte Cloud-Ordner, unterstützte Dokumentexporte und bereitgestellte Fotoarchive | Cloud2OfflineWerk, Fotoimporte und Dateien |
+| Du richtest einen Offline-Computer für deinen Haushalt ein | Einen gemeinsamen Bestand, einen Haushaltsplan für Ausfälle, Kontaktnotizen und eine zweite Sicherung | Übersicht, Vorsorge und Datenplatte |
 
-| Bereich | Dein Offline-Bestand |
-|---|---|
-| Wissen | Ausgewählte Wissensarchive herunterladen und mit Kiwix lokal lesen und durchsuchen, beispielsweise die deutschsprachige Wikipedia. |
-| Weltkarten | Das vollständige angebotene CoMaps-Weltarchiv vorbereiten und in CoMaps mit Offline-Suche, Routenplanung und topografischen Informationen verwenden. |
-| Zusätzliche Karten | Eigene passende Rasterkarten im Browser betrachten. Dieser Zusatzbetrachter bietet keine Routenberechnung. |
-| Persönliche Dateien | Dokumente auf der Datenplatte ablegen und mit den mitgelieferten Programmen öffnen. |
-| Cloud2OfflineWerk | Google Drive/Docs, OneDrive oder Synology WebDAV einrichten, Zugangsdaten im verschlüsselten Tresor behalten und geplante Importe sowie Konflikte mit lokalen Änderungen prüfen. |
-| Weitere Cloud- und NAS-Dienste | Nextcloud, WebDAV, Dropbox, S3-kompatiblen Speicher, SMB oder SFTP über denselben geführten Importablauf verbinden. |
-| Fotoexporte | Google-Takeout-Teile importieren, JSON-Metadaten zuordnen und Folgeexporte mit sichtbarer Abdeckung und Prüfung fehlender Teile aufbewahren. |
-| Aktualisierung | Neue Inhalte bei bestehender Internetverbindung laden, ihren Status sehen und bei verwalteten Archiven zu einer aufbewahrten Vorversion zurückkehren. |
-| Medien | Lokale Musik, Bilder und Videos durchsuchen, Wiedergabelisten/Alben und Abspielpositionen speichern und passende Dateien im Browser oder installierten VLC öffnen. |
-| Praktische Anleitungen | Zehn zweisprachige Anleitungen für Vorsorge, Zelt/Tarp, einfache Knoten, ein erlaubtes Lagerfeuer und Geräteplanung installieren; Checklisten und eigene Notizen je Ausgabe speichern. |
-| 3D-Abbildungen | Lokale Schemata zur Körperorientierung, zu Unterständen und Knoten oder ein unterstütztes 360°-Foto mit Tastatursteuerung und vollständiger Text-/2D-Alternative betrachten. |
+Was offline verfügbar ist, hängt von den tatsächlich geladenen Beständen ab. Große Weltkarten- und Wissensarchive lädst du separat. Eine ausgewählte Quelle ist noch kein abgeschlossener Download.
 
-Öffne **Vorsorge**, **Draußen** oder **Reparatur und Energie** und wähle **Mitgelieferte Übungsanleitungen installieren**, um die enthaltenen eigenen Anleitungen auf deine Datenplatte zu kopieren. Die [Anleitungsübersicht](docs/INSTRUCTIONS.de.md) erklärt Übungen, Updates und optionale Abbildungen. **Erste Hilfe** besitzt getrennte Lern- und Notfallinformationsansichten; ein unabhängig freigegebenes medizinisches Paket ist nicht enthalten.
+## Entdecke die Apps
 
-**3D-Beispiele** verwendet das enthaltene Three.js ohne Netzwerkanfragen.
-Die [3D-Anleitung](docs/3D_GUIDES.de.md) erklärt Steuerung, lokale Panoramen und
-Grafikgrenzen. Schemata sind keine medizinische Freigabe oder Baufreigabe.
+Jede Sprache besitzt echte Aufnahmen ihrer eigenen Oberfläche mit synthetischen Dateien, Übungsnotizen und Fotoarchiven. Die Wissens-, Karten- und Medienseiten zeigen ihre lokalen Funktionen; Kiwix, CoMaps und VLC öffnen sich separat. Die Aufnahmen zeigen Sammlungsverwaltung und Startschaltflächen einschließlich sichtbarer fehlender Inhalte oder Einrichtung.
 
-Die Programme gehören in das passende OfflineWerk-Installationsabbild. Große Karten- und Wissensbestände werden bei der Ersteinrichtung separat heruntergeladen. Die Auswahl einer Quelle allein macht ihren Inhalt noch nicht offline verfügbar.
+### Dateien und Medien
 
-## Für welche Geräte ist OfflineWerk vorgesehen?
+| **Dateien** | **Medien** |
+| --- | --- |
+| ![Dateien-App mit dem lokalen Beispielbestand](docs/images/apps/files.de.png) | ![Medien-App mit erzeugten lokalen Medien und Wiedergabesteuerung](docs/images/apps/media.de.png) |
+| Gehe Bibliotheksordner durch, finde indizierte Dateinamen und öffne Vorschauen unterstützter Texte, Bilder und Medien. Öffne Office-Dokumente mit der installierten Anwendung oder arbeite im Dateimanager weiter. | Durchsuche Musik, Bilder und Videos. Lege Wiedergabelisten oder Alben an, spiele unterstützte Dateien ab, springe zu einer anderen Stelle und setze später dort fort. Für die native Wiedergabe steht bei vorhandener Installation VLC bereit. |
+| **Ausprobieren:** Lege das Handbuch deines Radios und eine Haushaltscheckliste auf der Datenplatte ab. Finde und öffne sie anschließend bei getrennter Netzwerkverbindung. | **Ausprobieren:** Stelle eine Wiedergabeliste für eine lange Fahrt zusammen oder halte Familienvideos ohne Streaming-Abonnement bereit. |
+| [Dateien finden und öffnen](docs/FILES.de.md) | [Mediensammlung aufbauen und nutzen](docs/MEDIA.de.md) |
 
-| Gerät | Vorgesehene Ausgabe | Aktueller Stand |
-|---|---|---|
-| 64-Bit-PC oder Laptop mit Intel- oder AMD-Prozessor | PC-Installationsabbild auf Debian 13 | In Vorbereitung; noch keine allgemeine Hardwarefreigabe. |
-| Raspberry Pi 4 Model B oder Raspberry Pi 5 mit mindestens 4 GB RAM | Eigenes 64-Bit-Abbild auf Raspberry Pi OS 13 | In Vorbereitung; noch kein auf diesen Geräten geprüftes Abbild. |
+Deine Originale bleiben auf der Datenplatte. Wiedergabelisten und Alben verweisen auf diese Dateien und erzeugen keine weitere Kopie. Die Browserwiedergabe hängt von Dateiformat und Codec ab. Eine Dateinamensuche ist keine Volltextsuche über sämtliche Dokumente.
 
-Das PC-Abbild ist nicht für ARM-Computer bestimmt. Andere Raspberry-Pi-Modelle, beliebige ARM-Geräte und Apple-Silicon-Macs sind durch diese Liste nicht abgedeckt. Prüfe vor dem Installieren immer die Geräteliste der konkreten Veröffentlichung.
+### Wissen und Karten
 
-Für einen PC sind **8 GB RAM** und **128 GB Systemlaufwerk** ein sinnvoller Ausgangspunkt. Für den Raspberry Pi sind **mindestens 4 GB RAM** und eine **microSD-Karte mit mindestens 32 GB** vorgesehen; empfohlen sind 8 GB RAM und 64 GB microSD. Hinzu kommt jeweils eine **externe Datenplatte**, für einen größeren Bestand beispielsweise mit **2 TB**. Beim Raspberry Pi brauchst du außerdem ein passendes Netzteil sowie Bildschirm, Tastatur und Maus. Diese Ausstattung ist keine Garantie für jedes Gerät oder jede Datensammlung. Für die Ersteinrichtung und neue Inhalte benötigst du Internet.
+| **Wissen** | **Karten** |
+| --- | --- |
+| ![Wissen-App mit lokalen Archivfunktionen und dem tatsächlichen Zustand noch nicht installierter Archive](docs/images/apps/knowledge.de.png) | ![Karten-App mit Weltarchivfunktionen und dem tatsächlichen lokalen Verfügbarkeitszustand](docs/images/apps/maps.de.png) |
+| Wähle Wissensarchive wie eine Wikipedia-Ausgabe, prüfe ihren lokalen Zustand und öffne heruntergeladene ZIM-Archive in Kiwix. Behalte eigene Notizen zu deinem Lesestoff. | Plane und lade das vollständige Weltarchiv des gewählten CoMaps-Manifests. Öffne CoMaps für Offline-Ortssuche, Routenplanung und vorhandene topografische Informationen; halte deine eigenen Tournotizen fest. |
+| **Ausprobieren:** Lade vor einer Reise eine passende Enzyklopädie-Ausgabe herunter und schlage später einen Artikel ohne Verbindung in Kiwix nach. | **Ausprobieren:** Bereite deinen Kartenbestand zu Hause vor und plane anschließend in CoMaps ohne öffentliches Internet die Route zu deinem nächsten Halt. |
+| [Wissensquellen auswählen](catalogs/README.de.md) | [Weltarchiv vorbereiten](docs/WORLD_MAPS.de.md) · [CoMaps verwenden](docs/COMAPS.de.md) |
 
-## So richtest du deinen Offline-Computer ein
+Die Aufnahmen zeigen die Sammlungsverwaltung, keine bereits heruntergeladene Wikipedia oder laufende Navigation. Der enthaltene Browserbetrachter öffnet außerdem passende Rasterkarten, berechnet aber keine Routen. Für eine laufende Standortanzeige brauchst du einen geeigneten funktionierenden GPS-/GNSS-Empfänger. Gespeicherte Karten bestätigen weder aktuellen Verkehr und Sperrungen noch jeden Weg oder jede Adresse.
 
-Sobald ein passendes freigegebenes Abbild vorliegt:
+### Cloud2OfflineWerk und Fotoimporte
 
-1. **Geräteausgabe auswählen.** Nimm das Abbild für deinen PC oder dein ausdrücklich unterstütztes Raspberry-Pi-Modell und prüfe seine mitgelieferte Prüfsumme.
-2. **System installieren.** Beim PC startest du vom Installationsstick und wählst das Systemlaufwerk. Beim Raspberry Pi schreibst du dessen eigenes Abbild auf das dafür vorgesehene Systemmedium. Sichere vorhandene Daten vorher; das Schreiben eines Abbilds überschreibt das gewählte Medium.
-3. **Datenplatte verbinden.** Verwende eine separate, beschreibbare externe HDD oder SSD mit ext4. Eine verschlüsselte Platte musst du zuerst entsperren. Du kannst eine vorhandene Platte ohne Formatieren übernehmen oder eine andere Platte ausdrücklich mit gerätegebundener Löschbestätigung vorbereiten; siehe [Datenträgereinrichtung und Wiederherstellung](docs/STORAGE_LIFECYCLE.de.md).
-4. **OfflineWerk öffnen.** Starte „OfflineWerk“ im Anwendungsmenü und registriere die vorbereitete Datenplatte im Einrichtungsassistenten.
-5. **Bestand herunterladen.** Wähle Wissensarchive, prüfe den Weltkartenplan und richte bei Bedarf deine Cloud-Zugänge ein. Warte auf die tatsächlich bestätigten Downloads.
-6. **Ohne Internet ausprobieren.** Trenne die Netzwerkverbindungen, starte neu und öffne Wissen, Karten und wichtige Dokumente. Plane auch eine Route, die du später wirklich benötigen würdest.
+| **Cloud2OfflineWerk** | **Fotoimporte** |
+| --- | --- |
+| ![Cloud2OfflineWerk mit Anbietereinrichtung und einer Beispielverbindung](docs/images/apps/cloud.de.png) | ![Fotoimporte mit einem bereitgestellten synthetischen Fotoexportarchiv](docs/images/apps/imports.de.png) |
+| Richte ausgewählte Ordner aus Google Drive/Docs, Microsoft OneDrive, Synology oder anderen unterstützten Diensten ein. Führe einen Erstimport aus, plane Folgeimporte und prüfe Aufgaben, Abdeckungsausnahmen und Konflikte mit lokalen Änderungen. | Stelle Google-Takeout-Archivteile bereit, prüfe den angegebenen Exportumfang und importiere Fotos mit ihren zugehörigen JSON-Metadaten. Behalte Folgeexporte und erkenne fehlende Teile oder ungeklärte Abdeckung. |
+| **Ausprobieren:** Halte lokale Kopien ausgewählter Dokumente aus Drive oder einem NAS bereit, damit du sie bei einem Internetausfall öffnen kannst. | **Ausprobieren:** Fordere selbst einen Fotoexport an, lade sämtliche Teile herunter und importiere ihn in deinen Offline-Bestand. |
+| [Cloud-Konten verbinden](docs/CLOUD_CONNECTIONS.de.md) · [Weitere Cloud- und NAS-Dienste](docs/NAS_PROVIDERS.de.md) | [Google-Photos-Exporte importieren](docs/PHOTO_IMPORT.de.md) |
 
-Die [Anleitung zu Installation, Ersteinrichtung und Nutzung](docs/INSTALL.de.md) führt durch diese Schritte. Die [Hinweise zu den Inhaltsquellen](catalogs/README.de.md) erklären, welche Inhalte sich automatisch aktualisieren lassen.
+Unterstützt werden auch Nextcloud, WebDAV, Dropbox, S3-kompatibler Speicher, SMB und SFTP. Cloud-Importe kopieren **vom Anbieter nach OfflineWerk**; lokale Bearbeitungen werden nicht hochgeladen. Unterstützte Google-Dokumente erhalten bearbeitbare und PDF-Kopien. Zugangsdaten liegen im verschlüsselten Tresor, den du vor zugangsdatenabhängigen Aufgaben manuell entsperrst. Ein erreichbares NAS im LAN kann ohne öffentliches Internet funktionieren.
 
-## Was du vor dem ersten großen Download wissen solltest
+Eine neue OAuth-Anmeldung verwendet einen zweiten vertrauenswürdigen Rechner mit Browser und rclone. Fotoimporte nutzen die von dir bereitgestellten Archive: OfflineWerk fordert keine Takeout-Exporte an und bietet keinen Google-Photos-Liveabgleich. Die Beispielverbindung ist kein autorisiertes persönliches Konto.
 
-**Plane Platz für neue und vorherige Ausgaben ein.** Der Weltkartenplan zeigt dir vor dem Laden die aktuelle Dateizahl und Gesamtgröße. Ein Update kann vorübergehend Platz für mehrere vollständige Ausgaben benötigen. Wissensarchive und Cloud-Dateien kommen hinzu. Frühere Fassungen werden nicht automatisch entfernt.
+### Vorsorge und Draußen
 
-**Cloud-Kopien laufen in eine Richtung.** OfflineWerk lädt vom Anbieter auf deine Datenplatte. Lokale Bearbeitungen werden als Konflikte erhalten und nicht hochgeladen. Unterstützte Google-Dokumente erhalten bearbeitbare und PDF-Kopien; nicht unterstützte Objekte bleiben sichtbare Ausnahmen. Eine neue OAuth-Autorisierung verwendet einen zweiten vertrauenswürdigen Rechner mit Browser und rclone. Folge der [Cloud- und NAS-Anleitung](docs/CLOUD_CONNECTIONS.de.md) und öffne wichtige Dateien anschließend ohne Netzwerk.
+| **Vorsorge** | **Draußen** |
+| --- | --- |
+| ![Vorsorge-App mit interaktiver Haushaltsanleitung und beispielhaftem Übungsfortschritt](docs/images/apps/preparedness.de.png) | ![Draußen-App mit einer interaktiven Ausrüstungsanleitung](docs/images/apps/outdoors.de.png) |
+| Bearbeite einen Haushaltsplan für Ausfälle, Kontaktkarten und Treffpunkte oder eine Übung zur Vorratsrotation. Nutze Materiallisten, Schritt-Checklisten, Kontrollfragen und persönliche Notizen. | Übe die Auswahl eines erlaubten Lagerplatzes, den Aufbau von Zelt oder niedrigem Tarp, einen einfachen Knoten am Tisch und die Schritte für ein kleines Lagerfeuer, wo es ausdrücklich erlaubt ist. Ausgewählte Lektionen bieten optionale 3D-Abbildungen. |
+| **Ausprobieren:** Vereinbare, wo sich dein Haushalt bei einer Störung trifft, und halte eure eigenen Absprachen beim Durchgehen der Anleitung fest. | **Ausprobieren:** Gehe vor einer Tour deine eigene Zeltausrüstung durch, markiere geübte Schritte und notiere, was du noch einpacken musst. |
+| [Anleitungen lesen und üben](docs/INSTRUCTIONS.de.md) | [Outdoor-Lektionen und Abbildungen nutzen](docs/INSTRUCTIONS.de.md) |
 
-**Karten haben inhaltliche Grenzen.** Offline-Suche und Routen beruhen auf den gespeicherten Daten. Aktueller Verkehr, neue Sperrungen und eine lückenlose Erfassung jedes Weges oder jeder Adresse sind damit nicht zugesichert. Topografische Informationen ersetzen kein weltweit vollständiges amtliches Kartenwerk. Für eine laufende Standortanzeige benötigt dein Computer einen passenden, tatsächlich offline funktionierenden GPS-/GNSS-Empfänger.
+Wähle in Vorsorge, Draußen oder Reparatur und Energie **Mitgelieferte Übungsanleitungen installieren**. Damit werden die **drei enthaltenen Pakete mit zehn zweisprachigen Lektionen und 44 Schritten** ohne Download auf deiner Datenplatte eingerichtet. Du kannst innerhalb der aktuellen App suchen, Fragen beantworten, Fortschritt speichern und Notizen aus früheren Ausgaben erneut öffnen.
 
-**Eine Datenplatte ist noch keine zweite Sicherung.** Bewahre unersetzliche Dokumente zusätzlich auf einem anderen Datenträger auf. Schließe Programme und wirf die Datenplatte sauber aus, bevor du sie abziehst.
+Die enthaltenen Lektionen sind eigene Entwürfe; eine unabhängige Fachprüfung steht aus. Eine gespeicherte Checkliste hält deine Übung fest. Sie bestätigt keine sichere Konstruktion und erlaubt kein Feuer. Die Anleitung zur Vorratsrotation hilft dir, deine eigenen Kontrollen und Notizen zu organisieren.
 
-Die [Fotoimport-Anleitung](docs/PHOTO_IMPORT.de.md) erklärt, wie du vollständige
-oder inkrementelle Google-Photos-Exporte bereitstellst. OfflineWerk importiert
-die gelieferten Archive; es fordert Takeout-Exporte nicht automatisch an und
-belegt keine vollständige Sicherung des aktuellen Kontos. Siehe
-[weitere Cloud- und NAS-Dienste](docs/NAS_PROVIDERS.de.md) für Einrichtung und
-Grenzen der einzelnen Anbieter.
+### Reparatur und Energie sowie Erste Hilfe
 
-## Im Alltag
+| **Reparatur und Energie** | **Erste Hilfe** |
+| --- | --- |
+| ![App Reparatur und Energie mit einer praktischen Geräte- oder Energielektion](docs/images/apps/repair.de.png) | ![Erste-Hilfe-App mit dem tatsächlichen Freigabestatus ihrer Inhalte](docs/images/apps/firstaid.de.png) |
+| Lies Anleitungen zu Licht und Wärme, zur äußeren Geräteprüfung und zur Abschätzung eines Energiebudgets für kleine Geräte. Halte Gerätenotizen und Verweise auf die unter Dateien abgelegten Handbücher fest. | Öffne getrennte Lern- und Notfallinformationsansichten, sieh den allgemeinen Notrufhinweis und prüfe den Freigabestatus medizinischer Inhalte. Zum Lernen steht eine schematische Körperorientierung zur Verfügung. |
+| **Ausprobieren:** Gehe die Checkliste für Taschenlampen oder kleine Akkugeräte durch und notiere eigene Messwerte und Serviceunterlagen. | **Aktueller Umfang:** Erkunde die Oberfläche und die Bezeichnungen der Körperbereiche. Ein unabhängig freigegebenes medizinisches Paket oder Behandlungsabläufe sind nicht enthalten. |
+| [Geräte- und Energieübungen](docs/INSTRUCTIONS.de.md) | [Erste-Hilfe-Inhalte und ihre aktuellen Grenzen](docs/INSTRUCTIONS.de.md) |
 
-Öffne „OfflineWerk“, verbinde deine Datenplatte und prüfe die **Übersicht**. **Wissen**, **Karten**, **Dateien**, **Medien** und **Cloud2OfflineWerk** öffnen deine Sammlungen und Werkzeuge. Über die Sprachauswahl wechselst du zwischen Englisch und Deutsch. Erweiterte Quellen- und Weltkarteneinstellungen bleiben unter **Sammlungen und Quellen einrichten** verfügbar; diese Steuerungen sind derzeit auf Deutsch.
+Reparatur und Energie erklärt die Berechnungen und Prüfungen als Lernübungen; du hältst deine eigenen Ergebnisse fest. Die Erste-Hilfe-Oberfläche und das Körperschema ersetzen weder eine qualifizierte Erste-Hilfe-Ausbildung noch eine freigegebene medizinische Anleitung.
 
-Automatische Aktualisierungen benötigen ein eingeschaltetes Gerät, eine angemeldete Sitzung und die verfügbare Datenplatte. Cloud-Aufgaben warten zusätzlich auf das manuelle Entsperren des Tresors und eine erreichbare Quelle; ein NAS im LAN funktioniert auch ohne öffentliches Internet. Ein fehlgeschlagener Download wird nicht als neue verfügbare Archivfassung angezeigt. Wiederhole deinen praktischen Test ohne Netzwerk nach wichtigen Änderungen.
+### Lokale 3D-Abbildungen
 
-Updates einer bestehenden Installation beschreibt [OfflineWerk aktuell halten](docs/MAINTENANCE.de.md). Kompatible App- und Inhaltsupdates erhalten deine Daten und benötigen kein neues Installationsabbild.
+![OfflineWerk-3D-Beispiele mit einem tatsächlich lokal gerenderten Körperschema und zugehöriger Steuerung](docs/images/apps/three.de.png)
+
+Drehe, vergrößere und fokussiere ausgewählte Teile der **Körper-, Unterkunfts- und Knotenschemata** oder betrachte ein unterstütztes lokales 360°-Foto. Three.js und die erforderlichen Ressourcen sind lokal enthalten. Vollständiger Text und 2D-Alternativen bleiben verfügbar, wenn du 3D ausschaltest oder dein Grafiksystem es nicht bereitstellen kann.
+
+**Ausprobieren:** Fokussiere die Abdeckung oder Stützen einer Unterkunftsabbildung, während du den zugehörigen Übungsschritt liest. Die Modelle erklären ausgewählte Teile. Sie beurteilen kein echtes Material, keine Tragfähigkeit und keine Erkrankung. Siehe [3D-Steuerung und zugängliche Alternativen](docs/3D_GUIDES.de.md).
+
+### Deine Datenplatte und Updates
+
+| **Datenplatte** | **Updates** |
+| --- | --- |
+| ![Datenplattenansicht mit dem Beispielarbeitsbereich und Einrichtungsfunktionen](docs/images/apps/storage.de.png) | ![Updateansicht mit Kanaleinstellungen und dem tatsächlichen Zustand des Herausgebervertrauens](docs/images/apps/updates.de.png) |
+| Ordne eine passende Platte zu, bereite die gemeinsame Ordnerstruktur und die App-Datenbanken vor, verwalte den Zugangsdaten-Tresor und öffne Sicherungs- oder Wiederherstellungsaktionen. Vorhandene Platten lassen sich ohne Formatieren übernehmen. | Prüfe kompatible App- und Inhaltsupdates, lade sie herunter und installiere sie über die Oberfläche. Debian-Wartung und die Installation festgelegter CoMaps-/Runtime-Versionen besitzen eigene Schaltflächen im selben Bereich. |
+| **Ausprobieren:** Sammle die benötigten Dateien auf der externen Platte und erstelle dann eine zusätzliche Sicherung auf einem zweiten Gerät. Falls Formatieren erforderlich ist, bleibt es eine eigene Aktion mit gerätegebundener Bestätigung. | **Ausprobieren:** Erlaube automatische Updateprüfungen bei bestehender Verbindung, installiere anschließend ein kompatibles App-Update und nutze deinen bisherigen Bestand weiter. |
+| [Datenplatte vorbereiten, sichern und wiederherstellen](docs/STORAGE_LIFECYCLE.de.md) | [Installiertes System aktuell halten](docs/MAINTENANCE.de.md) |
+
+Kompatible App- und Inhaltsupdates erhalten deine persönlichen Daten und **benötigen keine Neuinstallation des Betriebssystems**. Automatische Prüfung, optionale Downloads und die Aktivierung freigegebener Inhalte sind von der Installation ausführbaren Codes getrennt. Diese verlangt deine Aktion und Administrator-Authentifizierung. Der Image-Herausgeber muss den signierten Updatekanal zunächst einrichten; ein nicht eingerichteter Kanal bleibt sichtbar uneingerichtet.
+
+## Dein erster Offline-Bestand
+
+Sobald ein passendes, freigegebenes Installationsabbild verfügbar ist:
+
+1. **Die richtige Ausgabe installieren.** Prüfe Geräteliste und Prüfsumme der Veröffentlichung. Der PC verwendet eine ISO, ein unterstützter Raspberry Pi sein eigenes Datenträgerabbild. Sichere das gewählte Systemmedium vor dem Überschreiben.
+2. **Datenplatte verbinden.** Verwende eine separate, beschreibbare ext4-HDD oder -SSD. Entsperre verschlüsselte Platten zuerst, registriere sie anschließend im Assistenten und bereite die Anwendungsdaten vor.
+3. **Einen nützlichen Anfangsbestand wählen.** Ergänze wichtige Dokumente, ein Wissensarchiv, deine benötigten Karten und einige Medien. Installiere die mitgelieferten Übungsanleitungen und richte nur die tatsächlich gewünschten Cloud-Ordner ein.
+4. **Den Abschluss abwarten.** Prüfe den tatsächlichen Archiv- und Importzustand, freien Speicher und noch ungeklärte Ausnahmen.
+5. **Offline ausprobieren.** Trenne die Netzwerkverbindung, starte neu und öffne einen Artikel, ein Handbuch und eine Mediendatei. Probiere eine Route in CoMaps und prüfe deine eigenen Notizen.
+
+Die [Anleitung zu Installation und erster Nutzung](docs/INSTALL.de.md) führt durch den Ablauf. Ein Repository-ZIP oder ein Download mit der Bezeichnung „Source code“ ist kein Installationsmedium. Der [aktuelle Prüfstand](docs/VALIDATION.de.md) hält fest, welche Teile tatsächlich geprüft wurden.
+
+## Geeignete Geräte und Speicher
+
+| Gerät | Vorgesehenes System | Ausgangspunkt |
+| --- | --- | --- |
+| 64-Bit-PC oder Laptop mit Intel-/AMD-Prozessor | PC-ISO auf Debian-13-Basis | 8 GB RAM und 128 GB Systemlaufwerk |
+| Raspberry Pi 4 Model B oder Raspberry Pi 5 | Eigenes 64-Bit-Datenträgerabbild auf Raspberry-Pi-OS-13-Basis | Mindestens 4 GB RAM und 32 GB microSD; empfohlen 8 GB RAM und 64 GB microSD |
+
+Beide benötigen eine getrennte Datenplatte. **2 TB sind ein Beispiel für einen größeren Bestand, keine Zusage, dass jedes gewünschte Archiv darauf passt.** Plane Platz für neue und aufbewahrte frühere Ausgaben, Importe, Medien und Sicherungen ein. Der Weltkartenplan zeigt vor dem Download die aktuelle Dateizahl und Größe. Frühere verwaltete Archivfassungen werden nicht automatisch entfernt.
+
+Das sind vorgesehene Konfigurationen, keine Hardwarefreigaben. Andere Pi-Modelle, beliebige ARM-Geräte und Apple-Silicon-Macs sind nicht abgedeckt. Ein Pi benötigt außerdem ein passendes Netzteil sowie Bildschirm, Tastatur und Maus.
+
+## Halte deinen Offline-Bestand nutzbar
+
+- **Prüfe, was wirklich lokal liegt.** Eine eingerichtete Quelle oder ein verbundenes Konto belegt keinen vollständigen Download. Öffne wichtige Dateien bei getrennter Netzwerkverbindung.
+- **Plane, wann Updates laufen können.** Der Rechner muss eingeschaltet, eine Desktopsitzung angemeldet und die registrierte Datenplatte verfügbar sein. Cloud-Aufgaben benötigen zusätzlich den manuell entsperrten Tresor und eine erreichbare Quelle.
+- **Bewahre eine zweite Sicherung auf.** Eine einzelne externe Platte ist keine weitere Kopie unersetzlicher Dateien. Schließe Anwendungen und wirf die Platte vor dem Abziehen sauber aus.
 
 ## Lizenz und Quellen
 
-OfflineWerk selbst steht unter der [MIT-Lizenz](LICENSE). Die mitgelieferten Programme sowie Karten, Wissensarchive und andere Inhalte behalten ihre eigenen Lizenzen und Quellenangaben. Diese Hinweise bleiben auch bei einer Weitergabe des Systems oder seiner Inhalte maßgeblich.
+OfflineWerk selbst steht unter der [MIT-Lizenz](LICENSE). Mitgelieferte Programme, Karten, Wissensarchive und andere Inhalte behalten ihre eigenen Lizenzen und Quellenangaben. Diese Hinweise gelten auch bei einer Weitergabe des Systems oder seiner Inhalte.

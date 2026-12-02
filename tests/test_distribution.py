@@ -1,5 +1,6 @@
 """Exercise build boundaries and the real release exporter without building an OS."""
 import importlib.util
+import base64
 import copy
 import io
 import json
@@ -12,7 +13,7 @@ import tempfile
 import unittest
 from unittest import mock
 from html.parser import HTMLParser
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("distribution", ROOT / "scripts/build-distribution.py")
@@ -307,6 +308,45 @@ class DistributionTests(unittest.TestCase):
         self.assertIn('[English](SOURCES.md)', (output / "SOURCES.de.md").read_text())
         for relative, _, _ in builder.GUIDES:
             self.assertEqual((output / "guide" / relative).read_bytes(), (ROOT / relative).read_bytes())
+
+    @unittest.skipUnless(importlib.util.find_spec("markdown"), "python3-markdown is a build-host dependency")
+    def test_exported_markdown_readme_images_resolve_to_identical_local_bytes(self):
+        import markdown
+
+        class Images(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.sources = []
+
+            def handle_starttag(self, tag, attrs):
+                if tag == "img":
+                    self.sources.extend(value for key, value in attrs if key == "src")
+
+        result, output, source = self.export_fixture()
+        snapshot = builder.freeze_source(source, self.base)
+        relative = Path("docs/images/apps/export-regression.png")
+        image = snapshot / relative
+        image.parent.mkdir(parents=True, exist_ok=True)
+        image.write_bytes(base64.b64decode(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII="))
+        for name in ("README.md", "README.de.md"):
+            readme = snapshot / name
+            readme.write_text(readme.read_text() + "\n![Export image fixture](" + relative.as_posix() + ")\n")
+        with mock.patch.object(builder, "ROOT", snapshot):
+            builder.export_download("pc-amd64", result, self.base, output, source)
+        for name in ("README.md", "README.de.md"):
+            readme = output / "guide" / name
+            parser = Images()
+            parser.feed(markdown.markdown(readme.read_text()))
+            self.assertIn(relative.as_posix(), parser.sources)
+            for address in parser.sources:
+                url = urlsplit(address)
+                if url.scheme or url.netloc:
+                    continue
+                target = (readme.parent / unquote(url.path)).resolve()
+                self.assertTrue(target.is_relative_to(output / "guide"), address)
+                self.assertTrue(target.is_file(), (name, address))
+                self.assertEqual(target.read_bytes(), (snapshot / unquote(url.path)).read_bytes(), (name, address))
 
     def test_export_rejects_missing_or_mismatched_branding_before_writing(self):
         result, output, source = self.export_fixture()
