@@ -22,7 +22,7 @@ Open your common dashboard with the OfflineWerk launcher. Switch between English
 | World maps | Prepare the complete world archive offered by CoMaps and use it in CoMaps with offline search, route planning, and topographic information. |
 | Additional maps | View your own compatible raster maps in the browser. This additional viewer does not calculate routes. |
 | Personal files | Store documents on the data drive and open them with the included applications. |
-| Cloud copies | Copy files from configured cloud accounts to your data drive and read them there without signing in to the provider. |
+| Cloud2OfflineWerk | Set up Google Drive/Docs, OneDrive or Synology WebDAV, keep credentials in your encrypted vault, and review scheduled imports and local-edit conflicts. |
 | Updates | Download new content while connected to the internet, check its status, and return to a retained previous version of a managed archive. |
 | Media | Browse local music, pictures and videos, save playlists/albums and playback positions, and open compatible files in the browser or installed VLC. |
 
@@ -56,7 +56,7 @@ The [installation, setup, and usage guide](docs/INSTALL.md) walks you through th
 
 **Allow space for both new and previous versions.** Before downloading, the world map plan shows the current file count and total size. An update may temporarily need space for several complete versions. Knowledge archives and cloud files need additional space. Older versions are not removed automatically.
 
-**Cloud copies run in one direction.** OfflineWerk downloads from the provider to your data drive. Local edits are not uploaded back to the cloud. Cloud documents, notebooks, and photo services may need special exports; try opening some important files without an internet connection.
+**Cloud copies run in one direction.** OfflineWerk downloads from the provider to your data drive. Local edits are retained as conflicts and are not uploaded. Supported Google documents receive editable and PDF copies; unsupported objects remain visible exceptions. New OAuth authorization uses a second trusted computer with a browser and rclone. Follow the [cloud and NAS guide](docs/CLOUD_CONNECTIONS.md), then open important files without a network connection.
 
 **Maps have limits.** Offline searches and routes use the stored data. They do not guarantee current traffic information, new closures, or complete coverage of every path and address. Topographic information does not replace a complete set of official maps of the world. To show your current position continuously, your computer needs a suitable GPS/GNSS receiver that actually works offline.
 
@@ -64,9 +64,9 @@ The [installation, setup, and usage guide](docs/INSTALL.md) walks you through th
 
 ## Everyday use
 
-Open “OfflineWerk”, connect your data drive, and check the overview to see whether it is available. The interface currently uses German labels: **“Wissen & Karten”** opens the knowledge library and CoMaps, **“Cloud-Abzüge”** shows your cloud copy jobs, and **“Eigene Dateien”** shows your local files.
+Open “OfflineWerk”, connect your data drive, and check **Overview**. **Knowledge**, **Maps**, **Files**, **Media**, and **Cloud2OfflineWerk** open your collections and tools. Use the language selector for English or German. Advanced source and world-map settings remain in **Collection and source settings**, whose controls currently use German labels.
 
-Automatic updates require the computer to be on, a logged-in session, the data drive to be available, and an internet connection for new downloads. A failed download is not shown as a newly available archive version. Use **“Bereitschaft prüfen”** to check readiness, and repeat your practical test without a network connection after important changes.
+Automatic updates require the computer to be on, a logged-in session and the data drive to be available. Cloud jobs additionally wait for manual vault unlock and source connectivity; a LAN NAS can work without public internet. A failed download is not shown as a newly available archive version. Repeat your practical test without a network connection after important changes.
 
 ## License and sources
 

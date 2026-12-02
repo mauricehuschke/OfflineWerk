@@ -32,7 +32,7 @@ async function overview(view){
   const search=el('form',undefined,'search'),input=el('input');input.placeholder=t('searchHint');input.setAttribute('aria-label',t('searchHint'));const submit=el('button',t('search'));submit.type='submit';search.append(input,submit);view.append(search);const results=el('div');view.append(results);
   search.addEventListener('submit',async e=>{e.preventDefault();results.replaceChildren();try{const data=await api('/api/search?q='+encodeURIComponent(input.value)+'&lang='+ctx.language);if(!data.results.length)results.append(el('p',t('searchEmpty')));for(const hit of data.results){const c=card(hit.title||hit.id,hit.excerpt||'');const a=el('a',hit.app_title||hit.app_id);a.href=hit.route||'#app='+hit.app_id;c.append(a);results.append(c);}}catch(error){showError(error);}});
   const grid=el('div',undefined,'grid'),disk=card(t('storage'));const available=ctx.status.storage.available;disk.append(badge(available?'ready':'unavailable'),el('p',ctx.status.storage.mount_path||t('missingDisk')));if(available)disk.append(el('p',bytes(ctx.status.storage.free_bytes)+' '+t('free')+' / '+bytes(ctx.status.storage.total_bytes)));disk.append(button(t('setup'),()=>navigate('setup'),true));grid.append(disk);
-  const job=card(t('job'));job.append(el('p',ctx.status.job.running?t('running')+': '+ctx.status.job.kind:t('idle')),el('small',t('lastCheck')+': '+date(ctx.status.last_update)));grid.append(job);view.append(grid);
+  const job=card(t('job'));job.id='current-job';job.append(el('p',ctx.status.job.running?t('running')+': '+ctx.status.job.kind:t('idle')),el('small',t('lastCheck')+': '+date(ctx.status.last_update)));grid.append(job);view.append(grid);
   if(available&&ctx.platform.migration_required){const c=card(t('migration'),t('migrationHelp'));c.append(button(t('migration'),async()=>{await api('/api/platform/migrate',{});notice(t('migrationDone'));await refreshStatus();await render();}));view.append(c);}
   const apps=el('div',undefined,'grid');for(const app of ctx.apps.filter(a=>a.id!=='dashboard')){const c=card(app.title,app.description);c.append(el('small',t('appState')),badge(app.readiness));if(app.content_required)c.append(el('p',t('contentState'),'muted'));c.append(button(t('open'),()=>navigate(app.id),true));apps.append(c);}view.append(apps);
 }
@@ -50,4 +50,18 @@ const kit={ctx,t,local,el,button,field,card,notice,showError,bytes,date,api,badg
 const storageFeature=await import('/storage-view.js');storageFeature.default(kit);
 const updatesFeature=await import('/updates-view.js');updatesFeature.default(kit);
 const mediaFeature=await import('/media-view.js');mediaFeature.default(kit);
+const cloudFeature=await import('/cloud-view.js');cloudFeature.default(kit);
 await initialize();
+let heartbeatRunning=false;
+setInterval(async()=>{
+  if(!ctx.token||document.hidden||heartbeatRunning)return;
+  heartbeatRunning=true;
+  try{
+    const status=await api('/api/status');ctx.status=status;
+    document.querySelector('#connection').textContent=t('connected');
+    const job=document.querySelector('#current-job');
+    if(job){job.replaceChildren(el('h2',t('job')),el('p',status.job.running?t('running')+': '+status.job.kind:t('idle')),el('small',t('lastCheck')+': '+date(status.last_update)));if(status.job.error)job.append(el('p',status.job.error));}
+    window.dispatchEvent(new CustomEvent('offlinewerk-status',{detail:status}));
+  }catch(error){document.querySelector('#connection').textContent=t('disconnected');}
+  finally{heartbeatRunning=false;}
+},5000);

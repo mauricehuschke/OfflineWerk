@@ -13,8 +13,8 @@
     {
       "english": "README.md",
       "german": "README.de.md",
-      "english_sha256": "a0bb37fb393ee000b04866646327c6f5e95503476b0283c761aa3c5e9e6418b7",
-      "german_sha256": "42f841c071796b5e3d3ee9a45fd04a2f0420c410be345101ebd86cae175f6eae"
+      "english_sha256": "628cbc1c211c141c51451e08c3b10ff480e950e301bc66cd6a8bdbecf0778f83",
+      "german_sha256": "9dad938df13d72052f9f9839340b28266ad6b54f51f94730c4020ec30db479e3"
     },
     {
       "english": "catalogs/README.md",
@@ -27,6 +27,12 @@
       "german": "docs/ARCHITECTURE.de.md",
       "english_sha256": "b5654254304f9bdf87f15fcd7d4a22c0ecc8b8002a304e14923ce1f823f3969a",
       "german_sha256": "9d3464637b1a8cff4fb2e40dfbc4cf709b39346e4e376e06e53609891100dbf2"
+    },
+    {
+      "english": "docs/CLOUD_CONNECTIONS.md",
+      "german": "docs/CLOUD_CONNECTIONS.de.md",
+      "english_sha256": "170909443abf659de5a59e008785f10625b6e2328df38c21a1e33beaa6ed7f8f",
+      "german_sha256": "c220ccf9dbff0b57a790f76102888a8297522a06096dab17308d4ac045e5a4d5"
     },
     {
       "english": "docs/COMAPS.md",
@@ -49,8 +55,8 @@
     {
       "english": "docs/DASHBOARD.md",
       "german": "docs/DASHBOARD.de.md",
-      "english_sha256": "1dbdbc952b6e226564f26a10de77b78c95c0b8f3aca857414640caff82eca778",
-      "german_sha256": "85b1114c87a09a9ab97b49b9a0f95589e50997997deba28b173ded815f8be96c"
+      "english_sha256": "81287cfb920fefa87586f7a04654e4fa394baf29d3638dcfc371198b2c244dbd",
+      "german_sha256": "175b1a618de605ca61c67fbdfa44b1080a784b92a08048b0680c5572d59a0dc2"
     },
     {
       "english": "docs/FILES.md",
@@ -61,8 +67,8 @@
     {
       "english": "docs/INSTALL.md",
       "german": "docs/INSTALL.de.md",
-      "english_sha256": "b723e33d6bf704354bc81034f0de63cebe5d1086434f1e912040d4f1c3ae30ec",
-      "german_sha256": "49e281520c4900766a5f2442f6b9303b65bc95e3e353881e2121a522260094a7"
+      "english_sha256": "258a4a85e67b7eb84722b87b75939dd2a5e7f2fc669c4aa267fb678a720b8f30",
+      "german_sha256": "aa628a9cc7fec1d30739a3f14f07a4a460a74782a7bcc5eecbe8f806b6a66437"
     },
     {
       "english": "docs/MEDIA.md",
@@ -111,6 +117,12 @@
       "german": "docs/maintainers/BUILD.de.md",
       "english_sha256": "dd7218c06e790a8a7cf3e79bde34cea65651b1694829d5fa1a626ddf71b7c0bf",
       "german_sha256": "8357d5123e45e71344f27756366fb195c6e46c3ca1ba2d2f10f7159740cf3b62"
+    },
+    {
+      "english": "docs/maintainers/CLOUD_ENGINE.md",
+      "german": "docs/maintainers/CLOUD_ENGINE.de.md",
+      "english_sha256": "cb8696bc1dbc9d3f3f09c1be5030662392fc9379593720827319887f0e6c0712",
+      "german_sha256": "800c0a4a0dbce0e70c989e0e9daf4c583a776b4117049910e6983ec17f7a3aad"
     },
     {
       "english": "docs/maintainers/CLOUD_PLAN.md",

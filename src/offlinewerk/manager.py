@@ -46,6 +46,50 @@ class Manager:
         self._provisioner = None
         self._vault = None
         self._vault_guard = threading.RLock()
+        self._cloud_guard = threading.Lock()
+        self._cloud_login_pending = True
+        self._cloud_status = {'waiting': 'not_checked'}
+
+    def schedule_connection_check(self, on_login=False):
+        def check():
+            try:
+                self._cloud_status = self.reconcile_connections(on_login)
+            except (OfflineError, OSError) as exc:
+                self._cloud_status = {'ok': False, 'waiting': getattr(exc, 'code', 'io_error')}
+        threading.Thread(target=check, daemon=True, name='offlinewerk-connection-check').start()
+
+    def reconcile_connections(self, on_login=False):
+        """Schedule from the logged-in manager that owns the unlocked vault.
+
+        No public-internet probe is used: a LAN NAS can be reachable offline.
+        Missing setup is a visible waiting state, not an automatic migration.
+        """
+        from .connectors import ConnectorManager
+        if type(on_login) is not bool:
+            raise OfflineError('on_login must be boolean.', 'invalid_request')
+        with self._cloud_guard:
+            self._cloud_login_pending = self._cloud_login_pending or on_login
+            with self._guard:
+                if self._job['running']:
+                    return {'ok': True, 'deferred': 'busy'}
+            try:
+                service = ConnectorManager(self.storage(), self.vault())
+                result = service.reconcile(on_login=self._cloud_login_pending)
+                self._cloud_login_pending = False
+                pending = any(job['state'] in ('queued','offline','interrupted','blocked-disk') for job in service.jobs.list(limit=1000))
+                if result['vault_unlocked'] and (result['queued'] or pending):
+                    try:
+                        result['worker'] = self.start_action('cloud-reconcile', lambda: service.run_pending(10))
+                    except OfflineError as exc:
+                        if exc.code != 'busy':
+                            raise
+                        result['deferred'] = 'busy'
+                self._cloud_status = result
+                return result
+            except OfflineError as exc:
+                if exc.code in ('volume_missing','wrong_volume','volume_unavailable','volume_identity','not_configured','layout_required','migration_required'):
+                    return {'ok': True, 'waiting': exc.code}
+                raise
 
     def provisioner(self):
         from .provisioning import DiskProvisioner
@@ -132,7 +176,7 @@ class Manager:
             navigation["launch_error"] = "Der letzte Navigationsstart ist fehlgeschlagen. Details stehen auf der HDD in state/navigation.log."
             navigation["reason"] += " " + navigation["launch_error"]
         return {"version": __version__, "configured": bool(config), "storage": storage_info,
-                "job": job, "last_update": last_update,
+                "job": job, "last_update": last_update, "cloud_scheduler": copy.deepcopy(self._cloud_status),
                 "navigation": navigation,
                 "tools": [{"id": key, "name": name, "available": bool(shutil.which(executable))}
                           for key, name, executable in TOOLS]}

@@ -244,6 +244,16 @@ class ContentTransactions(unittest.TestCase):
         self.assertEqual(self.active()["active_version"], initial["active_version"])
         self.assertTrue(self.storage.safe_path(updated["active_path"]).is_file())
 
+    def test_catalog_distinguishes_recorded_installation_from_missing_local_file(self):
+        self.manager.update(['manual'])
+        item=self.active()
+        self.assertTrue(item['present'])
+        self.storage.safe_path(item['active_path']).unlink()
+        current=self.active()
+        self.assertTrue(current['installed'])
+        self.assertFalse(current['present'])
+        self.assertEqual(current['active_version'],item['active_version'])
+
     def test_wrong_digest_preserves_previous_and_never_activates(self):
         self.manager.update(["manual"])
         initial = self.active()["active_version"]

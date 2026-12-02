@@ -91,6 +91,10 @@
     "media-library",
     "bounded-media-streaming",
     "native-media-launch",
-    "shared-file-browser"
+    "shared-file-browser",
+    "guided-cloud-connections",
+    "durable-connector-jobs",
+    "manual-headless-authorization",
+    "conflict-preserving-imports"
   ]
 }

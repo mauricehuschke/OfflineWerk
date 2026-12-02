@@ -58,6 +58,13 @@ release requires administrator enrollment of a verified publisher key.
 
 ## Existing collections
 
+**Cloud2OfflineWerk** guides you through supported cloud and NAS connections,
+first imports, scheduled checks and conflict review. Unlock the portable vault
+before setup or imports. The [cloud guide](CLOUD_CONNECTIONS.md) explains the
+manual authorization, Google document exports and coverage limits. Jobs survive
+restarts; the vault still requires manual unlock. Existing legacy cloud jobs
+and their plaintext configuration are not automatically migrated or encrypted.
+
 **Files**, **Knowledge**, **Maps** and **Media** now have shared dashboard views.
 Use [Files](FILES.md) to browse and preview your collections, and [Media](MEDIA.md)
 for playback, subtitles, playlists and albums. Knowledge opens the local Kiwix

@@ -62,6 +62,14 @@ Administrator einen geprüften Herausgeberschlüssel eintragen.
 
 ## Vorhandene Sammlungen
 
+**Cloud2OfflineWerk** führt durch unterstützte Cloud- und NAS-Verbindungen,
+Erstimporte, geplante Prüfungen und Konflikte. Entsperre den portablen Tresor
+vor Einrichtung oder Importen. Die [Cloud-Anleitung](CLOUD_CONNECTIONS.de.md)
+erklärt manuelle Autorisierung, Google-Dokumentexporte und Abdeckungsgrenzen.
+Aufgaben überstehen Neustarts; der Tresor muss weiterhin manuell entsperrt werden.
+Bestehende alte Cloud-Aufgaben und ihre Klartextkonfiguration werden nicht
+automatisch migriert oder verschlüsselt.
+
 **Dateien**, **Wissen**, **Karten** und **Medien** haben jetzt gemeinsame
 Dashboard-Ansichten. Verwende [Dateien](FILES.de.md) zum Durchsuchen und Ansehen
 deiner Sammlungen und [Medien](MEDIA.de.md) für Wiedergabe, Untertitel,

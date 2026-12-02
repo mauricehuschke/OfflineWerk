@@ -108,21 +108,41 @@ Der Bereich **„Rasterkarten im Browser“** ergänzt CoMaps um passende eigene
 
 ## 7. Cloud-Dateien lokal sichern
 
-Cloud-Abzüge sind optional. Sie benötigen während der Anmeldung und des Kopierens Internet.
+Öffne **Cloud2OfflineWerk** im Dashboard. Cloud-Quellen benötigen für neue Importe
+Internet; ein erreichbares NAS im LAN funktioniert auch ohne öffentliches Internet.
 
-1. Öffne **„Cloud-Abzüge“** und klicke **„Cloudzugang einrichten“**. Dasselbe erreichst du über **„OfflineWerk Cloudzugang“** im Anwendungsmenü.
-2. Im geöffneten Fenster führt dich der mitgelieferte rclone-Assistent in Textform durch die Einrichtung. Lege einen neuen Zugang an, gib ihm einen einfachen Namen, wähle den Anbieter und folge dessen Anmeldung.
-3. Merke dir den Zugangsnamen. Im Beispiel heißt er **„meinecloud“**.
-4. Beende den Anmeldeassistenten und klicke in OfflineWerk auf **„Aktualisieren“**.
-5. Lege einen Downloadauftrag an. Vergib eine Kennung und einen Anzeigenamen. Als Quelle gibst du den Zugang und den gewünschten Ordner an, zum Beispiel **„meinecloud:Dokumente“**.
-6. Wähle den Auftrag aus und starte **„Cloud-Abzüge starten“**.
-7. Prüfe den tatsächlichen Erfolg und öffne danach wichtige Dateien aus der lokalen Kopie.
+1. Bereite unter **Datenplatte** die Anwendungsdaten vor und erstelle oder
+   entsperre deinen verschlüsselten Zugangsdaten-Tresor.
+2. Wähle in **Cloud2OfflineWerk** den Dienst, einen erkennbaren Anzeigenamen und
+   eine dauerhafte Verbindungs-ID. Trage das gewählte rclone-Remote und den Ordner
+   ein, beispielsweise `family:Documents`.
+3. Lasse die Zeitplanung während der Prüfung ausgeschaltet. Wähle
+   **rclone-Assistent öffnen** oder importiere ausdrücklich eine vorhandene
+   ausgewählte rclone-Konfiguration. Eine neue OAuth-Anmeldung verwendet einen
+   zweiten vertrauenswürdigen Rechner mit Browser und rclone; das Terminal fragt
+   das zurückgegebene Token verdeckt ab.
+4. Wähle **Importieren / Änderungen prüfen**, kontrolliere das tatsächliche
+   Ergebnis und Ausnahmen und öffne repräsentative Dateien offline.
+5. Aktiviere geplante Importe nach der Prüfung. Sie warten auf das manuelle
+   Entsperren des Tresors und eine erreichbare Quelle; Aufgaben und Kontrollpunkte
+   überstehen einen Neustart.
 
-Die Übertragung läuft vom Cloud-Anbieter auf deine Datenplatte. Lokale Änderungen werden nicht zurückgeschrieben. Cloud-Löschungen werden nicht automatisch in der lokalen Kopie nachgezogen; vorherige überschriebene Fassungen werden aufbewahrt.
+Die [Cloud- und NAS-Anleitung](CLOUD_CONNECTIONS.de.md) beschreibt Google
+Drive/Docs, OneDrive, Synology, Autorisierung, Wiederholungen und Konfliktauflösung.
+Unterstützte Google Docs/Sheets/Slides erhalten getrennte bearbeitbare und
+PDF-Kopien. Nicht unterstützte Objekte bleiben Ausnahmen; ein Dateiimport belegt
+keinen vollständigen Konto-Snapshot.
 
-Arbeite für eigene Bearbeitungen im Bereich **„Arbeitsdateien“** mit einer Kopie deiner Dokumente. Ein unterbrochener Cloud-Auftrag kann bereits einzelne Dateien aktualisiert haben. Er bildet keinen einheitlichen Sicherungsstand des ganzen Cloud-Dienstes.
+Übertragungen laufen von der Quelle zur Datenplatte. Lokale Änderungen werden
+als Konflikte erhalten; entfernte Löschungen erzeugen lokale Vermerke, ohne das
+Archiv zu löschen. Alte Kopien bleiben erhalten: Plane Platz für Verlauf und
+neue Dateien ein.
 
-Manche Cloud-Dokumente, Notizbücher und Fotodienste benötigen eigene Exporte. Ein erfolgreicher Dateiabzug bestätigt deshalb nicht, dass alle Funktionen und Daten des Anbieters offline enthalten sind. Die Verfügbarkeit deiner Anmeldung und der gewünschte Exportumfang müssen mit deinem Anbieter geprüft werden.
+Bestehende Cloud-Aufgaben unter **Sammlungen und Quellen einrichten** bleiben mit
+ihrer bisherigen Konfiguration verfügbar. Sie werden nicht automatisch migriert
+oder verschlüsselt. Importiere nur das gewählte Remote in den neuen Tresor,
+prüfe die neue Verbindung und ihre Wiederherstellung und lege anschließend den
+alten Zeitplan und die alte Konfiguration bewusst still.
 
 ## 8. Eigene Dateien verwenden
 
@@ -134,7 +154,7 @@ Die vorgesehenen nativen OfflineWerk-Starter verwenden die Datenplatte für Prof
 
 ## 9. Aktualisieren und Platz im Blick behalten
 
-Die voreingestellte Pflege sieht wöchentliche Prüfungen ausgewählter Wissensquellen, tägliche Cloud-Abzüge und eine monatliche Prüfung eines bereits eingerichteten Weltarchivs vor. Dabei können Starts zeitlich etwas versetzt erfolgen. Ein ausgeschalteter Computer aktualisiert nichts; erforderlich sind eine angemeldete Sitzung, eine verfügbare Datenplatte und für neue Inhalte Internet.
+Die voreingestellte Pflege prüft ausgewählte Wissensquellen wöchentlich und ein eingerichtetes Weltarchiv monatlich. Cloud2OfflineWerk prüft fällige Verbindungen etwa alle fünf Minuten anhand ihres eigenen Intervalls; nach Anmeldung oder manuellem Entsperren erfolgt bei entsprechender Auswahl ebenfalls eine Prüfung. Alte Cloud-Zeitpläne laufen weiterhin täglich. Ein ausgeschalteter Computer aktualisiert nichts. Erforderlich sind eine angemeldete Sitzung, die verfügbare Datenplatte und eine erreichbare Quelle; neue Cloud-Aufgaben benötigen zusätzlich den entsperrten Tresor.
 
 Wenn ein Termin wegen einer fehlenden oder gesperrten Platte ausfällt, kannst du nach dem Verbinden manuell aktualisieren. Das spätere Einstecken allein startet nicht zwangsläufig sofort den zuvor ausgelassenen Auftrag.
 
@@ -168,7 +188,7 @@ Die technische Prüfung und „Weltarchiv bereit“ bestätigen jeweils begrenzt
 | Weltarchiv ist noch nicht bereit | Fehlende Dateien, letzten Fehler und die angezeigte CoMaps-Kompatibilität prüfen. Ein abgeschlossener Plan ist noch kein Download. |
 | „CoMaps öffnen“ bleibt gesperrt | Vollständigen Bestand und passende Geräteausgabe prüfen. Bei einer fehlenden App die Hinweise zur installierten OfflineWerk-Ausgabe beachten. |
 | Download ist fehlgeschlagen | Internetverbindung, verfügbaren Speicher und Fehlertext prüfen; danach erneut starten. Die vorherige geprüfte Archivfassung bleibt aktiv. |
-| Cloud-Anmeldung funktioniert nicht mehr | „Cloudzugang einrichten“ erneut öffnen und die Anmeldung beim Anbieter prüfen. |
+| Cloud-Anmeldung funktioniert nicht mehr | In Cloud2OfflineWerk den Tresor entsperren, bei Bedarf den rclone-Assistenten erneut öffnen und die blockierte Aufgabe fortsetzen. |
 | Wissensbibliothek enthält keine Bücher | Mindestens ein ausgewähltes Archiv vollständig herunterladen und prüfen lassen; anschließend „Wissen öffnen“. |
 | Speicher wird knapp | Keine weiteren großen Downloads starten. Vorhandene und ältere Fassungen sowie persönliche Sicherungen bewusst prüfen; nicht während eines Auftrags löschen. |
 

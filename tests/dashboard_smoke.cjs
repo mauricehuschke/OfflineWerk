@@ -72,6 +72,19 @@ finally: server.server_close();fixture.doCleanups()
   await page.getByRole('heading',{name:'Release trust',exact:true}).waitFor();
   assert.equal(await page.getByRole('button',{name:'Apply verified bundle',exact:true}).isDisabled(),true);
   await page.getByText('No approved publisher key is enrolled.',{exact:false}).waitFor();
+  await page.locator('#navigation').getByRole('link',{name:'Cloud2OfflineWerk',exact:true}).click();
+  await page.getByRole('heading',{name:'Add a connection',exact:true}).waitFor();
+  await page.getByLabel('Service',{exact:true}).selectOption('drive');
+  await page.getByLabel('Display name',{exact:true}).fill('My selected Drive folder');
+  await page.getByLabel('Connection ID',{exact:true}).fill('browser-drive');
+  await page.getByLabel('Selected rclone remote:path',{exact:true}).fill('selected:Documents');
+  await page.getByRole('button',{name:'Save connection',exact:true}).click();
+  await page.getByRole('heading',{name:'My selected Drive folder',exact:true}).waitFor();
+  await page.reload();
+  await page.getByRole('heading',{name:'My selected Drive folder',exact:true}).waitFor();
+  await page.getByText('No import yet',{exact:true}).waitFor();
+  await fs.mkdir(path.join(root,'artifacts'),{recursive:true});
+  await page.screenshot({path:path.join(root,'artifacts/m5-cloud-connections.png'),fullPage:true});
   await page.locator('#navigation').getByRole('link',{name:'Overview',exact:true}).click();
   await page.locator('#navigation').getByRole('link',{name:'Media',exact:true}).click();
   await page.getByRole('button',{name:'Index files',exact:true}).click();
@@ -106,6 +119,6 @@ finally: server.server_close();fixture.doCleanups()
   await page.screenshot({path:path.join(root,'artifacts/m1-dashboard-de-mobile.png'),fullPage:true});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No horizontal document overflow');
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-  console.log('Dashboard browser acceptance passed: real API, migration, SQLite persistence, search, XSS-safe text, vault, update trust, actual media playback/seek/resume/playlists, file preview, EN/DE, mobile, no external requests.');
+  console.log('Dashboard browser acceptance passed: real API, migration, SQLite persistence, search, XSS-safe text, vault, update trust, cloud connection persistence, actual media playback/seek/resume/playlists, file preview, EN/DE, mobile, no external requests.');
  }finally{if(browser)await browser.close();child.kill('SIGTERM');}
 })().catch(error=>{console.error(error);process.exitCode=1;});

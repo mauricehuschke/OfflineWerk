@@ -22,7 +22,7 @@ Ein ZIP-Archiv des Repositorys oder ein als „Source code“ bezeichnetes Downl
 | Weltkarten | Das vollständige angebotene CoMaps-Weltarchiv vorbereiten und in CoMaps mit Offline-Suche, Routenplanung und topografischen Informationen verwenden. |
 | Zusätzliche Karten | Eigene passende Rasterkarten im Browser betrachten. Dieser Zusatzbetrachter bietet keine Routenberechnung. |
 | Persönliche Dateien | Dokumente auf der Datenplatte ablegen und mit den mitgelieferten Programmen öffnen. |
-| Cloud-Kopien | Dateien aus eingerichteten Cloud-Zugängen auf deine Datenplatte kopieren und dort auch ohne Anmeldung beim Anbieter lesen. |
+| Cloud2OfflineWerk | Google Drive/Docs, OneDrive oder Synology WebDAV einrichten, Zugangsdaten im verschlüsselten Tresor behalten und geplante Importe sowie Konflikte mit lokalen Änderungen prüfen. |
 | Aktualisierung | Neue Inhalte bei bestehender Internetverbindung laden, ihren Status sehen und bei verwalteten Archiven zu einer aufbewahrten Vorversion zurückkehren. |
 | Medien | Lokale Musik, Bilder und Videos durchsuchen, Wiedergabelisten/Alben und Abspielpositionen speichern und passende Dateien im Browser oder installierten VLC öffnen. |
 
@@ -56,7 +56,7 @@ Die [Anleitung zu Installation, Ersteinrichtung und Nutzung](docs/INSTALL.de.md)
 
 **Plane Platz für neue und vorherige Ausgaben ein.** Der Weltkartenplan zeigt dir vor dem Laden die aktuelle Dateizahl und Gesamtgröße. Ein Update kann vorübergehend Platz für mehrere vollständige Ausgaben benötigen. Wissensarchive und Cloud-Dateien kommen hinzu. Frühere Fassungen werden nicht automatisch entfernt.
 
-**Cloud-Kopien laufen in eine Richtung.** OfflineWerk lädt vom Anbieter auf deine Datenplatte. Lokale Bearbeitungen werden nicht zurück in die Cloud hochgeladen. Cloud-Dokumente, Notizbücher und Fotodienste können besondere Exporte benötigen; öffne einige wichtige Dateien probeweise ohne Internet.
+**Cloud-Kopien laufen in eine Richtung.** OfflineWerk lädt vom Anbieter auf deine Datenplatte. Lokale Bearbeitungen werden als Konflikte erhalten und nicht hochgeladen. Unterstützte Google-Dokumente erhalten bearbeitbare und PDF-Kopien; nicht unterstützte Objekte bleiben sichtbare Ausnahmen. Eine neue OAuth-Autorisierung verwendet einen zweiten vertrauenswürdigen Rechner mit Browser und rclone. Folge der [Cloud- und NAS-Anleitung](docs/CLOUD_CONNECTIONS.de.md) und öffne wichtige Dateien anschließend ohne Netzwerk.
 
 **Karten haben inhaltliche Grenzen.** Offline-Suche und Routen beruhen auf den gespeicherten Daten. Aktueller Verkehr, neue Sperrungen und eine lückenlose Erfassung jedes Weges oder jeder Adresse sind damit nicht zugesichert. Topografische Informationen ersetzen kein weltweit vollständiges amtliches Kartenwerk. Für eine laufende Standortanzeige benötigt dein Computer einen passenden, tatsächlich offline funktionierenden GPS-/GNSS-Empfänger.
 
@@ -64,9 +64,9 @@ Die [Anleitung zu Installation, Ersteinrichtung und Nutzung](docs/INSTALL.de.md)
 
 ## Im Alltag
 
-Öffne „OfflineWerk“, verbinde deine Datenplatte und sieh in der Übersicht nach, ob sie verfügbar ist. Unter **„Wissen & Karten“** öffnest du die Wissensbibliothek und CoMaps. Unter **„Cloud-Abzüge“** prüfst du deine Kopieraufträge, unter **„Eigene Dateien“** deinen lokalen Bestand.
+Öffne „OfflineWerk“, verbinde deine Datenplatte und prüfe die **Übersicht**. **Wissen**, **Karten**, **Dateien**, **Medien** und **Cloud2OfflineWerk** öffnen deine Sammlungen und Werkzeuge. Über die Sprachauswahl wechselst du zwischen Englisch und Deutsch. Erweiterte Quellen- und Weltkarteneinstellungen bleiben unter **Sammlungen und Quellen einrichten** verfügbar; diese Steuerungen sind derzeit auf Deutsch.
 
-Automatische Aktualisierungen benötigen ein eingeschaltetes Gerät, eine angemeldete Sitzung, die verfügbare Datenplatte und für neue Downloads Internet. Ein fehlgeschlagener Download wird nicht als neue verfügbare Archivfassung angezeigt. Nutze **„Bereitschaft prüfen“** und wiederhole deinen praktischen Test ohne Netzwerk nach wichtigen Änderungen.
+Automatische Aktualisierungen benötigen ein eingeschaltetes Gerät, eine angemeldete Sitzung und die verfügbare Datenplatte. Cloud-Aufgaben warten zusätzlich auf das manuelle Entsperren des Tresors und eine erreichbare Quelle; ein NAS im LAN funktioniert auch ohne öffentliches Internet. Ein fehlgeschlagener Download wird nicht als neue verfügbare Archivfassung angezeigt. Wiederhole deinen praktischen Test ohne Netzwerk nach wichtigen Änderungen.
 
 ## Lizenz und Quellen
 

@@ -258,7 +258,11 @@ class ContentManager:
         for source in self._sources().values():
             entry = state["sources"].get(source["id"], {})
             active = next((v for v in entry.get("versions", []) if v["version"] == entry.get("active")), None)
-            output.append({**source, "installed": active is not None,
+            present = False
+            if active:
+                path = self.storage.safe_path(active['path'])
+                present = path.is_file() and path.stat().st_size == active['size_bytes']
+            output.append({**source, "installed": active is not None, "present": present,
                            "active_version": entry.get("active"), "previous_version": entry.get("previous"),
                            "last_success": entry.get("last_success"), "last_error": entry.get("last_error"),
                            "last_checked": entry.get("last_checked"),

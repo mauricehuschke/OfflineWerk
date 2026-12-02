@@ -10,7 +10,7 @@ if command -v systemctl >/dev/null 2>&1 && systemctl --user show-environment >/d
         fi
     done
     systemctl --user daemon-reload
-    systemctl --user enable --now offlinewerk-manager.service offlinewerk-content.timer offlinewerk-cloud.timer offlinewerk-world.timer
+    systemctl --user enable --now offlinewerk-manager.service offlinewerk-content.timer offlinewerk-cloud.timer offlinewerk-world.timer offlinewerk-connectors.timer
     systemctl --user start offlinewerk-kiwix.service || true
 fi
 exec /usr/bin/offlinewerk open
