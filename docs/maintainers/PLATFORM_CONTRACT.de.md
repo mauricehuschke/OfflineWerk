@@ -180,12 +180,14 @@ Ein interaktives Dashboard darf die Anzeige vorhandener lokaler Funktionen
 nicht von abgeschlossener Synchronisierung abhängig machen. Unbekannte Mengen
 und ungeprüfte Funktionen bleiben als unbekannt sichtbar.
 
-Der aktuelle Vertrag verbietet weiterhin Formatierung. Ein späterer
-Provisionierungshelfer benötigt eine ausschließlich lesende Vorschau,
-gerätegebundene ausdrückliche Bestätigung, Rechteautorisierung und unmittelbare
-erneute Prüfung von Identität und Gerätehierarchie. Systemgeräte sowie
-uneindeutige oder belegte Speicher werden abgelehnt. Der Helfer bietet konkrete
-Aktionen statt Root-Shell oder beliebiger Befehlsausführung.
+Die Plattenvorbereitung implementiert jetzt eine ausschließlich lesende Vorschau,
+gerätegebundene ausdrückliche Bestätigung, UDisks-/polkit-Autorisierung und
+unmittelbare erneute Prüfung von Identität und Gerätehierarchie. Sie lehnt
+Systemgeräte sowie uneindeutige oder belegte Speicher ab. Ihr Adapter bietet feste
+Aktionen, niemals eine Root-Shell oder beliebige Befehle. Portabler verschlüsselter
+Tresor, geprüfter Import, unabhängige Sicherung/Wiederherstellung und nicht
+erzwungenes Aushängen sind implementiert; [Datenträgereinrichtung](../STORAGE_LIFECYCLE.de.md)
+beschreibt die Grenzen und ausstehende Hardwareabnahme.
 
 Die gemeinsame Oberfläche und künftige Three.js-Ressourcen müssen ohne entfernte
 Schriften, Skripte, Modelle, Lizenzabfragen oder Decoder funktionieren.

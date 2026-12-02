@@ -44,7 +44,7 @@ Sobald ein passendes freigegebenes Abbild vorliegt:
 
 1. **Geräteausgabe auswählen.** Nimm das Abbild für deinen PC oder dein ausdrücklich unterstütztes Raspberry-Pi-Modell und prüfe seine mitgelieferte Prüfsumme.
 2. **System installieren.** Beim PC startest du vom Installationsstick und wählst das Systemlaufwerk. Beim Raspberry Pi schreibst du dessen eigenes Abbild auf das dafür vorgesehene Systemmedium. Sichere vorhandene Daten vorher; das Schreiben eines Abbilds überschreibt das gewählte Medium.
-3. **Datenplatte verbinden.** Verwende eine separate, beschreibbare externe HDD oder SSD mit ext4. Eine verschlüsselte Platte musst du zuerst entsperren. Der OfflineWerk-Assistent formatiert keine Datenträger.
+3. **Datenplatte verbinden.** Verwende eine separate, beschreibbare externe HDD oder SSD mit ext4. Eine verschlüsselte Platte musst du zuerst entsperren. Du kannst eine vorhandene Platte ohne Formatieren übernehmen oder eine andere Platte ausdrücklich mit gerätegebundener Löschbestätigung vorbereiten; siehe [Datenträgereinrichtung und Wiederherstellung](docs/STORAGE_LIFECYCLE.de.md).
 4. **OfflineWerk öffnen.** Starte „OfflineWerk“ im Anwendungsmenü und registriere die vorbereitete Datenplatte im Einrichtungsassistenten.
 5. **Bestand herunterladen.** Wähle Wissensarchive, prüfe den Weltkartenplan und richte bei Bedarf deine Cloud-Zugänge ein. Warte auf die tatsächlich bestätigten Downloads.
 6. **Ohne Internet ausprobieren.** Trenne die Netzwerkverbindungen, starte neu und öffne Wissen, Karten und wichtige Dokumente. Plane auch eine Route, die du später wirklich benötigen würdest.

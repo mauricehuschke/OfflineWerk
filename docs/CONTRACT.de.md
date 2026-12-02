@@ -4,14 +4,14 @@
 
 Status: development preview 0.1.0; keine behauptete Hardware- oder ISO-Abnahme.
 
-Ziel: Debian 13 (trixie) amd64, Xfce. Programme auf interner SSD; alle dauerhaften Inhaltsdaten auf registrierter externer ext4-HDD. Keine Neuformatierung oder automatische Partitionierung. Keine unkontrollierten selbstaktualisierenden Plugins. Debian Stable/Security; CoMaps als ausdrückliche, signierte und commitgebundene Flathub-Ausnahme. Inhaltsupdates separat.
+Ziel: Debian 13 (trixie) amd64, Xfce. Programme auf interner SSD; alle dauerhaften Inhaltsdaten auf registrierter externer ext4-HDD. Die Registrierung vorhandener Volumes formatiert nie. Die Vorbereitung einer anderen Platte erfordert eine frische gerätegebundene Löschbestätigung und UDisks-/polkit-Autorisierung. Keine automatische Formatierung oder unkontrollierten selbstaktualisierenden Plugins. Debian Stable/Security; CoMaps als ausdrückliche, signierte und commitgebundene Flathub-Ausnahme. Inhaltsupdates separat.
 
-Python-Standardbibliothek einschließlich SQLite; keine pip/npm-Installation für den laufenden Manager. Paket `src/offlinewerk`. Das gemeinsame Dashboard bietet englische/deutsche Bedienung; die erhaltene Sammlungsverwaltung unter `/classic` verwendet die bisherige deutsche Oberfläche.
+Python-Standardbibliothek einschließlich SQLite und Debian-Pakete python3-cryptography/python3-gi; keine pip/npm-Installation für den laufenden Manager. Paket `src/offlinewerk`. Das gemeinsame Dashboard bietet englische/deutsche Bedienung; die erhaltene Sammlungsverwaltung unter `/classic` verwendet die bisherige deutsche Oberfläche.
 
 Dieser Vertrag beschreibt die Implementierungsgrenzen. Die Architektur- und
 Abnahmeunterlagen dokumentieren zusätzlich den tatsächlich geprüften Stand.
 
-Der [Nachfolgevertrag der Plattform](maintainers/PLATFORM_CONTRACT.de.md) wird in ausdrücklichen Schritten umgesetzt. Aktives Anwendungsregister, zweisprachiges Dashboard und Layout-v2/SQLite-Zustand je Anwendung beschreibt die [Anwendungsplattform](maintainers/APP_PLATFORM.de.md). Bestehender JSON-Inhalts-/Cloud-Zustand und Hostbindung bleiben erhalten. Formatierung und modulare Updates bleiben bis zu ihrer Umsetzung getrennte Fähigkeiten. Die [Hardwareabnahme](maintainers/HARDWARE_ACCEPTANCE.de.md) benötigt weiterhin Nachweise je Zielgerät.
+Der [Nachfolgevertrag der Plattform](maintainers/PLATFORM_CONTRACT.de.md) wird in ausdrücklichen Schritten umgesetzt. Aktives Anwendungsregister, zweisprachiges Dashboard und Layout-v2/SQLite-Zustand je Anwendung beschreibt die [Anwendungsplattform](maintainers/APP_PLATFORM.de.md). Bestehender JSON-Inhalts-/Cloud-Zustand und Hostbindung bleiben erhalten. Die bestätigte Plattenvorbereitung, der verschlüsselte Tresor sowie Sicherung/Wiederherstellung sind in [Datenträgereinrichtung](STORAGE_LIFECYCLE.de.md) beschrieben. Modulare Updates bleiben bis zu ihrer Umsetzung eine gesonderte Fähigkeit. Die [Hardwareabnahme](maintainers/HARDWARE_ACCEPTANCE.de.md) benötigt weiterhin Nachweise je Zielgerät.
 
 ## Betriebsmodell
 

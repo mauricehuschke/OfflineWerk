@@ -4,14 +4,14 @@ English | [Deutsch](CONTRACT.de.md)
 
 Status: development preview 0.1.0; no claim of completed hardware or ISO acceptance testing.
 
-Target: Debian 13 (trixie) amd64, Xfce. Applications on the internal SSD; all persistent content data on a registered external ext4 HDD. No reformatting or automatic partitioning. No uncontrolled self-updating plugins. Debian Stable/Security; CoMaps is an explicit, signed Flathub exception pinned to specific commits. Content updates remain separate.
+Target: Debian 13 (trixie) amd64, Xfce. Applications on the internal SSD; all persistent content data on a registered external ext4 HDD. Existing-volume registration never formats. Preparing a different drive requires a fresh device-bound erase confirmation and UDisks/polkit authorization. No automatic formatting or uncontrolled self-updating plugins. Debian Stable/Security; CoMaps is an explicit, signed Flathub exception pinned to specific commits. Content updates remain separate.
 
-Python standard library including SQLite; no pip/npm installation for the running manager. Package: `src/offlinewerk`. The common dashboard has English/German controls; the retained collection settings at `/classic` use the existing German interface.
+Python standard library including SQLite and Debian-packaged python3-cryptography/python3-gi; no pip/npm installation for the running manager. Package: `src/offlinewerk`. The common dashboard has English/German controls; the retained collection settings at `/classic` use the existing German interface.
 
 This contract defines the implementation boundaries. The architecture and
 acceptance documentation also record what has actually been verified.
 
-The [successor platform contract](maintainers/PLATFORM_CONTRACT.md) is being implemented in explicit stages. The active application registry, bilingual dashboard and layout-v2/per-application SQLite state are described in [application platform](maintainers/APP_PLATFORM.md). Legacy JSON content/cloud state and host binding are preserved. Formatting and modular updates remain separate capabilities until implemented. [Hardware acceptance](maintainers/HARDWARE_ACCEPTANCE.md) still requires target-specific evidence.
+The [successor platform contract](maintainers/PLATFORM_CONTRACT.md) is being implemented in explicit stages. The active application registry, bilingual dashboard and layout-v2/per-application SQLite state are described in [application platform](maintainers/APP_PLATFORM.md). Legacy JSON content/cloud state and host binding are preserved. Confirmed drive preparation, the encrypted vault and backup/restore are described in [data drive setup](STORAGE_LIFECYCLE.md). Modular updates remain a separate capability until implemented. [Hardware acceptance](maintainers/HARDWARE_ACCEPTANCE.md) still requires target-specific evidence.
 
 ## Operating model
 

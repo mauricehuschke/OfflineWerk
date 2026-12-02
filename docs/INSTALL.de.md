@@ -62,7 +62,7 @@ OfflineWerk verwendet eine **separate externe HDD oder SSD mit ext4**. Die Platt
 2. Wähle bei Bedarf **„Laufwerksverwaltung öffnen“**.
 3. Erkenne deine externe Platte anhand von Modell, Größe und gegebenenfalls Seriennummer. Verwechsle sie nicht mit dem Systemlaufwerk.
 4. Ist die Platte bereits als ext4 eingerichtet, hänge sie ein. Eine verschlüsselte Platte musst du zuvor mit ihrem Kennwort entsperren.
-5. Falls sie erst vorbereitet werden muss, sichere ihre vorhandenen Dateien und nimm die nötige Einrichtung bewusst in der Laufwerksverwaltung vor. Eine Formatierung löscht die betroffenen Daten; OfflineWerk führt sie nicht im Hintergrund aus.
+5. Falls sie erst vorbereitet werden muss, prüfe zuerst eine unabhängige Sicherung. Öffne im Dashboard **Datenplatte → Physische Datenträger prüfen**, kontrolliere die gewählte Platte und gib ihre genaue Löschbestätigung ein. Folge [Datenträgereinrichtung und Wiederherstellung](STORAGE_LIFECYCLE.de.md). Das Formatieren löscht alle Partitionen auf dieser physischen Platte; es beginnt niemals ohne diese Bestätigung im Hintergrund.
 6. Prüfe im Dateimanager, ob du auf der Platte einen Ordner anlegen und wieder entfernen kannst. Falls der Schreibzugriff fehlt, kläre die Zugriffsrechte, bevor du fortfährst.
 7. Kehre zu OfflineWerk zurück und klicke **„Neu suchen“**.
 
@@ -130,7 +130,7 @@ Unter **„Eigene Dateien“** kannst du Arbeitsdateien, Cloud-Kopien, Wissensar
 
 Nutze zum Hinzufügen und Bearbeiten den Menüeintrag **„OfflineWerk Dateien“** und deine gewohnten Programme. **„OfflineWerk Dokumente“** öffnet die vorgesehene Office-Anwendung. Speichere persönliche Arbeiten bewusst auf deiner Datenplatte.
 
-Die vorgesehenen OfflineWerk-Starter verwenden die Datenplatte für die dafür eingerichteten Profile und Arbeitsbereiche. Zusätzlich selbst installierte oder direkt über allgemeine Systemeinträge gestartete Programme können eigene Speicherorte verwenden. Prüfe beim Speichern den gewählten Ordner.
+Die vorgesehenen nativen OfflineWerk-Starter verwenden die Datenplatte für Profile und Arbeitsbereiche. Der Dashboard-Browser verwendet ein privates temporäres RAM-Profil, damit er die Datenplatte sicher aushängen kann. Kleine Browserdownloads verschwinden beim Schließen dieses Browsers; speichere bleibende Kopien mit den verwalteten Dateiwerkzeugen. Zusätzlich selbst installierte oder direkt über allgemeine Systemeinträge gestartete Programme können eigene Speicherorte verwenden. Prüfe beim Speichern den gewählten Ordner.
 
 ## 9. Aktualisieren und Platz im Blick behalten
 

@@ -110,6 +110,7 @@ class Handler(BaseHTTPRequestHandler):
             path = unquote(target.path)
             static_paths = {"/": "dashboard.html", "/dashboard": "dashboard.html", "/classic": "index.html",
                             "/dashboard.js": "dashboard.js", "/dashboard.css": "dashboard.css", "/brand.svg": "brand.svg",
+                            "/storage-view.js": "storage-view.js",
                             "/app.js": "app.js", "/style.css": "style.css",
                             "/map": "map.html", "/map.js": "map.js", "/map.css": "map.css"}
             self._authorize(require_token=post or path not in static_paths, mutate=post)
@@ -151,6 +152,9 @@ class Handler(BaseHTTPRequestHandler):
         manager = self.server.manager
         from . import platform_http
         if platform_http.get(self, path, query):
+            return
+        from . import storage_http
+        if storage_http.get(self, path, query):
             return
         if path == "/api/status":
             return self._json(200, manager.status())
@@ -202,6 +206,9 @@ class Handler(BaseHTTPRequestHandler):
         from . import platform_http
         if platform_http.post(self, path, body):
             return
+        from . import storage_http
+        if storage_http.post(self, path, body):
+            return
         if path in ("/api/setup/open-disks", "/api/cloud/configure"):
             if body:
                 raise OfflineError("Diese Aktion erwartet keine Parameter.", "invalid_request")
@@ -234,4 +241,5 @@ def serve(config_path=None, port=8090):
     try:
         server.serve_forever()
     finally:
+        server.manager.lock_vault()
         server.server_close()

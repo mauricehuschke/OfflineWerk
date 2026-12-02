@@ -78,6 +78,12 @@
     "application-state",
     "layout-v2",
     "dashboard",
-    "bilingual-controls"
+    "bilingual-controls",
+    "disk-preview",
+    "confirmed-provisioning",
+    "credential-vault",
+    "verified-import",
+    "verified-backup-restore",
+    "safe-eject"
   ]
 }

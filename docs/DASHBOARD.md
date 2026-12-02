@@ -23,6 +23,19 @@ repeat it with the same drive; the recorded attempt is resumed. If existing JSON
 configuration changed meanwhile, preserve the old recovery snapshot and restart
 the migration explicitly through the documented maintenance API.
 
+## Drive preparation, vault and recovery
+
+**Data drive** also offers **Inspect physical drives**, a device-bound erase
+preview, verified directory imports, the portable credential vault, independent
+backup/restore and safe unmount. Preview and cancellation do not format a drive.
+Read [data drive setup and recovery](STORAGE_LIFECYCLE.md) before erasing or
+restoring. A new backup requires a second physical ext4 USB drive.
+
+The dashboard's browser profile and small browser downloads are temporary RAM
+files. They disappear when this browser closes. Save persistent files through
+the managed file tools onto your data drive. This lets the dashboard stay open
+while you safely unmount that drive.
+
 ## Readiness and personal records
 
 An application card shows its current readiness. An installed program does not

@@ -44,7 +44,7 @@ Once a suitable, approved image is available:
 
 1. **Choose the device edition.** Select the image for your PC or your explicitly supported Raspberry Pi model and check the supplied checksum.
 2. **Install the system.** On a PC, boot from the installation USB stick and select the system drive. On a Raspberry Pi, write its dedicated image to the intended system medium. Back up existing data first; writing an image overwrites the selected medium.
-3. **Connect the data drive.** Use a separate, writable external HDD or SSD formatted as ext4. Unlock an encrypted drive first. The OfflineWerk wizard does not format drives.
+3. **Connect the data drive.** Use a separate, writable external HDD or SSD formatted as ext4. Unlock an encrypted drive first. You can adopt an existing drive without formatting or explicitly prepare a different drive through a device-specific erase confirmation; see [data drive setup and recovery](docs/STORAGE_LIFECYCLE.md).
 4. **Open OfflineWerk.** Launch “OfflineWerk” from the applications menu and register the prepared data drive in the setup wizard.
 5. **Download your collection.** Select knowledge archives, check the world map download plan, and configure cloud accounts if needed. Wait until the downloads are actually confirmed as complete.
 6. **Try it without the internet.** Disconnect the network connections, restart, and open knowledge articles, maps, and important documents. Plan a route that you would actually need later.

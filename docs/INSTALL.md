@@ -62,7 +62,7 @@ OfflineWerk uses a **separate external HDD or SSD formatted as ext4**. The drive
 2. If needed, choose **“Laufwerksverwaltung öffnen”** to open the disk management utility.
 3. Identify your external drive by its model, size, and serial number if available. Do not confuse it with the system drive.
 4. If the drive is already formatted as ext4, mount it. First unlock an encrypted drive with its password.
-5. If the drive needs preparation, back up its existing files and deliberately make the necessary changes in the disk management utility. Formatting erases the affected data; OfflineWerk does not do this in the background.
+5. If the drive needs preparation, verify an independent backup first. In the dashboard open **Data drive → Inspect physical drives**, review the selected drive and enter its exact erase confirmation. Follow [data drive setup and recovery](STORAGE_LIFECYCLE.md). Formatting erases all partitions on that physical drive; it never starts in the background without this confirmation.
 6. In the file manager, check that you can create and remove a folder on the drive. If you cannot write to it, resolve the access permissions before continuing.
 7. Return to OfflineWerk and click **“Neu suchen”** to scan again.
 
@@ -130,7 +130,7 @@ Under **“Eigene Dateien”**, you can browse working files, cloud copies, know
 
 Use the **“OfflineWerk Dateien”** menu entry and your usual applications to add and edit files. **“OfflineWerk Dokumente”** opens the intended office application. Deliberately save your personal work on the data drive.
 
-The provided OfflineWerk launchers use the data drive for the profiles and workspaces configured for that purpose. Applications you install separately, or launch directly through general system menu entries, may use their own storage locations. Check the selected folder when saving.
+The provided native OfflineWerk launchers use the data drive for their profiles and workspaces. The dashboard browser instead uses a private temporary RAM profile so it can safely unmount the data drive. Small browser downloads disappear when that browser closes; save persistent copies through managed file tools. Applications you install separately, or launch directly through general system menu entries, may use their own storage locations. Check the selected folder when saving.
 
 ## 9. Update and keep track of storage space
 

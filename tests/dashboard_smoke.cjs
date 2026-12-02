@@ -50,6 +50,18 @@ finally: server.server_close();fixture.doCleanups()
   await page.getByLabel('Search your saved records',{exact:true}).fill('water');
   await page.getByRole('button',{name:'Search',exact:true}).click();
   await page.getByRole('heading',{name:'Water <img src=x onerror=alert(1)>',exact:true}).waitFor();
+  await page.locator('#navigation').getByRole('link',{name:'Data drive',exact:true}).click();
+  await page.getByRole('heading',{name:'Portable credential vault',exact:true}).waitFor();
+  await page.getByLabel('Passphrase',{exact:true}).fill('browser acceptance passphrase');
+  await page.getByLabel('Repeat passphrase',{exact:true}).fill('browser acceptance passphrase');
+  await page.getByRole('button',{name:'Create vault',exact:true}).click();
+  await page.getByText('Unlocked in this session.',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Lock vault',exact:true}).click();
+  await page.getByText('Locked.',{exact:true}).waitFor();
+  await page.getByLabel('Passphrase',{exact:true}).fill('browser acceptance passphrase');
+  await page.getByRole('button',{name:'Unlock',exact:true}).click();
+  await page.getByText('Unlocked in this session.',{exact:true}).waitFor();
+  await page.locator('#navigation').getByRole('link',{name:'Overview',exact:true}).click();
   await fs.mkdir(path.join(root,'artifacts'),{recursive:true});
   await page.screenshot({path:path.join(root,'artifacts/m1-dashboard-en.png'),fullPage:true});
   await page.locator('#language').selectOption('de');

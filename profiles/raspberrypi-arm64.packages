@@ -53,3 +53,9 @@ sudo
 passwd
 keyboard-configuration
 console-setup
+
+# Protected local storage operations and desktop authorization
+python3-cryptography
+python3-gi
+polkitd
+mate-polkit
