@@ -13,8 +13,8 @@
     {
       "english": "README.md",
       "german": "README.de.md",
-      "english_sha256": "628cbc1c211c141c51451e08c3b10ff480e950e301bc66cd6a8bdbecf0778f83",
-      "german_sha256": "9dad938df13d72052f9f9839340b28266ad6b54f51f94730c4020ec30db479e3"
+      "english_sha256": "dd55a0b727fa8d3f6c938a6c7cff345773188ae00219652beee288076344d47b",
+      "german_sha256": "e793a20067a057290b288966de83a647e2b7c5aaedd74c12fbb8f776a0c290be"
     },
     {
       "english": "catalogs/README.md",
@@ -55,8 +55,8 @@
     {
       "english": "docs/DASHBOARD.md",
       "german": "docs/DASHBOARD.de.md",
-      "english_sha256": "81287cfb920fefa87586f7a04654e4fa394baf29d3638dcfc371198b2c244dbd",
-      "german_sha256": "175b1a618de605ca61c67fbdfa44b1080a784b92a08048b0680c5572d59a0dc2"
+      "english_sha256": "7e1de053868248eec6a8d145a33bea6451b75551523a655dbf64d235558a4131",
+      "german_sha256": "1cf0b9e8c73fb78ae18b3967ac5b1a38b3ec6e3ad2c89c0ad413506b00ecb018"
     },
     {
       "english": "docs/FILES.md",
@@ -69,6 +69,12 @@
       "german": "docs/INSTALL.de.md",
       "english_sha256": "258a4a85e67b7eb84722b87b75939dd2a5e7f2fc669c4aa267fb678a720b8f30",
       "german_sha256": "aa628a9cc7fec1d30739a3f14f07a4a460a74782a7bcc5eecbe8f806b6a66437"
+    },
+    {
+      "english": "docs/INSTRUCTIONS.md",
+      "german": "docs/INSTRUCTIONS.de.md",
+      "english_sha256": "f9c4b9c572a6da2265a243412267f9a1365463a1319a8f0757aa7cf07690b07f",
+      "german_sha256": "677137689e89d1d5644f83f5dff0019bc7ce9bb692320ba0aa354d328e860307"
     },
     {
       "english": "docs/MEDIA.md",
@@ -141,6 +147,12 @@
       "german": "docs/maintainers/COMPONENT_UPDATES.de.md",
       "english_sha256": "d31ca2fc7a82655a623c736a3d9e120bb94532a6cc4b0ea0d0aac36116a0390f",
       "german_sha256": "2c7d7d0084dfd8a0cb9a7d19efce32a85d4cfdb1009f19b3f2dbbb5d54bafc40"
+    },
+    {
+      "english": "docs/maintainers/CONTENT_PACKS.md",
+      "german": "docs/maintainers/CONTENT_PACKS.de.md",
+      "english_sha256": "fc5c1abeddc5c251a1794befa3f0c48ff3878c7f2635782f1e90e6e94ca2bc6f",
+      "german_sha256": "04ffaa39aad736c632eb6f51a6c04ceb303d7882b0c6a951f64b6286faed6a55"
     },
     {
       "english": "docs/maintainers/CONTENT_PLAN.md",

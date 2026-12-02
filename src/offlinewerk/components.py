@@ -370,7 +370,8 @@ def _database_schema(storage, app_id):
 
 
 class ComponentUpdater:
-    def __init__(self, storage, trust_store=TRUST_PATH, host_state=HOST_STATE, *, now=None, arch=None, trust_owner=0, runner=None):
+    def __init__(self, storage, trust_store=TRUST_PATH, host_state=HOST_STATE, *, now=None, arch=None, trust_owner=0, runner=None,
+                 instruction_trust='/etc/offlinewerk/instruction-trust.json'):
         self.storage = storage
         self.trust_store = Path(trust_store).absolute()
         self.host_state = Path(host_state).absolute()
@@ -378,6 +379,7 @@ class ComponentUpdater:
         self.arch = arch or architecture()
         self.trust_owner = trust_owner
         self.runner = runner or subprocess.run
+        self.instruction_trust = Path(instruction_trust).absolute()
 
     def _local_state(self):
         self.storage.validate()
@@ -423,6 +425,7 @@ class ComponentUpdater:
             _validate_payload(bundle / item["artifact"]["file"], item, self.storage.validate)
             if item["type"] == "content":
                 _archive_members(bundle / item["artifact"]["file"])
+                self._validate_instruction_content(item, bundle / item["artifact"]["file"])
             installed[item["id"]] = item
         return {"ok": True, "channel": signed["channel"], "sequence": signed["sequence"], "components": signed["components"], "revoked": signed.get("revoked", []), "code_authorization_required": any(i["type"] in CODE_TYPES for i in signed["components"]), "catalog_sha256": hashlib.sha256(canonical(signed)).hexdigest()}
 
@@ -512,7 +515,14 @@ class ComponentUpdater:
         fsync_directory(target.parent)
         return target
 
+    def _validate_instruction_content(self, item, payload):
+        if item.get('app_id') == 'first-aid' or item.get('id', '').startswith('guide-'):
+            from .instructions import validate_instruction_payload
+            validate_instruction_payload(item, payload, review_trust=self.instruction_trust, trust_owner=self.trust_owner,
+                                         now=self.now, validate=self.storage.validate)
+
     def _activate_content(self, item, payload, transaction):
+        self._validate_instruction_content(item, payload)
         base = f"apps/{item['app_id']}/packs/{item['id']}"
         generation = self.storage.safe_path(f"{base}/{item['version']}")
         active = self.storage.safe_path(f"{base}/active.json")

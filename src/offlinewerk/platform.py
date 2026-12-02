@@ -39,10 +39,10 @@ APPLICATIONS = (
     ("maps", "Maps", "Karten", "Map collections and native navigation", "Kartensammlungen und native Navigation", True, True),
     ("media", "Media", "Medien", "Music, pictures and video collections", "Musik-, Bilder- und Videosammlungen", True, True),
     ("cloud", "Cloud2OfflineWerk", "Cloud2OfflineWerk", "Local copies of cloud and NAS files", "Lokale Kopien von Cloud- und NAS-Dateien", True, True),
-    ("first-aid", "First aid", "Erste Hilfe", "Reviewed emergency and learning content", "Geprüfte Notfall- und Lerninhalte", False, True),
-    ("preparedness", "Preparedness", "Vorsorge", "Household plans and inventories", "Haushaltspläne und Vorräte", False, False),
-    ("outdoors", "Outdoors", "Draußen", "Practical outdoor learning", "Praktisches Lernen für unterwegs", False, True),
-    ("repair", "Repair and energy", "Reparatur und Energie", "Equipment records and maintenance", "Geräteunterlagen und Wartung", False, False),
+    ("first-aid", "First aid", "Erste Hilfe", "First-aid library and review status", "Erste-Hilfe-Bibliothek und Prüfstatus", True, True),
+    ("preparedness", "Preparedness", "Vorsorge", "Household plans and practical checklists", "Haushaltspläne und praktische Checklisten", True, True),
+    ("outdoors", "Outdoors", "Draußen", "Practical outdoor learning", "Praktisches Lernen für unterwegs", True, True),
+    ("repair", "Repair and energy", "Reparatur und Energie", "Equipment records and maintenance", "Geräteunterlagen und Wartung", True, True),
 )
 APP_IDS = tuple(item[0] for item in APPLICATIONS)
 LEGACY_FILES = {
@@ -423,6 +423,16 @@ class AppPlatform:
             app.update(readiness=readiness, database_ready=state["ready"],
                        content_readiness="not_assessed" if app["content_required"] else "not_required",
                        reason=state["error_code"] if not state["ready"] else None)
+            if state['ready'] and app['id'] in {'preparedness', 'outdoors', 'repair', 'first-aid'}:
+                try:
+                    from .instructions import InstructionLibrary
+                    collection = InstructionLibrary(self.storage).catalog(app['id'], language)
+                    app['content_readiness'] = ('incomplete' if collection['unavailable'] else
+                        'review_due' if any(p['review']['status'] == 'review-due' for p in collection['packs']) else
+                        'ready' if collection['packs'] else 'not_installed')
+                    app['content_pack_count'] = len(collection['packs'])
+                except (OfflineError, OSError) as exc:
+                    app.update(content_readiness='unavailable', content_error=getattr(exc, 'code', 'io_error'))
         return apps
 
     def search(self, query, language="en"):

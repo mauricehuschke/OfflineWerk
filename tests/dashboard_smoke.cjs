@@ -85,6 +85,23 @@ finally: server.server_close();fixture.doCleanups()
   await page.getByText('No import yet',{exact:true}).waitFor();
   await fs.mkdir(path.join(root,'artifacts'),{recursive:true});
   await page.screenshot({path:path.join(root,'artifacts/m5-cloud-connections.png'),fullPage:true});
+  await page.locator('#navigation').getByRole('link',{name:'Preparedness',exact:true}).click();
+  await page.getByRole('button',{name:'Install bundled practice guides',exact:true}).click();
+  const lessonCard=page.locator('section').filter({has:page.getByRole('heading',{name:'Make a household outage plan',exact:true})}).last();
+  await lessonCard.getByRole('button',{name:'Open lesson',exact:true}).click();
+  await page.getByRole('heading',{name:'List dependencies',exact:true}).waitFor();
+  await page.getByLabel('I practised this step',{exact:true}).first().check();
+  await page.getByLabel('Your personal note',{exact:true}).fill('Our household practice record');
+  await page.getByRole('button',{name:'Save practice record',exact:true}).click();
+  await page.getByText('Practice record saved.',{exact:true}).waitFor();
+  await page.reload();
+  assert.equal(await page.getByLabel('Your personal note',{exact:true}).inputValue(),'Our household practice record');
+  assert.ok(await page.getByLabel('I practised this step',{exact:true}).first().isChecked());
+  await page.screenshot({path:path.join(root,'artifacts/m6-practice-guide.png'),fullPage:true});
+  await page.getByRole('link',{name:'First aid',exact:true}).click();
+  await page.getByText('No independently approved clinical edition is available.',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Emergency information',exact:true}).click();
+  await page.getByText('EU emergency number: 112',{exact:true}).waitFor();
   await page.locator('#navigation').getByRole('link',{name:'Overview',exact:true}).click();
   await page.locator('#navigation').getByRole('link',{name:'Media',exact:true}).click();
   await page.getByRole('button',{name:'Index files',exact:true}).click();
@@ -119,6 +136,6 @@ finally: server.server_close();fixture.doCleanups()
   await page.screenshot({path:path.join(root,'artifacts/m1-dashboard-de-mobile.png'),fullPage:true});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No horizontal document overflow');
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-  console.log('Dashboard browser acceptance passed: real API, migration, SQLite persistence, search, XSS-safe text, vault, update trust, cloud connection persistence, actual media playback/seek/resume/playlists, file preview, EN/DE, mobile, no external requests.');
+  console.log('Dashboard browser acceptance passed: real API, migration, SQLite persistence, search, XSS-safe text, vault, update trust, cloud connection persistence, instruction installation/progress/clinical-gate views, actual media playback/seek/resume/playlists, file preview, EN/DE, mobile, no external requests.');
  }finally{if(browser)await browser.close();child.kill('SIGTERM');}
 })().catch(error=>{console.error(error);process.exitCode=1;});

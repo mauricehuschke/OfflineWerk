@@ -25,6 +25,9 @@ Ein ZIP-Archiv des Repositorys oder ein als „Source code“ bezeichnetes Downl
 | Cloud2OfflineWerk | Google Drive/Docs, OneDrive oder Synology WebDAV einrichten, Zugangsdaten im verschlüsselten Tresor behalten und geplante Importe sowie Konflikte mit lokalen Änderungen prüfen. |
 | Aktualisierung | Neue Inhalte bei bestehender Internetverbindung laden, ihren Status sehen und bei verwalteten Archiven zu einer aufbewahrten Vorversion zurückkehren. |
 | Medien | Lokale Musik, Bilder und Videos durchsuchen, Wiedergabelisten/Alben und Abspielpositionen speichern und passende Dateien im Browser oder installierten VLC öffnen. |
+| Praktische Anleitungen | Zehn zweisprachige Anleitungen für Vorsorge, Zelt/Tarp, einfache Knoten, ein erlaubtes Lagerfeuer und Geräteplanung installieren; Checklisten und eigene Notizen je Ausgabe speichern. |
+
+Öffne **Vorsorge**, **Draußen** oder **Reparatur und Energie** und wähle **Mitgelieferte Übungsanleitungen installieren**, um die enthaltenen eigenen Anleitungen auf deine Datenplatte zu kopieren. Die [Anleitungsübersicht](docs/INSTRUCTIONS.de.md) erklärt Übungen, Updates und optionale Abbildungen. **Erste Hilfe** besitzt getrennte Lern- und Notfallinformationsansichten; ein unabhängig freigegebenes medizinisches Paket ist nicht enthalten.
 
 Die Programme gehören in das passende OfflineWerk-Installationsabbild. Große Karten- und Wissensbestände werden bei der Ersteinrichtung separat heruntergeladen. Die Auswahl einer Quelle allein macht ihren Inhalt noch nicht offline verfügbar.
 

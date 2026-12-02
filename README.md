@@ -25,6 +25,9 @@ Open your common dashboard with the OfflineWerk launcher. Switch between English
 | Cloud2OfflineWerk | Set up Google Drive/Docs, OneDrive or Synology WebDAV, keep credentials in your encrypted vault, and review scheduled imports and local-edit conflicts. |
 | Updates | Download new content while connected to the internet, check its status, and return to a retained previous version of a managed archive. |
 | Media | Browse local music, pictures and videos, save playlists/albums and playback positions, and open compatible files in the browser or installed VLC. |
+| Practical guides | Install ten bilingual guides for preparedness, tent/tarp setup, simple knots, a permitted campfire and equipment planning; save checklists and personal notes per edition. |
+
+Open **Preparedness**, **Outdoors** or **Repair and energy** and select **Install bundled practice guides** to copy the included original guides to your data drive. The [instruction guide](docs/INSTRUCTIONS.md) explains exercises, updates and optional illustrations. **First aid** has separate learning and emergency-information views; no independently approved clinical pack is included.
 
 The applications belong in the appropriate OfflineWerk installation image. Large map and knowledge collections are downloaded separately during initial setup. Selecting a source does not, by itself, make its content available offline.
 

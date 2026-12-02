@@ -52,6 +52,15 @@ Wissen und Karten bieten persönliche Einträge. Gib Titel und Text ein und wäh
 ist keine Volltextsuche über sämtliche ZIMs, Videos oder Cloud-Konten; Kiwix und
 native Karten behalten ihre eigenen Suchfunktionen.
 
+## Praktische Anleitungen
+
+Zum praktischen Lernen öffnest du **Vorsorge**, **Draußen** oder **Reparatur und
+Energie** und wählst **Mitgelieferte Übungsanleitungen installieren**. Lies die
+Schritte, führe Checklisten und speichere deine Notizen vor dem Ansichtswechsel.
+Das funktioniert ohne 3D. Siehe [interaktive Anleitungen](INSTRUCTIONS.de.md).
+**Erste Hilfe** trennt Lernen und Notfallinformationen und zeigt ausdrücklich,
+dass kein freigegebenes medizinisches Paket vorhanden ist.
+
 ## Unabhängige Updates
 
 Öffne **Updates**, um signierte lokale Pakete zu prüfen, eine freigegebene

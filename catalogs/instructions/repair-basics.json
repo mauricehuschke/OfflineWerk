@@ -1,0 +1,504 @@
+{
+  "schema_version": 1,
+  "id": "guide-repair-basics",
+  "app_id": "repair",
+  "version": "1.0.0",
+  "safety_class": "nonclinical",
+  "title": {
+    "en": "Equipment, light and energy practice",
+    "de": "Geräte-, Licht- und Energieübungen"
+  },
+  "summary": {
+    "en": "Useful records and low-risk planning before attempting any repair.",
+    "de": "Nützliche Unterlagen und risikoarme Planung vor jedem Reparaturversuch."
+  },
+  "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/mauricehuschke/OfflineWerk/blob/main/LICENSE",
+    "attribution": "Original text and exercises: OfflineWerk contributors, 2026. Referenced organizations do not endorse this pack.",
+    "notice": "MIT License\n\nCopyright (c) 2026 OfflineWerk contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+  },
+  "provenance": {
+    "kind": "original",
+    "authors": [
+      "OfflineWerk contributors"
+    ],
+    "created_at": "2026-12-01",
+    "note": {
+      "en": "Original bilingual learning text and exercises. Linked sources support specific safety constraints; their pages and images are not redistributed.",
+      "de": "Eigene zweisprachige Lerntexte und Übungen. Verlinkte Quellen stützen einzelne Sicherheitsgrenzen; ihre Seiten und Bilder werden nicht weiterverteilt."
+    }
+  },
+  "review": {
+    "status": "original-draft",
+    "reviewed_at": "2026-12-01",
+    "review_due": "2027-12-01",
+    "note": {
+      "en": "Original practice guide with paired English/German drafting review. Independent subject-specialist review is pending. No clinical approval or practical certification is claimed.",
+      "de": "Eigene Übungsanleitung mit gemeinsamer Prüfung des englischen und deutschen Entwurfs. Unabhängige Fachprüfung steht aus. Keine medizinische Freigabe und kein praktischer Befähigungsnachweis."
+    }
+  },
+  "references": [
+    {
+      "id": "bbk-power",
+      "title": {
+        "en": "Power outage preparedness",
+        "de": "Vorsorge bei Stromausfall"
+      },
+      "url": "https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Stromausfall/stromausfall_node.html",
+      "checked_at": "2026-12-01",
+      "use": "reference-only"
+    },
+    {
+      "id": "cpsc-co",
+      "title": {
+        "en": "Generators and carbon monoxide",
+        "de": "Stromerzeuger und Kohlenmonoxid"
+      },
+      "url": "https://www.cpsc.gov/Safety-Education/Safety-Guides/Carbon-Monoxide-Home/Generators-and-Engine-Driven-Tools",
+      "checked_at": "2026-12-01",
+      "use": "reference-only"
+    },
+    {
+      "id": "cpsc-generator",
+      "title": {
+        "en": "Portable generator hazards",
+        "de": "Gefahren tragbarer Stromerzeuger"
+      },
+      "url": "https://www.cpsc.gov/s3fs-public/pdfs/foia_PortableGenerators.pdf",
+      "checked_at": "2026-12-01",
+      "use": "reference-only"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "fire-and-co-prevention",
+      "title": {
+        "en": "Prepare light and warmth without improvised combustion",
+        "de": "Licht und Wärme ohne improvisierte Verbrennung vorbereiten"
+      },
+      "summary": {
+        "en": "Build a safer outage kit and identify equipment that needs professional setup.",
+        "de": "Stelle ein sichereres Ausfallset zusammen und erkenne Geräte, die fachgerechte Einrichtung benötigen."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Never run fuel-burning generators or charcoal grills indoors, in garages, sheds, tents or enclosed shelters. Open doors and windows do not make those uses safe. Do not modify electrical, gas or heating installations.",
+        "de": "Betreibe brennstoffbetriebene Stromerzeuger oder Holzkohlegrills nie drinnen, in Garagen, Schuppen, Zelten oder geschlossenen Unterständen. Offene Türen und Fenster machen das nicht sicher. Verändere keine Elektro-, Gas- oder Heizungsinstallationen."
+      },
+      "steps": [
+        {
+          "id": "lighting",
+          "title": {
+            "en": "Start with battery lighting",
+            "de": "Mit Batterielicht beginnen"
+          },
+          "text": {
+            "en": "Place working battery lamps where people can find them in darkness. Match spare batteries to the devices and practise changing them in normal light. Choose stable locations that do not obstruct exits.",
+            "de": "Lege funktionierende Batterielampen dort bereit, wo sie im Dunkeln auffindbar sind. Ordne passende Ersatzbatterien zu und übe den Wechsel bei Licht. Wähle stabile Plätze, die keine Ausgänge versperren."
+          }
+        },
+        {
+          "id": "warmth",
+          "title": {
+            "en": "Prepare clothing and an ordinary room",
+            "de": "Kleidung und normalen Aufenthaltsraum vorbereiten"
+          },
+          "text": {
+            "en": "Keep warm clothing and blankets accessible. Choose a suitable room for the household and keep ventilation appropriate to the building and equipment instructions. Do not improvise a flame heater from candles, pots or a cooking stove.",
+            "de": "Halte warme Kleidung und Decken erreichbar. Wähle einen geeigneten Aufenthaltsraum und beachte Lüftung entsprechend Gebäude und Geräteanleitungen. Improvisiere keine Flammenheizung aus Kerzen, Töpfen oder Kochern."
+          }
+        },
+        {
+          "id": "alarms",
+          "title": {
+            "en": "Check alarms using their instructions",
+            "de": "Melder nach Anleitung prüfen"
+          },
+          "text": {
+            "en": "Locate smoke and carbon-monoxide alarms where the relevant installation instructions require them. Check their test procedure, expiry and battery needs. Record any missing or failed unit and arrange a proper replacement; an alarm does not make indoor fuel misuse acceptable.",
+            "de": "Platziere Rauch- und Kohlenmonoxidmelder nach den jeweiligen Installationsvorgaben. Prüfe Testablauf, Ablaufdatum und Batterien. Notiere fehlende oder ausgefallene Geräte und veranlasse Ersatz; ein Melder erlaubt keinen Brennstofffehlgebrauch drinnen."
+          }
+        },
+        {
+          "id": "generator",
+          "title": {
+            "en": "Separate generator planning from DIY wiring",
+            "de": "Stromerzeugerplanung von eigener Verkabelung trennen"
+          },
+          "text": {
+            "en": "If a generator is part of your plan, obtain professional advice and follow the manufacturer’s outdoor placement instructions away from openings. Never feed a building through a wall socket. Mark any unapproved connection plan as unavailable until a qualified installer resolves it.",
+            "de": "Lass dich bei geplantem Stromerzeuger fachlich beraten und befolge die Herstellerhinweise zur Aufstellung draußen fern von Öffnungen. Speise ein Gebäude niemals über eine Wandsteckdose. Markiere ungeprüfte Anschlusspläne bis zur Klärung durch Fachpersonal als nicht verfügbar."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "lamps",
+          "text": {
+            "en": "Battery lamps and matching batteries",
+            "de": "Batterielampen und passende Batterien"
+          }
+        },
+        {
+          "id": "blankets",
+          "text": {
+            "en": "Clothing and blankets",
+            "de": "Kleidung und Decken"
+          }
+        },
+        {
+          "id": "manuals",
+          "text": {
+            "en": "Alarm and equipment instructions",
+            "de": "Melder- und Geräteanleitungen"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "light",
+          "text": {
+            "en": "Battery lighting works and exits remain clear.",
+            "de": "Batterielicht funktioniert und Ausgänge bleiben frei."
+          }
+        },
+        {
+          "id": "alarm",
+          "text": {
+            "en": "Alarm checks and required replacements are recorded.",
+            "de": "Melderprüfungen und nötiger Ersatz sind notiert."
+          }
+        },
+        {
+          "id": "combustion",
+          "text": {
+            "en": "No indoor improvised combustion is part of the plan.",
+            "de": "Der Plan enthält keine improvisierte Verbrennung drinnen."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "garage",
+          "prompt": {
+            "en": "Does an open garage door make a running generator safe inside?",
+            "de": "Macht ein offenes Garagentor einen laufenden Stromerzeuger drinnen sicher?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "No. Use only the approved outdoor arrangement.",
+                "de": "Nein. Nur die vorgesehene Aufstellung im Freien nutzen."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Yes, if a fan is also running.",
+                "de": "Ja, wenn zusätzlich ein Ventilator läuft."
+              }
+            }
+          ],
+          "answer": "a",
+          "explanation": {
+            "en": "Ventilation does not make an enclosed generator location safe.",
+            "de": "Lüftung macht einen geschlossenen Aufstellort für Stromerzeuger nicht sicher."
+          }
+        }
+      ],
+      "references": [
+        "cpsc-co",
+        "cpsc-generator",
+        "bbk-power"
+      ],
+      "tags": {
+        "en": [
+          "carbon monoxide",
+          "generator",
+          "lighting"
+        ],
+        "de": [
+          "Kohlenmonoxid",
+          "Stromerzeuger",
+          "Beleuchtung"
+        ]
+      }
+    },
+    {
+      "id": "equipment-triage",
+      "title": {
+        "en": "Inspect and document equipment safely",
+        "de": "Geräte sicher prüfen und dokumentieren"
+      },
+      "summary": {
+        "en": "Separate simple exterior checks from repairs that need qualified people.",
+        "de": "Trenne einfache äußere Prüfungen von Reparaturen, die Fachpersonal benötigen."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Do not open mains equipment, battery packs, gas appliances or pressure systems. Do not touch exposed conductors or a hot, smoking or leaking device. This lesson gives no live electrical repair procedure.",
+        "de": "Öffne keine Netzgeräte, Akkupacks, Gasgeräte oder Drucksysteme. Berühre keine offenen Leiter und kein heißes, rauchendes oder undichtes Gerät. Diese Anleitung enthält keine Reparatur an spannungsführender Elektrik."
+      },
+      "steps": [
+        {
+          "id": "identify",
+          "title": {
+            "en": "Identify the exact device",
+            "de": "Das genaue Gerät bestimmen"
+          },
+          "text": {
+            "en": "Write the manufacturer, model and serial number from the exterior label when safe to access. Save the matching manual offline and record its language and edition. A manual for a similar-looking model may specify different parts.",
+            "de": "Notiere Hersteller, Modell und Seriennummer vom äußeren Typenschild, soweit gefahrlos erreichbar. Speichere die passende Anleitung offline mit Sprache und Ausgabe. Eine Anleitung für ein ähnlich aussehendes Modell kann andere Teile vorgeben."
+          }
+        },
+        {
+          "id": "isolate",
+          "title": {
+            "en": "Choose a safe inspection state",
+            "de": "Sicheren Prüfzustand wählen"
+          },
+          "text": {
+            "en": "Follow the manual’s normal shutdown and isolation instructions before any allowed cleaning or external check. If safe isolation is uncertain, stop and refer the device to qualified service. Disconnecting a plug does not prove internal stored energy is gone.",
+            "de": "Befolge vor erlaubter Reinigung oder äußerer Prüfung die normalen Abschalt- und Trennhinweise des Handbuchs. Ist sicheres Trennen unklar, stoppe und übergib an Fachservice. Ein gezogener Stecker beweist keine Entladung gespeicherter Energie im Inneren."
+          }
+        },
+        {
+          "id": "external",
+          "title": {
+            "en": "Inspect only accessible exterior parts",
+            "de": "Nur zugängliche Außenteile prüfen"
+          },
+          "text": {
+            "en": "Look for damaged cables, loose external covers, corrosion, cracks or signs of overheating without dismantling anything. Photograph the condition from a safe position. Keep a fault description factual: what happened, when and under what normal operating conditions.",
+            "de": "Suche ohne Zerlegen nach Kabelschäden, lockeren äußeren Abdeckungen, Korrosion, Rissen oder Überhitzungsspuren. Fotografiere aus sicherer Position. Beschreibe den Fehler sachlich: Was geschah wann und unter welchen normalen Betriebsbedingungen?"
+          }
+        },
+        {
+          "id": "decision",
+          "title": {
+            "en": "Label the decision and follow up",
+            "de": "Entscheidung kennzeichnen und nachhalten"
+          },
+          "text": {
+            "en": "Label suspect equipment as out of service and prevent accidental reuse. Use only manufacturer-approved routine actions within your competence. Record the service contact, required spare part and next review. Do not bypass a fuse, interlock or protective cover to make the device run.",
+            "de": "Kennzeichne verdächtige Geräte als außer Betrieb und verhindere versehentliche Nutzung. Führe nur herstellerfreigegebene Routinearbeiten innerhalb deiner Fähigkeiten aus. Notiere Servicekontakt, benötigtes Ersatzteil und nächsten Prüftermin. Überbrücke keine Sicherung, Verriegelung oder Schutzabdeckung."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "manual",
+          "text": {
+            "en": "Exact device manual",
+            "de": "Genau passende Geräteanleitung"
+          }
+        },
+        {
+          "id": "label",
+          "text": {
+            "en": "Out-of-service label and notebook",
+            "de": "Außer-Betrieb-Etikett und Notizbuch"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "identified",
+          "text": {
+            "en": "The exact model and matching offline manual are recorded.",
+            "de": "Genaues Modell und passende Offline-Anleitung sind erfasst."
+          }
+        },
+        {
+          "id": "status",
+          "text": {
+            "en": "Unsafe or uncertain equipment is not in ordinary use.",
+            "de": "Unsichere oder ungeklärte Geräte werden nicht normal genutzt."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "energy",
+          "prompt": {
+            "en": "Does unplugging prove that an internal device is safe to open?",
+            "de": "Beweist Ausstecken, dass ein Gerät innen gefahrlos zu öffnen ist?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "No. Stored energy and other hazards may remain.",
+                "de": "Nein. Gespeicherte Energie und andere Gefahren können bleiben."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Yes, every device is immediately harmless.",
+                "de": "Ja, jedes Gerät ist sofort ungefährlich."
+              }
+            }
+          ],
+          "answer": "a",
+          "explanation": {
+            "en": "This exercise deliberately stays with documentation and permitted exterior checks.",
+            "de": "Diese Übung bleibt bewusst bei Dokumentation und erlaubten äußeren Prüfungen."
+          }
+        }
+      ],
+      "references": [],
+      "tags": {
+        "en": [
+          "repair",
+          "manual",
+          "maintenance"
+        ],
+        "de": [
+          "Reparatur",
+          "Handbuch",
+          "Wartung"
+        ]
+      }
+    },
+    {
+      "id": "small-device-energy-budget",
+      "title": {
+        "en": "Estimate a small-device energy budget",
+        "de": "Energiebudget für kleine Geräte abschätzen"
+      },
+      "summary": {
+        "en": "Use watts and watt-hours to compare ordinary low-voltage device needs with a battery’s documented output.",
+        "de": "Vergleiche mit Watt und Wattstunden den Bedarf gewöhnlicher Kleinspannungsgeräte mit der dokumentierten Akkuabgabe."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "This arithmetic is an estimate, not a guarantee of runtime or electrical compatibility. Do not size life-critical equipment from it. Follow the device and battery manufacturer’s voltage, port, cable and power limits.",
+        "de": "Diese Rechnung ist eine Schätzung, keine Laufzeit- oder Kompatibilitätsgarantie. Lege damit keine lebenswichtigen Geräte aus. Beachte Spannungs-, Anschluss-, Kabel- und Leistungsgrenzen von Geräte- und Akkuherstellern."
+      },
+      "steps": [
+        {
+          "id": "units",
+          "title": {
+            "en": "Find the correct units",
+            "de": "Die richtigen Einheiten finden"
+          },
+          "text": {
+            "en": "Record each device’s measured or documented operating power in watts (W) and desired hours of use. Record the battery’s watt-hour capacity (Wh), supported output and operating conditions. A milliamp-hour figure alone cannot be compared across different voltages.",
+            "de": "Erfasse gemessene oder dokumentierte Betriebsleistung jedes Geräts in Watt (W) und gewünschte Betriebsstunden. Notiere Wattstunden (Wh), unterstützte Ausgabe und Betriebsbedingungen des Akkus. Milliampere-Stunden allein sind bei verschiedenen Spannungen nicht vergleichbar."
+          }
+        },
+        {
+          "id": "calculate",
+          "title": {
+            "en": "Multiply power by time",
+            "de": "Leistung mit Zeit multiplizieren"
+          },
+          "text": {
+            "en": "For a steady load, energy in Wh is power in W multiplied by hours. A 20 W device used for four hours needs about 80 Wh at that load. Add the estimated energy of each device and separate essential use from optional use.",
+            "de": "Bei gleichmäßiger Last sind Wattstunden die Leistung in Watt mal Stunden. Ein Gerät mit 20 W benötigt für vier Stunden ungefähr 80 Wh bei dieser Last. Addiere die Schätzwerte der Geräte und trenne notwendigen von optionalem Gebrauch."
+          }
+        },
+        {
+          "id": "losses",
+          "title": {
+            "en": "Leave room for losses and uncertainty",
+            "de": "Verluste und Unsicherheit berücksichtigen"
+          },
+          "text": {
+            "en": "Nominal battery energy is not all available at the output: conversion, temperature, ageing and variable device load matter. Use documented usable output or a cautious measured result. Do not treat a percentage assumption as a manufacturer guarantee.",
+            "de": "Die nominale Akkuenergie steht nicht vollständig am Ausgang bereit: Wandlung, Temperatur, Alterung und wechselnde Last zählen. Nutze dokumentierte nutzbare Ausgabe oder ein vorsichtiges Messergebnis. Eine angenommene Prozentzahl ist keine Herstellergarantie."
+          }
+        },
+        {
+          "id": "test",
+          "title": {
+            "en": "Test ordinary use and record it",
+            "de": "Normalen Gebrauch testen und notieren"
+          },
+          "text": {
+            "en": "With approved compatible equipment, run a supervised normal-use trial and record starting state, duration and remaining charge. Stop for abnormal heat, damage or manufacturer warnings. Save your result with the device model and repeat after major equipment changes.",
+            "de": "Führe mit freigegebener kompatibler Ausrüstung einen beaufsichtigten normalen Nutzungstest durch und notiere Startzustand, Dauer und Restladung. Stoppe bei ungewöhnlicher Wärme, Schäden oder Herstellerwarnungen. Speichere das Ergebnis mit Gerätemodell und wiederhole nach größeren Änderungen."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "specs",
+          "text": {
+            "en": "Device and battery specifications",
+            "de": "Geräte- und Akkudaten"
+          }
+        },
+        {
+          "id": "notes",
+          "text": {
+            "en": "Notebook or calculator",
+            "de": "Notizbuch oder Rechner"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "units",
+          "text": {
+            "en": "W and Wh are recorded without mixing voltages or units.",
+            "de": "W und Wh sind ohne Vermischen von Spannungen oder Einheiten erfasst."
+          }
+        },
+        {
+          "id": "tested",
+          "text": {
+            "en": "An ordinary-use trial has checked the estimate.",
+            "de": "Ein normaler Nutzungstest hat die Schätzung geprüft."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "math",
+          "prompt": {
+            "en": "Approximately how much energy does a 20 W load use in four hours?",
+            "de": "Wie viel Energie braucht eine 20-W-Last ungefähr in vier Stunden?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "80 Wh before additional losses.",
+                "de": "80 Wh vor zusätzlichen Verlusten."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "5 Wh because time divides power.",
+                "de": "5 Wh, weil Zeit die Leistung teilt."
+              }
+            }
+          ],
+          "answer": "a",
+          "explanation": {
+            "en": "Energy is power multiplied by time: 20 W × 4 h = 80 Wh.",
+            "de": "Energie ist Leistung mal Zeit: 20 W × 4 h = 80 Wh."
+          }
+        }
+      ],
+      "references": [],
+      "tags": {
+        "en": [
+          "battery",
+          "energy",
+          "watt hours"
+        ],
+        "de": [
+          "Akku",
+          "Energie",
+          "Wattstunden"
+        ]
+      }
+    }
+  ]
+}

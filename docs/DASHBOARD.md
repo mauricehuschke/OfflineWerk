@@ -49,6 +49,14 @@ finds these records through each application's search interface. This is not a
 full-text search across every ZIM, video or cloud account; Kiwix and native maps
 keep their own search functions.
 
+## Practical guides
+
+For practical learning, open **Preparedness**, **Outdoors** or **Repair and
+energy** and select **Install bundled practice guides**. Read the steps, keep
+checklists and save your notes before changing views. These work without 3D.
+See [interactive guides](INSTRUCTIONS.md). **First aid** distinguishes learning
+from emergency information and shows the absence of an approved clinical pack.
+
 ## Independent updates
 
 Open **Updates** to inspect signed local bundles, download an approved release,

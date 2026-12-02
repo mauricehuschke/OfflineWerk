@@ -1,0 +1,740 @@
+{
+  "schema_version": 1,
+  "id": "guide-outdoors-basics",
+  "app_id": "outdoors",
+  "version": "1.0.0",
+  "safety_class": "nonclinical",
+  "title": {
+    "en": "Shelter, cord and permitted fire practice",
+    "de": "Unterkunft, Schnur und erlaubte Feuerübungen"
+  },
+  "summary": {
+    "en": "Practical calm-weather exercises with explicit limits and a clear decision to stop.",
+    "de": "Praktische Übungen bei ruhigem Wetter mit ausdrücklichen Grenzen und klarer Abbruchentscheidung."
+  },
+  "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/mauricehuschke/OfflineWerk/blob/main/LICENSE",
+    "attribution": "Original text and exercises: OfflineWerk contributors, 2026. Referenced organizations do not endorse this pack.",
+    "notice": "MIT License\n\nCopyright (c) 2026 OfflineWerk contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+  },
+  "provenance": {
+    "kind": "original",
+    "authors": [
+      "OfflineWerk contributors"
+    ],
+    "created_at": "2026-12-01",
+    "note": {
+      "en": "Original bilingual learning text and exercises. Linked sources support specific safety constraints; their pages and images are not redistributed.",
+      "de": "Eigene zweisprachige Lerntexte und Übungen. Verlinkte Quellen stützen einzelne Sicherheitsgrenzen; ihre Seiten und Bilder werden nicht weiterverteilt."
+    }
+  },
+  "review": {
+    "status": "original-draft",
+    "reviewed_at": "2026-12-01",
+    "review_due": "2027-12-01",
+    "note": {
+      "en": "Original practice guide with paired English/German drafting review. Independent subject-specialist review is pending. No clinical approval or practical certification is claimed.",
+      "de": "Eigene Übungsanleitung mit gemeinsamer Prüfung des englischen und deutschen Entwurfs. Unabhängige Fachprüfung steht aus. Keine medizinische Freigabe und kein praktischer Befähigungsnachweis."
+    }
+  },
+  "references": [
+    {
+      "id": "cpsc-co",
+      "title": {
+        "en": "Generators and carbon monoxide",
+        "de": "Stromerzeuger und Kohlenmonoxid"
+      },
+      "url": "https://www.cpsc.gov/Safety-Education/Safety-Guides/Carbon-Monoxide-Home/Generators-and-Engine-Driven-Tools",
+      "checked_at": "2026-12-01",
+      "use": "reference-only"
+    },
+    {
+      "id": "nps-campfire",
+      "title": {
+        "en": "Campfire planning and fuel",
+        "de": "Lagerfeuerplanung und Brennmaterial"
+      },
+      "url": "https://www.nps.gov/articles/campfires.htm",
+      "checked_at": "2026-12-01",
+      "use": "reference-only"
+    },
+    {
+      "id": "nps-campsite",
+      "title": {
+        "en": "Finding and setting up a campsite",
+        "de": "Einen Lagerplatz auswählen und einrichten"
+      },
+      "url": "https://home.nps.gov/subjects/camping/finding-and-setting-up-a-campsite.htm",
+      "checked_at": "2026-12-01",
+      "use": "reference-only"
+    },
+    {
+      "id": "nps-weather",
+      "title": {
+        "en": "Severe weather and shelter",
+        "de": "Unwetter und Schutzmöglichkeiten"
+      },
+      "url": "https://www.nps.gov/subjects/healthandsafety/severe-weather-safety.htm",
+      "checked_at": "2026-12-01",
+      "use": "reference-only"
+    },
+    {
+      "id": "nps-wildfire",
+      "title": {
+        "en": "Wildland fire safety for visitors",
+        "de": "Vegetationsbrandsicherheit für Besucher"
+      },
+      "url": "https://home.nps.gov/subjects/fire/wildland-fire-safety-for-park-visitors.htm",
+      "checked_at": "2026-12-01",
+      "use": "reference-only"
+    },
+    {
+      "id": "smokey-fire",
+      "title": {
+        "en": "Campfire construction and extinguishing",
+        "de": "Lagerfeueraufbau und vollständiges Löschen"
+      },
+      "url": "https://smokeybear.com/campfire-safety",
+      "checked_at": "2026-12-01",
+      "use": "reference-only"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "choose-a-shelter-site",
+      "title": {
+        "en": "Choose a place before building shelter",
+        "de": "Vor dem Aufbau einen geeigneten Platz wählen"
+      },
+      "summary": {
+        "en": "Practise assessing a permitted campsite and identifying an exit before unpacking.",
+        "de": "Übe die Beurteilung eines erlaubten Lagerplatzes und lege vor dem Auspacken den Rückweg fest."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Practise in safe weather close to an established exit. A tent or tarp is not a severe-weather or lightning shelter. Unknown permission or unsafe conditions mean stop and choose another plan.",
+        "de": "Übe bei sicherem Wetter nahe einem bekannten Rückweg. Zelt und Tarp schützen nicht vor Unwetter oder Blitzschlag. Unbekannte Erlaubnis oder unsichere Bedingungen bedeuten: abbrechen und anders planen."
+      },
+      "steps": [
+        {
+          "id": "permission",
+          "title": {
+            "en": "Check permission and conditions",
+            "de": "Erlaubnis und Bedingungen prüfen"
+          },
+          "text": {
+            "en": "Use a designated site where camping is currently permitted. Check local notices and current weather through the site operator or available official information. A saved guide cannot tell you that today’s site is open.",
+            "de": "Nutze einen ausgewiesenen Platz, an dem Übernachten aktuell erlaubt ist. Prüfe Aushänge und aktuelles Wetter beim Betreiber oder über verfügbare amtliche Informationen. Eine gespeicherte Anleitung bestätigt keine heutige Öffnung."
+          }
+        },
+        {
+          "id": "look",
+          "title": {
+            "en": "Look above and around",
+            "de": "Nach oben und ringsum schauen"
+          },
+          "text": {
+            "en": "Walk the proposed area before placing the tent. Reject positions beneath damaged or hanging branches, beside unstable slopes, at cliff edges or in drainage channels and low areas that may flood. Keep clear of roads, utilities and other obvious hazards.",
+            "de": "Gehe den Bereich vor dem Aufstellen ab. Verwerfe Plätze unter beschädigten oder hängenden Ästen, an instabilen Hängen, Absturzkanten, Abflussrinnen und überflutungsgefährdeten Senken. Halte Abstand zu Straßen, Leitungen und offensichtlichen Gefahren."
+          }
+        },
+        {
+          "id": "ground",
+          "title": {
+            "en": "Check ground and access",
+            "de": "Boden und Zugang prüfen"
+          },
+          "text": {
+            "en": "Choose a durable, reasonably level permitted surface. Keep existing vegetation intact and use established paths. Mark a clear walking route so tent lines and gear will not obstruct it. Confirm how everyone will leave if conditions change.",
+            "de": "Wähle eine belastbare, ausreichend ebene erlaubte Fläche. Erhalte vorhandene Vegetation und nutze bestehende Wege. Halte einen Laufweg frei, damit Leinen und Ausrüstung ihn nicht versperren. Klärt den Rückweg bei veränderten Bedingungen."
+          }
+        },
+        {
+          "id": "fallback",
+          "title": {
+            "en": "Name a safer fallback",
+            "de": "Eine sicherere Alternative benennen"
+          },
+          "text": {
+            "en": "Identify an appropriate permanent building or other locally recommended shelter before a storm develops. If thunder or dangerous weather approaches, abandon the setup exercise and follow current local safety directions. Record why a rejected location was unsuitable.",
+            "de": "Bestimme vor einer Wetterverschlechterung ein geeignetes festes Gebäude oder eine örtlich empfohlene Schutzmöglichkeit. Brich bei Gewitter oder gefährlichem Wetter die Aufbauübung ab und befolge aktuelle örtliche Sicherheitshinweise. Notiere die Gründe gegen verworfene Plätze."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "map",
+          "text": {
+            "en": "Local map and site information",
+            "de": "Umgebungskarte und Platzinformationen"
+          }
+        },
+        {
+          "id": "notes",
+          "text": {
+            "en": "Notebook",
+            "de": "Notizbuch"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "permitted",
+          "text": {
+            "en": "The site is permitted and current conditions are known.",
+            "de": "Der Platz ist erlaubt und aktuelle Bedingungen sind bekannt."
+          }
+        },
+        {
+          "id": "exit",
+          "text": {
+            "en": "A usable exit and fallback are identified.",
+            "de": "Nutzbarer Rückweg und Alternative sind bestimmt."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "storm",
+          "prompt": {
+            "en": "Does a tarp make a safe lightning shelter?",
+            "de": "Macht ein Tarp einen sicheren Blitzschutz?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "No; stop the exercise and use appropriate local shelter guidance.",
+                "de": "Nein; die Übung abbrechen und geeignete örtliche Schutzhinweise befolgen."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Yes, if its fabric is waterproof.",
+                "de": "Ja, wenn der Stoff wasserdicht ist."
+              }
+            }
+          ],
+          "answer": "a",
+          "explanation": {
+            "en": "Weather resistance and lightning protection are different requirements.",
+            "de": "Wetterfestigkeit und Blitzschutz sind unterschiedliche Anforderungen."
+          }
+        }
+      ],
+      "references": [
+        "nps-campsite",
+        "nps-weather"
+      ],
+      "tags": {
+        "en": [
+          "shelter",
+          "campsite"
+        ],
+        "de": [
+          "Unterschlupf",
+          "Lagerplatz"
+        ]
+      },
+      "scene_id": "shelter-frame"
+    },
+    {
+      "id": "tent-and-tarp-practice",
+      "title": {
+        "en": "Set up a tent or low practice tarp",
+        "de": "Zelt oder niedriges Übungstarp aufbauen"
+      },
+      "summary": {
+        "en": "Learn your own equipment in calm daylight, then inspect the cover, lines and ground together.",
+        "de": "Lerne deine Ausrüstung bei ruhigem Tageslicht kennen und prüfe anschließend Abdeckung, Leinen und Boden zusammen."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Use the manufacturer’s instructions and a permitted safe site. This exercise is not a design for storm, snow or human loads. Keep fire and fuel-burning equipment outside tents and tarps.",
+        "de": "Verwende Herstelleranleitung und einen erlaubten sicheren Platz. Diese Übung ist keine Konstruktion für Sturm-, Schnee- oder Personenlasten. Feuer und brennstoffbetriebene Geräte gehören außerhalb von Zelten und Tarps."
+      },
+      "steps": [
+        {
+          "id": "inventory",
+          "title": {
+            "en": "Lay out and inspect",
+            "de": "Auslegen und prüfen"
+          },
+          "text": {
+            "en": "Lay out the shelter, poles, pegs, supplied guylines and instructions. Count parts and inspect fabric, loops and pole joints. Practise knots separately; use the shelter’s specified fittings and tensioners for this setup.",
+            "de": "Lege Unterkunft, Gestänge, Heringe, mitgelieferte Abspannleinen und Anleitung aus. Zähle Teile und prüfe Stoff, Schlaufen und Gestängeverbindungen. Übe Knoten getrennt; verwende beim Aufbau vorgesehene Beschläge und Spanner."
+          },
+          "scene_step": "overview"
+        },
+        {
+          "id": "frame",
+          "title": {
+            "en": "Assemble without forcing",
+            "de": "Ohne Gewalt zusammensetzen"
+          },
+          "text": {
+            "en": "For a tent, follow its pole order and support the fabric while fitting each section fully. For a practice tarp, use purpose-made supports and their instructions at a low, manageable height. Ask a helper to steady the setup; do not improvise sharp overhead poles.",
+            "de": "Befolge beim Zelt die Gestängereihenfolge und stütze den Stoff, während Verbindungen vollständig zusammengesteckt werden. Nutze fürs Übungstarp vorgesehene Stützen nach Anleitung in niedriger, gut handhabbarer Höhe. Eine zweite Person stabilisiert; improvisiere keine scharfen Stangen über Köpfen."
+          },
+          "scene_step": "frame"
+        },
+        {
+          "id": "cover",
+          "title": {
+            "en": "Place and tension the cover",
+            "de": "Abdeckung ausrichten und spannen"
+          },
+          "text": {
+            "en": "Orient the cover as the product instructions describe. Attach only to the intended loops. Tighten opposite sides gradually so the fabric is supported without distorting poles or overstressing seams. Leave the specified ventilation openings free.",
+            "de": "Richte die Abdeckung nach Produktanleitung aus. Befestige sie nur an vorgesehenen Schlaufen. Spanne gegenüberliegende Seiten schrittweise, ohne Gestänge zu verformen oder Nähte zu überlasten. Halte vorgesehene Lüftungsöffnungen frei."
+          },
+          "scene_step": "cover"
+        },
+        {
+          "id": "ground",
+          "title": {
+            "en": "Finish the ground arrangement",
+            "de": "Bodenbereich fertigstellen"
+          },
+          "text": {
+            "en": "Position a compatible groundsheet so it does not collect water and channel it inside; follow your shelter’s instructions for its size and placement. Keep exits clear. Mark guylines visibly and keep the walking route away from them.",
+            "de": "Lege eine passende Bodenunterlage so, dass sie kein Wasser sammelt und nach innen leitet; beachte Größe und Lage laut Unterkunftsanleitung. Halte Ausgänge frei. Markiere Abspannleinen sichtbar und lege den Laufweg daran vorbei."
+          },
+          "scene_step": "ground"
+        },
+        {
+          "id": "inspect",
+          "title": {
+            "en": "Inspect, then pack dry",
+            "de": "Prüfen und trocken verpacken"
+          },
+          "text": {
+            "en": "Walk around the shelter with your helper. Check fittings, exit access, fabric clearance and ventilation. Note what was difficult before dismantling in the reverse order. Dry and clean equipment as directed before storage; count every peg and leave no cord behind.",
+            "de": "Gehe mit deiner Hilfsperson um die Unterkunft. Prüft Befestigungen, Ausgang, Stoffabstände und Lüftung. Notiere Schwierigkeiten vor dem Abbau in umgekehrter Reihenfolge. Trockne und reinige nach Vorgabe, zähle jeden Hering und lass keine Leine zurück."
+          },
+          "scene_step": "overview"
+        }
+      ],
+      "supplies": [
+        {
+          "id": "shelter",
+          "text": {
+            "en": "Tent or tarp with its own instructions",
+            "de": "Zelt oder Tarp mit zugehöriger Anleitung"
+          }
+        },
+        {
+          "id": "fittings",
+          "text": {
+            "en": "Complete manufacturer-specified fittings",
+            "de": "Vollständige vom Hersteller vorgesehene Befestigungen"
+          }
+        },
+        {
+          "id": "helper",
+          "text": {
+            "en": "Helper for the first practice",
+            "de": "Hilfsperson für die erste Übung"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "complete",
+          "text": {
+            "en": "All parts are counted and correctly fitted.",
+            "de": "Alle Teile sind gezählt und richtig eingesetzt."
+          }
+        },
+        {
+          "id": "clear",
+          "text": {
+            "en": "Exit, walking route and ventilation remain clear.",
+            "de": "Ausgang, Laufweg und Lüftung bleiben frei."
+          }
+        },
+        {
+          "id": "stored",
+          "text": {
+            "en": "Equipment is dry and complete before storage.",
+            "de": "Die Ausrüstung ist vor dem Einlagern trocken und vollständig."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "tension",
+          "prompt": {
+            "en": "What should you do when a pole or seam distorts?",
+            "de": "Was tust du bei verformtem Gestänge oder überlasteter Naht?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Release tension and check the intended assembly.",
+                "de": "Spannung lösen und vorgesehenen Aufbau prüfen."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Pull harder to remove every wrinkle.",
+                "de": "Stärker ziehen, bis jede Falte verschwindet."
+              }
+            }
+          ],
+          "answer": "a",
+          "explanation": {
+            "en": "Tension should support the cover without damaging the structure.",
+            "de": "Spannung soll die Abdeckung tragen, ohne die Konstruktion zu beschädigen."
+          }
+        }
+      ],
+      "references": [
+        "nps-campsite",
+        "cpsc-co"
+      ],
+      "tags": {
+        "en": [
+          "tent",
+          "tarp",
+          "shelter"
+        ],
+        "de": [
+          "Zelt",
+          "Tarp",
+          "Unterschlupf"
+        ]
+      },
+      "scene_id": "shelter-frame"
+    },
+    {
+      "id": "overhand-knot-practice",
+      "title": {
+        "en": "Practise an overhand knot on the table",
+        "de": "Einen Überhandknoten am Tisch üben"
+      },
+      "summary": {
+        "en": "Recognize a loop, crossing and tail with a short piece of soft cord.",
+        "de": "Erkenne Schlaufe, Kreuzung und Ende an einem kurzen weichen Stück Schnur."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "This is a hand-eye practice exercise only. Do not use it for climbing, rescue, restraints, lifting, anchoring a person or securing a critical load. Never wrap cord around a body part.",
+        "de": "Dies ist ausschließlich eine Koordinationsübung. Nicht für Klettern, Rettung, Fesseln, Heben, Personenverankerung oder wichtige Lasten verwenden. Wickle Schnur nie um Körperteile."
+      },
+      "steps": [
+        {
+          "id": "ends",
+          "title": {
+            "en": "Identify the parts",
+            "de": "Teile benennen"
+          },
+          "text": {
+            "en": "Place a soft cord on a clear table. Choose a short working end and a longer standing part. Point to both before moving the cord. Keep the cord loose and away from the neck, fingers and other people.",
+            "de": "Lege weiche Schnur auf einen freien Tisch. Wähle ein kurzes Arbeitsende und einen längeren stehenden Teil. Zeige auf beide, bevor du die Schnur bewegst. Halte sie locker und von Hals, Fingern und anderen Personen fern."
+          },
+          "scene_step": "overview"
+        },
+        {
+          "id": "loop",
+          "title": {
+            "en": "Form one loop",
+            "de": "Eine Schlaufe bilden"
+          },
+          "text": {
+            "en": "Bring the working end across the standing part to form a simple loop. Leave enough tail to handle easily. Stop and identify which strand lies on top at the crossing.",
+            "de": "Führe das Arbeitsende über den stehenden Teil zu einer einfachen Schlaufe. Lass genug Ende zum Greifen. Halte an und erkenne, welcher Strang an der Kreuzung oben liegt."
+          },
+          "scene_step": "loop"
+        },
+        {
+          "id": "crossing",
+          "title": {
+            "en": "Pass the end through",
+            "de": "Ende hindurchführen"
+          },
+          "text": {
+            "en": "Move the working end behind the crossing and through the loop once. Follow the end with your eyes to confirm it passes through the opening, not around the outside. Keep the knot loose for inspection.",
+            "de": "Führe das Arbeitsende hinter der Kreuzung einmal durch die Schlaufe. Verfolge es mit den Augen: Es geht durch die Öffnung und nicht außen herum. Lass den Knoten zur Prüfung locker."
+          },
+          "scene_step": "crossing"
+        },
+        {
+          "id": "dress",
+          "title": {
+            "en": "Draw together gently and undo",
+            "de": "Behutsam zusammenziehen und lösen"
+          },
+          "text": {
+            "en": "Pull the two ends gently to bring the knot together without loading it. Compare the crossings with the diagram, then loosen and undo the knot. Repeat with the cord reversed until you can name the parts without the diagram.",
+            "de": "Ziehe behutsam an beiden Enden, bis sich der Knoten ohne Belastung zusammenlegt. Vergleiche die Kreuzungen mit dem Bild, lockere und löse ihn. Wiederhole mit umgedrehter Schnur, bis du die Teile ohne Bild benennen kannst."
+          },
+          "scene_step": "ends"
+        }
+      ],
+      "supplies": [
+        {
+          "id": "cord",
+          "text": {
+            "en": "Short soft practice cord",
+            "de": "Kurze weiche Übungsschnur"
+          }
+        },
+        {
+          "id": "table",
+          "text": {
+            "en": "Clear tabletop",
+            "de": "Freie Tischfläche"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "parts",
+          "text": {
+            "en": "I can identify working end, standing part, loop and crossing.",
+            "de": "Ich erkenne Arbeitsende, stehenden Teil, Schlaufe und Kreuzung."
+          }
+        },
+        {
+          "id": "limit",
+          "text": {
+            "en": "I understand this exercise certifies no load-bearing use.",
+            "de": "Mir ist klar, dass diese Übung keine lasttragende Verwendung freigibt."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "scope",
+          "prompt": {
+            "en": "What does completing this exercise establish?",
+            "de": "Was belegt das Abschließen dieser Übung?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Familiarity with this simple cord pattern only.",
+                "de": "Nur Vertrautheit mit diesem einfachen Schnurmuster."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Qualification to use the knot for rescue.",
+                "de": "Eine Qualifikation zur Rettungsverwendung."
+              }
+            }
+          ],
+          "answer": "a",
+          "explanation": {
+            "en": "An interactive diagram cannot assess materials, loads or a real safety-critical setup.",
+            "de": "Ein interaktives Bild beurteilt weder Material und Lasten noch einen echten sicherheitskritischen Aufbau."
+          }
+        }
+      ],
+      "references": [],
+      "tags": {
+        "en": [
+          "knot",
+          "cord"
+        ],
+        "de": [
+          "Knoten",
+          "Schnur"
+        ]
+      },
+      "scene_id": "knot-overhand"
+    },
+    {
+      "id": "permitted-small-campfire",
+      "title": {
+        "en": "Prepare, light and fully extinguish a small permitted fire",
+        "de": "Ein kleines erlaubtes Feuer vorbereiten, anzünden und vollständig löschen"
+      },
+      "summary": {
+        "en": "An adult-led practice at an authorized established fire ring, with water ready before ignition.",
+        "de": "Eine von Erwachsenen angeleitete Übung an einer freigegebenen bestehenden Feuerstelle mit Löschwasser vor dem Anzünden."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "No indoor, tent, vehicle or shelter fire. No liquid accelerants. Do not start when current permission, restrictions or weather are unknown, when conditions are dry/windy, or without enough water to extinguish the whole fire. Never leave fire or embers unattended.",
+        "de": "Kein Feuer in Innenräumen, Zelten, Fahrzeugen oder Unterständen. Keine flüssigen Brandbeschleuniger. Nicht beginnen bei unbekannter aktueller Erlaubnis, Einschränkung oder Wetterlage, bei Trockenheit/Wind oder ohne genug Wasser zum vollständigen Löschen. Feuer und Glut nie unbeaufsichtigt lassen."
+      },
+      "steps": [
+        {
+          "id": "go-no-go",
+          "title": {
+            "en": "Make the go/no-go decision",
+            "de": "Start oder Verzicht entscheiden"
+          },
+          "text": {
+            "en": "Ask the site operator about current fire permission and restrictions. Inspect the weather and surroundings. Use only a designated maintained fire ring with the required clearance from vegetation, tents and overhead branches. If any condition is doubtful, keep the exercise unlit.",
+            "de": "Erfrage beim Betreiber aktuelle Erlaubnis und Einschränkungen. Prüfe Wetter und Umgebung. Nutze nur eine ausgewiesene gepflegte Feuerstelle mit vorgeschriebenem Abstand zu Pflanzen, Zelten und Ästen darüber. Bleibt etwas zweifelhaft, bleibt die Übung ohne Flamme."
+          }
+        },
+        {
+          "id": "water-and-fuel",
+          "title": {
+            "en": "Set out water and small fuel",
+            "de": "Wasser und kleines Brennmaterial bereitlegen"
+          },
+          "text": {
+            "en": "Before lighting, place sufficient water and a long-handled stirring tool within reach. Use permitted local dry wood and a small dry tinder bundle or a suitable solid firestarter used as labelled. Separate fine tinder, thin kindling and a few small fuel pieces.",
+            "de": "Stelle vor dem Anzünden ausreichend Wasser und ein langstieliges Rührwerkzeug bereit. Verwende erlaubtes örtliches trockenes Holz und ein kleines trockenes Zunderbündel oder einen geeigneten festen Anzünder nach Kennzeichnung. Trenne feinen Zunder, dünnes Anzündholz und wenige kleine Brennhölzer."
+          }
+        },
+        {
+          "id": "arrange",
+          "title": {
+            "en": "Arrange a small open structure",
+            "de": "Eine kleine offene Struktur aufbauen"
+          },
+          "text": {
+            "en": "Put tinder at the centre of the ring. Lean a few thin pieces of kindling over it, leaving air gaps and access for a match or lighter. Keep additional wood outside the fire area. Do not use fuel liquids, rubbish, batteries or pressurized containers.",
+            "de": "Lege Zunder mittig in die Feuerstelle. Stelle wenige dünne Hölzer locker darüber, mit Luftzwischenräumen und Zugang für Streichholz oder Feuerzeug. Bewahre weiteres Holz außerhalb des Feuerbereichs auf. Keine Brennflüssigkeiten, Abfälle, Batterien oder Druckbehälter verwenden."
+          }
+        },
+        {
+          "id": "light",
+          "title": {
+            "en": "Light the tinder and build slowly",
+            "de": "Zunder anzünden und langsam ergänzen"
+          },
+          "text": {
+            "en": "An adult lights the tinder with a match or lighter, keeping face and hands away from rising heat. Let the kindling catch before adding one small piece at a time. If it fails, let everything cool and rearrange it; never pour liquid onto the pile or embers.",
+            "de": "Ein Erwachsener entzündet den Zunder mit Streichholz oder Feuerzeug und hält Gesicht und Hände von aufsteigender Hitze fern. Lass das Anzündholz brennen, bevor du einzeln kleine Stücke ergänzt. Misslingt es, alles abkühlen lassen und neu ordnen; nie Flüssigkeit auf Holz oder Glut gießen."
+          }
+        },
+        {
+          "id": "attend",
+          "title": {
+            "en": "Keep it small and attended",
+            "de": "Klein halten und beaufsichtigen"
+          },
+          "text": {
+            "en": "One responsible adult remains with the small fire. Keep children, pets and loose clothing well clear. Stop feeding it if wind changes. If fire escapes the ring or threatens surrounding vegetation, move to safety and alert the site operator or local emergency service; do not pursue a spreading fire.",
+            "de": "Ein verantwortlicher Erwachsener bleibt beim kleinen Feuer. Halte Kinder, Tiere und lose Kleidung fern. Bei Windänderung nicht nachlegen. Verlässt Feuer die Stelle oder bedroht Pflanzen, begib dich in Sicherheit und verständige Betreiber oder örtlichen Notruf; verfolge keinen sich ausbreitenden Brand."
+          }
+        },
+        {
+          "id": "extinguish",
+          "title": {
+            "en": "Douse, stir and check again",
+            "de": "Wässern, umrühren und erneut prüfen"
+          },
+          "text": {
+            "en": "Begin extinguishing before you need to leave. Add plenty of water carefully from a safe position away from steam; stir all ashes and embers with the long tool. Add more water and repeat until no heat remains. Check for warmth by hovering a hand safely above, without touching hot material. Do not bury glowing embers; remain until the entire fire bed is cold.",
+            "de": "Beginne rechtzeitig vor dem Weggehen zu löschen. Gib aus sicherer Position abseits des Dampfes vorsichtig reichlich Wasser hinzu und rühre sämtliche Asche und Glut mit dem langen Werkzeug um. Wiederhole mit weiterem Wasser, bis keine Wärme bleibt. Prüfe Wärme mit sicher darüber gehaltener Hand, ohne heißes Material anzufassen. Glut nicht vergraben; bleibe, bis die ganze Feuerstelle kalt ist."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "site",
+          "text": {
+            "en": "Currently permitted established fire ring",
+            "de": "Aktuell erlaubte bestehende Feuerstelle"
+          }
+        },
+        {
+          "id": "water",
+          "text": {
+            "en": "Enough extinguishing water and a long stirring tool",
+            "de": "Genug Löschwasser und langes Rührwerkzeug"
+          }
+        },
+        {
+          "id": "fuel",
+          "text": {
+            "en": "Permitted dry tinder, kindling and small wood",
+            "de": "Erlaubter trockener Zunder, Anzündholz und kleines Brennholz"
+          }
+        },
+        {
+          "id": "adult",
+          "text": {
+            "en": "Responsible adult and match or lighter",
+            "de": "Verantwortlicher Erwachsener und Streichholz oder Feuerzeug"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "permission",
+          "text": {
+            "en": "Permission, current restrictions and weather are known and suitable.",
+            "de": "Erlaubnis, aktuelle Einschränkungen und Wetter sind bekannt und geeignet."
+          }
+        },
+        {
+          "id": "ready",
+          "text": {
+            "en": "Water and a responsible supervisor are present before ignition.",
+            "de": "Wasser und verantwortliche Aufsicht sind vor dem Zünden anwesend."
+          }
+        },
+        {
+          "id": "cold",
+          "text": {
+            "en": "All ashes and embers are cold before anyone leaves.",
+            "de": "Sämtliche Asche und Glut sind vor dem Verlassen kalt."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "unknown",
+          "prompt": {
+            "en": "What if you cannot establish today’s restrictions?",
+            "de": "Was gilt bei ungeklärten heutigen Einschränkungen?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Do the planning exercise without lighting a fire.",
+                "de": "Die Planungsübung ohne Feuer durchführen."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Assume yesterday’s permission still applies.",
+                "de": "Die gestrige Erlaubnis als weiterhin gültig annehmen."
+              }
+            }
+          ],
+          "answer": "a",
+          "explanation": {
+            "en": "An offline lesson cannot authorize a fire or observe current weather.",
+            "de": "Eine Offline-Anleitung erlaubt kein Feuer und beobachtet keine aktuelle Wetterlage."
+          }
+        }
+      ],
+      "references": [
+        "nps-campfire",
+        "smokey-fire",
+        "nps-wildfire",
+        "cpsc-co"
+      ],
+      "tags": {
+        "en": [
+          "fire",
+          "campfire",
+          "extinguish"
+        ],
+        "de": [
+          "Feuer",
+          "Lagerfeuer",
+          "Löschen"
+        ]
+      }
+    }
+  ]
+}
