@@ -109,8 +109,14 @@
     {
       "english": "docs/maintainers/BUILD.md",
       "german": "docs/maintainers/BUILD.de.md",
-      "english_sha256": "08ad624350c963d9438cdee96c5bd03401760fdcaa9c4df42bf0b3d033e822f7",
-      "german_sha256": "15d1c6c0e23e36ca7982df3b9ae9d801658727e8c8783815e61986ed962145b2"
+      "english_sha256": "dd7218c06e790a8a7cf3e79bde34cea65651b1694829d5fa1a626ddf71b7c0bf",
+      "german_sha256": "8357d5123e45e71344f27756366fb195c6e46c3ca1ba2d2f10f7159740cf3b62"
+    },
+    {
+      "english": "docs/maintainers/CLOUD_PLAN.md",
+      "german": "docs/maintainers/CLOUD_PLAN.de.md",
+      "english_sha256": "08cc05ee4defba976a0c666d32a4471a584cdcdc4044eabf6653e0f60b7dc6d2",
+      "german_sha256": "ff51780fd63ce7c3f340c57dcbd0779975536f5592c02127cdbd35a365cb25f4"
     },
     {
       "english": "docs/maintainers/COMAPS_BUILD.md",
@@ -123,6 +129,12 @@
       "german": "docs/maintainers/COMPONENT_UPDATES.de.md",
       "english_sha256": "d31ca2fc7a82655a623c736a3d9e120bb94532a6cc4b0ea0d0aac36116a0390f",
       "german_sha256": "2c7d7d0084dfd8a0cb9a7d19efce32a85d4cfdb1009f19b3f2dbbb5d54bafc40"
+    },
+    {
+      "english": "docs/maintainers/CONTENT_PLAN.md",
+      "german": "docs/maintainers/CONTENT_PLAN.de.md",
+      "english_sha256": "b3eda5de57092756f0c4d97aecc74f1ac3475bebf871d76c6c5bfa205866d44e",
+      "german_sha256": "87710f06c671073c417bd8376fcec29bda99868385503af69f8e6412e3971ded"
     },
     {
       "english": "docs/maintainers/CONTENT_PROVIDERS.md",
@@ -153,6 +165,12 @@
       "german": "docs/maintainers/PLATFORM_CONTRACT.de.md",
       "english_sha256": "8825bbc08bccdea5f71a856eb2d04fdf301ed7ccc6882d3f60b5d4a6746a49da",
       "german_sha256": "eafca00f6da950b959f46bec40add1cacf7d3dba9abe8b0bfe5034aa996323b2"
+    },
+    {
+      "english": "docs/maintainers/PLATFORM_PLAN.md",
+      "german": "docs/maintainers/PLATFORM_PLAN.de.md",
+      "english_sha256": "8224401c57cc7aa9303fadcb89e73c600fe9c0350513d39547bc99677ef5bcf4",
+      "german_sha256": "0a98ecba68708bcdcc2b86a0e5f31d8bc5278dd1a11a4c7ec92937f11244f769"
     },
     {
       "english": "docs/maintainers/RASPBERRY_PI.md",
