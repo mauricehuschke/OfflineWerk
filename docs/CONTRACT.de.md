@@ -11,6 +11,12 @@ Python-Standardbibliothek, kein pip/npm für den laufenden Manager. Paket `src/o
 Dieser Vertrag beschreibt die Implementierungsgrenzen. Die Architektur- und
 Abnahmeunterlagen dokumentieren zusätzlich den tatsächlich geprüften Stand.
 
+Der [Nachfolgevertrag der Plattform](maintainers/PLATFORM_CONTRACT.de.md) ist eine
+getrennte, inaktive Entwurfsdeklaration. Er aktiviert weder SQLite-Anwendungszustand
+noch Formatierung, modulare Updates oder Cloud-Jobs beim Systemstart und ersetzt
+diesen Implementierungsvertrag nicht. Die [Hardwareabnahme](maintainers/HARDWARE_ACCEPTANCE.de.md)
+legt die erforderlichen Nachweise vor Freigabe einer Zielplattform fest.
+
 ## Betriebsmodell
 
 Unprivilegierter lokaler Benutzer, systemd USER units. Manager 127.0.0.1:8090, Kiwix separat 127.0.0.1:8091. GUI öffnet lokalen Browser mit Bootstrap-Token im URL-Fragment; Token liegt nur in lokalem /run/user/UID (oder temporärem Fallback), nicht in HDD-Manifest. API verlangt `X-Offlinewerk-Token` und Origin/Host-Prüfung. Keine Root-Weboberfläche. Automatik startet nach Anmeldung und verfügbarer HDD. Für Betrieb vor Anmeldung gesonderte spätere Abnahme.

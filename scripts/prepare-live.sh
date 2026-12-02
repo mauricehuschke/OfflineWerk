@@ -19,14 +19,14 @@ repo, target = map(Path, sys.argv[1:])
 dest = target/'config/includes.binary/sources'
 dest.mkdir(parents=True, exist_ok=True)
 epoch = int(os.environ.get('SOURCE_DATE_EPOCH', '1796083200'))
-with tarfile.open(dest/'prepBerlin-source.tar.xz', 'w:xz') as archive:
+with tarfile.open(dest/'offlinewerk-source.tar.xz', 'w:xz') as archive:
     for name in ['README.md', 'README.de.md', 'AGENTS.md', 'AGENTS.de.md', 'LICENSE', 'pyproject.toml', 'src', 'catalogs', 'profiles', 'docs', 'scripts', 'packaging', 'live', 'tests', 'docker', 'docker-compose.build.yml', '.dockerignore', '.gitattributes', '.gitignore']:
         source = repo/name
         files = sorted(source.rglob('*')) if source.is_dir() else [source]
         for path in files:
             if not path.is_file() or path.is_symlink() or '__pycache__' in path.parts or path.suffix in {'.pyc', '.pyo'}:
                 continue
-            info = archive.gettarinfo(str(path), arcname='prepBerlin/'+str(path.relative_to(repo)))
+            info = archive.gettarinfo(str(path), arcname='offlinewerk/'+str(path.relative_to(repo)))
             info.uid = info.gid = 0
             info.uname = info.gname = 'root'
             info.mtime = epoch

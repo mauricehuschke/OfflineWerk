@@ -216,10 +216,10 @@ const server = http.createServer(async (request, response) => {
     await page.waitForFunction(() => document.getElementById('job-title').textContent.includes('Weltarchiv-Versionswechsel'));
     assert.equal(await page.locator('#world-open').isDisabled(), true, 'Asynchronous archive rollback blocks navigation until verified');
     await page.waitForFunction(() => document.getElementById('world-active-heading').textContent.includes('fixture-v0'));
-    await page.screenshot({ path: '/tmp/prepberlin-ui-world-desktop.png', fullPage: true });
+    await page.screenshot({ path: '/tmp/offlinewerk-ui-world-desktop.png', fullPage: true });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, 'World dashboard fits the desktop viewport');
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.screenshot({ path: '/tmp/prepberlin-ui-world-mobile.png', fullPage: true });
+    await page.screenshot({ path: '/tmp/offlinewerk-ui-world-mobile.png', fullPage: true });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, 'World dashboard fits a small viewport');
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.locator('[data-view="cloud"]').click();
@@ -245,10 +245,10 @@ const server = http.createServer(async (request, response) => {
     await page.getByText('Karten fehlen noch.').waitFor();
     assert.equal(await page.locator('#health-summary.good').count(), 0, 'Missing content is not called ready');
     await page.locator('[data-view="overview"]').click();
-    await page.screenshot({ path: '/tmp/prepberlin-ui-desktop.png', fullPage: true });
+    await page.screenshot({ path: '/tmp/offlinewerk-ui-desktop.png', fullPage: true });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, 'Desktop has no horizontal page overflow');
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.screenshot({ path: '/tmp/prepberlin-ui-mobile.png', fullPage: true });
+    await page.screenshot({ path: '/tmp/offlinewerk-ui-mobile.png', fullPage: true });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, 'Mobile has no horizontal page overflow');
     model.available = false;
     await page.locator('#refresh-all').click();
@@ -259,7 +259,7 @@ const server = http.createServer(async (request, response) => {
     assert.deepEqual(errors, [], 'No uncaught browser errors');
     assert.deepEqual(foreign, [], 'No external browser requests');
     await context.close();
-    console.log(JSON.stringify({ result: 'passed', groups: ['authentication', 'storage', 'sources', 'versions', 'world-plan', 'world-readiness', 'navigation', 'world-rollback', 'cloud', 'files', 'health', 'responsive-layout', 'offline-assets'], browser: await browser.version(), screenshots: ['/tmp/prepberlin-ui-desktop.png', '/tmp/prepberlin-ui-mobile.png', '/tmp/prepberlin-ui-world-desktop.png', '/tmp/prepberlin-ui-world-mobile.png'] }, null, 2));
+    console.log(JSON.stringify({ result: 'passed', groups: ['authentication', 'storage', 'sources', 'versions', 'world-plan', 'world-readiness', 'navigation', 'world-rollback', 'cloud', 'files', 'health', 'responsive-layout', 'offline-assets'], browser: await browser.version(), screenshots: ['/tmp/offlinewerk-ui-desktop.png', '/tmp/offlinewerk-ui-mobile.png', '/tmp/offlinewerk-ui-world-desktop.png', '/tmp/offlinewerk-ui-world-mobile.png'] }, null, 2));
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));

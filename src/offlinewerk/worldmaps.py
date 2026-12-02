@@ -25,6 +25,7 @@ import urllib.request
 import uuid
 from pathlib import Path
 
+from . import __version__
 from .content import CHUNK, now, read_json
 from .errors import OfflineError
 
@@ -69,7 +70,7 @@ class WorldHTTPClient:
 
     def open(self, url, headers=None):
         request = urllib.request.Request(_trusted_url(url), headers={
-            "User-Agent": "PrepBerlin/0.1 (verified offline world archive)",
+            "User-Agent": f"OfflineWerk/{__version__} (verified offline world archive)",
             "Accept-Encoding": "identity", **(headers or {})})
         try:
             return self.opener.open(request, timeout=30)

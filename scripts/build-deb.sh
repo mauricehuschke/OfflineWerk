@@ -27,9 +27,13 @@ mapping = {
     'packaging/bin': 'usr/bin',
     'packaging/systemd/user': 'usr/lib/systemd/user',
     'packaging/icons': 'usr/share/icons/hicolor/scalable/apps',
+    'packaging/branding': 'usr/share/offlinewerk/branding',
 }
 for source, target in mapping.items():
     shutil.copytree(repo/source, stage/target, dirs_exist_ok=True)
+backgrounds = stage/'usr/share/backgrounds/offlinewerk'
+backgrounds.mkdir(parents=True)
+shutil.copy2(repo/'packaging/branding/offlinewerk-wallpaper.svg', backgrounds/'offlinewerk-wallpaper.svg')
 applications = stage/'usr/share/applications'
 applications.mkdir(parents=True)
 for desktop in sorted((repo/'packaging/desktop').glob('*.desktop')):
@@ -44,7 +48,7 @@ if (repo/'catalogs').exists():
 shutil.copytree(repo/'profiles', stage/'usr/share/offlinewerk/profiles')
 installers = stage/'usr/share/offlinewerk/scripts'
 installers.mkdir(parents=True)
-for source in ['install-comaps.sh', 'install-comaps.py']:
+for source in ['install-comaps.sh', 'install-comaps.py', 'apply-image-branding.py']:
     shutil.copy2(repo/'scripts'/source, installers/source)
 docs = stage/'usr/share/doc/offlinewerk'
 docs.mkdir(parents=True)
@@ -54,9 +58,15 @@ for source in ['README.md', 'README.de.md', 'LICENSE', 'catalogs/README.md', 'ca
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(repo/source, target)
 shutil.copytree(repo/'docs', docs/'docs')
+shutil.copytree(repo/'src', docs/'src', ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '*.pyo'))
+# Maintainer references must also resolve inside the installed offline guides.
+shutil.copytree(repo/'profiles', docs/'profiles')
+shutil.copytree(repo/'packaging', docs/'packaging')
+(docs/'scripts').mkdir()
+shutil.copy2(repo/'scripts/apply-image-branding.py', docs/'scripts/apply-image-branding.py')
 if (repo/'LICENSE').is_file():
     shutil.copy2(repo/'LICENSE', docs/'copyright')
-for name in ['postinst', 'prerm']:
+for name in ['postinst', 'prerm', 'postrm']:
     shutil.copy2(repo/'packaging/debian'/name, metadata/name)
     (metadata/name).chmod(0o755)
 control = (repo/'packaging/debian/control.in').read_text().replace('@VERSION@', version)
@@ -71,7 +81,7 @@ for item in sorted(stage.rglob('*')):
     if item.is_dir():
         item.chmod(0o755)
     else:
-        executable = item.parent == stage/'usr/bin' or item.parent == metadata and item.name in {'postinst', 'prerm'}
+        executable = item.parent == stage/'usr/bin' or item.parent == metadata and item.name in {'postinst', 'prerm', 'postrm'}
         item.chmod(0o755 if executable else 0o644)
         if metadata not in item.parents:
             checksums.append(f'{hashlib.md5(item.read_bytes(), usedforsecurity=False).hexdigest()}  {item.relative_to(stage)}')

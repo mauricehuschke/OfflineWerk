@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "product_id": "offlinewerk",
+  "status": "qualification-candidates",
+  "public_release_approved": false,
+  "specification": "docs/maintainers/HARDWARE_ACCEPTANCE.md",
+  "gate_ids": [
+    "artifact-identity",
+    "boot-and-install",
+    "first-user-session",
+    "graphics-and-input",
+    "network-and-clock",
+    "external-volume-identity",
+    "volume-failure-recovery",
+    "cold-offline-workflows",
+    "data-placement",
+    "restore-on-second-host",
+    "power-and-suspend"
+  ],
+  "targets": [
+    {
+      "id": "thinkpad-x270",
+      "build_target": "pc-amd64",
+      "architecture": "amd64",
+      "model": "Lenovo ThinkPad X270",
+      "qualification_status": "unqualified",
+      "hardware_validated": false,
+      "artifact_sha256": null,
+      "evidence": [],
+      "reference_hardware": {
+        "source": "user-specified-configuration-not-inspected",
+        "memory_gb": 8,
+        "system_disk_gb": 128,
+        "data_disk_gb": 2000,
+        "system_medium": "SSD",
+        "data_medium": "external-HDD",
+        "cpu": null,
+        "gpu": null,
+        "firmware_revision": null,
+        "usb_enclosure": null,
+        "gnss_receiver": null
+      },
+      "boot_paths_to_test": ["bios", "uefi"],
+      "required_checks": [
+        "artifact-identity",
+        "boot-and-install",
+        "first-user-session",
+        "graphics-and-input",
+        "network-and-clock",
+        "external-volume-identity",
+        "volume-failure-recovery",
+        "cold-offline-workflows",
+        "data-placement",
+        "restore-on-second-host",
+        "power-and-suspend"
+      ],
+      "conditional_checks": {
+        "secure-boot": "separate-evidence-before-claim",
+        "gnss-navigation": "receiver-and-driver-evidence-before-claim",
+        "threejs-webgl2": "renderer-and-fallback-evidence-before-feature-release"
+      }
+    },
+    {
+      "id": "raspberry-pi-4b",
+      "build_target": "raspberrypi-arm64",
+      "architecture": "arm64",
+      "model": "Raspberry Pi 4 Model B",
+      "qualification_status": "unqualified",
+      "hardware_validated": false,
+      "artifact_sha256": null,
+      "evidence": [],
+      "reference_hardware": {
+        "source": "profiles/raspberrypi-arm64.json-build-requirements-not-inspected-device",
+        "minimum_ram_gib": 4,
+        "recommended_ram_gib": 8,
+        "system_medium": "microSD",
+        "minimum_system_medium_gb": 32,
+        "recommended_system_medium_gb": 64,
+        "data_medium": "external-HDD",
+        "cpu": null,
+        "gpu": null,
+        "firmware_revision": null,
+        "usb_enclosure": null,
+        "gnss_receiver": null
+      },
+      "boot_paths_to_test": ["raspberry-pi-board-boot"],
+      "required_checks": [
+        "artifact-identity",
+        "boot-and-install",
+        "first-user-session",
+        "graphics-and-input",
+        "network-and-clock",
+        "external-volume-identity",
+        "volume-failure-recovery",
+        "cold-offline-workflows",
+        "data-placement",
+        "restore-on-second-host",
+        "power-and-suspend"
+      ],
+      "conditional_checks": {
+        "alternate-boot-medium": "separate-evidence-before-claim",
+        "gnss-navigation": "receiver-and-driver-evidence-before-claim",
+        "threejs-webgl2": "renderer-and-fallback-evidence-before-feature-release"
+      }
+    },
+    {
+      "id": "raspberry-pi-5",
+      "build_target": "raspberrypi-arm64",
+      "architecture": "arm64",
+      "model": "Raspberry Pi 5",
+      "qualification_status": "unqualified",
+      "hardware_validated": false,
+      "artifact_sha256": null,
+      "evidence": [],
+      "reference_hardware": {
+        "source": "profiles/raspberrypi-arm64.json-build-requirements-not-inspected-device",
+        "minimum_ram_gib": 4,
+        "recommended_ram_gib": 8,
+        "system_medium": "microSD",
+        "minimum_system_medium_gb": 32,
+        "recommended_system_medium_gb": 64,
+        "data_medium": "external-HDD",
+        "cpu": null,
+        "gpu": null,
+        "firmware_revision": null,
+        "usb_enclosure": null,
+        "gnss_receiver": null
+      },
+      "boot_paths_to_test": ["raspberry-pi-board-boot"],
+      "required_checks": [
+        "artifact-identity",
+        "boot-and-install",
+        "first-user-session",
+        "graphics-and-input",
+        "network-and-clock",
+        "external-volume-identity",
+        "volume-failure-recovery",
+        "cold-offline-workflows",
+        "data-placement",
+        "restore-on-second-host",
+        "power-and-suspend"
+      ],
+      "conditional_checks": {
+        "alternate-boot-medium": "separate-evidence-before-claim",
+        "gnss-navigation": "receiver-and-driver-evidence-before-claim",
+        "threejs-webgl2": "renderer-and-fallback-evidence-before-feature-release"
+      }
+    }
+  ]
+}

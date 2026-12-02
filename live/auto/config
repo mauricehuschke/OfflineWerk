@@ -30,7 +30,7 @@ lb config noauto \
     --mirror-debian-installer https://deb.debian.org/debian/ \
     --bootappend-live "boot=live components locales=de_DE.UTF-8 keyboard-layouts=de timezone=Europe/Berlin hostname=offlinewerk" \
     --image-name offlinewerk-trixie-amd64 \
-    --iso-application "OfflineWerk development preview" \
+    --iso-application "OfflineWerk OS development preview" \
     --iso-publisher "OfflineWerk" \
     --iso-volume "OFFLINEWERK_010" \
     "$@"

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import importlib.util
 from pathlib import Path
 import re
 import shutil
@@ -11,6 +12,9 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+DOC_SPEC = importlib.util.spec_from_file_location('offlinewerk_build_docs', ROOT/'scripts/check-docs.py')
+DOCS = importlib.util.module_from_spec(DOC_SPEC)
+DOC_SPEC.loader.exec_module(DOCS)
 
 
 class BuildContractTests(unittest.TestCase):
@@ -78,13 +82,16 @@ class BuildContractTests(unittest.TestCase):
             prepared = Path(temp)
             self.assertTrue((prepared/'.offlinewerk-build').is_file())
             self.assertEqual(len(list((prepared/'config/packages.chroot').glob('*.deb'))), 1)
-            with tarfile.open(prepared/'config/includes.binary/sources/prepBerlin-source.tar.xz') as source:
+            with tarfile.open(prepared/'config/includes.binary/sources/offlinewerk-source.tar.xz') as source:
                 names = source.getnames()
-            self.assertIn('prepBerlin/src/offlinewerk/__init__.py', names)
-            self.assertIn('prepBerlin/scripts/build-deb.sh', names)
-            self.assertIn('prepBerlin/README.de.md', names)
-            self.assertIn('prepBerlin/AGENTS.md', names)
-            self.assertIn('prepBerlin/AGENTS.de.md', names)
+            self.assertIn('offlinewerk/src/offlinewerk/__init__.py', names)
+            self.assertIn('offlinewerk/scripts/build-deb.sh', names)
+            self.assertIn('offlinewerk/README.de.md', names)
+            self.assertIn('offlinewerk/AGENTS.md', names)
+            self.assertIn('offlinewerk/AGENTS.de.md', names)
+            self.assertIn('offlinewerk/packaging/branding/offlinewerk-wallpaper.svg', names)
+            self.assertIn('offlinewerk/packaging/branding/LICENSE', names)
+            self.assertIn('offlinewerk/profiles/hardware-targets.json', names)
             self.assertFalse(any('/.git/' in name or '/__pycache__/' in name for name in names))
 
     @unittest.skipUnless(shutil.which('dpkg-deb'), 'dpkg-deb not available')
@@ -121,6 +128,12 @@ class BuildContractTests(unittest.TestCase):
                 'usr/share/offlinewerk/profiles/flathub.flatpakrepo',
                 'usr/share/offlinewerk/scripts/install-comaps.sh',
                 'usr/share/offlinewerk/scripts/install-comaps.py',
+                'usr/share/offlinewerk/scripts/apply-image-branding.py',
+                'usr/share/offlinewerk/branding/manifest.json',
+                'usr/share/offlinewerk/branding/LICENSE',
+                'usr/share/backgrounds/offlinewerk/offlinewerk-wallpaper.svg',
+                'usr/share/offlinewerk/profiles/hardware-targets.json',
+                'usr/share/offlinewerk/profiles/platform-contract-v2.json',
                 'etc/xdg/autostart/offlinewerk.desktop',
                 'usr/share/doc/offlinewerk/README.md',
                 'usr/share/doc/offlinewerk/README.de.md',
@@ -136,15 +149,63 @@ class BuildContractTests(unittest.TestCase):
             control = subprocess.run(['dpkg-deb', '--field', str(packages[0])], text=True, capture_output=True, check=True).stdout
             self.assertIn('Architecture: all', control)
             self.assertIn('Depends: python3', control)
+            self.assertIn('Maintainer: OfflineWerk Contributors', control)
+            self.assertIn('Homepage: https://github.com/mauricehuschke/OfflineWerk', control)
             self.assertFalse(any(unpacked.rglob('*.pyc')))
             self.assertFalse((unpacked/'etc/fstab').exists())
             self.assertFalse((unpacked/'etc/crypttab').exists())
+            self.assertFalse((unpacked/'etc/os-release').exists())
+            self.assertFalse((unpacked/'etc/alternatives/desktop-background').exists())
+            self.assertFalse((unpacked/'etc/lightdm/lightdm-gtk-greeter.conf.d/90-offlinewerk.conf').exists())
+            self.assertEqual(DOCS.structure_errors(unpacked/'usr/share/doc/offlinewerk'), [])
             runtime_env = dict(os.environ, PYTHONPATH=str(unpacked/'usr/lib/python3/dist-packages'))
             help_run = subprocess.run(['python3', str(unpacked/'usr/bin/offlinewerk'), '--help'],
                                       env=runtime_env, text=True, capture_output=True)
             self.assertEqual(help_run.returncode, 0, help_run.stderr)
             for command in ['storage-ready', 'rclone-config', 'import-map']:
                 self.assertIn(command, help_run.stdout)
+
+    def test_wallpaper_alternative_cleanup_runs_only_on_removal(self):
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            calls = directory/'calls'
+            helper = directory/'update-alternatives'
+            helper.write_text('#!/bin/sh\nprintf "%s\\n" "$*" >> "$OFFLINEWERK_TEST_CALLS"\n')
+            helper.chmod(0o755)
+            script = directory/'postrm'
+            script.write_text((ROOT/'packaging/debian/postrm').read_text().replace(
+                'case "$1" in', 'cleanup_greeter() { :; }\ncase "$1" in', 1))
+            environment = dict(os.environ, PATH=str(directory), OFFLINEWERK_TEST_CALLS=str(calls))
+            for operation in ['upgrade', 'failed-upgrade', 'abort-install', 'disappear']:
+                subprocess.run(['/bin/sh', str(script), operation], env=environment, check=True)
+            self.assertFalse(calls.exists())
+            for operation in ['remove', 'purge']:
+                subprocess.run(['/bin/sh', str(script), operation], env=environment, check=True)
+            self.assertEqual(calls.read_text().splitlines(), [
+                '--remove desktop-background /usr/share/backgrounds/offlinewerk/offlinewerk-wallpaper.svg'] * 2)
+
+    def test_removal_preserves_edited_or_symlinked_greeter_configuration(self):
+        # Exercise the actual cleanup function against temporary configuration,
+        # without invoking a maintainer script on the test host's /etc.
+        function = (ROOT/'packaging/debian/postrm').read_text().split('case "$1" in', 1)[0]
+        command = function + '\ncleanup_greeter "$1"\n'
+        managed = ('# Managed by OfflineWerk image construction.\n[greeter]\n'
+                   'background=/usr/share/backgrounds/offlinewerk/offlinewerk-wallpaper.svg\n'
+                   'default-user-image=/usr/share/offlinewerk/branding/offlinewerk-mark.svg\n')
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)/'greeter.conf'
+            path.write_text(managed + '# my preference\n')
+            subprocess.run(['/bin/sh', '-c', command, 'cleanup', str(path)], check=True)
+            self.assertTrue(path.is_file())
+            original = Path(temp)/'owned.conf'
+            original.write_text(managed)
+            path.unlink()
+            path.symlink_to(original)
+            subprocess.run(['/bin/sh', '-c', command, 'cleanup', str(path)], check=True)
+            self.assertTrue(path.is_symlink())
+            self.assertTrue(original.is_file())
+            subprocess.run(['/bin/sh', '-c', command, 'cleanup', str(original)], check=True)
+            self.assertFalse(original.exists())
 
     @unittest.skipUnless(shutil.which('dpkg-deb'), 'dpkg-deb not available')
     def test_deb_build_is_repeatable_for_same_tree(self):

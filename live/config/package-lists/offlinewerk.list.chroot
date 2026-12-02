@@ -5,7 +5,10 @@ live-config
 debian-installer-launcher
 systemd-sysv
 task-xfce-desktop
+desktop-base
+librsvg2-common
 lightdm
+lightdm-gtk-greeter
 dbus-user-session
 network-manager
 network-manager-gnome

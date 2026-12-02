@@ -13,6 +13,13 @@ Anwendungen, unabhängige Updates, Festplattenvorbereitung sowie Inhalts- und
 Cloud-Integration. Er ist ein künftiger Entwurf und ändert weder die verfügbaren
 Funktionen noch den in dieser Bauanleitung beschriebenen Veröffentlichungsstand.
 
+Der Abbildbau wendet das [OfflineWerk-OS-Erscheinungsbild](BRANDING.de.md) mit
+Standardhintergrund und Anmeldegestaltung an und erhält die Kennungen der
+Debian-basierten Grundlage. Die Installation des Anwendungspakets auf einem
+vorhandenen Desktop wendet diese Abbildeinstellungen nicht an. Die
+[Hardware-Abnahmematrix](HARDWARE_ACCEPTANCE.de.md) enthält ungeprüfte Kandidaten;
+der [Plattform-Nachfolgevertrag](PLATFORM_CONTRACT.de.md) bleibt ein inaktiver Entwurf.
+
 ## Ein Einstieg, zwei Geräteklassen
 
 `scripts/build-distribution.sh` erzeugt aus dem aktuellen Projektstand ein
@@ -141,6 +148,13 @@ Ein erfolgreicher Lauf erzeugt das echte ISO beziehungsweise Pi-Abbild und:
 | `metadata/` | Paketbestand, Runtime-Nachweis und Build-Eingaben |
 | `sources/` | Eigene Quellen und eingesammelte Betriebssystemquellen |
 | `SOURCES.md`, `SOURCES.de.md` | Lizenz- und Quellenstatus auf Englisch und Deutsch |
+
+`metadata/branding.json` protokolliert Abbildeinstellungen und Ressourcenhashes,
+keine visuelle oder Startabnahme. Der Export verlangt einen Nachweis, der zu Ziel,
+Paketversion und enthaltenen Gestaltungsquellen passt. Die exportierten Hardware-
+und Nachfolgevertragsdeklarationen behalten ihren ungeprüften beziehungsweise
+inaktiven Zustand. Das PC-Quellarchiv heißt `offlinewerk-source.tar.xz` und verwendet
+das Präfix `offlinewerk/`.
 
 Nach den unten genannten Prüfungen kann der gesamte Ausgabeordner unverändert
 auf einen statischen HTTPS-Webserver kopiert werden. Kein Node.js-, Python- oder

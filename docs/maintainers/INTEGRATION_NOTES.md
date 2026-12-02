@@ -105,7 +105,7 @@ Without package installation, sudo, or external Python dependencies:
 
 ```bash
 PYTHONPATH=src python3 -m unittest discover -s tests -v
-PYTHONPATH=src python3 -m offlinewerk --config /tmp/prepberlin-host.json serve
+PYTHONPATH=src python3 -m offlinewerk --config /tmp/offlinewerk-host.json serve
 ```
 
 The server initially shows the actual, unconfigured setup. It does not create
@@ -113,7 +113,7 @@ a simulated HDD. For graphical access, run the following in a second terminal
 as the same desktop user:
 
 ```bash
-PYTHONPATH=src python3 -m offlinewerk --config /tmp/prepberlin-host.json open
+PYTHONPATH=src python3 -m offlinewerk --config /tmp/offlinewerk-host.json open
 ```
 
 The launcher reads the short-lived session key, opens Firefox, and uses a

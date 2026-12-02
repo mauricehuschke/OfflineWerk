@@ -19,6 +19,7 @@ from urllib.parse import unquote, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 GIB = 1024 ** 3
+PRODUCT = "OfflineWerk OS"
 SOURCE_ROOTS = ("README.md", "README.de.md", "AGENTS.md", "AGENTS.de.md", "LICENSE", "pyproject.toml", "src", "catalogs", "profiles", "docs", "scripts", "packaging", "live", "tests",
                 "docker", "docker-compose.build.yml", ".dockerignore", ".gitattributes", ".gitignore")
 TARGETS = {
@@ -66,6 +67,62 @@ def version():
     raise BuildError("Paketversion fehlt oder ist ungültig.")
 
 
+def foundation_metadata(target):
+    """Describe reviewed candidates and an inactive contract, never qualification."""
+    hardware = json.loads((ROOT / "profiles/hardware-targets.json").read_text())
+    contract = json.loads((ROOT / "profiles/platform-contract-v2.json").read_text())
+    if (not isinstance(hardware, dict) or hardware.get("schema_version") != 1 or hardware.get("product_id") != "offlinewerk"
+            or hardware.get("status") != "qualification-candidates"
+            or hardware.get("public_release_approved") is not False):
+        raise BuildError("Hardwareprofil ist keine ungeprüfte Kandidatenliste.")
+    targets = hardware.get("targets", [])
+    if not isinstance(targets, list) or not all(isinstance(item, dict) for item in targets):
+        raise BuildError("Hardware-Kandidaten müssen deklarierte Objekte sein.")
+    candidates = [item for item in targets if item.get("build_target") == target]
+    if not candidates or any(item.get("architecture") != TARGETS[target]["architecture"]
+                             or item.get("qualification_status") != "unqualified"
+                             or item.get("hardware_validated") is not False
+                             or item.get("artifact_sha256") is not None
+                             or item.get("evidence") != [] for item in candidates):
+        raise BuildError("Ein Kandidatenprofil darf keine Hardwareabnahme behaupten.")
+    if (not isinstance(contract, dict) or contract.get("schema_version") != 1 or contract.get("contract_id") != "offlinewerk-platform-v2"
+            or contract.get("status") != "design-only" or contract.get("runtime_enabled") is not False
+            or contract.get("replaces_current_contract") is not False):
+        raise BuildError("Der Plattform-Nachfolgevertrag darf noch nicht als aktiv ausgeliefert werden.")
+    return {"hardware_candidates": [item["id"] for item in candidates],
+            "hardware_qualification": "unqualified",
+            "successor_contract": {"id": contract["contract_id"], "status": "design-only", "runtime_enabled": False}}
+
+
+def verify_branding_receipt(path, target):
+    path = Path(path)
+    if not path.is_file() or path.is_symlink():
+        raise BuildError("Branding-Nachweis des erzeugten Abbilds fehlt.")
+    receipt = json.loads(path.read_text())
+    asset_root = ROOT / "packaging/branding"
+    manifest_path = asset_root / "manifest.json"
+    brand = json.loads(manifest_path.read_text())
+    if (not isinstance(receipt, dict) or receipt.get("schema_version") != 1 or receipt.get("product") != PRODUCT
+            or receipt.get("target") != target or receipt.get("version") != version()
+            or receipt.get("scope") != "image-configuration-only"
+            or receipt.get("brand_revision") != brand.get("revision")
+            or receipt.get("manifest_sha256") != sha256(manifest_path)
+            or receipt.get("wallpaper") != "/usr/share/backgrounds/offlinewerk/offlinewerk-wallpaper.svg"
+            or receipt.get("user_wallpaper_preferences") != "unchanged"):
+        raise BuildError("Branding-Nachweis passt nicht zum aktuellen Abbild und Quellstand.")
+    expected = {item["path"]: item["sha256"] for item in brand["assets"]}
+    if receipt.get("asset_sha256") != expected or any(sha256(asset_root / name) != digest for name, digest in expected.items()):
+        raise BuildError("Branding-Ressourcen stimmen nicht mit dem Abbildnachweis überein.")
+    base = receipt.get("base_os_release", {})
+    accepted = {"debian"} if target == "pc-amd64" else {"debian", "raspbian"}
+    if (not isinstance(base, dict) or base.get("ID") not in accepted or base.get("VERSION_ID") != "13"
+            or base.get("VERSION_CODENAME") != "trixie"
+            or not isinstance(receipt.get("base_os_release_sha256"), str)
+            or not re.fullmatch(r"[a-f0-9]{64}", receipt["base_os_release_sha256"])):
+        raise BuildError("Branding-Nachweis bewahrt keine passende Basisidentität.")
+    return receipt
+
+
 def write_json(path, value):
     Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
 
@@ -103,12 +160,13 @@ def empty_destination(value):
 def plan(target, workdir, output):
     profile = TARGETS[target]
     return {
+        "product": PRODUCT, "product_id": "offlinewerk", **foundation_metadata(target),
         "target": target, "base": profile["base"], "architecture": profile["architecture"],
         "build_host": f"Debian 13/trixie, nativ {profile['architecture']}, root, Internet während des Builds",
         "minimum_free_gib": profile["minimum_free_gib"],
         "workdir": str(workdir), "output": str(output),
         "image": f"offlinewerk-{version()}-{target}.{profile['format']}",
-        "includes": ["Xfce", "OfflineWerk-Einrichtungsassistent", "CoMaps mit festgelegten Runtimes",
+        "includes": ["Xfce", "OfflineWerk-Einrichtungsassistent", "OfflineWerk OS Hintergrund und Anmeldung", "CoMaps mit festgelegten Runtimes",
                      "Kiwix", "rclone", "LibreOffice", "lokale Startskripte und Paketänderungen"],
         "content": "Karten, Wissensarchive und eigene Cloud-Dateien werden nach der Installation auf die Datenplatte geladen.",
         "build_packages": sorted(set(COMMON_PACKAGES + profile["build_packages"])),
@@ -230,6 +288,7 @@ def pc_build(workdir):
     return {"image": str(images[0]), "architecture": "amd64", "models": TARGETS["pc-amd64"]["models"],
             "base_source": {"distribution": "trixie", "mirror": "https://deb.debian.org/debian/"},
             "packages_inventory": str(inventory), "runtime_receipt": str(receipt),
+            "branding_receipt": str(live / "chroot/usr/share/offlinewerk/build/branding.json"),
             "source_artifacts": list(map(str, [*sources, apt_sources])),
             "source_inventory": str(live / "chroot/var/tmp/offlinewerk-apt-sources/inventory.json"),
             "apt_source_status": "exact-installed-versions-collected"}
@@ -287,7 +346,7 @@ def download_page(manifest, language="en"):
     base = profile.get("base_de", manifest["base"]) if language == "de" else manifest["base"]
     words = {
         "en": {
-            "title": "Download OfflineWerk", "tagline": "YOUR KNOWLEDGE. YOUR MAPS. OFFLINE.",
+            "title": "Download OfflineWerk OS", "tagline": "YOUR KNOWLEDGE. YOUR MAPS. OFFLINE.",
             "heading": "Your own OfflineWerk",
             "intro": "Install OfflineWerk and set up your maps, knowledge archives and personal files on a separate data drive.",
             "development": "Development version:",
@@ -300,7 +359,7 @@ def download_page(manifest, language="en"):
             "notice": "Distribution package for a development version. Source availability and outstanding checks are recorded in the version details. This is not evidence of a stable release.",
         },
         "de": {
-            "title": "OfflineWerk herunterladen", "tagline": "DEIN WISSEN. DEINE KARTEN. OFFLINE.",
+            "title": "OfflineWerk OS herunterladen", "tagline": "DEIN WISSEN. DEINE KARTEN. OFFLINE.",
             "heading": "Dein eigenes OfflineWerk",
             "intro": "Installiere OfflineWerk und richte deine Karten, Wissensarchive und persönlichen Dateien auf einem eigenen Datenträger ein.",
             "development": "Entwicklungsversion:",
@@ -391,10 +450,13 @@ def source_notice(language="en"):
 
 def export_download(target, result, workdir, output, source):
     profile = TARGETS[target]
+    foundation = foundation_metadata(target)
     if result.get("architecture") != profile["architecture"]:
         raise BuildError("Imagearchitektur widerspricht dem gewählten Ziel.")
     image = Path(result["image"])
     check_image(image, target)
+    branding_path = Path(result.get("branding_receipt", ""))
+    verify_branding_receipt(branding_path, target)
     receipt = Path(result["runtime_receipt"])
     packages = Path(result["packages_inventory"])
     if not receipt.is_file() or not packages.is_file() or not packages.stat().st_size:
@@ -422,6 +484,9 @@ def export_download(target, result, workdir, output, source):
     shutil.copyfile(image, output / name)
     shutil.copyfile(packages, output / "metadata/packages.tsv")
     shutil.copyfile(receipt, output / "metadata/comaps-installed.json")
+    shutil.copyfile(branding_path, output / "metadata/branding.json")
+    for declaration in ("hardware-targets.json", "platform-contract-v2.json"):
+        shutil.copyfile(ROOT / "profiles" / declaration, output / "metadata" / declaration)
     shutil.copyfile(apt_inventory, output / "metadata/apt-source-inventory.json")
     shutil.copyfile(workdir / "source-inputs.json", output / "metadata/source-inputs.json")
     shutil.copyfile(ROOT / "profiles" / f"comaps-{profile['architecture']}.json", output / "metadata/comaps-profile.json")
@@ -442,7 +507,8 @@ def export_download(target, result, workdir, output, source):
         shutil.copyfile(artifact, dest)
         source_files.append({"file": dest.relative_to(output).as_posix(), "sha256": sha256(dest), "size_bytes": dest.stat().st_size})
     manifest = {
-        "schema_version": 1, "product": "OfflineWerk", "version": version(), "channel": "development-preview",
+        "schema_version": 1, "product": PRODUCT, "product_id": "offlinewerk", "version": version(), "channel": "development-preview",
+        **foundation,
         "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "target": target, "target_label": profile["label"], "architecture": profile["architecture"], "public_release_ready": False,
         "base": profile["base"], "models": result.get("models", profile["models"]), "base_source": result.get("base_source"),
@@ -452,7 +518,7 @@ def export_download(target, result, workdir, output, source):
                           "installation_guides": {"en": "guide/INSTALL.html", "de": "guide/INSTALL.de.html"}},
         "sources": source_files, "apt_source_status": "exact-installed-versions-collected",
         "flatpak_source_status": "corresponding-source-bundle-required-before-public-redistribution",
-        "validation": {"image_format": "checked", "runtime_installation_receipt": "present",
+        "validation": {"image_format": "checked", "runtime_installation_receipt": "present", "branding_receipt": "checked",
                        "boot": "not-performed-by-builder", "installed_offline_stack": "not-performed-by-builder",
                        "hardware": "not-performed-by-builder"},
     }

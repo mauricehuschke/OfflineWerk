@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+# Only image construction registers this alternative. Removing the application
+# must not leave a dangling selection; ordinary upgrades keep the chosen theme.
+cleanup_greeter() {
+    greeter_path=$1
+    [ ! -L "$greeter_path" ] && [ -f "$greeter_path" ] || return 0
+    # Preserve user edits and unrelated files, even if they reuse our filename.
+    if cmp -s -- "$greeter_path" - <<'EOF'
+# Managed by OfflineWerk image construction.
+[greeter]
+background=/usr/share/backgrounds/offlinewerk/offlinewerk-wallpaper.svg
+default-user-image=/usr/share/offlinewerk/branding/offlinewerk-mark.svg
+EOF
+    then
+        rm -f -- "$greeter_path"
+    fi
+}
+
+case "$1" in
+    remove|purge)
+        if command -v update-alternatives >/dev/null 2>&1; then
+            update-alternatives --remove desktop-background \
+                /usr/share/backgrounds/offlinewerk/offlinewerk-wallpaper.svg
+        fi
+        cleanup_greeter /etc/lightdm/lightdm-gtk-greeter.conf.d/90-offlinewerk.conf
+        ;;
+esac
+exit 0

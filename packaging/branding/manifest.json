@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "product": "OfflineWerk OS",
+  "revision": "2026.12.01",
+  "license": "MIT",
+  "palette": {
+    "evergreen": "#173d35",
+    "deep": "#102724",
+    "mint": "#8ac9af",
+    "paper": "#d5eddf"
+  },
+  "assets": [
+    {
+      "path": "offlinewerk-wallpaper.svg",
+      "role": "desktop-background",
+      "sha256": "61c061e595b30c0a4f64317862ab89b1b5749b4a8251e7230b3275bc63863140",
+      "size": 2576
+    },
+    {
+      "path": "offlinewerk-wordmark.svg",
+      "role": "wordmark",
+      "sha256": "c3845a7becb6303b530c8218d2f3e49d4934cc569f0af07e771a0ef5bece2c0a",
+      "size": 836
+    },
+    {
+      "path": "offlinewerk-mark.svg",
+      "role": "mark",
+      "sha256": "5033a00d6bc1399cc83648b8fb4bf49ef20575fbcca06ce2f14c0862ebdd8e6d",
+      "size": 517
+    },
+    {
+      "path": "LICENSE",
+      "role": "license",
+      "sha256": "511dd9f6207e52d29dfdd4f49b56bf791f2bdf27c0683721e4cf52d68067eddc",
+      "size": 1649
+    }
+  ]
+}

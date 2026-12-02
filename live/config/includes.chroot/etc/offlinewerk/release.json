@@ -1,5 +1,6 @@
 {
-  "product": "OfflineWerk",
+  "product": "OfflineWerk OS",
+  "product_id": "offlinewerk",
   "version": "0.1.0",
   "channel": "development-preview",
   "distribution": "trixie",
