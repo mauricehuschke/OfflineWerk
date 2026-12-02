@@ -8,6 +8,11 @@ Anleitung für Anwender steht in [Installation](../INSTALL.de.md).
 Eine vorbereitete Debian-Buildumgebung für Docker auf Linux und für Docker
 Desktop mit WSL 2 beschreibt [Bauen mit Docker](DOCKER_BUILD.de.md).
 
+Der [Plan zum Plattformausbau](PLATFORM_PLAN.de.md) beschreibt vorgeschlagene
+Anwendungen, unabhängige Updates, Festplattenvorbereitung sowie Inhalts- und
+Cloud-Integration. Er ist ein künftiger Entwurf und ändert weder die verfügbaren
+Funktionen noch den in dieser Bauanleitung beschriebenen Veröffentlichungsstand.
+
 Der Abbildbau wendet das [OfflineWerk-OS-Erscheinungsbild](BRANDING.de.md) mit
 Standardhintergrund und Anmeldegestaltung an und erhält die Kennungen der
 Debian-basierten Grundlage. Die Installation des Anwendungspakets auf einem

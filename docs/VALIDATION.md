@@ -16,7 +16,15 @@ qualification or permission to publish an installable release.
 previously skipped in M9. This does not establish Windows or Docker Desktop
 execution. The historical M9 result was 446 discovered, 442 passed and 4 skipped;
 the 166-test result below also belongs to its earlier baseline. The current
-documentation check covers **40 maintained English/German pairs**.
+documentation check covers **43 maintained English/German pairs**.
+
+After the complete test run, the current main branch’s three previously reviewed
+planning pairs and their build-guide links were retained in an additive merge
+through M0–M10. Application, runtime and test bytes remain unchanged. The
+single packaging fix in `scripts/build-components.py` includes the source tree
+under `usr/share/doc/offlinewerk/src` so the historical planning documents’
+local source links also work in the installed documentation. The
+documentation/package build gate was rerun for that combined source tree.
 
 | Area | Checks actually exercised |
 | --- | --- |

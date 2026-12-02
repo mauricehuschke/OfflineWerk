@@ -127,8 +127,8 @@
     {
       "english": "docs/VALIDATION.md",
       "german": "docs/VALIDATION.de.md",
-      "english_sha256": "aab6dae2f00bdaba6de0a77782b41c0b3f76bfa9726d3b5596455da34d0e4b90",
-      "german_sha256": "0b44189d963ae86a742eaa026d7eaf2ec74bd3729a9f0117e99f01b39d8370f6"
+      "english_sha256": "4a1e91f6eadbd9b9d1e432b99d42aa5c5f6227c2092b5b867e5fa33cafb5b589",
+      "german_sha256": "c8f992fe580c65e70ae72b94aa3974d22d8d1f68127bac52d24997a87bed2a54"
     },
     {
       "english": "docs/WORLD_MAPS.md",
@@ -157,14 +157,20 @@
     {
       "english": "docs/maintainers/BUILD.md",
       "german": "docs/maintainers/BUILD.de.md",
-      "english_sha256": "445cb609022c2f5466fe58cab5e39f66d41951245e36dfbea028a267055cc460",
-      "german_sha256": "deaa05bcb4a00cc569cc076852a9d6c0b3c65d8f741e498a8097c048454357ed"
+      "english_sha256": "6bc787d1442f09ddf2dc40d4596097f72b2d972336b5ea9ddc1cb9b09922deb3",
+      "german_sha256": "60f775ffb2058b75d2f0570452b2eaffe373c9dfee89570f97c1366a708dfaf7"
     },
     {
       "english": "docs/maintainers/CLOUD_ENGINE.md",
       "german": "docs/maintainers/CLOUD_ENGINE.de.md",
       "english_sha256": "cb8696bc1dbc9d3f3f09c1be5030662392fc9379593720827319887f0e6c0712",
       "german_sha256": "800c0a4a0dbce0e70c989e0e9daf4c583a776b4117049910e6983ec17f7a3aad"
+    },
+    {
+      "english": "docs/maintainers/CLOUD_PLAN.md",
+      "german": "docs/maintainers/CLOUD_PLAN.de.md",
+      "english_sha256": "08cc05ee4defba976a0c666d32a4471a584cdcdc4044eabf6653e0f60b7dc6d2",
+      "german_sha256": "ff51780fd63ce7c3f340c57dcbd0779975536f5592c02127cdbd35a365cb25f4"
     },
     {
       "english": "docs/maintainers/COMAPS_BUILD.md",
@@ -189,6 +195,12 @@
       "german": "docs/maintainers/CONTENT_PACKS.de.md",
       "english_sha256": "fc5c1abeddc5c251a1794befa3f0c48ff3878c7f2635782f1e90e6e94ca2bc6f",
       "german_sha256": "04ffaa39aad736c632eb6f51a6c04ceb303d7882b0c6a951f64b6286faed6a55"
+    },
+    {
+      "english": "docs/maintainers/CONTENT_PLAN.md",
+      "german": "docs/maintainers/CONTENT_PLAN.de.md",
+      "english_sha256": "b3eda5de57092756f0c4d97aecc74f1ac3475bebf871d76c6c5bfa205866d44e",
+      "german_sha256": "87710f06c671073c417bd8376fcec29bda99868385503af69f8e6412e3971ded"
     },
     {
       "english": "docs/maintainers/CONTENT_PROVIDERS.md",
@@ -219,6 +231,12 @@
       "german": "docs/maintainers/PLATFORM_CONTRACT.de.md",
       "english_sha256": "088c562e8deaefff7c0366a7d8190549951da96dd95b69747d161273d2c5397f",
       "german_sha256": "cac31ec482aa1acd229ef3661521940769ed468a61ce97c834dca69d70ceeb1d"
+    },
+    {
+      "english": "docs/maintainers/PLATFORM_PLAN.md",
+      "german": "docs/maintainers/PLATFORM_PLAN.de.md",
+      "english_sha256": "8224401c57cc7aa9303fadcb89e73c600fe9c0350513d39547bc99677ef5bcf4",
+      "german_sha256": "0a98ecba68708bcdcc2b86a0e5f31d8bc5278dd1a11a4c7ec92937f11244f769"
     },
     {
       "english": "docs/maintainers/PUBLISHING.md",

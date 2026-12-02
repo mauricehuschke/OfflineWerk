@@ -18,7 +18,16 @@ aus, einschließlich der zuvor in M9 übersprungenen Tests. Das belegt keine
 Windows- oder Docker-Desktop-Ausführung. Das historische M9-Ergebnis lautete
 446 gefunden, 442 bestanden und 4 übersprungen; auch das Ergebnis mit 166 Tests
 unten gehört zu seinem früheren Stand. Die aktuelle Dokumentationsprüfung umfasst
-**40 gepflegte englisch-deutsche Paare**.
+**43 gepflegte englisch-deutsche Paare**.
+
+Nach dem vollständigen Testlauf wurden die drei bereits geprüften Planungspaare
+des aktuellen Main-Branches und ihre Build-Anleitungslinks durch einen additiven
+Merge durch M0–M10 erhalten. App-, Laufzeit- und Testbytes bleiben unverändert.
+Die einzige Paketierungskorrektur in `scripts/build-components.py` nimmt den
+Quellbaum unter `usr/share/doc/offlinewerk/src` auf, damit die lokalen
+Quellverweise der historischen Planungsdokumente auch in der installierten
+Dokumentation funktionieren. Der Dokumentations-/Paketbau-Prüflauf wurde für
+diesen zusammengeführten Quellstand erneut ausgeführt.
 
 | Bereich | Tatsächlich geprüfter Umfang |
 | --- | --- |
