@@ -61,6 +61,7 @@ for source in ['README.md', 'README.de.md', 'LICENSE', 'catalogs/README.md', 'ca
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(repo/source, target)
 shutil.copytree(repo/'docs', docs/'docs')
+shutil.copytree(repo/'src', docs/'src', ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '*.pyo'))
 # Maintainer references must also resolve inside the installed offline guides.
 shutil.copytree(repo/'profiles', docs/'profiles')
 shutil.copytree(repo/'packaging', docs/'packaging')
