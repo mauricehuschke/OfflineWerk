@@ -101,6 +101,10 @@
     "clinical-approval-gate",
     "verified-photo-export-imports",
     "photo-metadata-reconciliation",
-    "additional-nas-cloud-providers"
+    "additional-nas-cloud-providers",
+    "bundled-threejs",
+    "bounded-on-demand-3d",
+    "local-panorama-viewer",
+    "text-svg-fallback"
   ]
 }

@@ -150,6 +150,8 @@ class Handler(BaseHTTPRequestHandler):
                             "/import-view.js": "import-view.js",
                             "/app.js": "app.js", "/style.css": "style.css",
                             "/map": "map.html", "/map.js": "map.js", "/map.css": "map.css"}
+            from . import scene3d
+            static_paths.update(scene3d.STATIC_FILES)
             media_lease = not post and path.startswith('/stream/') and self._media_cookie_valid()
             self._authorize(require_token=post or (path not in static_paths and not media_lease), mutate=post)
             if not post and path in static_paths:
@@ -199,6 +201,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         from . import import_http
         if import_http.get(self, path, query):
+            return
+        from . import scene3d
+        if scene3d.handle_get(self, path, query):
             return
         if media_http.handle_get(self, path, query):
             return
@@ -264,6 +269,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         from . import import_http
         if import_http.post(self, path, body):
+            return
+        from . import scene3d
+        if scene3d.handle_post(self, path, body):
             return
         if path == "/api/media/session":
             return self._media_session(body)

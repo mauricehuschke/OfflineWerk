@@ -28,8 +28,13 @@ Open your common dashboard with the OfflineWerk launcher. Switch between English
 | Updates | Download new content while connected to the internet, check its status, and return to a retained previous version of a managed archive. |
 | Media | Browse local music, pictures and videos, save playlists/albums and playback positions, and open compatible files in the browser or installed VLC. |
 | Practical guides | Install ten bilingual guides for preparedness, tent/tarp setup, simple knots, a permitted campfire and equipment planning; save checklists and personal notes per edition. |
+| 3D illustrations | Inspect local body-orientation, shelter and knot schematics, or a supported 360° photo, with keyboard controls and a complete text/2D alternative. |
 
 Open **Preparedness**, **Outdoors** or **Repair and energy** and select **Install bundled practice guides** to copy the included original guides to your data drive. The [instruction guide](docs/INSTRUCTIONS.md) explains exercises, updates and optional illustrations. **First aid** has separate learning and emergency-information views; no independently approved clinical pack is included.
+
+**3D examples** uses the included Three.js runtime without network requests.
+The [3D guide](docs/3D_GUIDES.md) explains controls, local panoramas and the
+graphics limits. Schematics do not provide clinical or construction approval.
 
 The applications belong in the appropriate OfflineWerk installation image. Large map and knowledge collections are downloaded separately during initial setup. Selecting a source does not, by itself, make its content available offline.
 

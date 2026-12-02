@@ -109,6 +109,11 @@ finally: server.server_close();fixture.doCleanups()
   await page.getByText('No independently approved clinical edition is available.',{exact:true}).waitFor();
   await page.getByRole('button',{name:'Emergency information',exact:true}).click();
   await page.getByText('EU emergency number: 112',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Learning',exact:true}).click();
+  await page.getByRole('button',{name:'Explore the schematic body orientation',exact:true}).click();
+  await page.locator('.ow3d').waitFor();
+  await page.getByRole('button',{name:'Head',exact:true}).click();
+  assert.equal(await page.locator('.ow3d-text h3').textContent(),'Head');
   await page.locator('#navigation').getByRole('link',{name:'Photo imports',exact:true}).click();
   await page.getByLabel('Import account ID',{exact:true}).fill('photos-browser');
   await page.getByLabel('Export ID',{exact:true}).fill('browser-baseline');
@@ -142,6 +147,10 @@ finally: server.server_close();fixture.doCleanups()
   await page.waitForFunction(()=>document.querySelector('audio')?.currentTime>=4.9);
   await fs.mkdir(path.join(root,'artifacts'),{recursive:true});
   await page.screenshot({path:path.join(root,'artifacts/m4-media-player.png'),fullPage:true});
+  await page.locator('#navigation').getByRole('link',{name:'3D examples',exact:true}).click();
+  await page.locator('.ow3d').waitFor();
+  await page.getByRole('button',{name:'Arms',exact:true}).click();
+  assert.equal(await page.locator('.ow3d-text h3').textContent(),'Arms');
   await page.locator('#navigation').getByRole('link',{name:'Files',exact:true}).click();
   await page.getByLabel('Library folder',{exact:true}).selectOption('work');
   await page.locator('li').filter({has:page.getByText('read-me.txt',{exact:true})}).getByRole('button',{name:'Open',exact:true}).click();

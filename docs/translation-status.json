@@ -13,14 +13,20 @@
     {
       "english": "README.md",
       "german": "README.de.md",
-      "english_sha256": "7e6dd985bcd5689e94ddd259f32bb22a799036dadbb4ac7bcc0e60a830c0ac23",
-      "german_sha256": "5fcca0182601dcaac7f22c6248cab622210fa8d6aba1d49c054459f15fed8908"
+      "english_sha256": "036f58a957584b94fe2da57555588881609f5bad6468be44838e86ca77acca61",
+      "german_sha256": "646c5c676b81a1e92a5cd0e572f62cd5cbd6f7c740ad11212782cc846ea9ea55"
     },
     {
       "english": "catalogs/README.md",
       "german": "catalogs/README.de.md",
       "english_sha256": "d0799eb8fa1c8f1faad10ef851629dc181bb7f119020e35b0d1c7e4442ec42fe",
       "german_sha256": "6e204d0877f53aecdf75f857abd41e006909ab61b90c47bd7df4aa4e26b55a23"
+    },
+    {
+      "english": "docs/3D_GUIDES.md",
+      "german": "docs/3D_GUIDES.de.md",
+      "english_sha256": "5de86df39adbebf564cab14fe059227e19808def11edb8b559a466b2e5cf6661",
+      "german_sha256": "03c8a391d82cdbe2c3321a561070dced4031775c7ca80ce83b71d14990dd84e0"
     },
     {
       "english": "docs/ARCHITECTURE.md",
@@ -55,8 +61,8 @@
     {
       "english": "docs/DASHBOARD.md",
       "german": "docs/DASHBOARD.de.md",
-      "english_sha256": "4b61c918908429196f4a8c570275b6f133f9ec5ad7d74634063682f29d8fb1a3",
-      "german_sha256": "493d274a9243db58659ce1c40f20c741922d8afe9214ccaa9097d40752b7b518"
+      "english_sha256": "4b0ffaa06d0fd20c500c5791fdf0b6aa84b562a42fe0308745200ec0a8fb7723",
+      "german_sha256": "45f2e60734665499129ba309d6308f6130b761486544d89aab040f088e2c53b3"
     },
     {
       "english": "docs/FILES.md",
