@@ -13,8 +13,8 @@
     {
       "english": "README.md",
       "german": "README.de.md",
-      "english_sha256": "9aa99849ef99572fd3b5f6ba5c4cbe391166e423d170571fa7fb884486413dbc",
-      "german_sha256": "d4e60b6b0bef54f1257488fee4bd0a7fc29c2c53e84c10099739d1d646e69c3e"
+      "english_sha256": "a5024b30397a35cac5d962fd324157ac3ec7dd7778eb96cdf43417ef86d0319a",
+      "german_sha256": "203f66dd17143df34469400335b43876e14dcb6464dd8c1b2598a8b8b14470ca"
     },
     {
       "english": "catalogs/README.md",
@@ -255,6 +255,12 @@
       "german": "docs/maintainers/RELEASE_EVIDENCE.de.md",
       "english_sha256": "e6ef911d73d5fc30b6c6d32d3394c58ff129009d6fe2dafda1cb1e4a08cc502f",
       "german_sha256": "244e70191904f1d810695bd3daafc46e0a1874618534fa3f40be935a4df4aa5d"
+    },
+    {
+      "english": "docs/maintainers/SCREENSHOTS.md",
+      "german": "docs/maintainers/SCREENSHOTS.de.md",
+      "english_sha256": "ba316f6b5e971a4c5f5c3e67fc66fbb292fe416ad038d15c57cadab09661a70f",
+      "german_sha256": "aeccefb54bb44858d5483bed7302ef1c81c3f3cd597a259b53806668c68acbda"
     },
     {
       "english": "docs/maintainers/SOURCE_INTAKE.md",

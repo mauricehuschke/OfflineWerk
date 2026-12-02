@@ -2,90 +2,138 @@
 
 English | [Deutsch](README.de.md)
 
-**Your own offline computer for knowledge, world maps, and personal files.**
+**Your knowledge, maps and personal files — together on your own offline computer.**
 
-OfflineWerk OS is a Debian-based Linux system that you install on a suitable computer of your own. Download your content while an internet connection is available, then use it without one. Applications live on the system drive; your large data collection stays on a separate external HDD or SSD.
+OfflineWerk brings your collections into one local dashboard. Prepare them while you have a connection, then read, listen, watch and work without public internet. The programs live on the system drive; your documents, downloaded collections, app records and media stay on a separate external HDD or SSD.
 
-## Availability
+> **Preview 0.2.1:** there is currently no installation image approved through testing on real hardware available to download. The screenshots below show the actual running preview with generated demonstration data; their collections and device state belong to that demonstration.
 
-**OfflineWerk OS 0.2.1 is a preview release. There is currently no installation image approved through testing on real hardware available to download.** Do not yet rely on this version as your only source of information or navigation during an internet outage.
+![OfflineWerk overview in English, with data-drive status, saved-record search and application cards](docs/images/apps/dashboard.png)
 
-A ZIP archive of the repository, or a download labelled “Source code”, is not installation media. When an installable image is released, its intended devices, validation status, and checksum will be stated explicitly. Until then, no installation download is available here.
+**One starting point:** check your data drive, see the current job, open an app and switch between English and German. The search finds your saved app records; knowledge archives have their own search in Kiwix. See [using the dashboard](docs/DASHBOARD.md).
 
-Open your common dashboard with the OfflineWerk launcher. Switch between English and German, check your data drive and open your applications there. After registering an existing drive, choose **Prepare application data**; existing collections are preserved. The [dashboard guide](docs/DASHBOARD.md) explains the steps.
+## A few ways to use OfflineWerk
 
-## What you can do with it
+| When you need it | What you prepare | Apps you use |
+| --- | --- | --- |
+| Your home internet connection fails | Manuals, household notes, downloaded reading and a local media collection | Files, Knowledge, Preparedness and Media |
+| You are travelling beyond reliable coverage | Downloaded maps, your trip notes and the instructions for your own equipment | Maps, Outdoors, Files and 3D examples |
+| You want your documents available outside a cloud service | Selected cloud folders, supported document exports and supplied photo-export archives | Cloud2OfflineWerk, Photo imports and Files |
+| You are setting up an offline computer for your household | A shared collection, a household outage plan, contact notes and a second backup | Overview, Preparedness and Data drive |
 
-| Area | Your offline collection |
-|---|---|
-| Knowledge | Download selected knowledge archives and read and search them locally with Kiwix, such as the German-language Wikipedia. |
-| World maps | Prepare the complete world archive offered by CoMaps and use it in CoMaps with offline search, route planning, and topographic information. |
-| Additional maps | View your own compatible raster maps in the browser. This additional viewer does not calculate routes. |
-| Personal files | Store documents on the data drive and open them with the included applications. |
-| Cloud2OfflineWerk | Set up Google Drive/Docs, OneDrive or Synology WebDAV, keep credentials in your encrypted vault, and review scheduled imports and local-edit conflicts. |
-| More cloud and NAS services | Connect Nextcloud, WebDAV, Dropbox, S3-compatible storage, SMB or SFTP through the same guided import workflow. |
-| Photo exports | Import Google Takeout parts, reconcile JSON metadata and keep later exports with visible coverage and missing-part checks. |
-| Updates | Download new content while connected to the internet, check its status, and return to a retained previous version of a managed archive. |
-| Media | Browse local music, pictures and videos, save playlists/albums and playback positions, and open compatible files in the browser or installed VLC. |
-| Practical guides | Install ten bilingual guides for preparedness, tent/tarp setup, simple knots, a permitted campfire and equipment planning; save checklists and personal notes per edition. |
-| 3D illustrations | Inspect local body-orientation, shelter and knot schematics, or a supported 360° photo, with keyboard controls and a complete text/2D alternative. |
+The collection you actually download determines what is available offline. Large world-map and knowledge archives are acquired separately; choosing a source is not the same as completing its download.
 
-Open **Preparedness**, **Outdoors** or **Repair and energy** and select **Install bundled practice guides** to copy the included original guides to your data drive. The [instruction guide](docs/INSTRUCTIONS.md) explains exercises, updates and optional illustrations. **First aid** has separate learning and emergency-information views; no independently approved clinical pack is included.
+## Explore the apps
 
-**3D examples** uses the included Three.js runtime without network requests.
-The [3D guide](docs/3D_GUIDES.md) explains controls, local panoramas and the
-graphics limits. Schematics do not provide clinical or construction approval.
+Each language has genuine captures of its own interface, using synthetic files, practice notes and photo archives. The knowledge, map and media pages show their local controls; Kiwix, CoMaps and VLC open separately. The captures show collection-management and launch controls, including any visible missing content or setup.
 
-The applications belong in the appropriate OfflineWerk installation image. Large map and knowledge collections are downloaded separately during initial setup. Selecting a source does not, by itself, make its content available offline.
+### Files and media
 
-## Which devices is OfflineWerk intended for?
+| **Files** | **Media** |
+| --- | --- |
+| ![Files application showing the local demonstration library](docs/images/apps/files.png) | ![Media application showing generated local media and playback controls](docs/images/apps/media.png) |
+| Browse library folders, find indexed filenames and preview supported text, pictures and media. Open office documents with the installed application or continue in the file manager. | Browse your music, pictures and videos. Create playlists or albums, play supported files, jump to another position and resume playback later. VLC is available for native playback when installed. |
+| **Try it:** keep the manual for your radio and a household checklist on the data drive, then find and open them with the network disconnected. | **Try it:** make a playlist for a long journey or keep family videos available without a streaming subscription. |
+| [Find and open your files](docs/FILES.md) | [Build and use your media collection](docs/MEDIA.md) |
 
-| Device | Intended edition | Current status |
-|---|---|---|
-| 64-bit PC or laptop with an Intel or AMD processor | PC installation image based on Debian 13 | In preparation; no general hardware approval yet. |
-| Raspberry Pi 4 Model B or Raspberry Pi 5 with at least 4 GB RAM | Dedicated 64-bit image based on Raspberry Pi OS 13 | In preparation; no image tested on these devices yet. |
+Your originals stay on the data drive. Playlists and albums refer to those files; they do not create another copy. Browser playback depends on the file format and codec. Filename search is not a full-text search of every document.
 
-The PC image is not intended for ARM computers. Other Raspberry Pi models, arbitrary ARM devices, and Apple Silicon Macs are not covered by this list. Always check the device list for the specific release before installing it.
+### Knowledge and maps
 
-For a PC, **8 GB RAM** and a **128 GB system drive** are a sensible starting point. For a Raspberry Pi, the intended minimum is **4 GB RAM** and a **microSD card of at least 32 GB**; 8 GB RAM and a 64 GB microSD card are recommended. Each also needs an **external data drive**, for example **2 TB** for a larger collection. A Raspberry Pi also needs a suitable power supply, monitor, keyboard, and mouse. These specifications do not guarantee compatibility with every device or data collection. Initial setup and new downloads require an internet connection.
+| **Knowledge** | **Maps** |
+| --- | --- |
+| ![Knowledge application with local archive controls and the actual uninstalled archive state](docs/images/apps/knowledge.png) | ![Maps application with world-archive controls and the actual local availability state](docs/images/apps/maps.png) |
+| Choose knowledge archives such as a Wikipedia edition, check their local state and open downloaded ZIM archives in Kiwix. Keep your own notes alongside your reading. | Plan and download the complete world archive offered by the selected CoMaps manifest. Open CoMaps for offline place search, route planning and available topographic information; keep your own tour notes. |
+| **Try it:** download a suitable encyclopedia edition before a trip and use Kiwix to look up an article when there is no connection. | **Try it:** prepare your map collection at home, then plan the route to your next stop in CoMaps without public internet. |
+| [Choose knowledge sources](catalogs/README.md) | [Prepare the world archive](docs/WORLD_MAPS.md) · [Use CoMaps](docs/COMAPS.md) |
 
-## How to set up your offline computer
+These captures show the collection-management pages, not an already downloaded Wikipedia or a running navigation session. The included browser viewer also opens compatible raster maps, but does not calculate routes. Continuous location tracking needs a suitable working GPS/GNSS receiver. Stored maps cannot confirm current traffic, closures or every path and address.
 
-Once a suitable, approved image is available:
+### Cloud2OfflineWerk and photo imports
 
-1. **Choose the device edition.** Select the image for your PC or your explicitly supported Raspberry Pi model and check the supplied checksum.
-2. **Install the system.** On a PC, boot from the installation USB stick and select the system drive. On a Raspberry Pi, write its dedicated image to the intended system medium. Back up existing data first; writing an image overwrites the selected medium.
-3. **Connect the data drive.** Use a separate, writable external HDD or SSD formatted as ext4. Unlock an encrypted drive first. You can adopt an existing drive without formatting or explicitly prepare a different drive through a device-specific erase confirmation; see [data drive setup and recovery](docs/STORAGE_LIFECYCLE.md).
-4. **Open OfflineWerk.** Launch “OfflineWerk” from the applications menu and register the prepared data drive in the setup wizard.
-5. **Download your collection.** Select knowledge archives, check the world map download plan, and configure cloud accounts if needed. Wait until the downloads are actually confirmed as complete.
-6. **Try it without the internet.** Disconnect the network connections, restart, and open knowledge articles, maps, and important documents. Plan a route that you would actually need later.
+| **Cloud2OfflineWerk** | **Photo imports** |
+| --- | --- |
+| ![Cloud2OfflineWerk with provider setup and a demonstration connection](docs/images/apps/cloud.png) | ![Photo imports with a supplied synthetic photo-export archive](docs/images/apps/imports.png) |
+| Set up selected folders from Google Drive/Docs, Microsoft OneDrive, Synology or other supported services. Run a first import, schedule later imports and inspect jobs, coverage exceptions and conflicts with local edits. | Supply Google Takeout archive parts, check the declared export scope and import photos with their accompanying JSON metadata. Keep later exports and see missing parts or unresolved coverage. |
+| **Try it:** retain local copies of selected documents from Drive or a NAS so you can open them during an internet outage. | **Try it:** request a photo export yourself, download every part and import it into your offline collection. |
+| [Connect cloud accounts](docs/CLOUD_CONNECTIONS.md) · [Other cloud and NAS services](docs/NAS_PROVIDERS.md) | [Import Google Photos exports](docs/PHOTO_IMPORT.md) |
 
-The [installation, setup, and usage guide](docs/INSTALL.md) walks you through these steps. The [content sources guide](catalogs/README.md) explains which content can be updated automatically.
+Supported connections also include Nextcloud, WebDAV, Dropbox, S3-compatible storage, SMB and SFTP. Cloud imports copy **from the provider to OfflineWerk**; local edits are not uploaded. Supported Google documents receive editable and PDF copies. Credentials are kept in the encrypted vault, which you unlock manually before credential-dependent jobs can run. A reachable LAN NAS can work without public internet.
 
-## What to know before your first large download
+A new OAuth authorization uses a second trusted computer with a browser and rclone. Photo imports use the archives you provide: OfflineWerk does not request Takeout exports or provide a live Google Photos sync. The demonstration connection is not an authorized personal account.
 
-**Allow space for both new and previous versions.** Before downloading, the world map plan shows the current file count and total size. An update may temporarily need space for several complete versions. Knowledge archives and cloud files need additional space. Older versions are not removed automatically.
+### Preparedness and outdoors
 
-**Cloud copies run in one direction.** OfflineWerk downloads from the provider to your data drive. Local edits are retained as conflicts and are not uploaded. Supported Google documents receive editable and PDF copies; unsupported objects remain visible exceptions. New OAuth authorization uses a second trusted computer with a browser and rclone. Follow the [cloud and NAS guide](docs/CLOUD_CONNECTIONS.md), then open important files without a network connection.
+| **Preparedness** | **Outdoors** |
+| --- | --- |
+| ![Preparedness application with an interactive household lesson and demonstration practice progress](docs/images/apps/preparedness.png) | ![Outdoors application with an interactive equipment lesson](docs/images/apps/outdoors.png) |
+| Work through a household outage plan, contact cards and meeting points, or a stock-rotation exercise. Use the material lists, step checklists, questions and personal notes. | Practise choosing a permitted campsite, setting up a tent or low tarp, a simple tabletop knot and the steps for a small campfire where it is expressly permitted. Selected lessons offer optional 3D illustrations. |
+| **Try it:** agree where your household will meet during a disruption, then record your own arrangements while working through the lesson. | **Try it:** go through your own tent equipment before a trip, tick off practised steps and record what you still need to pack. |
+| [Read and practise the lessons](docs/INSTRUCTIONS.md) | [Use the outdoor lessons and illustrations](docs/INSTRUCTIONS.md) |
 
-**Maps have limits.** Offline searches and routes use the stored data. They do not guarantee current traffic information, new closures, or complete coverage of every path and address. Topographic information does not replace a complete set of official maps of the world. To show your current position continuously, your computer needs a suitable GPS/GNSS receiver that actually works offline.
+Choose **Install bundled practice guides** in Preparedness, Outdoors or Repair and energy. This installs the **three included packs with ten bilingual lessons and 44 steps** onto your data drive, without a download. You can search within the current app, answer questions, save your progress and revisit notes from previous editions.
 
-**One data drive is not a second backup.** Keep an additional copy of irreplaceable documents on another storage device. Close applications and safely eject the data drive before disconnecting it.
+The included lessons are original drafts awaiting independent subject-matter review. A saved checklist records your practice; it does not certify a safe structure or permission to light a fire. The stock-rotation lesson helps you organise your own checks and notes.
 
-The [photo-import guide](docs/PHOTO_IMPORT.md) explains how to supply complete
-or incremental Google Photos exports. OfflineWerk imports the archives you
-provide; it does not automatically request Takeout exports or prove the current
-account is fully backed up. See [additional cloud and NAS services](docs/NAS_PROVIDERS.md)
-for provider-specific setup and limits.
+### Repair and energy, and first aid
 
-## Everyday use
+| **Repair and energy** | **First aid** |
+| --- | --- |
+| ![Repair and energy application with a practical equipment or energy lesson](docs/images/apps/repair.png) | ![First aid application showing its actual content-approval state](docs/images/apps/firstaid.png) |
+| Read lessons on light and warmth, external equipment checks and estimating a small-device energy budget. Keep equipment notes and references to manuals stored in Files. | Open separate learning and emergency-information views, see the general emergency-call information and inspect the approval state of clinical content. A schematic body-orientation view is available for learning. |
+| **Try it:** work through the flashlight or battery-equipment checklist and keep a note of your own measurements and service documents. | **Current scope:** explore the interface and body-area labels. There is no independently approved clinical pack or treatment sequence included. |
+| [Equipment and energy exercises](docs/INSTRUCTIONS.md) | [First-aid content and its current limits](docs/INSTRUCTIONS.md) |
 
-Open “OfflineWerk”, connect your data drive, and check **Overview**. **Knowledge**, **Maps**, **Files**, **Media**, and **Cloud2OfflineWerk** open your collections and tools. Use the language selector for English or German. Advanced source and world-map settings remain in **Collection and source settings**, whose controls currently use German labels.
+Repair and energy explains the calculations and checks as learning exercises; you record your own results. The first-aid interface and schematic body do not replace qualified first-aid training or an approved medical guide.
 
-Automatic updates require the computer to be on, a logged-in session and the data drive to be available. Cloud jobs additionally wait for manual vault unlock and source connectivity; a LAN NAS can work without public internet. A failed download is not shown as a newly available archive version. Repeat your practical test without a network connection after important changes.
+### Local 3D illustrations
 
-Updates for an existing installation are explained in [keeping OfflineWerk up to date](docs/MAINTENANCE.md). Compatible app and content updates preserve your data and do not require a new installation image.
+![OfflineWerk 3D examples with a real locally rendered schematic body and its explanatory controls](docs/images/apps/three.png)
+
+Rotate, zoom and focus selected parts of the **body-orientation, shelter and knot schematics**, or view a supported local 360° photograph. Three.js and the required assets are included locally. Full text and 2D alternatives remain available when 3D is switched off or the graphics system cannot provide it.
+
+**Try it:** focus the cover or supports in a shelter illustration while reading the corresponding practice step. The models explain selected parts; they do not assess real materials, structural strength or medical conditions. See [3D controls and accessible alternatives](docs/3D_GUIDES.md).
+
+### Your data drive and updates
+
+| **Data drive** | **Updates** |
+| --- | --- |
+| ![Data-drive view with the demonstration workspace and setup controls](docs/images/apps/storage.png) | ![Updates view showing channel settings and the actual publisher-trust state](docs/images/apps/updates.png) |
+| Register a suitable drive, prepare the common folder structure and app databases, manage your credential vault and reach backup or recovery actions. Existing drives can be adopted without formatting. | Check for compatible app and content updates, download them and install through the interface. Debian maintenance and the pinned CoMaps/runtime installation have their own controls in the same area. |
+| **Try it:** collect the files you need on the external drive, then make an additional backup to a second device. Formatting, if required, is a separate action with a device-specific confirmation. | **Try it:** allow automatic update checks while online, then install a compatible app update and continue using your existing collection. |
+| [Prepare, back up and recover your drive](docs/STORAGE_LIFECYCLE.md) | [Keep an installed system up to date](docs/MAINTENANCE.md) |
+
+Compatible app and content updates preserve your personal data and **do not require reinstalling the operating system**. Automatic checks, optional downloads and approved-content activation are separate from executable-code installation, which requires your action and administrator authentication. A working signed channel must first be configured by the image publisher; an unconfigured channel stays visibly unconfigured.
+
+## Your first offline collection
+
+Once a suitable, approved installation image is available:
+
+1. **Install the correct edition.** Check the release's device list and checksum. The PC uses an ISO; a supported Raspberry Pi uses its dedicated disk image. Back up the selected system medium before overwriting it.
+2. **Connect your data drive.** Use a separate, writable ext4 HDD or SSD. Unlock an encrypted drive first, then register it in the wizard and prepare the application data.
+3. **Choose a useful first collection.** Add a few important documents, one knowledge archive, your required maps and some media. Install the bundled practice guides and set up only the cloud folders you actually want.
+4. **Wait for completion.** Check the real archive and import state, available space and any unresolved exceptions.
+5. **Practise offline.** Disconnect the network, restart and open an article, a manual and a media file. Try a route in CoMaps and check that your own notes are present.
+
+The [installation and first-use guide](docs/INSTALL.md) walks through the process. A repository ZIP or a download labelled “Source code” is not installation media. The [current validation status](docs/VALIDATION.md) records which parts have actually been tested.
+
+## Suitable devices and storage
+
+| Device | Intended system | Starting point |
+| --- | --- | --- |
+| 64-bit Intel/AMD PC or laptop | Debian 13-based PC ISO | 8 GB RAM and a 128 GB system drive |
+| Raspberry Pi 4 Model B or Raspberry Pi 5 | Dedicated 64-bit Raspberry Pi OS 13-based disk image | At least 4 GB RAM and 32 GB microSD; 8 GB RAM and 64 GB microSD recommended |
+
+Both need a separate data drive; **2 TB is an example for a larger collection, not a promise that every desired archive will fit**. Allow room for new and retained previous versions, imports, media and backups. A world-map plan shows the current file count and size before downloading. Older managed archive versions are not removed automatically.
+
+These are intended configurations, not hardware approvals. Other Pi models, arbitrary ARM devices and Apple Silicon Macs are not covered. A Pi also needs a suitable power supply, monitor, keyboard and mouse.
+
+## Keep your offline collection useful
+
+- **Check what is really local.** A configured source or connected account does not prove a complete download. Open important files with the network disconnected.
+- **Plan when updates can run.** The computer must be on, a desktop session logged in and the registered data drive available. Cloud jobs also need the manually unlocked vault and a reachable source.
+- **Keep a second backup.** One external drive is not another copy of irreplaceable files. Close applications and safely eject the drive before disconnecting it.
 
 ## License and sources
 
-OfflineWerk itself is released under the [MIT License](LICENSE). Included applications, maps, knowledge archives, and other content retain their own licenses and attribution requirements. Those notices still apply when you redistribute the system or its content.
+OfflineWerk itself is released under the [MIT License](LICENSE). Included applications, maps, knowledge archives and other content retain their own licenses and attribution requirements. Those notices also apply when you redistribute the system or its content.
