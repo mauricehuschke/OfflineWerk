@@ -9,10 +9,14 @@ OfflineWerk in einer lokalen Linux-Docker-Engine bauen.
   bash scripts/build-docker.sh [--target pc-amd64|raspberrypi-arm64]
                               [--action build|check|plan]
                               [--debian-image debian:trixie-slim]
+                              [--update-trust /path/public-trust.json]
+                              [--runtime-sources /path/runtime-sources]
 
   --plan    Nur Hostplan: kein Docker-Aufruf, kein Netzwerk, keine Dateien.
   --check   Builder bauen und seine Voraussetzungen prüfen; kein ISO/IMG-Build.
   --help    Diese Hilfe.
+  --update-trust     Geprüfte öffentliche Update-Policy nur lesend einbinden.
+  --runtime-sources Korrespondierende Quellen mit receipt.json nur lesend einbinden.
 
 Standard: --target pc-amd64 --action build. Die Docker-Serverarchitektur muss
 zum Ziel passen. TCP-/SSH-Daemons und stille Cross-Builds werden nicht verwendet.
@@ -41,6 +45,8 @@ target=pc-amd64
 action=build
 explicit_action=
 debian_image=${DEBIAN_IMAGE:-debian:trixie-slim}
+update_trust=
+runtime_sources=
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --target) require_value "$@"; target=$2; shift 2 ;;
@@ -49,6 +55,10 @@ while [[ $# -gt 0 ]]; do
         --action=*) set_action "${1#*=}"; shift ;;
         --debian-image) require_value "$@"; debian_image=$2; shift 2 ;;
         --debian-image=*) debian_image=${1#*=}; shift ;;
+        --update-trust) require_value "$@"; update_trust=$2; shift 2 ;;
+        --update-trust=*) update_trust=${1#*=}; shift ;;
+        --runtime-sources) require_value "$@"; runtime_sources=$2; shift 2 ;;
+        --runtime-sources=*) runtime_sources=${1#*=}; shift ;;
         --plan) set_action plan; shift ;;
         --check) set_action check; shift ;;
         --help|-h) usage; exit 0 ;;
@@ -89,7 +99,29 @@ fi
 compose=(docker compose --project-name offlinewerk-build --project-directory "$project_dir" --file "$compose_file")
 build_command=("${compose[@]}" build --pull builder)
 image_command=(docker image inspect "$image_tag" --format '{{.Id}} {{.Os}} {{.Architecture}}')
-run_command=("${compose[@]}" run --rm --no-deps --name "$container_name" builder "$action")
+mount_arguments=()
+builder_arguments=("$action")
+if [[ -n "$update_trust" ]]; then
+    [[ "$update_trust" != *:* && "$update_trust" != *$'\n'* && "$update_trust" != *$'\r'* ]] || fail 'Nicht unterstützter Update-Policy-Pfad.'
+    [[ "$update_trust" == /* ]] || update_trust="$PWD/$update_trust"
+    if [[ "$action" != plan ]]; then
+        [[ -f "$update_trust" && -r "$update_trust" && ! -L "$update_trust" ]] || fail 'Die öffentliche Update-Policy muss eine lesbare reguläre Datei sein.'
+        update_trust="$(cd -- "$(dirname -- "$update_trust")" && pwd -P)/$(basename -- "$update_trust")"
+    fi
+    mount_arguments+=(--volume "$update_trust:/inputs/components-trust.json:ro")
+    builder_arguments+=(--update-trust /inputs/components-trust.json)
+fi
+if [[ -n "$runtime_sources" ]]; then
+    [[ "$runtime_sources" != *:* && "$runtime_sources" != *$'\n'* && "$runtime_sources" != *$'\r'* ]] || fail 'Nicht unterstützter Runtime-Quellpfad.'
+    [[ "$runtime_sources" == /* ]] || runtime_sources="$PWD/$runtime_sources"
+    if [[ "$action" != plan ]]; then
+        [[ -d "$runtime_sources" && ! -L "$runtime_sources" && -f "$runtime_sources/receipt.json" && ! -L "$runtime_sources/receipt.json" ]] || fail 'Runtime-Quellen benötigen ein Verzeichnis mit regulärer receipt.json.'
+        runtime_sources=$(cd -- "$runtime_sources" && pwd -P)
+    fi
+    mount_arguments+=(--volume "$runtime_sources:/inputs/runtime-sources:ro")
+    builder_arguments+=(--runtime-sources /inputs/runtime-sources)
+fi
+run_command=("${compose[@]}" run --rm --no-deps --name "$container_name" "${mount_arguments[@]}" builder "${builder_arguments[@]}")
 
 printf 'OfflineWerk · Ziel %s · Aktion %s\n' "$target" "$action"
 printf 'Laufkennung: %s\nArbeitsvolume: offlinewerk-build-%s-work\n' "$run_id" "$target"

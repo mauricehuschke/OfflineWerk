@@ -62,12 +62,13 @@ class DistributionTests(unittest.TestCase):
         (image_root / "etc/os-release").write_text("ID=debian\nVERSION_ID=13\nVERSION_CODENAME=trixie\n")
         (image_root / "etc/fstab").write_text("# Disposable image fixture; no real mount.\n")
         memory = builder.load_script("apply-memory-policy").configure(image_root, "pc-amd64", apply=True)
+        update_trust = builder.load_script("apply-update-trust").configure(image_root, "pc-amd64", apply=True)
         self.assertFalse(memory["host_swap_commands_executed"])
         own_dir = directory / "distribution-source"
         own_dir.mkdir()
         source_archive = builder.own_source(own_dir)
         cls.package_evidence = {"directory": output, "package_set": package_set, "installed": installed,
-                                "memory": memory, "raw_packages": raw_packages, "source_archive": source_archive,
+                                "memory": memory, "update_trust": update_trust, "image_root": image_root, "raw_packages": raw_packages, "source_archive": source_archive,
                                 "source_inputs": own_dir / "source-inputs.json"}
         return cls.package_evidence
 
@@ -182,6 +183,8 @@ class DistributionTests(unittest.TestCase):
         component_receipt, memory_receipt = self.base / "components.json", self.base / "memory-policy.json"
         component_receipt.write_text(json.dumps(evidence["installed"]))
         memory_receipt.write_text(json.dumps(evidence["memory"]))
+        trust_receipt = self.base / "update-trust.json"
+        trust_receipt.write_text(json.dumps(evidence["update_trust"]))
         own_receipt, package_receipt = self.base / "component-source.json", self.base / "component-packages.json"
         own_receipt.write_text(json.dumps(own))
         package_receipt.write_text(json.dumps(evidence["package_set"]))
@@ -205,6 +208,7 @@ class DistributionTests(unittest.TestCase):
                   "packages_inventory": str(packages), "runtime_receipt": str(receipt),
                   "branding_receipt": str(branding), "component_receipt": str(component_receipt),
                   "memory_policy_receipt": str(memory_receipt), "component_source_receipt": str(own_receipt),
+                  "update_trust_receipt": str(trust_receipt),
                   "component_package_receipt": str(package_receipt), "component_packages_dir": str(evidence["directory"]),
                   "source_inventory": str(apt_inventory),
                   "source_artifacts": [str(evidence["directory"] / own["archive"])]}
@@ -222,6 +226,41 @@ class DistributionTests(unittest.TestCase):
             builder.export_download("pc-amd64", result, self.base, output, source)
         self.assertEqual(list(output.iterdir()), [])
 
+    def test_real_packages_allow_only_receipt_bound_public_trust_configuration(self):
+        from test_image_update_trust import public_policy
+        evidence = self.real_package_evidence()
+        image = self.base / "configured-image"
+        shutil.copytree(evidence["image_root"], image, symlinks=True)
+        policy = self.base / "selected-trust.json"
+        trust = builder.load_script("apply-update-trust")
+        policy.write_bytes(trust.canonical(public_policy()))
+        trust.configure(image, "pc-amd64", policy, apply=True)
+        inventory = builder.load_script("component-inventory")
+        receipt = inventory.collect(image, raw_packages=evidence["raw_packages"])
+        core = next(item for item in receipt["components"] if item["manifest"]["id"] == "core")
+        self.assertEqual(len(core["configuration_overrides"]), 1)
+        self.assertEqual(core["configuration_overrides"][0]["path"], trust.POLICY_PATH)
+        inventory.verify_receipt(receipt, json.loads((ROOT / "profiles/component-packages.json").read_text()))
+        installed_policy = image / trust.POLICY_PATH.lstrip("/")
+        changed = json.loads(installed_policy.read_text())
+        changed["keys"][0]["roles"] = ["content"]
+        installed_policy.write_bytes(trust.canonical(changed))
+        with self.assertRaisesRegex(ValueError, "differs"):
+            inventory.collect(image, raw_packages=evidence["raw_packages"])
+
+    def test_export_refuses_unbound_or_missing_image_update_trust(self):
+        result, output, source = self.export_fixture()
+        path = Path(result["update_trust_receipt"])
+        value = json.loads(path.read_text())
+        value["policy_sha256"] = "0" * 64
+        path.write_text(json.dumps(value))
+        with self.assertRaises(builder.BuildError):
+            builder.export_download("pc-amd64", result, self.base, output, source)
+        self.assertEqual(list(output.iterdir()), [])
+        path.unlink()
+        with self.assertRaises(builder.BuildError):
+            builder.export_download("pc-amd64", result, self.base, output, source)
+
     def test_export_generates_real_checksums_and_never_claims_boot_testing(self):
         result, output, source = self.export_fixture()
         with mock.patch.object(builder, "render_guides"):
@@ -237,6 +276,8 @@ class DistributionTests(unittest.TestCase):
         self.assertTrue(manifest["successor_contract"]["runtime_enabled"])
         self.assertEqual(manifest["validation"]["branding_receipt"], "checked")
         self.assertEqual(len(manifest["components"]), 17)
+        self.assertEqual(manifest["component_updates"]["trust_status"], "unconfigured")
+        self.assertEqual(json.loads((output / "metadata/update-trust.json").read_text()), json.loads(Path(result["update_trust_receipt"]).read_text()))
         expected = json.loads(Path(result["component_package_receipt"]).read_text())["packages"]
         self.assertEqual({item["id"] for item in manifest["components"]}, {item["id"] for item in expected})
         for package in manifest["components"]:

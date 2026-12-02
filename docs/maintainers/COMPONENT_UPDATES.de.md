@@ -13,17 +13,18 @@ SQLite-Sicherungen, unveränderliche Inhaltsausgaben, Schutz gegen wiederholte
 Code bleibt als Paket auf der Systemplatte. Inhalte und persönliche Daten bleiben
 auf dem registrierten externen Datenträger. Inhaltsarchive dürfen kein Python,
 JavaScript, Shellskripte, HTML, native Programme oder beliebige Migrations-Hooks
-installieren. `migration: none` ist derzeit der unterstützte Migrationsselektor.
-Ein Update mit Schemaänderung wird abgelehnt, bis ein geprüfter paketierter
-Migrationsweg vorhanden ist. Die Wiederaufnahme setzt Aktivierung fort; sie
+installieren. `migration: none` erhält die Datenbank. Der geprüfte, nur für Code
+zugelassene Selektor `app-state-index-v1` ergänzt einen Index ohne Änderung von
+Schema 1. Unbekannte Selektoren und inkompatible Schemaänderungen werden abgelehnt.
+Die Wiederaufnahme setzt Aktivierung fort; sie
 stellt nie automatisch eine alte persönliche Datenbank zurück.
 
-Dieser Installer zerlegt das bisherige monolithische Paket nicht selbst in
-unabhängig veröffentlichbare Anwendungspakete. Die Paketproduktion muss die
-deklarierten Identitäten und Dateizuständigkeiten vor deren Veröffentlichung
-erzeugen. Die Umsetzung behauptet keinen Projekt-Signierschlüssel, signierten
-Produktionskatalog, tatsächlich ausgeführte privilegierte Installation oder
-echte Zielsystemabnahme.
+Die [Komponentenpaketierung](COMPONENT_PACKAGES.de.md) erzeugt 17 unabhängige
+Debian-Pakete mit eindeutiger Dateizuordnung. Der [Publisher](PUBLISHING.de.md)
+bereitet kumulative App-/Engine-/Inhaltskataloge vor, signiert sie mit ausdrücklich
+eingerichteten Schlüsseln und veröffentlicht unveränderliche GitHub-Artefakte
+sowie feste Kanalaliase. Allein die Installation dieser Software erzeugt keinen
+produktiven Signierschlüssel und kein Release.
 
 ## Einbindung in Pakete
 
@@ -42,7 +43,10 @@ Installiere diese root-eigenen Ressourcen mit dem Paket:
 Ersetze hinterlegte Vertrauensschlüssel bei einem Upgrade nie durch die leere
 Vorlage. Kein Testschlüssel gehört in die ausgelieferte Vertrauensdatei. Der
 privilegierte Helfer erhält genau einen Positionsparameter: den absoluten
-Paketverzeichnispfad. Er bietet keine Überschreibung von Befehl, Vertrauenspfad,
+Paketverzeichnispfad. Ein ausgewähltes Update bindet außerdem
+`--catalog-sha256` und `--components` an den vollständigen signierten Katalog;
+beides kann weder signierte Metadaten ändern noch ein nicht deklariertes Paket
+auswählen. Er bietet keine Überschreibung von Befehl, Vertrauenspfad,
 Zustandspfad oder Staging-Pfad.
 
 Der gehärtete Webdienst behält `NoNewPrivileges=true`. Er ruft einen festen
@@ -92,7 +96,7 @@ Jede Komponente deklariert:
 | `content_schema` | Für Inhaltscontainer erforderliche Ganzzahl `1`; App-Leser prüfen zusätzlich ihre eigenen Lektions-/Datenbankformate |
 | `dependencies` | Geordnete Voraussetzungen `{id, minimum, maximum?}`; fehlende/inkompatible Abhängigkeiten verhindern Aktivierung |
 | `requires_capabilities` | Optionale Teilmenge von `sqlite-app-state-v1`, `data-layout-v2`, `ed25519-components-v1`, `local-http-v1` |
-| `migration` | `none` oder ausgelassen; beliebiger Code und unbekannte Selektoren werden abgelehnt |
+| `migration` | `none` oder ausgelassen, oder das geprüfte, nur für Code erlaubte `app-state-index-v1`; beliebiger Code, durch Inhalte ausgelöste Migrationen und unbekannte Selektoren werden abgelehnt |
 | `artifact` | Eindeutiger Basisdateiname `file`, genaue `bytes`, kleingeschriebener SHA-256 `sha256`, optionale GitHub-Release-HTTPS-`url` |
 | `source` | Nichtleere `license`, `url` und genaue `revision`; Herausgeberdeklaration, keine automatische rechtliche/Lizenzfreigabe |
 | `package` | Für ausführbare Komponenten erforderliche genaue Debian-Identität |
@@ -206,11 +210,13 @@ Control-Daten, ersetzt aber APT, Privileg- und Host-Basisprüfungen innerhalb
 privater temporärer Verzeichnisse. Er installiert keine Software auf dem
 Prüfrechner.
 
-Tatsächliche polkit-Desktopabfragen, signierte Projektveröffentlichungen,
-unabhängige Paketdateizuständigkeit, reale Debian-Installation und PC-/Pi-Abnahme
-bleiben notwendige Integrations-/Freigabeprüfungen. Fehlende
-Produktions-Vertrauensschlüssel sind sichtbar und blockieren Distributionsupdates;
-Tests begründen keine Veröffentlichungsidentität.
+Unabhängige Paketdateizuständigkeit wird durch tatsächlichen Paketbau und
+Extraktion geprüft. Die Veröffentlichung verwendet echte signierte Artefakte
+mit einem kontrollierten GitHub-API-Testdouble; eine tatsächliche
+Projektveröffentlichung und polkit-Desktopabfragen benötigen weiterhin ihre
+eigene Abnahme. Reale Debian-Installation und PC-/Pi-Hardwarebelege sind von
+diesen Prüfungen getrennt. Fehlendes produktives Vertrauen ist sichtbar und
+blockiert Komponentenupdates; Tests begründen keine Veröffentlichungsidentität.
 
 Primärquellen:
 

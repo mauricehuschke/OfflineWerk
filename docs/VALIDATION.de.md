@@ -2,8 +2,8 @@
 
 [English](VALIDATION.md) | Deutsch
 
-Prüfstand aktualisiert am **1. Dezember 2026**. Dieser Bericht beschreibt die
-M1–M9-Implementierung, lokale Anwendungstests, Browsertests und Paketprüfung.
+Prüfstand aktualisiert am **2. Dezember 2026**. Dieser Bericht beschreibt die
+M1–M10-Implementierung, lokale Anwendungstests, Browsertests und Paketprüfung.
 Die Imageziele bleiben `pc-amd64` und `raspberrypi-arm64` für Pi 4 Model B und
 Pi 5. Hier wurde kein vollständiges Betriebssystemabbild gebaut, gebootet oder
 auf einem physischen Zielgerät installiert. Ein bestandener Softwaretest ist
@@ -12,12 +12,13 @@ installierbaren Releases.
 
 ## Aktuelle Meilensteinprüfungen
 
-**Integrierte M9-Python-Testsuite: 446 gefunden, 442 bestanden und 4 übersprungen.**
-Die vier übersprungenen Tests benötigen PowerShell, das hier nicht verfügbar ist;
-Windows-/PowerShell-Ausführung ist durch diesen Lauf nicht geprüft. Alle übrigen
-Tests einschließlich gerenderter Anleitungen und Exportprüfungen liefen. Das
-historische Ergebnis mit 166 Tests unten gehört zu einem früheren Quellstand.
-Die aktuelle Dokumentationsprüfung umfasst **37 gepflegte englisch-deutsche Paare**.
+**Integrierte M10-Python-Testsuite: 549 Tests bestanden, keine übersprungen**,
+für Version 0.2.1. Portables PowerShell 7.6.10 führte die Startertests unter Linux
+aus, einschließlich der zuvor in M9 übersprungenen Tests. Das belegt keine
+Windows- oder Docker-Desktop-Ausführung. Das historische M9-Ergebnis lautete
+446 gefunden, 442 bestanden und 4 übersprungen; auch das Ergebnis mit 166 Tests
+unten gehört zu seinem früheren Stand. Die aktuelle Dokumentationsprüfung umfasst
+**40 gepflegte englisch-deutsche Paare**.
 
 | Bereich | Tatsächlich geprüfter Umfang |
 | --- | --- |
@@ -41,6 +42,44 @@ innerhalb dieser Grenzen. Starts grafischer nativer Programme werden in
 HTTP-Tests abgefangen; das prüft weder VLC auf einem Zielgerät noch eine echte
 USB-/LUKS-Operation oder eine abgeschlossene Anbieteranmeldung.
 
+## Updateabnahme bestehender Installationen
+
+Die neue [Wartungsoberfläche](MAINTENANCE.de.md) unterstützt automatische Prüfungen,
+optionale Downloads/Inhaltsaktivierung und vom Administrator autorisierte
+Codeinstallation. Tests erfassen kumulative Kataloge, übersprungene Releases,
+gespeicherte Richtlinien, Wiederholungen, Signaturen, genaue Artefakt-/Quellbytes,
+konkurrierende Veröffentlichung und unterbrochene Uploads. Codeersetzung wartet
+laufende Anfragen ab, pausiert App-APIs und sperrt den Tresor. Worker-Beobachtungen
+nach neuer Anmeldung und feste Neustart-/Wiederherstellungsaktionen werden geprüft.
+GitHub-Schreibzugriffe und systemd/polkit sind ausdrückliche kontrollierte Grenzen;
+kein echtes Update in einer grafischen Sitzung oder eine Wiederherstellung nach
+Abmeldung/Stromausfall wird behauptet.
+
+Drei tatsächlich ausgeführte isolierte APT-Solvertests prüften die Auswahl von
+Debian 13/Sicherheitsupdates und den Ausschluss von OfflineWerk-/Nachfolgeversion-
+Paketen. Modellierte native Installationen prüfen genaue Versionen, veraltete
+Pläne, Indexfehler und nachträgliche Versionskontrolle. Echte HTTP-Tests schützen
+ihre Routen. Imagetests extrahieren tatsächlich Pakete und binden die Eintragung
+öffentlicher Schlüssel an Image-Nachweise. Nur lesende SQLite-/HTTP-Beobachtungen
+lassen persönliche Dateiinhalte, Sitzungstoken und persönliche Swappfade weg.
+
+Eine gesonderte Prüfung baute 17 Pakete der Version 0.2.1 und drei nichtklinische
+Datenpakete, signierte einen ersten kumulativen Katalog mit einem temporären
+Testschlüssel und führte einen Herausgeber-Probelauf aus. Der unveränderte
+M9-Prüfer akzeptierte den Katalog für amd64 und arm64; öffentliche Richtlinienformate
+von Herausgeber und Image stimmten überein. Diese Prüfung erfolgte vor der finalen
+Runtime-Integration; die vollständige Suite prüfte anschließend den integrierten
+Code. Kein produktiver Signierschlüssel wurde erstellt oder eingetragen.
+
+Der [Veröffentlichungsablauf](maintainers/PUBLISHING.de.md) verlangt den
+[echten Debian-Lebenszykluscontainer](maintainers/ACCEPTANCE.de.md): einen älteren
+Paketsatz installieren, über dessen installierten signierten Updater aktualisieren,
+Backend neu starten, persönliche Daten/Inhalte erhalten und Pakete ohne Löschung
+persönlicher Daten entfernen. Hier steht dafür keine Docker Engine bereit. Tests
+der Ablaufsteuerung und Nachweisbindung bestanden; der echte Lebenszyklus bleibt
+**nicht ausgeführt**. Eine fehlende oder fehlgeschlagene Pflichtprüfung sperrt die
+Veröffentlichung, auch beim Probelauf des Workflows.
+
 ## Ausgeführte Browsertests
 
 Das [Dashboard-Testprogramm](../tests/dashboard_smoke.cjs) lief mit einem echten
@@ -61,6 +100,14 @@ Außerdem wurden alle 17 deklarierten Komponentenversionen angezeigt. Ein eigene
 reiner Oberflächentest für den Verlust der Speicherrichtlinie belegte, dass keine
 Passwortfelder erscheinen. Backendtests prüften unabhängig davon, dass unsicherer
 Speicher den Geheimniszugriff blockiert und den Tresor sperrt.
+
+Der M10-Dashboardlauf prüfte zusätzlich die stabile 24-Stunden-Vorgabe,
+speicherte und lud einen anderen Kanal/Modus/Intervall über die echte API,
+zeigte die native Wartung und lud einen tatsächlichen lokalen Beobachtungsbericht
+als JSON herunter. Der Quellcheckout bestand die Installationsabnahme erwartungsgemäß
+nicht; der Bericht behielt Release-/Hardwarefreigabe auf falsch und enthielt kein
+Sitzungstoken. Dieser Browserlauf führte keine native Installation oder
+Anbieteranmeldung aus.
 
 Das [3D-Testprogramm](../tests/scene3d_smoke.cjs) führte tatsächliche
 WebGL-2-Zeichnungen für `body-orientation`, `shelter-frame`, `knot-overhand` und
@@ -171,6 +218,9 @@ Netzzugang lesbar bleiben.
 
 ## Noch ausstehende Abnahme
 
+- Der echte Docker-Paketlebenszyklus und der echte GitHub-Veröffentlichungsablauf,
+  danach Desktop-polkit/systemd-Update-, Abmelde- und Wiederherstellungstests. Die
+  einmalige produktive Signiereinrichtung muss der Herausgeber abschließen.
 - Vollständiger Debian-Live-ISO-Build und nativer arm64-Pi-Imagebuild auf einem
   geeigneten Builder; tatsächlicher Docker-Imagebuild und privilegierte
   Containerprobe.
@@ -201,6 +251,9 @@ Netzzugang lesbar bleiben.
 
 ## Belege und nächste Schritte
 
+- [Ein installiertes System aktualisieren](MAINTENANCE.de.md)
+- [Installationsbeobachtung und echter Paketlebenszyklus](maintainers/ACCEPTANCE.de.md)
+- [Signierte App- und Datenupdates veröffentlichen](maintainers/PUBLISHING.de.md)
 - [Build und Downloadpaket](maintainers/BUILD.de.md)
 - [Docker-Buildumgebung](maintainers/DOCKER_BUILD.de.md)
 - [Raspberry-Pi-Build](maintainers/RASPBERRY_PI.de.md)

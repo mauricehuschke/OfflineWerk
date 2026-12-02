@@ -6,6 +6,15 @@ set -eu
     --image-context live-build --apply
 /usr/bin/python3 /usr/share/offlinewerk/scripts/apply-memory-policy.py \
     --target pc-amd64 --image-context live-build --apply
+if [ -f /usr/share/offlinewerk/build-inputs/components-trust.json ]; then
+    /usr/bin/python3 /usr/share/offlinewerk/scripts/apply-update-trust.py \
+        --target pc-amd64 --image-context live-build --apply \
+        --policy /usr/share/offlinewerk/build-inputs/components-trust.json
+    rm /usr/share/offlinewerk/build-inputs/components-trust.json
+else
+    /usr/bin/python3 /usr/share/offlinewerk/scripts/apply-update-trust.py \
+        --target pc-amd64 --image-context live-build --apply
+fi
 update-initramfs -u -k all
 # The installed system receives this deployment together with the live root.
 # The image build fails on missing payloads, wrong architecture or bad signatures.

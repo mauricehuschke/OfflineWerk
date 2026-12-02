@@ -282,9 +282,12 @@ def freeze_source(source, workdir):
     return destination / "offlinewerk"
 
 
-def pc_build(workdir):
+def pc_build(workdir, update_trust=None):
     live = workdir / "live"
-    command([ROOT / "scripts/prepare-live.sh", live], log=workdir / "build.log")
+    prepare = [ROOT / "scripts/prepare-live.sh", live]
+    if update_trust is not None:
+        prepare.append(update_trust)
+    command(prepare, log=workdir / "build.log")
     command([ROOT / "scripts/build-iso.sh", live], log=workdir / "build.log")
     apt_sources = workdir / "offlinewerk-pc-apt-sources.tar.xz"
     command([ROOT / "scripts/collect-live-sources.sh", live, apt_sources], log=workdir / "build.log")
@@ -302,6 +305,7 @@ def pc_build(workdir):
             "branding_receipt": str(live / "chroot/usr/share/offlinewerk/build/branding.json"),
             "component_receipt": str(live / "chroot/usr/share/offlinewerk/build/components.json"),
             "memory_policy_receipt": str(live / "chroot/usr/share/offlinewerk/build/memory-policy.json"),
+            "update_trust_receipt": str(live / "chroot/usr/share/offlinewerk/build/update-trust.json"),
             "component_package_receipt": str(live / "component-packages/packages.json"),
             "component_packages_dir": str(live / "component-packages"),
             "component_source_receipt": str(live / "component-packages/source-inputs.json"),
@@ -310,13 +314,16 @@ def pc_build(workdir):
             "apt_source_status": "exact-installed-versions-collected"}
 
 
-def pi_build(workdir):
+def pi_build(workdir, update_trust=None):
     packages = workdir / "packages"
     command([ROOT / "scripts/build-deb.sh", packages], log=workdir / "build.log")
     load_script("build-components").validate_package_set(packages, ROOT)
     output = workdir / "pi-image"
-    command([ROOT / "scripts/build-raspberry-pi.sh", "--workdir", workdir / "pi-work",
-             "--output", output, "--packages", packages], log=workdir / "build.log")
+    build = [ROOT / "scripts/build-raspberry-pi.sh", "--workdir", workdir / "pi-work",
+             "--output", output, "--packages", packages]
+    if update_trust is not None:
+        build += ["--update-trust", update_trust]
+    command(build, log=workdir / "build.log")
     return json.loads((output / "image-result.json").read_text())
 
 
@@ -520,6 +527,15 @@ def export_download(target, result, workdir, output, source, runtime_sources=Non
     if json.loads(apt_inventory.read_text()).get("complete") is not True:
         raise BuildError("Die korrespondierenden APT-Quellen sind noch unvollständig.")
     components, memory, own = build_receipts(target, result, apt_inventory)
+    try:
+        update_trust = load_script("apply-update-trust").verify_receipt(result.get("update_trust_receipt", ""), target)
+    except (OSError, ValueError, TypeError) as error:
+        raise BuildError("Image update-trust configuration receipt is missing or invalid.") from error
+    for component in components["components"]:
+        for override in component.get("configuration_overrides", []):
+            if (override["sha256"] != update_trust["policy_sha256"]
+                    or override["receipt_sha256"] != sha256(result["update_trust_receipt"])):
+                raise BuildError("Component configuration override does not match the image update-trust receipt.")
     source_intake, supplied_receipt = None, None
     if runtime_sources is not None:
         intake = load_script("runtime-source-bundle")
@@ -537,6 +553,7 @@ def export_download(target, result, workdir, output, source, runtime_sources=Non
     shutil.copyfile(branding_path, output / "metadata/branding.json")
     write_json(output / "metadata/components.json", components)
     write_json(output / "metadata/memory-policy.json", memory)
+    write_json(output / "metadata/update-trust.json", update_trust)
     write_json(output / "metadata/component-source-inputs.json", own)
     shutil.copyfile(result["component_package_receipt"], output / "metadata/component-packages.json")
     shutil.copyfile(ROOT / "profiles/component-packages.json", output / "metadata/component-profile.json")
@@ -605,6 +622,10 @@ def export_download(target, result, workdir, output, source, runtime_sources=Non
                           "installation_guides": {"en": "guide/INSTALL.html", "de": "guide/INSTALL.de.html"}},
         "sources": source_files, "apt_source_status": "exact-installed-versions-collected",
         "components": component_artifacts,
+        "component_updates": {"repository": update_trust["repository"], "channel": update_trust["default_channel"],
+                              "trust_status": update_trust["status"], "public_key_ids": update_trust["active_key_ids"],
+                              "reinstallation_required_for_compatible_updates": False,
+                              "runtime_acceptance": "not-performed-by-builder"},
         "flatpak_source_status": "exact-commit-source-artifacts-collected-review-required" if source_intake else "corresponding-source-bundle-required-before-public-redistribution",
         "source_closure_status": closure["status"],
         "validation": {"image_format": "checked", "runtime_installation_receipt": "present", "branding_receipt": "checked",
@@ -636,12 +657,15 @@ def main(argv=None):
     parser.add_argument("--install-build-deps", action="store_true", help="Buildwerkzeuge per signiertem APT im Buildsystem installieren")
     parser.add_argument("--signing-key", help="Vorhandenen GPG-Schlüssel für SHA256SUMS verwenden")
     parser.add_argument("--runtime-sources", type=Path, help="Quellannahme-Verzeichnis mit receipt.json und genauen Flatpak-/Three.js-Quellartefakten")
+    parser.add_argument("--update-trust", type=Path, help="geprüfte öffentliche Update-Vertrauensrichtlinie; keine privaten Schlüssel")
     args = parser.parse_args(argv)
     try:
         workdir, output = empty_destination(args.workdir), empty_destination(args.output)
         if workdir == output or workdir in output.parents or output in workdir.parents:
             raise BuildError("Build- und Ausgabeverzeichnis dürfen nicht ineinander liegen.")
         selected = plan(args.target, workdir, output)
+        selected["update_trust_input"] = str(args.update_trust.absolute()) if args.update_trust else None
+        selected["update_trust_required_for_updates"] = True
         if args.plan:
             print(json.dumps(selected, ensure_ascii=False, indent=2))
             return 0
@@ -650,13 +674,19 @@ def main(argv=None):
             command(["apt-get", "update"])
             command(["apt-get", "install", "--yes", "--no-install-recommends", *selected["build_packages"]])
         tool_preflight(args.target, args.signing_key)
+        trust_payload = load_script("apply-update-trust").canonical(load_script("apply-update-trust").load_policy(args.update_trust)) if args.update_trust else None
         workdir.mkdir(parents=True, exist_ok=True)
         output.mkdir(parents=True, exist_ok=True)
         (output / ".offlinewerk-build-in-progress").write_text("Build unvollständig; noch kein Downloadpaket.\n")
         write_json(workdir / "build-plan.json", selected)
+        trust_input = None
+        if trust_payload is not None:
+            trust_input = workdir / "components-trust-input.json"
+            trust_input.write_bytes(trust_payload)
+            trust_input.chmod(0o644)
         source = own_source(workdir)
         ROOT = freeze_source(source, workdir)
-        result = pc_build(workdir) if args.target == "pc-amd64" else pi_build(workdir)
+        result = pc_build(workdir, trust_input) if args.target == "pc-amd64" else pi_build(workdir, trust_input)
         write_json(workdir / "image-result.json", result)
         export_download(args.target, result, workdir, output, source, runtime_sources=args.runtime_sources)
         checksums(output, args.signing_key)

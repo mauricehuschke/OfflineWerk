@@ -186,6 +186,33 @@ a documented build series. Such a digest does not freeze packages subsequently
 downloaded through APT and therefore does not provide complete bit-for-bit
 reproducibility.
 
+## Supply public update trust and corresponding sources
+
+The host launchers can bind two explicit inputs read-only. Complete the
+[publisher signing setup](PUBLISHING.md) once; provide its public policy, never
+the private key. The optional runtime-source directory must contain the receipt
+and exact archives described in [source intake](SOURCE_INTAKE.md).
+
+```bash
+bash scripts/build-docker.sh --target pc-amd64 \
+  --update-trust /srv/offlinewerk/publisher-public.json \
+  --runtime-sources /srv/offlinewerk/runtime-sources
+```
+
+```powershell
+.\scripts\Build-OfflineWerkDocker.ps1 -Target pc-amd64 `
+  -UpdateTrust 'D:\OfflineWerk\publisher-public.json' `
+  -RuntimeSources 'D:\OfflineWerk\runtime-sources'
+```
+
+Both options also work with the Pi target on its native arm64 builder. `--plan`
+or `-Plan` prints the planned read-only mounts without opening the optional
+inputs or contacting Docker. Actual runs reject missing/nonregular inputs;
+the Linux controller validates the public-policy schema before image work.
+The copied image policy is checked again and recorded in the download metadata.
+Omitting trust produces an explicitly unconfigured development image, not a
+working authenticated update subscription.
+
 ## Build a Pi image
 
 On a **native arm64 Linux Docker server**:

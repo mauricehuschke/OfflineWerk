@@ -1,0 +1,110 @@
+name: Publish signed OfflineWerk components
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Signed update channel
+        type: choice
+        options: [preview, stable]
+        default: preview
+        required: true
+      sequence:
+        description: Strictly increasing positive channel sequence
+        type: string
+        required: true
+      components:
+        description: Comma-separated code IDs, all, or none for data-only publication
+        type: string
+        default: all
+        required: true
+      baseline_commit:
+        description: Exact reviewed oldest-supported 17-package baseline commit for real upgrade acceptance
+        type: string
+        default: 36a52858981f8d090465a90c2b2ce7a91cb50818
+        required: true
+      include_guides:
+        description: Include the bundled nonclinical guide data editions
+        type: boolean
+        default: true
+      first_release:
+        description: Allow a channel that has never been published
+        type: boolean
+        default: false
+      dry_run:
+        description: Sign and verify artifacts without publishing GitHub Releases
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: offlinewerk-publisher-${{ inputs.channel }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    # Configure this environment with an independent reviewer before its first use.
+    environment: offlinewerk-publishing
+    permissions:
+      contents: write
+    steps:
+      - name: Install build and release tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ca-certificates git gh python3 python3-markdown python3-cryptography python3-pil ffmpeg rclone nodejs dpkg-dev xz-utils bash
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate the exact baseline revision
+        env:
+          OFFLINEWERK_BASELINE_COMMIT: ${{ inputs.baseline_commit }}
+        run: |
+          python3 -c 'import os,re; assert re.fullmatch(r"[a-f0-9]{40}",os.environ["OFFLINEWERK_BASELINE_COMMIT"]), "Use an exact reviewed commit SHA"'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.baseline_commit }}
+          path: .acceptance-baseline
+          persist-credentials: false
+      - name: Validate source and build independently versioned packages
+        run: |
+          python3 scripts/check-docs.py --check
+          PYTHONPATH=src python3 -m unittest discover -s tests -v
+          bash scripts/check-build.sh
+          bash scripts/build-deb.sh /tmp/offlinewerk-publish-packages
+      - name: Build the real older baseline and disposable Debian dependency layer
+        run: |
+          bash .acceptance-baseline/scripts/build-deb.sh /tmp/offlinewerk-baseline-packages
+          docker build --tag offlinewerk-acceptance:local --file docker/acceptance/Dockerfile .
+      - name: Prepare, sign, verify and optionally publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OFFLINEWERK_CHANNEL: ${{ inputs.channel }}
+          OFFLINEWERK_SEQUENCE: ${{ inputs.sequence }}
+          OFFLINEWERK_COMPONENTS: ${{ inputs.components }}
+          OFFLINEWERK_INCLUDE_GUIDES: ${{ inputs.include_guides }}
+          OFFLINEWERK_FIRST_RELEASE: ${{ inputs.first_release }}
+          OFFLINEWERK_DRY_RUN: ${{ inputs.dry_run }}
+          OFFLINEWERK_UPDATE_TRUST_JSON: ${{ vars.OFFLINEWERK_UPDATE_TRUST_JSON }}
+          OFFLINEWERK_SIGNING_KEY_PEM: ${{ secrets.OFFLINEWERK_SIGNING_KEY_PEM }}
+          OFFLINEWERK_SIGNING_PASSPHRASE: ${{ secrets.OFFLINEWERK_SIGNING_PASSPHRASE }}
+        run: |
+          python3 scripts/component-publish-workflow.py --packages /tmp/offlinewerk-publish-packages --baseline /tmp/offlinewerk-baseline-packages --output /tmp/offlinewerk-publish-bundle
+      - name: Retain the verified update bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: offlinewerk-components-${{ inputs.channel }}-${{ inputs.sequence }}
+          path: /tmp/offlinewerk-publish-bundle/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain actual lifecycle acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: offlinewerk-lifecycle-${{ inputs.channel }}-${{ inputs.sequence }}
+          path: /tmp/offlinewerk-publish-bundle-acceptance/
+          if-no-files-found: warn
+          retention-days: 14

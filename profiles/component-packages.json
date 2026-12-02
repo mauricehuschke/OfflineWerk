@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "https://github.com/mauricehuschke/OfflineWerk",
   "core_abi": {
-    "min": "0.2.0",
+    "min": "0.2.1",
     "max_exclusive": "0.3.0"
   },
   "data_layout": 2,
@@ -71,7 +71,7 @@
         "src/offlinewerk/runtime_components.py"
       ],
       "files": [],
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "id": "dashboard",
@@ -88,7 +88,7 @@
       ],
       "entrypoint": "/dashboard.js",
       "standalone": true,
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "id": "files",
@@ -106,7 +106,7 @@
         "packaging/desktop/offlinewerk-files.desktop"
       ],
       "register": "media-view.js",
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "id": "knowledge",
@@ -124,7 +124,7 @@
       ],
       "files": [],
       "register": "media-view.js",
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "id": "maps",
@@ -162,7 +162,7 @@
         "scripts/install-comaps.sh"
       ],
       "register": "media-view.js",
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "id": "media",
@@ -178,7 +178,7 @@
       ],
       "files": [],
       "register": "media-view.js",
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "id": "cloud",
@@ -201,7 +201,7 @@
       "extra_entrypoints": [
         "/import-view.js"
       ],
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "id": "preparedness",
@@ -215,7 +215,7 @@
       ],
       "files": [],
       "register": "instructions-view.js",
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "id": "outdoors",
@@ -229,7 +229,7 @@
       ],
       "files": [],
       "register": "instructions-view.js",
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "id": "repair",
@@ -243,7 +243,7 @@
       ],
       "files": [],
       "register": "instructions-view.js",
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "id": "first-aid",
@@ -257,7 +257,7 @@
       ],
       "files": [],
       "register": "instructions-view.js",
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "id": "content",
@@ -278,7 +278,7 @@
         "packaging/systemd/user/offlinewerk-content.timer",
         "packaging/systemd/user/offlinewerk-kiwix.service"
       ],
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "id": "library",
@@ -296,7 +296,7 @@
         "src/offlinewerk/media_http.py",
         "src/offlinewerk/static/media-view.js"
       ],
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "id": "cloud-sync",
@@ -321,7 +321,7 @@
         "packaging/systemd/user/offlinewerk-connectors.service",
         "packaging/systemd/user/offlinewerk-connectors.timer"
       ],
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "id": "photo-import",
@@ -335,7 +335,7 @@
         "src/offlinewerk/photo_import.py",
         "src/offlinewerk/import_http.py"
       ],
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "id": "guides",
@@ -353,7 +353,7 @@
         "profiles/instruction-trust.json",
         "scripts/instruction-review.py"
       ],
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "id": "scene3d",
@@ -379,7 +379,7 @@
         "src/offlinewerk/static/vendor/three/0.180.0/three.core.min.js"
       ],
       "entrypoint": "/scene3d-view.js",
-      "version": "0.2.0"
+      "version": "0.2.1"
     }
   ]
 }

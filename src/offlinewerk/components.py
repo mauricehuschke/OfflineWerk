@@ -35,12 +35,17 @@ REPOSITORY = "mauricehuschke/OfflineWerk"
 TRUST_PATH = Path("/etc/offlinewerk/components-trust.json")
 HOST_STATE = Path("/var/lib/offlinewerk/component-updates/state.json")
 HOST_STAGING = Path("/var/lib/offlinewerk/component-updates/staging")
+WORKER_REPORTS = (
+    ('components', 'offlinewerk-component-install.service', Path('/var/lib/offlinewerk/component-updates/transaction.json')),
+    ('native', 'offlinewerk-native-maintenance.service', Path('/var/lib/offlinewerk/native-updates/status.json')),
+)
 INSTALL_HELPER = "/usr/lib/offlinewerk/offlinewerk-component-install"
 MAX_METADATA = 2 * 1024**2
 MAX_ARTIFACT = 2 * 1024**3 - 1
 MAX_UNPACKED = 8 * 1024**3
 CHUNK = 1024**2
 CODE_TYPES = {"core", "application", "connector"}
+PACKAGED_MIGRATIONS = {"none", "app-state-index-v1"}
 CONTENT_SUFFIXES = {".json", ".txt", ".md", ".pdf", ".epub", ".zim", ".mbtiles", ".sqlite", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp3", ".ogg", ".opus", ".wav", ".flac", ".mp4", ".webm", ".m4a", ".glb", ".gltf", ".bin", ".vtt", ".srt"}
 VERSION = re.compile(r"[0-9][0-9A-Za-z.+~:_-]{0,127}\Z")
 DIGEST = re.compile(r"[a-f0-9]{64}\Z")
@@ -242,8 +247,10 @@ def verify_envelope(envelope, trust, *, now=None):
         files.add(artifact["file"])
         if not isinstance(artifact.get("sha256"), str) or not DIGEST.fullmatch(artifact["sha256"]) or not _integer(artifact.get("bytes"), 1, MAX_ARTIFACT):
             fail("An exact bounded artifact hash and length are required.")
-        if item.get("migration", "none") != "none":
+        if not isinstance(item.get('migration', 'none'), str) or item.get("migration", "none") not in PACKAGED_MIGRATIONS:
             fail("No supported packaged schema migration matches this component.", "migration_unsupported")
+        if item.get("migration", "none") != "none" and item["type"] not in CODE_TYPES:
+            fail("Content cannot request executable database migrations.", "migration_unsupported")
         source = item.get("source")
         if not isinstance(source, dict) or not all(isinstance(source.get(k), str) and 0 < len(source[k]) <= 2048 for k in ("license", "url", "revision")):
             fail("The exact source revision and license must be declared.")
@@ -327,6 +334,9 @@ def historical_floor(item, *states):
                 fail('A component ID cannot change between content and executable types.', 'component_identity')
             if version_compare(item['version'], 'lt', previous['version']):
                 fail('Automatic component downgrade is prohibited.', 'unsafe_rollback')
+            if (item['version'] == previous['version'] and previous.get('artifact_sha256')
+                    and previous['artifact_sha256'] != item['artifact']['sha256']):
+                fail('An immutable component version has different signed bytes.', 'version_conflict')
 
 
 def compatible(item, installed, *, arch, core_api=1, layout=2, schema=1):
@@ -404,6 +414,102 @@ def _database_schema(storage, app_id):
         return version or 1
 
 
+def _selected_components(signed, selected=None):
+    """Select authenticated records without rewriting their signed envelope."""
+    if selected is None:
+        return signed['components']
+    if (not isinstance(selected, list) or len(selected) > 256
+            or any(not isinstance(value, str) for value in selected)
+            or len(set(selected)) != len(selected)
+            or not set(selected) <= {item['id'] for item in signed['components']}):
+        fail('The component selection does not match the signed catalog.', 'invalid_selection')
+    return [item for item in signed['components'] if item['id'] in selected]
+
+
+def process_started_at():
+    """Linux process birth time, including code imported lazily after an update."""
+    try:
+        boot = time.time() - time.clock_gettime(time.CLOCK_BOOTTIME)
+        ticks = int(Path('/proc/self/stat').read_text().rsplit(')', 1)[1].split()[19])
+        return boot + ticks / os.sysconf('SC_CLK_TCK')
+    except (OSError, ValueError, IndexError, StopIteration, AttributeError):
+        return None
+
+
+def restart_needed(record):
+    started = process_started_at()
+    installed = record.get('installed_at')
+    if not record.get('restart_required'):
+        return False
+    # Legacy receipts can use the protected, matching installed manifest's
+    # inode change time. A writable HDD acknowledgment is never authority.
+    if installed is None:
+        try:
+            identifier(record.get('id'))
+            manifest = Path('/usr/share/offlinewerk/components') / (record['id'] + '.json')
+            _secure_location(manifest)
+            value = decode(read_regular(manifest))
+            if all(value.get(key) == record.get(key) for key in ('id', 'package', 'version')):
+                installed = manifest.stat().st_ctime
+        except (OfflineError, OSError):
+            pass
+    return not (started is not None and type(installed) in (int, float) and installed < started)
+
+
+def protected_update_jobs(*, runner=None):
+    """Observe fixed system workers even after the desktop process was lost.
+
+    A writable drive cannot clear these receipts. An unfinished receipt with an
+    inactive unit means recovery, while an unobservable worker remains blocked.
+    No process ID or command is accepted from a receipt or browser request.
+    """
+    runner = runner or subprocess.run
+    jobs = []
+    systemd = Path('/run/systemd/system').is_dir()
+    for kind, unit, path in WORKER_REPORTS:
+        record, invalid = None, False
+        try:
+            if path.exists() or path.is_symlink():
+                _secure_location(path)
+                record = decode(read_regular(path))
+                if not isinstance(record, dict) or record.get('schema_version') != 1:
+                    invalid = True
+                    record = None
+                elif kind == 'components' and record.get('stage') not in ('installing', 'interrupted', 'completed'):
+                    invalid, record = True, None
+                elif kind == 'native' and (record.get('state') not in ('running', 'failed', 'checked', 'completed')
+                                           or record.get('action') not in ('check', 'apply-system', 'apply-maps')):
+                    invalid, record = True, None
+        except (OfflineError, OSError, ValueError):
+            invalid = True
+        activity = 'inactive'
+        if systemd or record is not None or invalid:
+            try:
+                result = runner(['/usr/bin/systemctl', '--system', 'show', '--property=ActiveState', '--value', unit],
+                                stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=5, check=False)
+                raw = result.stdout.strip()
+                activity = ('running' if raw in {'active', 'activating', 'reloading', 'deactivating'}
+                            else 'inactive' if result.returncode == 0 and raw in {'inactive', 'failed'} else 'unknown')
+            except (OSError, subprocess.SubprocessError):
+                activity = 'unknown'
+        if activity == 'running':
+            state = 'running'
+        elif invalid:
+            state = 'unavailable'
+        elif record is not None and (record.get('stage') in ('installing', 'interrupted')
+                                    or record.get('state') == 'running'
+                                    or record.get('state') == 'failed' and record.get('action') in ('apply-system', 'apply-maps')):
+            state = 'interrupted' if activity == 'inactive' else 'unknown'
+        elif activity == 'unknown' and systemd:
+            state = 'unknown'
+        else:
+            continue
+        jobs.append({'kind': kind, 'state': state,
+                     'action': (record or {}).get('action') if (record or {}).get('action') in ('check', 'apply-system', 'apply-maps') else None})
+    return {'blocked': bool(jobs), 'running': any(job['state'] in {'running', 'unknown', 'unavailable'} for job in jobs),
+            'recovery': [job['kind'] for job in jobs if job['state'] == 'interrupted'], 'jobs': jobs}
+
+
 class ComponentUpdater:
     def __init__(self, storage, trust_store=TRUST_PATH, host_state=HOST_STATE, *, now=None, arch=None, trust_owner=0, runner=None,
                  instruction_trust='/etc/offlinewerk/instruction-trust.json'):
@@ -440,9 +546,9 @@ class ComponentUpdater:
             item["withdrawn"] = any(r["id"] == item["id"] and r["version"] == item["version"] for r in revoked)
         journal = self.storage.safe_path("system/updates/transaction.json")
         pending = decode(read_regular(journal)) if journal.exists() else None
-        return {"schema_version": 1, "repository": REPOSITORY, "trust": trust_status, "enrolled_keys": key_count, "installed": list(installed.values()), "pending": pending, "restart_required": any(v.get("restart_required", False) for v in installed.values())}
+        return {"schema_version": 1, "repository": REPOSITORY, "trust": trust_status, "enrolled_keys": key_count, "installed": list(installed.values()), "pending": pending, "restart_required": any(restart_needed(v) for v in [*installed.values(), *host['installed'].values()])}
 
-    def inspect_bundle(self, bundle_dir):
+    def inspect_bundle(self, bundle_dir, *, selected=None):
         self.storage.validate()
         bundle = Path(bundle_dir).absolute()
         envelope = decode(read_regular(bundle / "catalog.json"))
@@ -452,8 +558,9 @@ class ComponentUpdater:
         if any(item["type"] in CODE_TYPES for item in [*signed["components"], *signed.get("revoked", [])]):
             _sequence_check(signed, host)
         installed = installed_components(local, host)
+        items = _selected_components(signed, selected)
         # Manifest order defines a supported dependency installation order.
-        for item in signed["components"]:
+        for item in items:
             historical_floor(item, local, host)
             compatible(item, installed, arch=self.arch, schema=_database_schema(self.storage, item["app_id"]))
             if any(r["id"] == item["id"] and r["version"] == item["version"] for r in [*local["revoked"], *host["revoked"]]):
@@ -463,7 +570,48 @@ class ComponentUpdater:
                 _archive_members(bundle / item["artifact"]["file"])
                 self._validate_instruction_content(item, bundle / item["artifact"]["file"])
             installed[item["id"]] = item
-        return {"ok": True, "channel": signed["channel"], "sequence": signed["sequence"], "components": signed["components"], "revoked": signed.get("revoked", []), "code_authorization_required": any(i["type"] in CODE_TYPES for i in signed["components"]), "catalog_sha256": hashlib.sha256(canonical(signed)).hexdigest()}
+        return {"ok": True, "channel": signed["channel"], "sequence": signed["sequence"], "components": items, "revoked": signed.get("revoked", []), "code_authorization_required": any(i["type"] in CODE_TYPES for i in items), "catalog_sha256": hashlib.sha256(canonical(signed)).hexdigest()}
+
+    def plan_catalog(self, envelope, *, content_only=False):
+        """Determine needed versions using real packages and active content.
+
+        Cumulative channels retain older immutable artifacts; current/newer
+        components are not reinstalled. Dependencies are evaluated in signed
+        order against the current plus selected versions.
+        """
+        self.storage.validate()
+        signed = verify_envelope(envelope, load_trust(self.trust_store, owner=self.trust_owner), now=self.now)
+        local, host = self._local_state(), self._host_state()
+        _sequence_check(signed, local)
+        _sequence_check(signed, host)
+        installed = installed_components(local, host)
+        selected, skipped, blocked = [], [], []
+        for item in signed['components']:
+            current = installed.get(item['id'])
+            if current and current.get('type') != item['type']:
+                fail('A component ID cannot change its type.', 'component_identity')
+            if current and version_compare(item['version'], 'le', current['version']):
+                known = current.get('artifact_sha256')
+                if item['version'] == current['version'] and known and known != item['artifact']['sha256']:
+                    fail('The same component version has different signed bytes.', 'version_conflict')
+                skipped.append({'id': item['id'], 'version': item['version'], 'reason': 'already-current-or-newer'})
+                continue
+            if content_only and item['type'] != 'content':
+                continue
+            try:
+                historical_floor(item, local, host)
+                compatible(item, installed, arch=self.arch, schema=_database_schema(self.storage, item['app_id']))
+                if any(r['id'] == item['id'] and r['version'] == item['version'] for r in [*local['revoked'], *host['revoked']]):
+                    fail('This component version has been withdrawn.', 'component_revoked')
+            except OfflineError as exc:
+                blocked.append({'id': item['id'], 'version': item['version'], 'reason': exc.code})
+                continue
+            selected.append(item)
+            installed[item['id']] = item
+        return {'ok': True, 'components': selected, 'skipped': skipped, 'blocked': blocked,
+                'channel': signed['channel'], 'sequence': signed['sequence'],
+                'catalog_sha256': hashlib.sha256(canonical(signed)).hexdigest(),
+                'download_bytes': sum(item['artifact']['bytes'] for item in selected)}
 
     def _backup_one(self, source_relative, destination_relative):
         source = self.storage.safe_path(source_relative)
@@ -616,23 +764,58 @@ class ComponentUpdater:
         self.storage.atomic_json(active, {"schema_version": 1, **evidence})
         return evidence
 
-    def apply_bundle(self, bundle_dir):
+    def _migrate(self, item):
+        """Only fixed SSD-owned migrations, never SQL/code from a content pack."""
+        migration = item.get('migration', 'none')
+        if migration == 'none':
+            return
+        if migration != 'app-state-index-v1' or item['type'] not in CODE_TYPES:
+            fail('The packaged migration is not supported.', 'migration_unsupported')
+        path = self.storage.safe_path(f"apps/{item['app_id']}/state/state.sqlite")
+        if not path.exists():
+            return
+        # The named migration adds an index used by per-kind records, preserving
+        # schema1 readers and every existing payload/revision. Core validates
+        # owner, rollback journal, schema and executable objects before writes.
+        from .platform import _connect
+        with contextlib.closing(_connect(self.storage, item['app_id'], write=True)) as db:
+            db.execute('BEGIN IMMEDIATE')
+            try:
+                db.execute('CREATE INDEX IF NOT EXISTS records_kind_updated ON records(kind,updated_at DESC)')
+                if db.execute('PRAGMA integrity_check').fetchone()[0] != 'ok':
+                    fail('The database migration failed its integrity check.', 'migration_failed')
+                self.storage.validate()
+                db.execute('COMMIT')
+            except BaseException:
+                db.execute('ROLLBACK')
+                raise
+
+    def apply_bundle(self, bundle_dir, *, selected=None, authorize_code=True):
         bundle = Path(bundle_dir).absolute()
         with self.storage.lock():
-            inspection = self.inspect_bundle(bundle)
+            inspection = self.inspect_bundle(bundle, selected=selected)
             state = self._local_state()
             envelope = decode(read_regular(bundle / "catalog.json"))
             signed = verify_envelope(envelope, load_trust(self.trust_store, owner=self.trust_owner), now=self.now)
+            items = _selected_components(signed, selected)
+            if any(item.get('migration', 'none') != 'none' for item in items):
+                # Import the packaged migration's database validator before
+                # APT can replace any core module in this running process.
+                from . import platform as _migration_platform
+            if type(authorize_code) is not bool or not authorize_code and any(i['type'] in CODE_TYPES for i in items):
+                fail('Automatic content updates cannot authorize software installation.', 'authorization_required')
             if hashlib.sha256(canonical(signed)).hexdigest() != inspection["catalog_sha256"]:
                 fail("Catalog changed during inspection.", "artifact_integrity")
             transaction = uuid.uuid4().hex
-            journal = {"schema_version": 1, "id": transaction, "stage": "prepared", "bundle": str(bundle), "catalog_sha256": inspection["catalog_sha256"], "completed": [], "backups": [], "components": [{"id": i["id"], "app_id": i["app_id"], "type": i["type"], "version": i["version"], "artifact_sha256": i["artifact"]["sha256"]} for i in signed["components"]]}
+            journal = {"schema_version": 1, "id": transaction, "stage": "prepared", "bundle": str(bundle), "catalog_sha256": inspection["catalog_sha256"], "selection": [i['id'] for i in items], 'authorize_code': authorize_code, "completed": [], "backups": [], "components": [{"id": i["id"], "app_id": i["app_id"], "type": i["type"], "version": i["version"], "artifact_sha256": i["artifact"]["sha256"]} for i in items]}
             pending_path = self.storage.safe_path("system/updates/transaction.json")
             if pending_path.exists():
                 pending = decode(read_regular(pending_path))
                 if pending.get("stage") not in ("completed", "cancelled") and pending.get("catalog_sha256") != inspection["catalog_sha256"]:
                     fail("Recover the unfinished update before starting another.", "update_pending")
                 if pending.get("stage") not in ("completed", "cancelled"):
+                    if pending.get('selection', [i['id'] for i in pending['components']]) != journal['selection']:
+                        fail('The unfinished transaction has a different component selection.', 'update_pending')
                     journal = pending
                     transaction = journal["id"]
             # Check pending work before advancing the replay floor.
@@ -640,16 +823,18 @@ class ComponentUpdater:
             self.storage.atomic_json(self.storage.safe_path("system/updates/components.json"), state)
             self._write_journal(journal)
             try:
-                for item in signed["components"]:
+                for item in items:
                     if item["id"] not in journal["completed"]:
                         for backup in self._backup(item["app_id"], transaction):
                             if backup not in journal["backups"]:
                                 journal["backups"].append(backup)
                                 self._write_journal(journal)
-                code_items = [i for i in signed["components"] if i["type"] in CODE_TYPES]
-                code_revocations = [i for i in signed.get("revoked", []) if i["type"] in CODE_TYPES]
+                code_items = [i for i in items if i["type"] in CODE_TYPES]
+                code_revocations = [i for i in signed.get("revoked", []) if i["type"] in CODE_TYPES] if authorize_code else []
                 if code_items or code_revocations:
                     command = ["/usr/bin/systemd-run", "--user", "--wait", "--pipe", "--collect", "--quiet", "/usr/bin/pkexec", INSTALL_HELPER, str(bundle)]
+                    if selected is not None:
+                        command += ['--catalog-sha256', inspection['catalog_sha256'], '--components', ','.join(selected)]
                     result = self.runner(command, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=3600, check=False)
                     if result.returncode:
                         fail("Privileged component installation failed or was cancelled; inspect the local package state before retrying.", "code_install_failed")
@@ -658,8 +843,9 @@ class ComponentUpdater:
                         installed = installed_host["installed"].get(item["id"], {})
                         if installed.get("version") != item["version"] or installed.get("artifact_sha256") != item["artifact"]["sha256"]:
                             fail("The privileged installer supplied no matching installed-package receipt.", "code_receipt_missing")
-                for item in signed["components"]:
+                for item in items:
                     self.storage.validate()
+                    self._migrate(item)
                     if item["type"] == "content":
                         payload = self._stage_content(bundle, item, transaction)
                         record = self._activate_content(item, payload, transaction)
@@ -689,7 +875,7 @@ class ComponentUpdater:
         if journal.get("stage") in ("completed", "cancelled"):
             return {"ok": True, "state": journal["stage"], "transaction": journal["id"]}
         # Re-verify signatures, expiry, bytes and compatibility; never replay saved shell commands.
-        return self.apply_bundle(journal["bundle"])
+        return self.apply_bundle(journal["bundle"], selected=journal.get('selection'), authorize_code=journal.get('authorize_code', True))
 
     def cancel_pending(self, transaction_id):
         """Abandon remaining work, preserving/reconciling already activated data."""
@@ -740,17 +926,19 @@ class ComponentUpdater:
 
     def download_catalog(self, url):
         self.storage.validate()
+        trust = load_trust(self.trust_store, owner=self.trust_owner)
         with _http_open(url) as response:
             data = response.read(MAX_METADATA + 1)
         envelope = decode(data)
-        signed = verify_envelope(envelope, load_trust(self.trust_store, owner=self.trust_owner), now=self.now)
+        signed = verify_envelope(envelope, trust, now=self.now)
         _sequence_check(signed, self._local_state())
         return envelope
 
-    def download_component(self, envelope, destination):
+    def download_component(self, envelope, destination, *, selected=None):
         self.storage.validate()
         signed = verify_envelope(envelope, load_trust(self.trust_store, owner=self.trust_owner), now=self.now)
         _sequence_check(signed, self._local_state())
+        items = _selected_components(signed, selected)
         dest = Path(destination).absolute()
         try:
             rel = dest.relative_to(self.storage.root)
@@ -758,9 +946,9 @@ class ComponentUpdater:
             fail("Download staging must be on the registered data disk.", "unsafe_path")
         dest = self.storage.safe_path(str(rel))
         with self.storage.lock():
-            self.storage.ensure_space(sum(c["artifact"]["bytes"] for c in signed["components"]))
+            self.storage.ensure_space(sum(c["artifact"]["bytes"] for c in items))
             dest.mkdir(mode=0o700, parents=True, exist_ok=True)
-            for item in signed["components"]:
+            for item in items:
                 artifact = item["artifact"]
                 target = dest / artifact["file"]
                 if target.exists():
@@ -792,7 +980,7 @@ class ComponentUpdater:
                 os.replace(partial, target)
                 fsync_directory(dest)
             self.storage.atomic_json(dest / "catalog.json", envelope)
-        return {"ok": True, "bundle": str(dest), "files": [c["artifact"]["file"] for c in signed["components"]]}
+        return {"ok": True, "bundle": str(dest), "files": [c["artifact"]["file"] for c in items], 'selection': [i['id'] for i in items]}
 
 
 def _http_url(url, *, redirect=False):
@@ -841,7 +1029,7 @@ def _host_json(path, value):
             os.unlink(pending)
 
 
-def install_code_bundle(bundle_dir, *, trust_store=TRUST_PATH, host_state=HOST_STATE, staging=HOST_STAGING, runner=subprocess.run):
+def install_code_bundle(bundle_dir, *, trust_store=TRUST_PATH, host_state=HOST_STATE, staging=HOST_STAGING, runner=subprocess.run, selected=None, expected_catalog=None):
     """Fixed root helper: signature verification is repeated after protected copying.
 
     Keyword injection exists for isolated tests; production CLI has no overrides.
@@ -859,7 +1047,9 @@ def install_code_bundle(bundle_dir, *, trust_store=TRUST_PATH, host_state=HOST_S
     trust = load_trust(trust_store)
     envelope = decode(read_regular(bundle / "catalog.json"))
     signed = verify_envelope(envelope, trust)
-    code = [i for i in signed["components"] if i["type"] in CODE_TYPES]
+    if expected_catalog is not None and (not isinstance(expected_catalog, str) or not DIGEST.fullmatch(expected_catalog) or hashlib.sha256(canonical(signed)).hexdigest() != expected_catalog):
+        fail('The catalog changed after update selection.', 'update_changed')
+    code = [i for i in _selected_components(signed, selected) if i["type"] in CODE_TYPES]
     if not code and not any(i["type"] in CODE_TYPES for i in signed.get("revoked", [])):
         fail("The privileged installer accepts only executable component operations.")
     state_path, staging = Path(host_state).absolute(), Path(staging).absolute()
@@ -882,6 +1072,7 @@ def install_code_bundle(bundle_dir, *, trust_store=TRUST_PATH, host_state=HOST_S
         protected.mkdir(mode=0o700, parents=True)
         env = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LANG": "C.UTF-8", "DEBIAN_FRONTEND": "noninteractive"}
         artifacts = []
+        transaction = None
         try:
             for item in code:
                 historical_floor(item, state)
@@ -911,12 +1102,16 @@ def install_code_bundle(bundle_dir, *, trust_store=TRUST_PATH, host_state=HOST_S
                 artifacts.append(str(target))
                 installed[item["id"]] = item
             # APT validates actual Debian dependencies offline before any install.
-            base = ["/usr/bin/apt-get", "--no-download", "--no-remove", "--no-install-recommends", "-o", "APT::Get::AllowUnauthenticated=false", "-o", "Acquire::Retries=0"]
+            base = ["/usr/bin/apt-get", "--no-download", "--no-remove", "--no-install-recommends", "-o", "APT::Get::AllowUnauthenticated=false", "-o", "Acquire::Retries=0",
+                    '-o', 'Dpkg::Options::=--force-confold']
             if artifacts:
                 runner([*base, "--simulate", "install", *artifacts], check=True, capture_output=True, text=True, timeout=120, env=env, stdin=subprocess.DEVNULL)
             _accept_sequence(signed, state)
             _host_json(state_path, state)
-            _host_json(state_path.parent / "transaction.json", {"schema_version": 1, "stage": "installing", "catalog_sha256": hashlib.sha256(canonical(signed)).hexdigest(), "components": [{"id": i["id"], "package": i["package"], "version": i["version"]} for i in code]})
+            transaction = {"schema_version": 1, "stage": "installing", 'started_at': int(time.time()),
+                           "catalog_sha256": hashlib.sha256(canonical(signed)).hexdigest(),
+                           "components": [{"id": i["id"], "package": i["package"], "version": i["version"]} for i in code]}
+            _host_json(state_path.parent / "transaction.json", transaction)
             if artifacts:
                 runner([*base, "--yes", "install", *artifacts], check=True, capture_output=True, text=True, timeout=3600, env=env, stdin=subprocess.DEVNULL)
             for item in code:
@@ -924,10 +1119,16 @@ def install_code_bundle(bundle_dir, *, trust_store=TRUST_PATH, host_state=HOST_S
                 status_value, version, installed_arch = query.stdout.strip().split("\t")
                 if status_value != "install ok installed" or version != item["version"] or installed_arch not in (arch, "all"):
                     fail("The package is not configured at the expected version.", "package_health")
-                state["installed"][item["id"]] = {"id": item["id"], "app_id": item["app_id"], "type": item["type"], "version": item["version"], "package": item["package"], "artifact_sha256": item["artifact"]["sha256"], "source": item["source"], "restart_required": True}
+                state["installed"][item["id"]] = {"id": item["id"], "app_id": item["app_id"], "type": item["type"], "version": item["version"], "package": item["package"], "artifact_sha256": item["artifact"]["sha256"], "source": item["source"], "restart_required": True, 'installed_at': time.time()}
             _host_json(state_path, state)
             _host_json(state_path.parent / "transaction.json", {"schema_version": 1, "stage": "completed", "catalog_sha256": hashlib.sha256(canonical(signed)).hexdigest()})
             return {"ok": True, "installed": [i["id"] for i in code], "restart_required": bool(code)}
+        except (OfflineError, OSError, ValueError, subprocess.SubprocessError) as error:
+            if transaction is not None:
+                transaction.update(stage='interrupted', error_code=getattr(error, 'code', 'installation_failed'))
+                with contextlib.suppress(OfflineError, OSError):
+                    _host_json(state_path.parent / 'transaction.json', transaction)
+            raise
         finally:
             shutil.rmtree(protected)
 
@@ -940,6 +1141,12 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("status")
     commands.add_parser("recover")
+    for action in ('check', 'download', 'install-latest', 'reconcile', 'policy'):
+        commands.add_parser(action)
+    policy = commands.add_parser('configure')
+    policy.add_argument('--channel', choices=('stable', 'preview'), default='stable')
+    policy.add_argument('--mode', choices=('manual', 'check', 'download', 'auto-content'), default='check')
+    policy.add_argument('--interval-hours', type=int, default=24)
     for action in ("inspect", "apply"):
         command = commands.add_parser(action)
         command.add_argument("bundle", type=Path)
@@ -952,7 +1159,15 @@ def main(argv=None):
         if os.getuid() == 0:
             fail("Run the component manager as the desktop user; code updates request authorization separately.", "root_forbidden")
         updater = ComponentUpdater(get_storage(args.config))
+        from .update_channel import UpdateChannel
+        channel = UpdateChannel(updater)
         if args.action == "status": result = updater.status()
+        elif args.action == 'policy': result = channel.status()
+        elif args.action == 'configure': result = channel.configure({'channel': args.channel, 'mode': args.mode, 'interval_hours': args.interval_hours})
+        elif args.action == 'check': result = channel.check()
+        elif args.action == 'download': result = channel.download()
+        elif args.action == 'install-latest': result = channel.install()
+        elif args.action == 'reconcile': result = channel.reconcile()
         elif args.action == "inspect": result = updater.inspect_bundle(args.bundle)
         elif args.action == "apply": result = updater.apply_bundle(args.bundle)
         elif args.action == "recover": result = updater.recover()

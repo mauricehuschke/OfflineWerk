@@ -392,7 +392,7 @@ def package_tool():
     return module
 
 
-def copy_input(packages, directory, package_set=None):
+def copy_input(packages, directory, package_set=None, update_trust=None):
     package_set = package_set or package_tool().validate_package_set(packages, ROOT)
     directory.mkdir()
     (directory / "debs").mkdir()
@@ -412,6 +412,11 @@ def copy_input(packages, directory, package_set=None):
     }
     for source, target in mapping.items():
         shutil.copyfile(source, directory / target)
+    if update_trust is not None:
+        spec = importlib.util.spec_from_file_location("offlinewerk_pi_trust", ROOT / "scripts/apply-update-trust.py")
+        trust = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(trust)
+        (directory / "components-trust.json").write_bytes(trust.canonical(trust.load_policy(update_trust)))
 
 
 def cleanup_identity(root):
@@ -504,7 +509,7 @@ def build(args, profile):
     input_dir = workdir / "input"
     evidence = workdir / "evidence"
     evidence.mkdir()
-    copy_input(packages, input_dir, package_set)
+    copy_input(packages, input_dir, package_set, getattr(args, "update_trust", None))
     base = workdir / "base.img.xz"
     if args.base_image:
         source = regular_absolute(args.base_image)
@@ -595,6 +600,7 @@ def build(args, profile):
                          (evidence / "branding.json", "branding.json"),
                          (evidence / "components.json", "components.json"),
                          (evidence / "memory-policy.json", "memory-policy.json"),
+                         (evidence / "update-trust.json", "update-trust.json"),
                          (packages / "packages.json", "component-packages.json"),
                          (packages / "source-inputs.json", "component-source-inputs.json"),
                          (evidence / "base.info", "base.info")):
@@ -609,6 +615,7 @@ def build(args, profile):
         "branding_receipt": str(output / "branding.json"),
         "component_receipt": str(output / "components.json"),
         "memory_policy_receipt": str(output / "memory-policy.json"),
+        "update_trust_receipt": str(output / "update-trust.json"),
         "component_package_receipt": str(output / "component-packages.json"),
         "component_packages_dir": str(packages),
         "component_source_receipt": str(output / "component-source-inputs.json"),
@@ -629,6 +636,7 @@ def main(argv=None):
     parser.add_argument("--deb", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--profile", type=Path, default=DEFAULT_PROFILE)
     parser.add_argument("--base-image", type=Path, help="bereits geladenes offizielles .img.xz; SHA256 bleibt verpflichtend")
+    parser.add_argument("--update-trust", type=Path, help="geprüfte öffentliche Update-Vertrauensrichtlinie; keine privaten Schlüssel")
     parser.add_argument("--plan", action="store_true", help="nur das geprüfte Boardprofil anzeigen")
     parser.add_argument("--mount-namespace", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)

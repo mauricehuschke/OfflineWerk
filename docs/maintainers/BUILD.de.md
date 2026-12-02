@@ -86,6 +86,34 @@ noch ins Abbild. Eine allein veröffentlichte Prüfsumme schützt vor beschädig
 Downloads; für die Herkunftsprüfung muss der Signaturschlüssel über einen
 vertrauenswürdigen Weg bekannt sein.
 
+## Öffentliche Update-Richtlinie des Herausgebers einbetten
+
+Führe die einmalige Signiereinrichtung unter [Updates veröffentlichen](PUBLISHING.de.md)
+aus und gib ausschließlich deren unabhängig geprüfte öffentliche Richtlinie an
+den Image-Builder weiter:
+
+```bash
+sudo bash scripts/build-distribution.sh --target pc-amd64 \
+  --workdir /srv/offlinewerk/work-pc --output /srv/offlinewerk/download-pc \
+  --update-trust /srv/offlinewerk/publisher-public.json
+```
+
+Dieselbe Option `--update-trust` wird für `raspberrypi-arm64` und vom direkten
+Pi-Builder unterstützt. `prepare-live.sh BUILD_DIR PUBLIC_POLICY` akzeptiert den
+öffentlichen Input als optionales zweites Argument. Ein privater Signierschlüssel
+gehört weder in ein Abbild noch in dessen Quellarchiv. Der Image-Hook prüft die
+Richtlinie, installiert sie als administratorverwaltete Konfigurationsdatei und
+hält öffentliche Schlüsselkennungen und Hash in `metadata/update-trust.json`
+fest. Das Komponentenverzeichnis erfasst diese eine geprüfte
+Konfigurationsabweichung; die genauen Prüfungen der Codedateien bleiben bestehen.
+
+Ohne ausgewählte, nichtleere öffentliche Richtlinie bleibt ein Entwicklungsimage
+für Komponentenupdates ausdrücklich nicht eingerichtet. Das ist in
+`release.json` und der Oberfläche sichtbar. Gewöhnliche `.deb`-Updates erhalten
+die vom Administrator eingetragene Richtlinie. Die [Wartungsanleitung](../MAINTENANCE.de.md)
+beschreibt den UI-Ablauf; neue Imagebauten und Updates bestehender Installationen
+sind getrennte Vorgänge.
+
 ## Was im Abbild enthalten ist
 
 Der Build friert den aktuellen Quellbaum ein, einschließlich lokaler Änderungen.

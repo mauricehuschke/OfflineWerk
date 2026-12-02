@@ -39,6 +39,15 @@ cp /usr/share/offlinewerk/build/branding.json /opt/offlinewerk-evidence/branding
 python3 /usr/share/offlinewerk/scripts/apply-memory-policy.py \
     --target raspberrypi-arm64 --image-context systemd-nspawn --apply
 cp /usr/share/offlinewerk/build/memory-policy.json /opt/offlinewerk-evidence/memory-policy.json
+if [ -f /opt/offlinewerk-build/components-trust.json ]; then
+    python3 /usr/share/offlinewerk/scripts/apply-update-trust.py \
+        --target raspberrypi-arm64 --image-context systemd-nspawn --apply \
+        --policy /opt/offlinewerk-build/components-trust.json
+else
+    python3 /usr/share/offlinewerk/scripts/apply-update-trust.py \
+        --target raspberrypi-arm64 --image-context systemd-nspawn --apply
+fi
+cp /usr/share/offlinewerk/build/update-trust.json /opt/offlinewerk-evidence/update-trust.json
 cp /opt/offlinewerk-build/component-packages.json /usr/share/offlinewerk/build/component-packages.json
 cp /opt/offlinewerk-build/component-source-inputs.json /usr/share/offlinewerk/build/component-source-inputs.json
 
