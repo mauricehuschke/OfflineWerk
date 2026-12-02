@@ -4,7 +4,7 @@ Section: utils
 Priority: optional
 Architecture: all
 Maintainer: PrepBerlin Contributors <maintainers@example.invalid>
-Homepage: https://github.com/mauricehuschke/prepBerlin
+Homepage: https://github.com/mauricehuschke/OfflineWerk
 Depends: python3 (>= 3.11), util-linux, ca-certificates, openssl, systemd, dbus-user-session, dbus-daemon, xdg-utils
 Recommends: kiwix-tools, zim-tools, rclone, restic, qmapshack, routino, gdal-bin, firefox-esr, libreoffice, thunar, gnome-disk-utility, cryptsetup, flatpak, ostree, gnupg
 Description: Local offline knowledge, map and cloud-copy manager

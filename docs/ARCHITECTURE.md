@@ -1,4 +1,4 @@
-# PrepBerlin architecture
+# OfflineWerk architecture
 
 English | [Deutsch](ARCHITECTURE.de.md)
 
@@ -68,7 +68,7 @@ can be reused on the next run.
 For Kiwix, SHA-256 comes from Metalink metadata retrieved over HTTPS. This is
 not an additional independent publisher signature. For CoMaps, the region
 catalog is verified with the Ed25519 key embedded in the reviewed source
-revision. The published file hashes are SHA-1; PrepBerlin checks them together
+revision. The published file hashes are SHA-1; OfflineWerk checks them together
 with exact sizes and additionally records SHA-256 values calculated locally.
 The status reports and documentation distinguish these methods.
 

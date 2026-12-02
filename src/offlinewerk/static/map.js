@@ -111,7 +111,7 @@
           const response = await fetch(`/api/maps/${encodeURIComponent(job.source)}/tiles/${job.z}/${job.x}/${job.y}`,
             {headers: {"X-Offlinewerk-Token": token}, signal: controller.signal, cache: "no-store"});
           if (currentGeneration !== generation) return;
-          if (response.status === 403) throw new Error("Bitte die Oberfläche über den PrepBerlin-Startmenüeintrag neu öffnen.");
+          if (response.status === 403) throw new Error("Bitte die Oberfläche über den OfflineWerk-Startmenüeintrag neu öffnen.");
           if (!response.ok) { cache.set(job.key, {missing: true}); return; }
           const bitmap = await createImageBitmap(await response.blob());
           if (currentGeneration !== generation || controller.signal.aborted) { bitmap.close(); return; }
@@ -151,7 +151,7 @@
     el("attribution").textContent = "";
     schedule();
     if (!token) {
-      message("Oberfläche erneut öffnen", "Starte PrepBerlin über den Startmenüeintrag, damit diese lokale Sitzung angemeldet ist.");
+      message("Oberfläche erneut öffnen", "Starte OfflineWerk über den Startmenüeintrag, damit diese lokale Sitzung angemeldet ist.");
       return;
     }
     try {

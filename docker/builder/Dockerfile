@@ -22,7 +22,7 @@ RUN mkdir -p /source /work /output /run/lock \
     && chmod 1777 /run/lock
 
 LABEL org.opencontainers.image.title="OfflineWerk distribution builder" \
-      org.opencontainers.image.source="https://github.com/mauricehuschke/prepBerlin" \
+      org.opencontainers.image.source="https://github.com/mauricehuschke/OfflineWerk" \
       org.opencontainers.image.description="Debian 13 build tools; native target architecture required"
 WORKDIR /source
 ENTRYPOINT ["/usr/bin/python3", "/opt/offlinewerk-builder/entrypoint.py"]

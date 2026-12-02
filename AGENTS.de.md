@@ -5,6 +5,12 @@
 Diese Anweisungen gelten im gesamten Repository. Folge den aktuellen
 Anweisungen des Nutzers, wenn sie den gewünschten Arbeitsumfang ändern.
 
+## Repository
+
+Das maßgebliche Repository ist [mauricehuschke/OfflineWerk](https://github.com/mauricehuschke/OfflineWerk).
+Verwende den aktuellen Branch `main` als Grundlage für neue Arbeiten.
+Historische Prüfbelege behalten den Bezug zu dem Stand, an dem sie erfasst wurden.
+
 ## Dokumentation in beiden Sprachen pflegen
 
 Englisch ist die Standardsprache der Dokumentation. Jede Markdown-Anleitung

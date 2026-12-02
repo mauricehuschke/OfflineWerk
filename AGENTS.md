@@ -5,6 +5,12 @@ English | [Deutsch](AGENTS.de.md)
 These instructions apply throughout this repository. Follow the user's current
 instructions when they change the requested scope.
 
+## Repository
+
+The canonical repository is [mauricehuschke/OfflineWerk](https://github.com/mauricehuschke/OfflineWerk).
+Use the current `main` branch as the base for new work. Keep historical
+verification records tied to the revision at which they were recorded.
+
 ## Keep documentation in both languages
 
 English is the default documentation language. Each Markdown guide has a German

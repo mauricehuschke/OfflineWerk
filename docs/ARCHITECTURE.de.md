@@ -1,4 +1,4 @@
-# Architektur von PrepBerlin
+# Architektur von OfflineWerk
 
 [English](ARCHITECTURE.md) | Deutsch
 
@@ -67,7 +67,7 @@ referenzierte Dateien können beim nächsten Lauf wiederverwendet werden.
 Bei Kiwix stammt SHA-256 aus den über HTTPS bezogenen Metalink-Metadaten. Das ist
 keine zusätzlich unabhängige Herausgebersignatur. Bei CoMaps wird der Regionskatalog
 mit dem im geprüften Quellstand hinterlegten Ed25519-Schlüssel verifiziert. Die
-publizierten Dateihashes sind SHA-1; PrepBerlin prüft sie zusammen mit exakten
+publizierten Dateihashes sind SHA-1; OfflineWerk prüft sie zusammen mit exakten
 Größen und protokolliert zusätzlich selbst berechnete SHA-256-Werte. Die Verfahren
 werden im Status und in den Unterlagen nicht gleichgesetzt.
 
