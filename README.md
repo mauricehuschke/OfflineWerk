@@ -12,6 +12,8 @@ OfflineWerk OS is a Debian-based Linux system that you install on a suitable com
 
 A ZIP archive of the repository, or a download labelled “Source code”, is not installation media. When an installable image is released, its intended devices, validation status, and checksum will be stated explicitly. Until then, no installation download is available here.
 
+Open your common dashboard with the OfflineWerk launcher. Switch between English and German, check your data drive and open your applications there. After registering an existing drive, choose **Prepare application data**; existing collections are preserved. The [dashboard guide](docs/DASHBOARD.md) explains the steps.
+
 ## What you can do with it
 
 | Area | Your offline collection |

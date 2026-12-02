@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>OfflineWerk</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script type="module" src="/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to content / Zum Inhalt</a>
+  <header class="topbar">
+    <a class="brand" href="/dashboard"><img class="brand-mark" src="/brand.svg" alt=""><span>OfflineWerk<small data-i18n="tagline">Your own offline library</small></span></a>
+    <div class="top-actions"><span id="connection" role="status"></span><label><span data-i18n="language">Language</span><select id="language"><option value="en">English</option><option value="de">Deutsch</option></select></label></div>
+  </header>
+  <div class="layout">
+    <aside><nav id="navigation" aria-label="Applications"></nav><a class="emergency" href="#app=first-aid" data-i18n="firstAid">First aid</a><p class="aside-note" data-i18n="localOnly">Runs on this computer. Your collections stay on your data drive.</p></aside>
+    <main id="workspace" tabindex="-1">
+      <div id="notice" role="status" hidden></div>
+      <section id="auth" hidden><h1 data-i18n="authTitle">Open your local workspace</h1><p data-i18n="authHelp">Use the OfflineWerk desktop launcher to open this page with its local session.</p></section>
+      <div id="view" aria-live="polite"></div>
+    </main>
+  </div>
+  <footer><span>OfflineWerk OS · <span data-i18n="preview">Development preview</span></span><a href="#app=help" data-i18n="help">Offline help</a></footer>
+</body>
+</html>

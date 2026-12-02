@@ -13,8 +13,8 @@
     {
       "english": "README.md",
       "german": "README.de.md",
-      "english_sha256": "e78d144893cf5173ba93a233ff0ad19d10373badbd5473fbf6fb48a6eb7882b1",
-      "german_sha256": "c80b6255143b243b68b0b72d30cc5d6df8cb210d255782c7e22c9fd5ae7bd62e"
+      "english_sha256": "29eebe76197b2c3b45dace443d06d00540d299c0bb08d88541b630a534c93876",
+      "german_sha256": "24f3bc175ae7995b502881c1992546899826d4dc3b7d1831b13b0e9509ccdaaf"
     },
     {
       "english": "catalogs/README.md",
@@ -37,8 +37,14 @@
     {
       "english": "docs/CONTRACT.md",
       "german": "docs/CONTRACT.de.md",
-      "english_sha256": "f8255ff49b9220b095b961aba6af9476aedc23296580900b80011b524f570262",
-      "german_sha256": "ad94df246310780115c48f56a6b520801ff2a44fe147a520e967565ed60b71b3"
+      "english_sha256": "3f2175b20934193901b9bf9d1aef427429fc94767083b641d1055a89de3a778b",
+      "german_sha256": "17cea1d42bbf1ebf1713fbc3f198b33ae997c97bff3096b78c1e6fba79fdcd7d"
+    },
+    {
+      "english": "docs/DASHBOARD.md",
+      "german": "docs/DASHBOARD.de.md",
+      "english_sha256": "eb8583953d9526b65b45b5ac9fbfc1f955cb41616aa58c2a3f1668bdf03eb481",
+      "german_sha256": "b15cd60c4636bb42331c019db526345ce5df48470f5ba5f3df675ecf331ba72e"
     },
     {
       "english": "docs/INSTALL.md",
@@ -65,6 +71,12 @@
       "german_sha256": "07cbf9ed33e890d685314266f4f822e08e6f3ead8834f64601583edcc86314d4"
     },
     {
+      "english": "docs/maintainers/APP_PLATFORM.md",
+      "german": "docs/maintainers/APP_PLATFORM.de.md",
+      "english_sha256": "d389cc66be5f0f2f4d92882e302f74f36cc2b9f3aa140e11d17926c9a1d0b1cc",
+      "german_sha256": "6b8f8c59f3b962e6310950b3d5c97fd56285577cc0dfaa77387666b380b14e36"
+    },
+    {
       "english": "docs/maintainers/BRANDING.md",
       "german": "docs/maintainers/BRANDING.de.md",
       "english_sha256": "5c7bfab723cea15bfac061ada491fdcb1866223f7bf21114dd8b6bdc96b73e04",
@@ -73,8 +85,8 @@
     {
       "english": "docs/maintainers/BUILD.md",
       "german": "docs/maintainers/BUILD.de.md",
-      "english_sha256": "54d1da5d769a3e1365d41e9e30b7a56648aaa4248b0e5175b369b7a73b1817da",
-      "german_sha256": "6ee6e422129396bdfcd1676b05c32009f499e7e6feff65f7431b31f1675d6899"
+      "english_sha256": "dd7218c06e790a8a7cf3e79bde34cea65651b1694829d5fa1a626ddf71b7c0bf",
+      "german_sha256": "8357d5123e45e71344f27756366fb195c6e46c3ca1ba2d2f10f7159740cf3b62"
     },
     {
       "english": "docs/maintainers/CLOUD_PLAN.md",
@@ -109,8 +121,8 @@
     {
       "english": "docs/maintainers/HARDWARE_ACCEPTANCE.md",
       "german": "docs/maintainers/HARDWARE_ACCEPTANCE.de.md",
-      "english_sha256": "abfce224c668d413b773a5c95958a4be9c5b8f1690c9013c9154cd042e76f7af",
-      "german_sha256": "888bb508541983ea4826b5a6dbee039f05df7e646b53a8627c9632f9df27f95e"
+      "english_sha256": "182e61ccfb9755523e97dfa791f210bccc59371e7164ad3b7a8380eb3c4b10d7",
+      "german_sha256": "e0301993868c2dc4cf801a41bd218064f14828ab27182344f4ccf3060506870c"
     },
     {
       "english": "docs/maintainers/INTEGRATION_NOTES.md",
@@ -121,8 +133,8 @@
     {
       "english": "docs/maintainers/PLATFORM_CONTRACT.md",
       "german": "docs/maintainers/PLATFORM_CONTRACT.de.md",
-      "english_sha256": "9eaf7afe4e057f9377db94f03fe56baba751ae3500b984ad6708f289456e6649",
-      "german_sha256": "370edcd29ecd8cee99d5aa170081944e127cec0552c55fe5e8c84e40e5a63ed1"
+      "english_sha256": "ab41ced8c2db95d9c1df2b3f20c9a2115ba87d9c25b204f3d386a551bc1f6bf3",
+      "german_sha256": "874a5f7bfc5ebc13c35e9abf84366bb5b10ab6a5acd04220bf427b8b5e2f27f2"
     },
     {
       "english": "docs/maintainers/PLATFORM_PLAN.md",

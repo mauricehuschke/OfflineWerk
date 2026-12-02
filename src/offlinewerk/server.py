@@ -108,7 +108,9 @@ class Handler(BaseHTTPRequestHandler):
             self.connection.settimeout(30)
             target = urlsplit(self.path)
             path = unquote(target.path)
-            static_paths = {"/": "index.html", "/app.js": "app.js", "/style.css": "style.css",
+            static_paths = {"/": "dashboard.html", "/dashboard": "dashboard.html", "/classic": "index.html",
+                            "/dashboard.js": "dashboard.js", "/dashboard.css": "dashboard.css", "/brand.svg": "brand.svg",
+                            "/app.js": "app.js", "/style.css": "style.css",
                             "/map": "map.html", "/map.js": "map.js", "/map.css": "map.css"}
             self._authorize(require_token=post or path not in static_paths, mutate=post)
             if not post and path in static_paths:
@@ -137,7 +139,7 @@ class Handler(BaseHTTPRequestHandler):
             if self._response_started:
                 self.close_connection = True
                 return
-            code = 409 if exc.code == "busy" else 403 if exc.code in ("unauthorized", "forbidden") else 404 if exc.code == "not_found" else 400
+            code = 409 if exc.code in ("busy", "revision_conflict", "migration_source_changed") else 403 if exc.code in ("unauthorized", "forbidden") else 404 if exc.code == "not_found" else 400
             self._json(code, {"error": str(exc), "code": exc.code})
         except (OSError, sqlite3.Error, ValueError, KeyError) as exc:
             if self._response_started:
@@ -147,6 +149,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def _get(self, path, query):
         manager = self.server.manager
+        from . import platform_http
+        if platform_http.get(self, path, query):
+            return
         if path == "/api/status":
             return self._json(200, manager.status())
         if path == "/api/volumes":
@@ -194,6 +199,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def _post(self, path, body):
         manager = self.server.manager
+        from . import platform_http
+        if platform_http.post(self, path, body):
+            return
         if path in ("/api/setup/open-disks", "/api/cloud/configure"):
             if body:
                 raise OfflineError("Diese Aktion erwartet keine Parameter.", "invalid_request")

@@ -1,0 +1,57 @@
+# Your OfflineWerk dashboard
+
+English | [Deutsch](DASHBOARD.de.md)
+
+Open **OfflineWerk** from the applications menu. The dashboard works locally;
+you do not need an internet connection to open it. Use **Language** at the top
+to switch between English and German.
+
+## First use
+
+1. Connect your external data drive and open **Data drive**.
+2. Select **Find drives**, check the mount point and filesystem UUID, then choose
+   **Use this drive** for your existing writable ext4 USB drive.
+3. Choose **Prepare application data**. This creates the application databases
+   and folder structure on that drive, with a recovery record of the previous
+   layout. Existing maps, knowledge archives, cloud copies and work files stay
+   in place.
+4. Return to **Overview** and open an application.
+
+Reading status never starts this preparation automatically. A newer unknown
+layout or a different drive blocks data access. If preparation was interrupted,
+repeat it with the same drive; the recorded attempt is resumed. If existing JSON
+configuration changed meanwhile, preserve the old recovery snapshot and restart
+the migration explicitly through the documented maintenance API.
+
+## Readiness and personal records
+
+An application card shows its current readiness. An installed program does not
+mean that its collections have been downloaded. **Not installed**, **Incomplete**
+and **Unavailable** require different actions: install the application, finish
+the selected collection, or reconnect/unlock the expected drive.
+
+Knowledge and maps include personal records. Give a record a title and text, then
+select **Save**. Records are stored on your registered drive. The overview search
+finds these records through each application's search interface. This is not a
+full-text search across every ZIM, video or cloud account; Kiwix and native maps
+keep their own search functions.
+
+## Existing collections
+
+The **Collection and source settings** link opens the existing collection
+controls, currently in German. These retain the established knowledge downloads,
+world-map management, cloud copies and extra raster-map viewer while the shared
+application views are introduced. Your local session carries across.
+
+## A missing drive or connection
+
+The dashboard and help remain reachable when the drive is absent. Personal
+records and collections remain unavailable until the correct drive returns.
+OfflineWerk does not save substitute personal files on the system drive.
+
+Existing local collections can be used without the internet. Downloads and
+provider authorization require the appropriate network connection. A local
+readiness result does not replace testing your actual hardware offline.
+
+See [installation and usage](INSTALL.md) for the existing tools and collection
+workflow.

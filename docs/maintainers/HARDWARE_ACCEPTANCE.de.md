@@ -158,6 +158,6 @@ Quellenanforderung für mitgelieferte Flatpak-Anwendungen und Laufzeiten fest.
 Weder dieses Register noch eine spätere bestandene Hardwareabnahme erfüllen
 diese Anforderung.
 
-Der [inaktive Nachfolgevertrag](PLATFORM_CONTRACT.de.md) definiert vorgeschlagene
+Der [schrittweise umgesetzte Nachfolgevertrag](PLATFORM_CONTRACT.de.md) definiert vorgeschlagene
 Anwendungs- und Datengrenzen. Dieses Dokument enthält gepflegte technische
 Qualifikationskriterien, nicht den getrennten operativen Meilensteinzeitplan.

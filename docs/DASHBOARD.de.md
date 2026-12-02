@@ -1,0 +1,60 @@
+# Dein OfflineWerk-Dashboard
+
+[English](DASHBOARD.md) | Deutsch
+
+Öffne **OfflineWerk** aus dem Anwendungsmenü. Das Dashboard läuft lokal;
+zum Öffnen brauchst du keine Internetverbindung. Über **Sprache** oben
+wechselst du zwischen Englisch und Deutsch.
+
+## Erste Verwendung
+
+1. Schließe deine externe Datenplatte an und öffne **Datenplatte**.
+2. Wähle **Datenträger suchen**, prüfe Einhängepunkt und Dateisystem-UUID und dann
+   **Diese Platte verwenden** für deine vorhandene beschreibbare ext4-USB-Platte.
+3. Wähle **Anwendungsdaten vorbereiten**. Das erstellt Anwendungsdatenbanken
+   und Ordnerstruktur auf dieser Platte, mit einem Wiederherstellungsnachweis
+   der bisherigen Struktur. Bestehende Karten, Wissensarchive, Cloud-Kopien und
+   Arbeitsdateien bleiben an ihrem Ort.
+4. Kehre zur **Übersicht** zurück und öffne eine Anwendung.
+
+Das Lesen des Status startet diese Vorbereitung niemals automatisch. Ein neueres
+unbekanntes Layout oder eine andere Platte blockiert den Datenzugriff. Nach einer
+Unterbrechung wiederholst du die Vorbereitung mit derselben Platte; der erfasste
+Versuch wird fortgesetzt. Wenn sich bestehende JSON-Konfigurationen inzwischen
+geändert haben, bewahre den alten Wiederherstellungsstand auf und starte die
+Migration ausdrücklich über die dokumentierte Wartungs-API neu.
+
+## Bereitschaft und persönliche Einträge
+
+Eine Anwendungskarte zeigt ihre aktuelle Bereitschaft. Ein installiertes Programm
+bedeutet nicht, dass seine Sammlungen heruntergeladen sind. **Nicht installiert**,
+**Unvollständig** und **Nicht verfügbar** brauchen unterschiedliche Schritte:
+Anwendung installieren, ausgewählte Sammlung vervollständigen oder die erwartete
+Platte wieder anschließen/entsperren.
+
+Wissen und Karten bieten persönliche Einträge. Gib Titel und Text ein und wähle
+**Speichern**. Die Einträge liegen auf deiner registrierten Platte. Die Suche der
+Übersicht findet sie über die Suchschnittstelle der jeweiligen Anwendung. Das
+ist keine Volltextsuche über sämtliche ZIMs, Videos oder Cloud-Konten; Kiwix und
+native Karten behalten ihre eigenen Suchfunktionen.
+
+## Vorhandene Sammlungen
+
+Der Link **Sammlungen und Quellen einrichten** öffnet die bisherige
+Sammlungsverwaltung, derzeit auf Deutsch. Dort bleiben Wissensdownloads,
+Weltkartenverwaltung, Cloud-Kopien und der zusätzliche Rasterkartenbetrachter
+während der Einführung gemeinsamer Anwendungsansichten verfügbar. Deine lokale
+Sitzung wird übernommen.
+
+## Fehlende Platte oder Verbindung
+
+Dashboard und Hilfe bleiben bei fehlender Platte erreichbar. Persönliche
+Einträge und Sammlungen bleiben bis zur Rückkehr der richtigen Platte nicht
+verfügbar. OfflineWerk speichert keine persönlichen Ersatzdateien auf der SSD.
+
+Vorhandene lokale Sammlungen lassen sich ohne Internet nutzen. Downloads und
+Anbieteranmeldung brauchen die passende Netzwerkverbindung. Ein lokaler
+Bereitschaftsstatus ersetzt keinen Offline-Test deiner tatsächlichen Hardware.
+
+[Installation und Verwendung](INSTALL.de.md) beschreibt die bisherigen Werkzeuge
+und den Ablauf für Sammlungen.

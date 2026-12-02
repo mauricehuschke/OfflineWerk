@@ -6,16 +6,12 @@ Status: development preview 0.1.0; keine behauptete Hardware- oder ISO-Abnahme.
 
 Ziel: Debian 13 (trixie) amd64, Xfce. Programme auf interner SSD; alle dauerhaften Inhaltsdaten auf registrierter externer ext4-HDD. Keine Neuformatierung oder automatische Partitionierung. Keine unkontrollierten selbstaktualisierenden Plugins. Debian Stable/Security; CoMaps als ausdrückliche, signierte und commitgebundene Flathub-Ausnahme. Inhaltsupdates separat.
 
-Python-Standardbibliothek, kein pip/npm für den laufenden Manager. Paket `src/offlinewerk`. Locale UI Deutsch.
+Python-Standardbibliothek einschließlich SQLite; keine pip/npm-Installation für den laufenden Manager. Paket `src/offlinewerk`. Das gemeinsame Dashboard bietet englische/deutsche Bedienung; die erhaltene Sammlungsverwaltung unter `/classic` verwendet die bisherige deutsche Oberfläche.
 
 Dieser Vertrag beschreibt die Implementierungsgrenzen. Die Architektur- und
 Abnahmeunterlagen dokumentieren zusätzlich den tatsächlich geprüften Stand.
 
-Der [Nachfolgevertrag der Plattform](maintainers/PLATFORM_CONTRACT.de.md) ist eine
-getrennte, inaktive Entwurfsdeklaration. Er aktiviert weder SQLite-Anwendungszustand
-noch Formatierung, modulare Updates oder Cloud-Jobs beim Systemstart und ersetzt
-diesen Implementierungsvertrag nicht. Die [Hardwareabnahme](maintainers/HARDWARE_ACCEPTANCE.de.md)
-legt die erforderlichen Nachweise vor Freigabe einer Zielplattform fest.
+Der [Nachfolgevertrag der Plattform](maintainers/PLATFORM_CONTRACT.de.md) wird in ausdrücklichen Schritten umgesetzt. Aktives Anwendungsregister, zweisprachiges Dashboard und Layout-v2/SQLite-Zustand je Anwendung beschreibt die [Anwendungsplattform](maintainers/APP_PLATFORM.de.md). Bestehender JSON-Inhalts-/Cloud-Zustand und Hostbindung bleiben erhalten. Formatierung und modulare Updates bleiben bis zu ihrer Umsetzung getrennte Fähigkeiten. Die [Hardwareabnahme](maintainers/HARDWARE_ACCEPTANCE.de.md) benötigt weiterhin Nachweise je Zielgerät.
 
 ## Betriebsmodell
 
@@ -84,3 +80,7 @@ schreibgeschützten Snapshot.
 Jede Fehlerantwort `{error: str, code: str}`. UI darf keine erfundenen Demo-Inhalte als vorhanden darstellen; leerer Erststart zeigt Setup und konkrete nächste Schritte. Keine externen Fonts/CDNs/Telemetry. CSP self, externe Links nur bewusst geöffnet. Keine Shell-Kommandos aus dem Browser.
 
 Build-Skripte dürfen im aktuellen Container nichts installieren/formatieren. Erstellen reproduzierbare Konfiguration, .deb und Anweisungen. ISO-Build benötigt Debian 13, root, live-build/debootstrap + Netzwerk oder lokalen APT-Spiegel. Keine Behauptung byteidentischer Builds ohne Snapshot+Locknachweis. Buildcontainer/VM empfohlen, interne SSD hat nur128GB; vollständiger ISO-Build auf anderem Rechner.
+
+## Endpunkte der Anwendungsplattform
+
+Das authentifizierte Dashboard verwendet `GET /api/platform/status`, `GET /api/apps?lang=en|de`, `GET /api/search?q=...&lang=en|de` und ausdrücklich `POST /api/platform/migrate` mit optionalem booleschem `restart`. Einträge verwenden `GET/POST /api/apps/<id>/records` und `POST /api/apps/<id>/records/delete`; Schreibvorgänge enthalten `kind`, `id`, `data` und `expected_revision`. Lesezugriffe erstellen keinen Anwendungszustand. Unbekannte/neuere Schemata blockieren Schreibzugriffe.

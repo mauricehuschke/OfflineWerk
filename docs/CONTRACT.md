@@ -6,16 +6,12 @@ Status: development preview 0.1.0; no claim of completed hardware or ISO accepta
 
 Target: Debian 13 (trixie) amd64, Xfce. Applications on the internal SSD; all persistent content data on a registered external ext4 HDD. No reformatting or automatic partitioning. No uncontrolled self-updating plugins. Debian Stable/Security; CoMaps is an explicit, signed Flathub exception pinned to specific commits. Content updates remain separate.
 
-Python standard library; no pip/npm dependencies for the running manager. Package: `src/offlinewerk`. UI language: German.
+Python standard library including SQLite; no pip/npm installation for the running manager. Package: `src/offlinewerk`. The common dashboard has English/German controls; the retained collection settings at `/classic` use the existing German interface.
 
 This contract defines the implementation boundaries. The architecture and
 acceptance documentation also record what has actually been verified.
 
-The [successor platform contract](maintainers/PLATFORM_CONTRACT.md) is a separate,
-inactive design declaration. It does not activate SQLite application state,
-formatting, modular updates or boot-time cloud jobs, and does not replace this
-implementation contract. [Hardware acceptance](maintainers/HARDWARE_ACCEPTANCE.md)
-defines the evidence needed before qualifying any target.
+The [successor platform contract](maintainers/PLATFORM_CONTRACT.md) is being implemented in explicit stages. The active application registry, bilingual dashboard and layout-v2/per-application SQLite state are described in [application platform](maintainers/APP_PLATFORM.md). Legacy JSON content/cloud state and host binding are preserved. Formatting and modular updates remain separate capabilities until implemented. [Hardware acceptance](maintainers/HARDWARE_ACCEPTANCE.md) still requires target-specific evidence.
 
 ## Operating model
 
@@ -87,3 +83,7 @@ the snapshot mounted read-only inside the sandbox.
 Every error response is `{error: str, code: str}`. The UI must not present invented demo content as available; an empty first launch shows setup and concrete next steps. No external fonts/CDNs/telemetry. CSP self; external links open only through deliberate user action. No shell commands from the browser.
 
 Build scripts must not install or format anything in the current container. They produce reproducible configuration, a .deb, and instructions. ISO builds require Debian 13, root, live-build/debootstrap, and network access or a local APT mirror. No claim of byte-identical builds without snapshot and lock evidence. A build container/VM is recommended; the internal SSD has only 128 GB, so the complete ISO build belongs on another computer.
+
+## Application platform endpoints
+
+The authenticated dashboard uses `GET /api/platform/status`, `GET /api/apps?lang=en|de`, `GET /api/search?q=...&lang=en|de`, and explicit `POST /api/platform/migrate` with an optional boolean `restart`. Records use `GET/POST /api/apps/<id>/records` and `POST /api/apps/<id>/records/delete`; writes carry `kind`, `id`, `data` and `expected_revision`. Reads never create application state. Unknown/newer schemas block data writes.

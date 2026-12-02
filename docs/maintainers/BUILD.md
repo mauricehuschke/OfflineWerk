@@ -18,7 +18,7 @@ default background and sign-in appearance, while preserving the Debian-family
 base identifiers. Installing the application package onto an existing desktop
 does not apply these image settings. The [hardware acceptance matrix](HARDWARE_ACCEPTANCE.md)
 contains unqualified candidates; the [successor platform contract](PLATFORM_CONTRACT.md)
-remains an inactive design declaration.
+records the explicitly implemented preview capabilities.
 
 ## One entry point, two device classes
 
@@ -153,7 +153,7 @@ A successful run produces the actual ISO or Pi image together with:
 `metadata/branding.json` records image configuration and asset hashes, not a
 visual or boot acceptance result. Export requires a receipt matching the target,
 package version and included branding sources. The exported hardware and
-successor-contract declarations retain their unqualified/inactive state. The
+successor-contract declarations retain their unqualified/staged-implementation state. The
 PC source archive uses `offlinewerk-source.tar.xz` and the `offlinewerk/` prefix.
 
 After completing the checks below, the entire output directory can be copied

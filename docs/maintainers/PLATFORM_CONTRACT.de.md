@@ -1,22 +1,10 @@
-# OfflineWerk-Plattformvertrag v2 – inaktiver Entwurf
+# OfflineWerk-Plattformvertrag v2 – schrittweise Umsetzung
 
 [English](PLATFORM_CONTRACT.md) | Deutsch
 
-**Dies sind Implementierungsgrenzen für künftige Arbeit, keine aktivierte
-Plattformversion.** Für den aktuellen Manager gilt weiterhin der
-[bestehende Implementierungsvertrag](../CONTRACT.de.md). JSON-Zustand, Hostbindung,
-lokale Authentifizierung, Dienste nach Benutzeranmeldung und Formatierungsverbot
-bleiben unverändert. Dieses Dokument führt weder Laufzeitabhängigkeiten noch
-Anwendungsregister, SQLite-Migration, Signaturdienst oder neue HTTP-Endpunkte ein.
+Der [aktive Implementierungsvertrag](../CONTRACT.de.md) beschreibt den jeweils nutzbaren Stand. Das Anwendungsregister, das zweisprachige Dashboard und die ausdrückliche Migration auf Layout v2 mit eigenen SQLite-Datenbanken sind umgesetzt; siehe [Anwendungsplattform](APP_PLATFORM.de.md). Andere Anforderungen in diesem Dokument bleiben Zielvorgaben, bis ihre Implementierung und Nachweise vorliegen.
 
-Die maschinenlesbare Deklaration steht in
-[platform-contract-v2.json](../../profiles/platform-contract-v2.json). Dort gelten
-`status: design-only`, `runtime_enabled: false` und
-`replaces_current_contract: false`. Die vorhandene Paket-/Build-Pipeline nimmt
-Profile als Daten mit auf; die Auslieferung dieser Datei aktiviert sie nicht.
-Eine spätere Implementierung muss den betroffenen aktiven Vertrag ausdrücklich
-ersetzen und die erforderlichen Migrations- und Abnahmenachweise mitbringen.
-Die operative Meilensteinverfolgung liegt außerhalb dieses Repositorys.
+Die [maschinenlesbare Deklaration](../../profiles/platform-contract-v2.json) verwendet `status: partial-implementation`, `runtime_enabled: true`, eine ausdrückliche Liste `implemented_capabilities` und `replaces_current_contract: false`. Das aktiviert nur die aufgeführten implementierten Fähigkeiten. Es ersetzt keine Hardwareabnahme oder öffentliche Freigabe. Die operative Meilensteinverfolgung liegt außerhalb des Repositorys.
 
 ## 1. Unabhängige Komponenten und Versionsdimensionen
 
@@ -87,8 +75,7 @@ besitzt einen getrennten Kontobestand und Änderungszeiger. Reservierte Pfade si
 `apps/<app-id>/state/state.sqlite`,
 `apps/<app-id>/packs/<pack-id>/<version>/` und
 `apps/<connector-id>/instances/<connection-id>/` unter dem registrierten
-Stammverzeichnis. Dies sind künftige Ziele, keine durch diese Änderung auf einer
-Benutzer-HDD angelegten Pfade.
+Stammverzeichnis. Layout v2 erstellt Anwendungs- und Bibliotheksordner erst nach ausdrücklicher Migration; spätere Konnektor- und Paketschreiber verwenden ihre deklarierten Unterordner.
 
 Keine Anwendung schreibt in die Datenbank einer anderen. Gemeinsame Suche nutzt
 festgelegte Leseschnittstellen und neu aufbaubare Indizes. Datenzuständigkeit
@@ -200,7 +187,7 @@ erneute Prüfung von Identität und Gerätehierarchie. Systemgeräte sowie
 uneindeutige oder belegte Speicher werden abgelehnt. Der Helfer bietet konkrete
 Aktionen statt Root-Shell oder beliebiger Befehlsausführung.
 
-Die künftige gemeinsame Oberfläche und Three.js-Ressourcen müssen ohne entfernte
+Die gemeinsame Oberfläche und künftige Three.js-Ressourcen müssen ohne entfernte
 Schriften, Skripte, Modelle, Lizenzabfragen oder Decoder funktionieren.
 Wesentliche Funktionen behalten einen zugänglichen 2D-/Textweg. Native Programme
 bleiben getrennte Integrationen. Anleitungsinhalte, 3D-Geometrie, Animationen und
@@ -224,8 +211,7 @@ Eine Implementierung, die Teile dieses Entwurfs übernimmt, muss Folgendes liefe
    [Hardwareabnahme](HARDWARE_ACCEPTANCE.de.md), ohne ungeprüfte Geräte oder
    optionale Funktionen zuzusagen.
 
-Teilimplementierungen müssen aktive und weiterhin nur entworfene Fähigkeiten
-benennen. Allein eine Änderung von `runtime_enabled` in einer Deklaration erfüllt
+Teilimplementierungen müssen aktive Fähigkeiten und weiterhin für die öffentliche Veröffentlichung ungeprüfte Fähigkeiten benennen. Allein eine Änderung von `runtime_enabled` in einer Deklaration erfüllt
 diese Bedingungen nicht. Produktidentität und Erscheinungsbild stehen getrennt
 in der [Gestaltungsanleitung](BRANDING.de.md); weder Gestaltung noch erfolgreicher
 Paket-Build belegen Plattform- oder Hardwarequalifikation.
