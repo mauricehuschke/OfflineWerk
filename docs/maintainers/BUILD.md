@@ -8,6 +8,11 @@ is available under [Installation](../INSTALL.md).
 [Building with Docker](DOCKER_BUILD.md) describes the prepared Debian build
 environment for Docker on Linux and Docker Desktop with WSL 2.
 
+The [platform expansion plan](PLATFORM_PLAN.md) describes proposed applications,
+independent updates, data-disk provisioning, content and cloud integration. It is
+a future design and does not change the available features or release status
+described in this build guide.
+
 The image build applies the [OfflineWerk OS identity](BRANDING.md), including the
 default background and sign-in appearance, while preserving the Debian-family
 base identifiers. Installing the application package onto an existing desktop
