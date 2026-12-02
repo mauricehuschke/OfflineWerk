@@ -13,8 +13,8 @@
     {
       "english": "README.md",
       "german": "README.de.md",
-      "english_sha256": "4ec92ded99b2694ec34a10da2b06daa387b67ef41a62c258b730e403fe8681f0",
-      "german_sha256": "6179bee2bf4dab4475f7fe33be5640b49ee16b2eb0555aaadc3d07dcebc3572f"
+      "english_sha256": "a0bb37fb393ee000b04866646327c6f5e95503476b0283c761aa3c5e9e6418b7",
+      "german_sha256": "42f841c071796b5e3d3ee9a45fd04a2f0420c410be345101ebd86cae175f6eae"
     },
     {
       "english": "catalogs/README.md",
@@ -49,14 +49,26 @@
     {
       "english": "docs/DASHBOARD.md",
       "german": "docs/DASHBOARD.de.md",
-      "english_sha256": "bcf5aacbd53e3d560f98da9fb9fa825966e63ffa51915cad15476daf07f61b49",
-      "german_sha256": "f8c93dace67ca592f79452f18b83bef40f55c5b217fa58fd4dc56a743b38116d"
+      "english_sha256": "1dbdbc952b6e226564f26a10de77b78c95c0b8f3aca857414640caff82eca778",
+      "german_sha256": "85b1114c87a09a9ab97b49b9a0f95589e50997997deba28b173ded815f8be96c"
+    },
+    {
+      "english": "docs/FILES.md",
+      "german": "docs/FILES.de.md",
+      "english_sha256": "712650297073475cfff3add2946f0a6e1d02722fd959026ae176e2af83f269fa",
+      "german_sha256": "62b4b27fd49bb35313ba19c920469f0df15d25aa9ff1b8432dda73d9371851fc"
     },
     {
       "english": "docs/INSTALL.md",
       "german": "docs/INSTALL.de.md",
       "english_sha256": "b723e33d6bf704354bc81034f0de63cebe5d1086434f1e912040d4f1c3ae30ec",
       "german_sha256": "49e281520c4900766a5f2442f6b9303b65bc95e3e353881e2121a522260094a7"
+    },
+    {
+      "english": "docs/MEDIA.md",
+      "german": "docs/MEDIA.de.md",
+      "english_sha256": "d6e26b53ce8cea9086ec20dd3c65b4a8a5c89b76bc26944ab6f851876f17e512",
+      "german_sha256": "0da6bc9386d6819881907373329546b93fb15bb1df986eae139d8c2914b964ca"
     },
     {
       "english": "docs/RELEASE_GATES.md",

@@ -62,11 +62,17 @@ Administrator einen geprüften Herausgeberschlüssel eintragen.
 
 ## Vorhandene Sammlungen
 
+**Dateien**, **Wissen**, **Karten** und **Medien** haben jetzt gemeinsame
+Dashboard-Ansichten. Verwende [Dateien](FILES.de.md) zum Durchsuchen und Ansehen
+deiner Sammlungen und [Medien](MEDIA.de.md) für Wiedergabe, Untertitel,
+Wiedergabelisten und Alben. Wissen öffnet das lokale Kiwix; Karten öffnet CoMaps
+oder deine lokalen Rasterkarten. Persönliche Wissens-/Karteneinträge bleiben
+unter den Sammlungssteuerungen erhalten.
+
 Der Link **Sammlungen und Quellen einrichten** öffnet die bisherige
-Sammlungsverwaltung, derzeit auf Deutsch. Dort bleiben Wissensdownloads,
-Weltkartenverwaltung, Cloud-Kopien und der zusätzliche Rasterkartenbetrachter
-während der Einführung gemeinsamer Anwendungsansichten verfügbar. Deine lokale
-Sitzung wird übernommen.
+Sammlungsverwaltung, derzeit auf Deutsch. Dort bleiben erweiterte
+Quellenkonfiguration, Weltkartenverwaltung, bisherige Cloud-Kopien und der
+zusätzliche Rasterkartenbetrachter verfügbar. Deine lokale Sitzung wird übernommen.
 
 ## Fehlende Platte oder Verbindung
 

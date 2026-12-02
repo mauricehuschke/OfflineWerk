@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import contextlib
 import hmac
+import hashlib
+from http.cookies import SimpleCookie, CookieError
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import mimetypes
@@ -11,6 +13,7 @@ from pathlib import Path
 import secrets
 import sqlite3
 import tempfile
+import time
 from urllib.parse import unquote, urlsplit, parse_qs, quote
 
 from .content import ContentManager
@@ -99,6 +102,37 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         self._dispatch(False)
 
+    def do_HEAD(self):
+        if urlsplit(self.path).path.startswith('/stream/'):
+            self._dispatch(False)
+        else:
+            self._headers(405, length=0)
+            self.end_headers()
+
+    def _media_cookie_valid(self):
+        try:
+            cookie = SimpleCookie(self.headers.get('Cookie', ''))
+            value = cookie['offlinewerk-media'].value
+            expiry, signature = value.split('.', 1)
+            until = int(expiry)
+            expected = hmac.new(self.server.token.encode(), ('media-v1:'+expiry).encode(), hashlib.sha256).hexdigest()
+            return time.time() <= until <= time.time()+601 and hmac.compare_digest(signature, expected)
+        except (CookieError, KeyError, ValueError):
+            return False
+
+    def _media_session(self, body):
+        if body:
+            raise OfflineError('No media session parameters are accepted.', 'invalid_request')
+        # Check the data boundary before granting this read-only stream lease.
+        self.server.manager.storage()
+        expiry = str(int(time.time())+600)
+        signature = hmac.new(self.server.token.encode(), ('media-v1:'+expiry).encode(), hashlib.sha256).hexdigest()
+        data = b'{"ok":true,"expires_in_seconds":600}'
+        self._headers(200, length=len(data))
+        self.send_header('Set-Cookie', 'offlinewerk-media='+expiry+'.'+signature+'; Path=/stream/; Max-Age=600; HttpOnly; SameSite=Strict')
+        self.end_headers()
+        self.wfile.write(data)
+
     def do_POST(self):
         self._dispatch(True)
 
@@ -110,10 +144,11 @@ class Handler(BaseHTTPRequestHandler):
             path = unquote(target.path)
             static_paths = {"/": "dashboard.html", "/dashboard": "dashboard.html", "/classic": "index.html",
                             "/dashboard.js": "dashboard.js", "/dashboard.css": "dashboard.css", "/brand.svg": "brand.svg",
-                            "/storage-view.js": "storage-view.js", "/updates-view.js": "updates-view.js",
+                            "/storage-view.js": "storage-view.js", "/updates-view.js": "updates-view.js", "/media-view.js": "media-view.js",
                             "/app.js": "app.js", "/style.css": "style.css",
                             "/map": "map.html", "/map.js": "map.js", "/map.css": "map.css"}
-            self._authorize(require_token=post or path not in static_paths, mutate=post)
+            media_lease = not post and path.startswith('/stream/') and self._media_cookie_valid()
+            self._authorize(require_token=post or (path not in static_paths and not media_lease), mutate=post)
             if not post and path in static_paths:
                 file = STATIC / static_paths[path]
                 data = file.read_bytes()
@@ -153,7 +188,9 @@ class Handler(BaseHTTPRequestHandler):
         from . import platform_http
         if platform_http.get(self, path, query):
             return
-        from . import storage_http, updates_http
+        from . import storage_http, updates_http, media_http
+        if media_http.handle_get(self, path, query):
+            return
         if updates_http.get(self, path, query):
             return
         if storage_http.get(self, path, query):
@@ -208,7 +245,11 @@ class Handler(BaseHTTPRequestHandler):
         from . import platform_http
         if platform_http.post(self, path, body):
             return
-        from . import storage_http, updates_http
+        from . import storage_http, updates_http, media_http
+        if path == "/api/media/session":
+            return self._media_session(body)
+        if media_http.handle_post(self, path, body):
+            return
         if updates_http.post(self, path, body):
             return
         if storage_http.post(self, path, body):

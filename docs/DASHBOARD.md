@@ -58,10 +58,16 @@ release requires administrator enrollment of a verified publisher key.
 
 ## Existing collections
 
+**Files**, **Knowledge**, **Maps** and **Media** now have shared dashboard views.
+Use [Files](FILES.md) to browse and preview your collections, and [Media](MEDIA.md)
+for playback, subtitles, playlists and albums. Knowledge opens the local Kiwix
+reader; Maps opens CoMaps or your local raster maps. Personal knowledge/map
+records remain below their collection controls.
+
 The **Collection and source settings** link opens the existing collection
-controls, currently in German. These retain the established knowledge downloads,
-world-map management, cloud copies and extra raster-map viewer while the shared
-application views are introduced. Your local session carries across.
+controls, currently in German. These retain advanced source configuration,
+world-map management, legacy cloud copies and the extra raster-map viewer.
+Your local session carries across.
 
 ## A missing drive or connection
 
