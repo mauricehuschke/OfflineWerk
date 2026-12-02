@@ -345,7 +345,7 @@ def build(root, output):
                 if component["id"] == "core":
                     for name in ("README.md", "README.de.md", "LICENSE", "AGENTS.md", "AGENTS.de.md"):
                         copy_file(root / name, docs / name)
-                    for name in ("docs", "profiles", "packaging", "scripts", "tests"):
+                    for name in ("docs", "profiles", "packaging", "scripts", "tests", "src"):
                         shutil.copytree(root / name, docs / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo"))
                     for name in ("README.md", "README.de.md"):
                         copy_file(root / "catalogs" / name, docs / "catalogs" / name)

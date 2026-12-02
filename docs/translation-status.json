@@ -145,14 +145,20 @@
     {
       "english": "docs/maintainers/BUILD.md",
       "german": "docs/maintainers/BUILD.de.md",
-      "english_sha256": "51163c0628cecc8e4866187fd0e4924e3582513ac3d57cd95c74795b9789cce4",
-      "german_sha256": "06f8296f1f29a69fb6c5fa7457391b45120c78b2246d58e643a2da8b504c084a"
+      "english_sha256": "9001712ffbdd0210b3e8a751e878ffe3cc2c68ff086c9a7675b2de42f7c1925b",
+      "german_sha256": "8865399e60f25916dcd59e566a2ca9eed584c2830db6cb15c96d8e1bd9c22306"
     },
     {
       "english": "docs/maintainers/CLOUD_ENGINE.md",
       "german": "docs/maintainers/CLOUD_ENGINE.de.md",
       "english_sha256": "cb8696bc1dbc9d3f3f09c1be5030662392fc9379593720827319887f0e6c0712",
       "german_sha256": "800c0a4a0dbce0e70c989e0e9daf4c583a776b4117049910e6983ec17f7a3aad"
+    },
+    {
+      "english": "docs/maintainers/CLOUD_PLAN.md",
+      "german": "docs/maintainers/CLOUD_PLAN.de.md",
+      "english_sha256": "08cc05ee4defba976a0c666d32a4471a584cdcdc4044eabf6653e0f60b7dc6d2",
+      "german_sha256": "ff51780fd63ce7c3f340c57dcbd0779975536f5592c02127cdbd35a365cb25f4"
     },
     {
       "english": "docs/maintainers/COMAPS_BUILD.md",
@@ -177,6 +183,12 @@
       "german": "docs/maintainers/CONTENT_PACKS.de.md",
       "english_sha256": "fc5c1abeddc5c251a1794befa3f0c48ff3878c7f2635782f1e90e6e94ca2bc6f",
       "german_sha256": "04ffaa39aad736c632eb6f51a6c04ceb303d7882b0c6a951f64b6286faed6a55"
+    },
+    {
+      "english": "docs/maintainers/CONTENT_PLAN.md",
+      "german": "docs/maintainers/CONTENT_PLAN.de.md",
+      "english_sha256": "b3eda5de57092756f0c4d97aecc74f1ac3475bebf871d76c6c5bfa205866d44e",
+      "german_sha256": "87710f06c671073c417bd8376fcec29bda99868385503af69f8e6412e3971ded"
     },
     {
       "english": "docs/maintainers/CONTENT_PROVIDERS.md",
@@ -207,6 +219,12 @@
       "german": "docs/maintainers/PLATFORM_CONTRACT.de.md",
       "english_sha256": "088c562e8deaefff7c0366a7d8190549951da96dd95b69747d161273d2c5397f",
       "german_sha256": "cac31ec482aa1acd229ef3661521940769ed468a61ce97c834dca69d70ceeb1d"
+    },
+    {
+      "english": "docs/maintainers/PLATFORM_PLAN.md",
+      "german": "docs/maintainers/PLATFORM_PLAN.de.md",
+      "english_sha256": "8224401c57cc7aa9303fadcb89e73c600fe9c0350513d39547bc99677ef5bcf4",
+      "german_sha256": "0a98ecba68708bcdcc2b86a0e5f31d8bc5278dd1a11a4c7ec92937f11244f769"
     },
     {
       "english": "docs/maintainers/RASPBERRY_PI.md",
