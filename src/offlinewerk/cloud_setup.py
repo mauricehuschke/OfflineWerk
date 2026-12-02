@@ -153,6 +153,9 @@ def main(argv=None):
     parser.add_argument('--cache-dir',required=True)
     args=parser.parse_args(argv)
     try:
+        from .memory_policy import harden_process, require_private_memory
+        harden_process()
+        require_private_memory()
         runtime=_runtime_root()
         config=Path(args.config)
         if not config.is_absolute() or not config.is_relative_to(runtime) or config.is_symlink() or not config.is_file():

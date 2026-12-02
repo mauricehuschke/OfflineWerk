@@ -62,3 +62,7 @@ mate-polkit
 pkexec
 python3-pil
 ffmpeg
+
+systemd-zram-generator
+
+xfce4-terminal

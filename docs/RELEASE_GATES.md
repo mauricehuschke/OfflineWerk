@@ -8,14 +8,16 @@ Missing evidence is never presented as completed work.
 
 ## Current claims
 
-- Source code, an application package, and build recipes are available.
+- Source code, 17 independently versioned component packages, and PC/Pi build recipes are available.
 - Automated tests exercise critical failure and transaction paths using real
   files, file locks, and HTTP sockets, together with deliberately injected device
   and network failures.
 - The CoMaps world manifest signature has been checked against actual published metadata.
 - A complete world archive has **not been downloaded** in this development environment.
-- This environment lacks an executable browser for visual acceptance testing.
-  The prepared Playwright test therefore does not constitute a passed browser test.
+- Real Chromium browser tests have exercised the dashboard, media, guided cloud
+  setup, local 3D views, language switching and mobile layouts against the local
+  test backend. Their screenshots and revision-specific results are development
+  evidence. This does not qualify the shipped Firefox desktop or physical hardware.
 - No complete ISO, installation, Secure Boot, or X270 test has been performed.
 
 Current test results are documented in the commit or PR. A manually triggered
@@ -26,6 +28,9 @@ CI workflow is prepared; only an actual run produces a CI status.
 | Gate | Procedure | Success criterion |
 |---|---|---|
 | Package | Install, upgrade, and remove the package in a fresh Debian 13 VM | Interface and services work; removal does not delete HDD data |
+| Independent components | Upgrade the full 0.1.x package to all 17 split packages, then update one app and one engine through signed bundles | No conflicting file ownership; actual dpkg versions, dependencies, app databases and rollback boundaries agree |
+| Sources | Verify exact own, APT, Flatpak and Three.js source artifacts and review licences/build instructions | Source closure is complete for the offered bytes; no URL-only or missing-source exemption |
+| Private memory | Cold-boot the installed target and inspect swap, zram backing, resume, crash dumps and managed process limits | The running guard passes; introducing persistent swap blocks private operations and locks the vault |
 | ISO | Build in a dedicated VM; boot UEFI, Secure Boot, and legacy modes separately | Every intended boot path and installer demonstrably works |
 | SSD/HDD separation | Trace application profiles, caches, downloads, and personal files | Managed user data is stored on the HDD; the SSD holds the OS, applications, and host binding |
 | Missing HDD | Cold-boot without the HDD, then mount the correct and an incorrect HDD | The OS starts; data jobs do not write to the SSD; incorrect identities are rejected |
@@ -81,6 +86,11 @@ node --check src/offlinewerk/static/app.js
 node --check src/offlinewerk/static/map.js
 bash scripts/build-deb.sh dist
 ```
+
+The [release-evidence verifier](maintainers/RELEASE_EVIDENCE.md) binds scoped
+reviewer signatures and supporting files to the exact final image, packages,
+sources and metadata. Its default trust store is empty; templates remain
+not-run. A source or browser test cannot satisfy the required physical checks.
 
 The optional browser smoke test at `tests/ui_smoke.cjs` requires a real
 Playwright/Chromium installation on the test host. It uses a controlled API

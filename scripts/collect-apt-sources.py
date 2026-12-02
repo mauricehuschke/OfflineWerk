@@ -126,7 +126,24 @@ def enable_sources(apt_dir=Path("/etc/apt")):
     return [output_list, output_deb822]
 
 
-def installed_inventory(raw):
+def own_package_declarations():
+    paths = [Path("/usr/share/offlinewerk/profiles/component-packages.json"),
+             Path(__file__).resolve().parents[1] / "profiles/component-packages.json"]
+    declaration = next((path for path in paths if path.is_file() and not path.is_symlink()), None)
+    if declaration is None:
+        raise ValueError("Die explizite OfflineWerk-Paketdeklaration fehlt")
+    profile = json.loads(declaration.read_text())
+    if profile.get("schema_version") != 1:
+        raise ValueError("Unbekannte OfflineWerk-Paketdeklaration")
+    components = profile.get("components", [])
+    core = next((entry for entry in components if entry.get("id") == "core"), {})
+    if not VERSION.fullmatch(core.get("version", "")):
+        raise ValueError("Eigene Quellpaketversion fehlt")
+    return {entry["package"]: core["version"] for entry in components}
+
+
+def installed_inventory(raw, own_packages=None):
+    own_packages = own_package_declarations() if own_packages is None else own_packages
     packages, sources = [], set()
     for line in raw.splitlines():
         fields = line.split("\t")
@@ -140,7 +157,11 @@ def installed_inventory(raw):
         source_version = source_version or binary_version
         if not PACKAGE.fullmatch(name) or not PACKAGE.fullmatch(source) or not VERSION.fullmatch(source_version):
             raise ValueError("Ungültige Paket-/Quellpaketidentität im dpkg-Inventar")
-        own = name == "offlinewerk"
+        own = name in own_packages
+        if own and (source != "offlinewerk" or source_version != own_packages[name]):
+            raise ValueError("Eigenes Binärpaket verweist auf eine unerwartete Quellidentität")
+        if not own and source == "offlinewerk":
+            raise ValueError("Nicht deklariertes Binärpaket beansprucht die eigenen Quellen")
         packages.append({"binary_package": binary, "binary_version": binary_version,
                          "architecture": arch, "source_package": source,
                          "source_version": source_version, "own_source": own})
@@ -185,13 +206,24 @@ def collect(output, *, add_sources=False):
     output.mkdir(parents=True, exist_ok=True)
     inventory = {"schema_version": 1, "complete": False,
                  "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                 "excluded_own_source_packages": ["offlinewerk"], "files": []}
+                 "excluded_own_source_packages": [], "files": []}
     try:
         if add_sources:
             enable_sources()
         command(["/usr/bin/apt-get", *APT_SECURITY, "update"])
         raw = command(["/usr/bin/dpkg-query", "-W", "-f=${db:Status-Status}\t${binary:Package}\t${Version}\t${source:Package}\t${source:Version}\t${Architecture}\n"], capture=True).stdout
         packages, sources = installed_inventory(raw)
+        own_packages = {entry["binary_package"].split(":", 1)[0] for entry in packages if entry["own_source"]}
+        if own_packages != set(own_package_declarations()):
+            raise ValueError("Das vollständige eigene Komponentenpaket-Set wurde nicht installiert")
+        own_receipt = Path("/usr/share/offlinewerk/build/component-source-inputs.json")
+        if not own_receipt.is_file() or own_receipt.is_symlink():
+            raise ValueError("Der genaue Quellnachweis der eigenen Pakete fehlt")
+        own_source = json.loads(own_receipt.read_text())
+        if own_source.get("schema_version") != 1 or own_source.get("source_package") != "offlinewerk" or not re.fullmatch(r"[a-f0-9]{64}", own_source.get("sha256", "")):
+            raise ValueError("Der eigene Quellnachweis ist ungültig")
+        inventory["excluded_own_source_packages"] = sorted(own_packages)
+        inventory["own_source_receipt"] = own_source
         (output / "packages.tsv").write_text(raw, encoding="utf-8")
         inventory["packages"] = packages
         inventory["source_packages"] = [{"name": name, "version": version} for name, version in sources]

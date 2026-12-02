@@ -105,6 +105,11 @@
     "bundled-threejs",
     "bounded-on-demand-3d",
     "local-panorama-viewer",
-    "text-svg-fallback"
+    "text-svg-fallback",
+    "independent-debian-packages",
+    "verified-runtime-component-inventory",
+    "memory-policy-guard",
+    "packaged-bilingual-html-help",
+    "bound-release-evidence"
   ]
 }

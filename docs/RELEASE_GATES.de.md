@@ -8,13 +8,16 @@ ausgeführtes Backup. Kein fehlender Nachweis wird als erledigt angezeigt.
 
 ## Aktuelle Aussage
 
-- Quellcode, Anwendungspaket und Buildrezepte sind vorhanden.
+- Quellcode, 17 unabhängig versionierte Komponentenpakete und PC-/Pi-Buildrezepte sind vorhanden.
 - Automatisierte Tests prüfen kritische Fehler- und Transaktionspfade mit realen
   Dateien, Dateisperren, HTTP-Sockets sowie gezielt injizierten Geräte-/Netzfehlern.
 - Die CoMaps-Weltmanifest-Signatur wurde gegen reale veröffentlichte Metadaten geprüft.
 - Ein vollständiges Weltarchiv wurde in dieser Entwicklungsumgebung **nicht geladen**.
-- Ein ausführbarer Browser für eine visuelle Abnahme fehlt hier. Der vorbereitete
-  Playwright-Test ist dadurch noch kein bestandener Browsernachweis.
+- Tatsächliche Chromium-Browsertests haben Zentrale, Medien, geführte
+  Cloud-Einrichtung, lokale 3D-Ansichten, Sprachwechsel und mobile Ansichten gegen
+  das lokale Testbackend geprüft. Screenshots und revisionsbezogene Ergebnisse
+  sind Entwicklungsnachweise. Sie nehmen weder den ausgelieferten
+  Firefox-Desktop noch die tatsächliche Hardware ab.
 - Kein vollständiger ISO-/Installations-/Secure-Boot-/X270-Test wurde durchgeführt.
 
 Die aktuellen Testergebnisse sind im Commit bzw. PR dokumentiert. Ein manuell
@@ -26,6 +29,9 @@ einen CI-Status.
 | Gate | Durchführung | Erfolgskriterium |
 |---|---|---|
 | Paket | Frische Debian-13-VM, Paket installieren/aktualisieren/entfernen | Oberfläche und Dienste funktionieren; Entfernung löscht keine HDD-Daten |
+| Unabhängige Komponenten | Vollständiges 0.1.x-Paket auf alle 17 getrennten Pakete anheben, anschließend eine App und eine Engine mit signierten Bündeln aktualisieren | Keine konkurrierende Dateizuständigkeit; tatsächliche dpkg-Versionen, Abhängigkeiten, App-Datenbanken und Rückkehrgrenzen stimmen überein |
+| Quellen | Genaue eigene, APT-, Flatpak- und Three.js-Quellartefakte prüfen; Lizenzen/Bauanleitungen begutachten | Vollständige Quellabdeckung für die angebotenen Bytes; keine Ausnahme durch bloße URLs oder fehlende Quellen |
+| Privater Arbeitsspeicher | Installiertes Ziel kaltstarten; Swap, zram-Backing, Resume, Absturzabbilder und Grenzen verwalteter Prozesse prüfen | Laufzeitprüfung besteht; nachträglich aktiviertes persistentes Swap sperrt private Vorgänge und den Tresor |
 | ISO | Build in eigener VM; UEFI, Secure Boot und Legacy separat booten | Alle vorgesehenen Startwege und Installer funktionieren nachweislich |
 | SSD/HDD-Trennung | Anwendungsprofile, Cache, Downloads und eigene Dateien verfolgen | Verwaltete Nutzdaten landen auf HDD; SSD hält OS/Programme/Hostbindung |
 | Fehlende HDD | Ohne HDD kaltstarten; anschließend richtige und falsche HDD einhängen | OS startet; keine Datenjobs auf SSD; falsche Kennung wird abgewiesen |
@@ -81,6 +87,11 @@ node --check src/offlinewerk/static/app.js
 node --check src/offlinewerk/static/map.js
 bash scripts/build-deb.sh dist
 ```
+
+Der [Prüfer für Freigabenachweise](maintainers/RELEASE_EVIDENCE.de.md) bindet
+abgegrenzte Prüfersignaturen und Belege an das genaue finale Image, Pakete,
+Quellen und Metadaten. Sein Standard-Vertrauensspeicher ist leer; Vorlagen bleiben
+ungetestet. Ein Quell- oder Browsertest ersetzt keine geforderten Geräteprüfungen.
 
 Der optionale Browser-Smoke-Test unter `tests/ui_smoke.cjs` benötigt eine echte
 Playwright-/Chromium-Installation auf dem Testhost. Er arbeitet mit einem

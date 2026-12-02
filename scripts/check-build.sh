@@ -10,4 +10,4 @@ while IFS= read -r -d '' script; do
         '#!/bin/sh'*) sh -n "$script" ;;
     esac
 done < <(find scripts live/auto live/config/hooks packaging/bin packaging/debian -type f -print0)
-PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_build.py' -v
+PYTHONPATH="src${PYTHONPATH:+:$PYTHONPATH}" python3 -m unittest discover -s tests -p 'test_build.py' -v

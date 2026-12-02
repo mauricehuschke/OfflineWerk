@@ -1,6 +1,11 @@
 export default function registerUpdates(k) {
   const {ctx,local,el,button,field,card,api,register,refreshStatus}=k;
   register('updates',async view=>{
+    const inventory=await api('/api/components/runtime');
+    const software=card(local('Software on this computer','Software auf diesem Rechner'),inventory.mode==='source-checkout'?local('Running from a source checkout. These declarations are not installed Debian package evidence.','Läuft aus einem Quellstand. Diese Deklarationen belegen keine installierten Debian-Pakete.'):local('Versions are checked against the installed packages.','Versionen werden gegen die installierten Pakete geprüft.'));
+    const versions=el('details');versions.append(el('summary',local('Show component versions','Komponentenversionen anzeigen')));
+    const list=el('ul');for(const item of inventory.components)list.append(el('li',`${item.package} · ${item.version}`));versions.append(list);software.append(versions);
+    for(const item of inventory.unavailable)software.append(el('p',`${item.package}: ${item.reason}`));view.append(software);
     if(!ctx.status.storage.available){view.append(el('p',local('Connect the registered data drive first.','Verbinde zuerst die registrierte Datenplatte.')));return;}
     const state=await api('/api/components/status');
     const trust=card(local('Release trust','Vertrauen in Veröffentlichungen'),state.trust==='configured'?local('Publisher keys enrolled: ','Eingetragene Herausgeberschlüssel: ')+state.enrolled_keys:local('No approved publisher key is enrolled. An administrator must verify and enroll the release public key before updates can be accepted.','Kein freigegebener Herausgeberschlüssel ist eingetragen. Ein Administrator muss den öffentlichen Veröffentlichungsschlüssel prüfen und eintragen, bevor Updates angenommen werden.'));

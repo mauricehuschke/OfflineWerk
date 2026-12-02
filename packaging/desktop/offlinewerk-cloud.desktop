@@ -1,9 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=OfflineWerk Cloudzugang
-Comment=Cloudkonto für das Offline-Archiv anmelden
-Exec=offlinewerk rclone-config
+Name=OfflineWerk cloud connections
+Name[de]=OfflineWerk Cloudzugang
+Comment=Set up protected cloud and NAS imports
+Comment[de]=Geschützte Cloud- und NAS-Importe einrichten
+Exec=offlinewerk open --view cloud
 Icon=offlinewerk
-Terminal=true
+Terminal=false
 Categories=Utility;Network;
 StartupNotify=false

@@ -147,6 +147,29 @@ class DockerBuilderTests(unittest.TestCase):
         with self.quiet(), self.assertRaisesRegex(entry.ContainerError, "17"):
             entry.run_logged([sys.executable, "-c", "raise SystemExit(17)"])
 
+    def test_explicit_runtime_source_input_is_forwarded_without_claiming_success(self):
+        sources = self.base / "runtime-sources"
+        sources.mkdir()
+        (sources / "receipt.json").write_text('{"status":"draft"}\n')
+        with self.quiet(), mock.patch.dict(os.environ, {}, clear=True), \
+             mock.patch.object(entry, "environment_preflight", return_value=({}, {})), \
+             mock.patch.object(entry, "run_logged") as run:
+            code = entry.execute("build", "pc-amd64", "source-input", source=ROOT, work=self.work,
+                                 output=self.out, runtime_sources=sources)
+        self.assertEqual(code, 1)  # No image is manufactured by the command fixture.
+        self.assertEqual(run.call_count, 2)
+        self.assertEqual(run.call_args_list[-1].args[0][-2:], ["--runtime-sources", sources])
+        report = json.loads((self.out / "source-input/run.json").read_text())
+        self.assertFalse(report["distribution_built"])
+
+    def test_source_input_requires_regular_receipt_before_starting_a_run(self):
+        sources = self.base / "runtime-sources"
+        sources.mkdir()
+        with self.assertRaises(entry.ContainerError):
+            entry.execute("build", "pc-amd64", "no-source-receipt", source=ROOT, work=self.work,
+                          output=self.out, runtime_sources=sources)
+        self.assertEqual(list(self.out.iterdir()), [])
+
     def test_owner_ids_must_be_complete_and_chown_does_not_follow_links(self):
         self.assertIsNone(entry.ownership_ids({}))
         self.assertEqual(entry.ownership_ids({"OFFLINEWERK_HOST_UID": "1000", "OFFLINEWERK_HOST_GID": "1001"}), (1000, 1001))

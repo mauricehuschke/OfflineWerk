@@ -68,6 +68,12 @@ verfügbar. Siehe [3D-Abbildungen](3D_GUIDES.de.md).
 
 ## Unabhängige Updates
 
+Prüfe unter **Updates → Komponentenversionen anzeigen** die Software dieses
+Rechners, auch bei fehlender Datenplatte. Fehlende oder inkompatible Pakete werden
+gesondert aufgeführt. Ein Quellstand ist ausdrücklich gekennzeichnet; er belegt
+keine als Debian-Pakete installierten Versionen. Das Entfernen einer Anwendung
+löscht ihre persönlichen Einträge auf der Datenplatte nicht.
+
 Öffne **Updates**, um signierte lokale Pakete zu prüfen, eine freigegebene
 Veröffentlichung zu laden, kompatible Komponenten anzuwenden oder einen
 unterbrochenen Vorgang fortzusetzen. Vor der ersten Veröffentlichung muss ein
@@ -103,6 +109,11 @@ Quellenkonfiguration, Weltkartenverwaltung, bisherige Cloud-Kopien und der
 zusätzliche Rasterkartenbetrachter verfügbar. Deine lokale Sitzung wird übernommen.
 
 ## Fehlende Platte oder Verbindung
+
+**Offline-Hilfe** öffnet die englischen oder deutschen HTML-Anleitungen aus dem
+Kernpaket. Zum Lesen sind weder Datenplatte noch Internet nötig. Ist der private
+Browser oder Zugangstresor gesperrt, folge [Speicherschutz](MEMORY_POLICY.de.md)
+und führe `offlinewerk memory-policy` aus, um die fehlgeschlagenen Prüfungen zu sehen.
 
 Dashboard und Hilfe bleiben bei fehlender Platte erreichbar. Persönliche
 Einträge und Sammlungen bleiben bis zur Rückkehr der richtigen Platte nicht

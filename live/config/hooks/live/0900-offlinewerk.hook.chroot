@@ -4,6 +4,9 @@ set -eu
 /usr/bin/python3 /usr/share/offlinewerk/scripts/apply-image-branding.py \
     --target pc-amd64 --version "$(dpkg-query -W -f='${Version}' offlinewerk)" \
     --image-context live-build --apply
+/usr/bin/python3 /usr/share/offlinewerk/scripts/apply-memory-policy.py \
+    --target pc-amd64 --image-context live-build --apply
+update-initramfs -u -k all
 # The installed system receives this deployment together with the live root.
 # The image build fails on missing payloads, wrong architecture or bad signatures.
 /usr/bin/python3 /usr/share/offlinewerk/scripts/install-comaps.py \
@@ -12,6 +15,8 @@ set -eu
 install -d -m 0755 /usr/share/offlinewerk/build
 dpkg-query -W -f='${binary:Package}\t${Version}\t${Architecture}\n' > /usr/share/offlinewerk/build/packages.tsv
 cp /etc/os-release /usr/share/offlinewerk/build/os-release
+/usr/bin/python3 /usr/share/offlinewerk/scripts/component-inventory.py \
+    --output /usr/share/offlinewerk/build/components.json
 # Each installation creates its own identity. No credentials or SSH host keys
 # from the build environment are copied into a publicly distributed image.
 rm -f /etc/ssh/ssh_host_* /var/lib/dbus/machine-id

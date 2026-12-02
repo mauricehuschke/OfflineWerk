@@ -1,6 +1,8 @@
 #!/usr/bin/python3
 """Debian entry point; system Python avoids external virtualenv coupling."""
-from offlinewerk.cli import main
+from offlinewerk.memory_policy import harden_process
 
 if __name__ == "__main__":
+    harden_process()
+    from offlinewerk.cli import main
     raise SystemExit(main())

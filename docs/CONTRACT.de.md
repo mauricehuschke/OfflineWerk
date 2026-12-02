@@ -2,16 +2,16 @@
 
 [English](CONTRACT.md) | Deutsch
 
-Status: development preview 0.1.0; keine behauptete Hardware- oder ISO-Abnahme.
+Status: development preview 0.2.0; keine behauptete Hardware- oder ISO-Abnahme.
 
-Ziel: Debian 13 (trixie) amd64, Xfce. Programme auf interner SSD; alle dauerhaften Inhaltsdaten auf registrierter externer ext4-HDD. Die Registrierung vorhandener Volumes formatiert nie. Die Vorbereitung einer anderen Platte erfordert eine frische gerätegebundene Löschbestätigung und UDisks-/polkit-Autorisierung. Keine automatische Formatierung oder unkontrollierten selbstaktualisierenden Plugins. Debian Stable/Security; CoMaps als ausdrückliche, signierte und commitgebundene Flathub-Ausnahme. Inhaltsupdates separat.
+Ziele: Debian 13 (trixie) amd64 und das eigene Raspberry-Pi-OS-13-Abbild für Pi 4 B/Pi 5 mit arm64, Xfce. Programme auf interner SSD; alle dauerhaften Inhaltsdaten auf registrierter externer ext4-HDD. Die Registrierung vorhandener Volumes formatiert nie. Die Vorbereitung einer anderen Platte erfordert eine frische gerätegebundene Löschbestätigung und UDisks-/polkit-Autorisierung. Keine automatische Formatierung oder unkontrollierten selbstaktualisierenden Plugins. Debian Stable/Security; CoMaps als ausdrückliche, signierte und commitgebundene Flathub-Ausnahme. Inhaltsupdates separat.
 
 Python-Standardbibliothek einschließlich SQLite und Debian-Pakete python3-cryptography/python3-gi; keine pip/npm-Installation für den laufenden Manager. Paket `src/offlinewerk`. Das gemeinsame Dashboard bietet englische/deutsche Bedienung; die erhaltene Sammlungsverwaltung unter `/classic` verwendet die bisherige deutsche Oberfläche.
 
 Dieser Vertrag beschreibt die Implementierungsgrenzen. Die Architektur- und
 Abnahmeunterlagen dokumentieren zusätzlich den tatsächlich geprüften Stand.
 
-Der [Nachfolgevertrag der Plattform](maintainers/PLATFORM_CONTRACT.de.md) wird in ausdrücklichen Schritten umgesetzt. Aktives Anwendungsregister, zweisprachiges Dashboard und Layout-v2/SQLite-Zustand je Anwendung beschreibt die [Anwendungsplattform](maintainers/APP_PLATFORM.de.md). Bestehender JSON-Inhalts-/Cloud-Zustand und Hostbindung bleiben erhalten. Die bestätigte Plattenvorbereitung, der verschlüsselte Tresor sowie Sicherung/Wiederherstellung sind in [Datenträgereinrichtung](STORAGE_LIFECYCLE.de.md) beschrieben. Signierte Komponentenpakete und unabhängige Aktivierung/Wiederaufnahme sind implementiert; siehe [Komponentenupdates](COMPONENT_UPDATES.de.md). Produktions-Signieridentität und unabhängige Paketveröffentlichung benötigen weiterhin die Veröffentlichungseinrichtung. Die [Hardwareabnahme](maintainers/HARDWARE_ACCEPTANCE.de.md) benötigt weiterhin Nachweise je Zielgerät.
+Der [Nachfolgevertrag der Plattform](maintainers/PLATFORM_CONTRACT.de.md) wird in ausdrücklichen Schritten umgesetzt. Aktives Anwendungsregister, zweisprachiges Dashboard und Layout-v2/SQLite-Zustand je Anwendung beschreibt die [Anwendungsplattform](maintainers/APP_PLATFORM.de.md). Bestehender JSON-Inhalts-/Cloud-Zustand und Hostbindung bleiben erhalten. Die bestätigte Plattenvorbereitung, der verschlüsselte Tresor sowie Sicherung/Wiederherstellung sind in [Datenträgereinrichtung](STORAGE_LIFECYCLE.de.md) beschrieben. Signierte Komponentenpakete und unabhängige Aktivierung/Wiederaufnahme sind implementiert; siehe [Komponentenupdates](COMPONENT_UPDATES.de.md). Siebzehn getrennt versionierte Debian-Pakete haben nun feste Zuständigkeits- und Abhängigkeitsdeklarationen. Produktions-Signieridentität und Veröffentlichung benötigen weiterhin die Veröffentlichungseinrichtung. Die [Hardwareabnahme](maintainers/HARDWARE_ACCEPTANCE.de.md) benötigt weiterhin Nachweise je Zielgerät.
 
 ## Betriebsmodell
 
@@ -84,3 +84,11 @@ Build-Skripte dürfen im aktuellen Container nichts installieren/formatieren. Er
 ## Endpunkte der Anwendungsplattform
 
 Das authentifizierte Dashboard verwendet `GET /api/platform/status`, `GET /api/apps?lang=en|de`, `GET /api/search?q=...&lang=en|de` und ausdrücklich `POST /api/platform/migrate` mit optionalem booleschem `restart`. Einträge verwenden `GET/POST /api/apps/<id>/records` und `POST /api/apps/<id>/records/delete`; Schreibvorgänge enthalten `kind`, `id`, `data` und `expected_revision`. Lesezugriffe erstellen keinen Anwendungszustand. Unbekannte/neuere Schemata blockieren Schreibzugriffe.
+
+## Installierte Komponenten, Speicherrichtlinie und lokale Hilfe
+
+Die Paketaufteilung steht in [Komponentenpakete](../profiles/component-packages.json). Der Kern startet ohne optionale Engines. `GET /api/components/runtime` meldet geschützte installierte Manifeste, geprüft gegen die tatsächlich konfigurierten dpkg-Versionen; `GET /api/frontend` listet kompatible mitgelieferte Ansichten. Ein Quellstand ist ausdrücklich gekennzeichnet und zählt niemals als installierte Debian-Abhängigkeit. Eine fehlende Komponente deaktiviert abhängige Ansichten, ohne Ersatzdaten anzulegen. Historische Update-Belege verhindern weiterhin Versionsrückschritte nach Paketentfernung. Inhalts- und ausführbare Komponenten müssen unterschiedliche IDs verwenden.
+
+`offlinewerk memory-policy` und `GET /api/status` melden die Swap-, Ruhezustands- und Speicherabbildregeln des laufenden Rechners. Tresoranlage, Entsperrung und Klartext-Leihdateien, der verwaltete private Browser sowie native Anwendungsstarts setzen diese Regeln voraus. Der verschlüsselte Tresor bleibt auf der registrierten HDD. Herausgebervertrauen und Belege gegen wiederholte alte Updates sind getrennte administratorgeschützte Daten unter `/etc/offlinewerk/` und `/var/lib/offlinewerk/component-updates/`; sie enthalten keinen Tresor-Entsperrschlüssel. Siehe [Speicherschutz](MEMORY_POLICY.de.md).
+
+`GET /api/help/index` listet die mitgelieferte HTML-Hilfe. `/guide/<name>.html` liefert ausschließlich mitgelieferte schreibgeschützte Hilfe mit deaktivierten Skripten. Beliebige Quelldateien oder persönliche HDD-Inhalte werden nicht freigegeben. Das [Release-Nachweisverfahren](maintainers/RELEASE_EVIDENCE.de.md) bindet Freigaben an ein genaues Abbild und Paket; eine Vorlage oder erfolgreiche Quellprüfung erteilt keine Veröffentlichungsgenehmigung.

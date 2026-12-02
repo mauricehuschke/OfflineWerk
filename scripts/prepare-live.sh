@@ -11,7 +11,12 @@ if [ -n "$(ls -A -- "$build_dir")" ]; then
 fi
 cp -a -- "$repo_dir/live/." "$build_dir/"
 mkdir -p -- "$build_dir/config/packages.chroot"
-"$repo_dir/scripts/build-deb.sh" "$build_dir/config/packages.chroot" >/dev/null
+"$repo_dir/scripts/build-deb.sh" "$build_dir/component-packages" >/dev/null
+cp -- "$build_dir"/component-packages/*.deb "$build_dir/config/packages.chroot/"
+mkdir -p -- "$build_dir/config/includes.binary/sources" "$build_dir/config/includes.chroot/usr/share/offlinewerk/build"
+cp -- "$build_dir/component-packages/offlinewerk-components-source.tar.xz" "$build_dir/config/includes.binary/sources/"
+cp -- "$build_dir/component-packages/packages.json" "$build_dir/config/includes.chroot/usr/share/offlinewerk/build/component-packages.json"
+cp -- "$build_dir/component-packages/source-inputs.json" "$build_dir/config/includes.chroot/usr/share/offlinewerk/build/component-source-inputs.json"
 python3 - "$repo_dir" "$build_dir" <<'PY'
 from pathlib import Path
 import os, tarfile, sys

@@ -147,6 +147,7 @@ Ein erfolgreicher Lauf erzeugt das echte ISO beziehungsweise Pi-Abbild und:
 | `guide/` | Englische und deutsche Anwenderanleitungen als HTML und Markdown |
 | `metadata/` | Paketbestand, Runtime-Nachweis und Build-Eingaben |
 | `sources/` | Eigene Quellen und eingesammelte Betriebssystemquellen |
+| `packages/` | Alle 17 unabhängig versionierten Debian-Komponentenpakete |
 | `SOURCES.md`, `SOURCES.de.md` | Lizenz- und Quellenstatus auf Englisch und Deutsch |
 
 `metadata/branding.json` protokolliert Abbildeinstellungen und Ressourcenhashes,
@@ -166,17 +167,27 @@ abbild, nicht GitHubs automatisch erzeugtes ZIP des Quellcodes.
 
 `collect-apt-sources.py` sammelt die exakten Quellen der tatsächlich installierten
 APT-Pakete und deren Copyright-Hinweise. Ein fehlendes Quellpaket gleicher Version
-führt zum Abbruch. Das eigene Paket `offlinewerk` ist ausdrücklich durch den
-mitgelieferten eigenen Quellsnapshot abgedeckt. Bei PCs läuft die zusätzliche
+führt zum Abbruch. Die 17 ausdrücklich deklarierten OfflineWerk-Pakete sind an
+ihren genauen mitgelieferten Komponenten-Quellstand gebunden. Bei PCs läuft die zusätzliche
 Sammlung nach Fertigstellung des ISO und vergrößert daher das installierte System
 nicht. Die von live-build erzeugten Quellarchive werden zusätzlich aufbewahrt.
 
-**Noch offene Release-Voraussetzung:** Die korrespondierenden Quellen aller
-mitgelieferten Flatpak-App- und Runtime-Commits müssen vollständig bereitgestellt
-und den jeweiligen Lizenzen zugeordnet werden. Manifeste, Versionslisten und
-Projekt-URLs allein ersetzen diese Quellbereitstellung nicht. Der Builder weist
-diese Lücke in `release.json`, `SOURCES.md` und `SOURCES.de.md` ausdrücklich aus. Der erzeugte
-Downloadordner ist bis dahin eine Entwicklungsausgabe zur Prüfung.
+**Freigabevoraussetzung:** Die korrespondierenden Quellen jedes enthaltenen
+Flatpak-App-/Runtime-Commits und des festgelegten Three.js-Archivs müssen
+bereitgestellt und geprüft werden. Die [Quellannahme](SOURCE_INTAKE.de.md)
+bietet einen ausführbaren Weg zum Sammeln, Prüfen und Einbinden über
+`--runtime-sources`. Ohne diese Artefakte enthält `metadata/source-closure.json`
+ausdrückliche Sperrgründe. Manifeste, Versionslisten und URLs allein schließen
+sie nicht. Der Exporter erzeugt stets eine Entwicklungsvorschau; vertrauenswürdige
+Freigabenachweise müssen zusätzlich finales Image, Komponentenpakete,
+Quellartefakte und tatsächliche Hardwareprüfungen binden.
+
+Die [Komponentenpaketanleitung](COMPONENT_PACKAGES.de.md) erklärt getrennte
+Versionen, signierte Updatebündel, installierte HTML-Anleitungen und die
+ausschließlich im Image eingerichtete Speicherrichtlinie. Konfigurationsnachweise
+belegen keinen sicheren installierten Rechner: Nach der Installation muss dessen
+Laufzeitprüfung ohne persistentes Swap, Resume-Ziel oder Verarbeitung von
+Absturzabbildern bestehen.
 
 Vor einer stabilen Veröffentlichung müssen genau die angebotenen Binärabbilder
 gebootet und installiert werden: PC mit BIOS/UEFI, Pi auf jedem zugesagten Modell,
@@ -195,8 +206,9 @@ bash scripts/check-build.sh
 bash scripts/build-deb.sh dist/package-check
 ```
 
-Der Paketbau ist ohne root und Netzwerk möglich. Für denselben Quellbaum wird
-seine Bytegleichheit geprüft. Für die vollständigen Abbilder wird keine
+Verwende ein neues oder leeres Paketausgabeverzeichnis. Der vollständige
+Paketsatz kann ohne root und Netzwerk gebaut werden; für denselben Quellbaum
+wird die Bytegleichheit jedes Pakets geprüft. Für die vollständigen Abbilder wird keine
 Bit-Reproduzierbarkeit behauptet: Die signierten Trixie-Paketquellen können neue
 Sicherheits- und Punktversionen enthalten. Ein strikt wiederholbarer Release
 benötigt zusätzlich archivierte Paketstände und einen gepflegten APT-Snapshot.

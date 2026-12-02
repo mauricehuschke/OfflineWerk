@@ -16,7 +16,7 @@ jobs:
       - name: Install validation tools
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends ca-certificates git python3 python3-markdown dpkg-dev xz-utils bash
+          apt-get install -y --no-install-recommends ca-certificates git python3 python3-markdown python3-cryptography python3-pil ffmpeg rclone nodejs dpkg-dev xz-utils bash
       - uses: actions/checkout@v4
       - name: Run unit and package checks
         run: |
@@ -26,7 +26,11 @@ jobs:
           bash scripts/build-deb.sh dist
       - uses: actions/upload-artifact@v4
         with:
-          name: offlinewerk-development-deb
-          path: dist/*.deb
+          name: offlinewerk-development-components
+          path: |
+            dist/*.deb
+            dist/packages.json
+            dist/source-inputs.json
+            dist/offlinewerk-components-source.tar.xz
           if-no-files-found: error
           retention-days: 14

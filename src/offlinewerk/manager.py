@@ -15,8 +15,7 @@ from . import __version__
 from .config import get_storage, load_config, save_config
 from .errors import OfflineError
 from .storage import list_volumes, register_volume
-from .content import ContentManager, read_json
-from .cloud import CloudManager
+from .optional import load_module
 
 TOOLS = (("kiwix", "Kiwix Server", "kiwix-serve"), ("zimcheck", "ZIM-Prüfung", "zimcheck"),
          ("rclone", "Cloud-Dateien", "rclone"), ("restic", "Versionierte Sicherung", "restic"),
@@ -28,7 +27,17 @@ def now():
 
 
 def last_job(store):
-    value = read_json(store.safe_path("state/last-job.json"), {})
+    path = store.safe_path("state/last-job.json")
+    try:
+        with path.open(encoding='utf-8') as handle:
+            raw = handle.read(8 * 1024**2 + 1)
+        if len(raw) > 8 * 1024**2:
+            raise ValueError('record too large')
+        value = json.loads(raw)
+    except FileNotFoundError:
+        value = {}
+    except (OSError, ValueError) as exc:
+        raise OfflineError('The previous job record is unreadable.', 'state_corrupt') from exc
     if not isinstance(value, dict):
         raise OfflineError("Die letzte Aufgabenmeldung ist beschädigt.", "state_corrupt")
     return value
@@ -64,7 +73,10 @@ class Manager:
         No public-internet probe is used: a LAN NAS can be reachable offline.
         Missing setup is a visible waiting state, not an automatic migration.
         """
-        from .connectors import ConnectorManager
+        connector = load_module('connectors', required=False)
+        if connector is None:
+            return {'ok': True, 'waiting': 'component_missing'}
+        ConnectorManager = connector.ConnectorManager
         if type(on_login) is not bool:
             raise OfflineError('on_login must be boolean.', 'invalid_request')
         with self._cloud_guard:
@@ -149,7 +161,10 @@ class Manager:
         return store
 
     def status(self):
-        from .navigation import runtime_status
+        from .memory_policy import status as memory_status
+        memory = memory_status()
+        if not memory['qualified']:
+            self.lock_vault()
         try:
             config = load_config(self.config_path)
             cfg_error = None
@@ -170,14 +185,16 @@ class Manager:
             self.lock_vault()
         with self._guard:
             job = copy.deepcopy(self._job)
-        navigation = runtime_status()
+        navigation_module = load_module('navigation', required=False)
+        navigation = navigation_module.runtime_status() if navigation_module else {
+            'available': False, 'compatible': False, 'reason': 'OfflineWerk Maps is not installed.'}
         navigation["running"] = self._navigation_process is not None and self._navigation_process.poll() is None
         if self._navigation_process is not None and self._navigation_process.poll() not in (None, 0):
             navigation["launch_error"] = "Der letzte Navigationsstart ist fehlgeschlagen. Details stehen auf der HDD in state/navigation.log."
             navigation["reason"] += " " + navigation["launch_error"]
         return {"version": __version__, "configured": bool(config), "storage": storage_info,
                 "job": job, "last_update": last_update, "cloud_scheduler": copy.deepcopy(self._cloud_status),
-                "navigation": navigation,
+                "navigation": navigation, "memory_policy": memory,
                 "tools": [{"id": key, "name": name, "available": bool(shutil.which(executable))}
                           for key, name, executable in TOOLS]}
 
@@ -210,12 +227,11 @@ class Manager:
         result, error = None, None
         try:
             if kind == "content":
-                result = ContentManager(store).update(ids)
+                result = load_module('content').ContentManager(store).update(ids)
             elif kind == "cloud":
-                result = CloudManager(store).run(ids)
+                result = load_module('cloud').CloudManager(store).run(ids)
             elif kind in ("world-plan", "world-update", "world-rollback", "world-refresh"):
-                from .worldmaps import WorldMapManager
-                world = WorldMapManager(store)
+                world = load_module('worldmaps').WorldMapManager(store)
                 if kind == "world-plan":
                     result = {"ok": True, **world.plan()}
                 elif kind == "world-rollback":
@@ -253,12 +269,11 @@ class Manager:
         with self._guard:
             if self._job["running"]:
                 raise OfflineError("Eine Aufgabe läuft bereits.", "busy")
-        return ContentManager(self.storage()).rollback(source_id)
+        return load_module('content').ContentManager(self.storage()).rollback(source_id)
 
     def open_navigation(self):
-        from .worldmaps import WorldMapManager
         store = self.storage()
-        status = WorldMapManager(store).status()
+        status = load_module('worldmaps').WorldMapManager(store).status()
         if not status.get("ready"):
             raise OfflineError("CoMaps und das vollständige kompatible Weltarchiv müssen zuerst eingerichtet sein.", "world_incomplete")
         with self._guard:
@@ -284,11 +299,13 @@ class Manager:
             message = "Die Laufwerksverwaltung wird geöffnet. Wähle dort den gewünschten Datenträger."
         elif tool == "cloud":
             self.storage()  # No account secrets may fall back to the system disk.
-            command = ["xfce4-terminal", "--disable-server", "--execute", sys.executable, "-m", "offlinewerk"]
+            from .memory_policy import require_private_memory
+            require_private_memory()
+            command = [sys.executable, "-m", "offlinewerk"]
             if self.config_path:
                 command.extend(["--config", str(self.config_path)])
-            command.append("rclone-config")
-            message = "Die geführte Cloud-Anmeldung wird in einem Terminal geöffnet."
+            command.extend(["open", "--view", "cloud"])
+            message = "Cloud2OfflineWerk wird im privaten Dashboard-Browser geöffnet."
         else:
             raise OfflineError("Unbekanntes Einrichtungsprogramm.", "invalid_request")
         executable = shutil.which(command[0])
@@ -333,14 +350,15 @@ class Manager:
                        "message": status["navigation"]["reason"]})
         if status["storage"]["available"]:
             store = self.storage()
-            inv = ContentManager(store).inventory()
+            content = load_module('content', required=False)
+            inv = content.ContentManager(store).inventory() if content else {'items': []}
             items = inv.get("items", [])
             for kind, label in (("zim", "Wissensarchiv"),):
                 installed = [i for i in items if i.get("kind") == kind and i.get("active_path")]
                 checks.append({"id": kind, "name": label, "ok": bool(installed),
                                "message": f"{len(installed)} aktive Archive" if installed else "Noch kein geprüftes Archiv installiert."})
-            from .worldmaps import WorldMapManager
-            world = WorldMapManager(store).status()
+            worldmaps = load_module('worldmaps', required=False)
+            world = worldmaps.WorldMapManager(store).status() if worldmaps else {}
             checks.append({"id": "world", "name": "Vollständiges Weltkartenarchiv", "ok": world.get("ready", False),
                            "message": f"{world.get('count', 0)} von {world.get('file_count', 0)} Dateien aktiv; "
                                       f"{world.get('missing_count', 0)} fehlen. " + (world.get("compatibility_reason") or "")})

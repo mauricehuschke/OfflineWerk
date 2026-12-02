@@ -106,10 +106,19 @@ class CredentialVault:
             raise
 
     def _require_unlocked(self):
+        self._private_memory()
         self._validate()
         if self._key is None or (self.clock() >= self._until and self._leases == 0):
             self.lock()
             raise OfflineError("Tresor ist gesperrt; erneut entsperren.", "vault_locked")
+
+    def _private_memory(self):
+        from .memory_policy import require_private_memory
+        try:
+            require_private_memory()
+        except OfflineError:
+            self.lock()
+            raise
 
     def _read(self):
         self._validate()
@@ -144,6 +153,7 @@ class CredentialVault:
                     "secret_count": len(self._secrets) if self._key else None}
 
     def create(self, passphrase):
+        self._private_memory()
         password = _password(passphrase)
         AESGCM, Scrypt, _ = _crypto()
         with self._mutex, self.storage.lock():
@@ -165,6 +175,7 @@ class CredentialVault:
         return self.status()
 
     def unlock(self, passphrase):
+        self._private_memory()
         password = _password(passphrase)
         AESGCM, Scrypt, InvalidTag = _crypto()
         with self._mutex:

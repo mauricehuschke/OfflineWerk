@@ -3,6 +3,8 @@ import importlib.util
 import copy
 import io
 import json
+import re
+import shutil
 from pathlib import Path
 import subprocess
 import tarfile
@@ -19,6 +21,56 @@ spec.loader.exec_module(builder)
 
 
 class DistributionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.shared = tempfile.TemporaryDirectory(prefix="offlinewerk-export-build-")
+        cls.addClassCleanup(cls.shared.cleanup)
+        cls.package_evidence = None
+
+    def real_package_evidence(self):
+        """Build/extract real packages once; no package is installed on the host."""
+        cls = type(self)
+        if cls.package_evidence is not None:
+            return cls.package_evidence
+        if not shutil.which("dpkg-deb") or importlib.util.find_spec("markdown") is None:
+            self.skipTest("dpkg-deb and python3-markdown are required for actual package/export tests")
+        directory = Path(cls.shared.name)
+        output, image_root = directory / "packages", directory / "image"
+        run = subprocess.run(["bash", str(ROOT / "scripts/build-deb.sh"), str(output)], capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        package_set = json.loads((output / "packages.json").read_text())
+        declarations = json.loads((ROOT / "profiles/component-packages.json").read_text())
+        self.assertTrue(package_set["complete"])
+        self.assertEqual(len(package_set["packages"]), 17)
+        self.assertEqual({item["id"] for item in package_set["packages"]}, set(declarations["required_image_components"]))
+        rows = []
+        for package in package_set["packages"]:
+            artifact = output / package["file"]
+            control = subprocess.run(["dpkg-deb", "--field", str(artifact)], capture_output=True, text=True, check=True).stdout
+            fields = dict(line.split(": ", 1) for line in control.splitlines() if ": " in line and not line.startswith(" "))
+            source = re.fullmatch(r"([^ ]+) \(([^)]+)\)", fields["Source"])
+            self.assertIsNotNone(source)
+            rows.append("\t".join(["installed", fields["Package"], fields["Version"], fields["Architecture"], source[1], source[2]]))
+            subprocess.run(["dpkg-deb", "--extract", str(artifact), str(image_root)], check=True)
+        raw_packages = "\n".join(rows) + "\n"
+        # The dpkg records describe these extracted packages. File checks,
+        # hashes and metadata checks use the real extraction, not fabricated
+        # component receipts or a monkeypatched verification result.
+        installed = builder.load_script("component-inventory").collect(image_root, raw_packages=raw_packages)
+        self.assertTrue(installed["complete"])
+        (image_root / "etc").mkdir(exist_ok=True)
+        (image_root / "etc/os-release").write_text("ID=debian\nVERSION_ID=13\nVERSION_CODENAME=trixie\n")
+        (image_root / "etc/fstab").write_text("# Disposable image fixture; no real mount.\n")
+        memory = builder.load_script("apply-memory-policy").configure(image_root, "pc-amd64", apply=True)
+        self.assertFalse(memory["host_swap_commands_executed"])
+        own_dir = directory / "distribution-source"
+        own_dir.mkdir()
+        source_archive = builder.own_source(own_dir)
+        cls.package_evidence = {"directory": output, "package_set": package_set, "installed": installed,
+                                "memory": memory, "raw_packages": raw_packages, "source_archive": source_archive,
+                                "source_inputs": own_dir / "source-inputs.json"}
+        return cls.package_evidence
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -121,16 +173,21 @@ class DistributionTests(unittest.TestCase):
         receipt = self.base / "receipt.json"
         receipt.write_text(json.dumps({**profile, "signatures_verified": True,
                                        "embedded_manifest_sha256": profile["source_lock"]["sha256"]}))
+        evidence = self.real_package_evidence()
         packages = self.base / "packages.tsv"
-        packages.write_text("offlinewerk\t0.1.0\tall\n")
-        source = self.base / "fixture-source.tar.xz"
-        with tarfile.open(source, "w:xz") as archive:
-            info = tarfile.TarInfo("fixture.txt")
-            info.size = 7
-            archive.addfile(info, io.BytesIO(b"fixture"))
-        (self.base / "source-inputs.json").write_text('{}\n')
+        packages.write_text(evidence["raw_packages"])
+        source = evidence["source_archive"]
+        shutil.copyfile(evidence["source_inputs"], self.base / "source-inputs.json")
+        own = evidence["package_set"]["source"]
+        component_receipt, memory_receipt = self.base / "components.json", self.base / "memory-policy.json"
+        component_receipt.write_text(json.dumps(evidence["installed"]))
+        memory_receipt.write_text(json.dumps(evidence["memory"]))
+        own_receipt, package_receipt = self.base / "component-source.json", self.base / "component-packages.json"
+        own_receipt.write_text(json.dumps(own))
+        package_receipt.write_text(json.dumps(evidence["package_set"]))
         apt_inventory = self.base / "apt-source-inventory.json"
-        apt_inventory.write_text('{"complete": true}\n')
+        apt_inventory.write_text(json.dumps({"complete": True, "own_source_receipt": own,
+            "excluded_own_source_packages": [item["package"] for item in evidence["package_set"]["packages"]]}))
         brand_manifest = ROOT / "packaging/branding/manifest.json"
         brand = json.loads(brand_manifest.read_text())
         branding = self.base / "branding.json"
@@ -146,8 +203,11 @@ class DistributionTests(unittest.TestCase):
             "user_wallpaper_preferences": "unchanged"}))
         result = {"image": str(self.image_fixture()), "architecture": "amd64",
                   "packages_inventory": str(packages), "runtime_receipt": str(receipt),
-                  "branding_receipt": str(branding),
-                  "source_inventory": str(apt_inventory), "source_artifacts": []}
+                  "branding_receipt": str(branding), "component_receipt": str(component_receipt),
+                  "memory_policy_receipt": str(memory_receipt), "component_source_receipt": str(own_receipt),
+                  "component_package_receipt": str(package_receipt), "component_packages_dir": str(evidence["directory"]),
+                  "source_inventory": str(apt_inventory),
+                  "source_artifacts": [str(evidence["directory"] / own["archive"])]}
         output = self.base / "output"
         output.mkdir()
         return result, output, source
@@ -176,6 +236,21 @@ class DistributionTests(unittest.TestCase):
         self.assertEqual(manifest["hardware_candidates"], ["thinkpad-x270"])
         self.assertTrue(manifest["successor_contract"]["runtime_enabled"])
         self.assertEqual(manifest["validation"]["branding_receipt"], "checked")
+        self.assertEqual(len(manifest["components"]), 17)
+        expected = json.loads(Path(result["component_package_receipt"]).read_text())["packages"]
+        self.assertEqual({item["id"] for item in manifest["components"]}, {item["id"] for item in expected})
+        for package in manifest["components"]:
+            artifact = output / package["file"]
+            self.assertEqual(builder.sha256(artifact), package["sha256"])
+            self.assertEqual(artifact.stat().st_size, package["size_bytes"])
+        for name, source_key in (("components.json", "component_receipt"), ("memory-policy.json", "memory_policy_receipt"),
+                                 ("component-source-inputs.json", "component_source_receipt")):
+            self.assertEqual(json.loads((output / "metadata" / name).read_text()), json.loads(Path(result[source_key]).read_text()))
+        closure = json.loads((output / "metadata/source-closure.json").read_text())
+        self.assertEqual(closure["own_source"]["status"], "complete")
+        self.assertEqual(closure["status"], "incomplete")
+        self.assertEqual({item["id"] for item in closure["blockers"]}, {"comaps-flatpak-sources", "three-corresponding-source"})
+        self.assertFalse(json.loads((output / "metadata/memory-policy.json").read_text())["runtime_validated"])
         for name in ("hardware-targets.json", "platform-contract-v2.json"):
             self.assertEqual((output / "metadata" / name).read_bytes(), (ROOT / "profiles" / name).read_bytes())
         self.assertEqual((output / "metadata/branding.json").read_bytes(), Path(result["branding_receipt"]).read_bytes())
@@ -210,6 +285,62 @@ class DistributionTests(unittest.TestCase):
             builder.export_download("pc-amd64", result, self.base, output, source)
         self.assertEqual(list(output.iterdir()), [])
 
+    def test_export_rejects_incomplete_component_receipts_before_writing(self):
+        result, output, source = self.export_fixture()
+        path = Path(result["component_receipt"])
+        original = json.loads(path.read_text())
+        for change in ("missing", "duplicate", "wrong-version", "hardware-claim"):
+            with self.subTest(change=change):
+                value = copy.deepcopy(original)
+                if change == "missing":
+                    value["components"].pop()
+                elif change == "duplicate":
+                    value["components"].append(value["components"][0])
+                elif change == "wrong-version":
+                    value["components"][0]["manifest"]["version"] = "999"
+                else:
+                    value["hardware_validated"] = True
+                path.write_text(json.dumps(value))
+                with self.assertRaises((builder.BuildError, ValueError)):
+                    builder.export_download("pc-amd64", result, self.base, output, source)
+                self.assertEqual(list(output.iterdir()), [])
+
+    def test_export_rejects_unqualified_memory_and_unbound_own_sources(self):
+        result, output, source = self.export_fixture()
+        for key, field, new in (("memory_policy_receipt", "runtime_validated", True),
+                                ("memory_policy_receipt", "swap_policy", "persistent-swap"),
+                                ("memory_policy_receipt", "configuration", []),
+                                ("component_source_receipt", "tree_sha256", "0" * 64),
+                                ("source_inventory", "excluded_own_source_packages", [])):
+            with self.subTest(key=key, field=field):
+                path = Path(result[key])
+                original = path.read_bytes()
+                value = json.loads(original)
+                value[field] = new
+                path.write_text(json.dumps(value))
+                try:
+                    with self.assertRaises(builder.BuildError):
+                        builder.export_download("pc-amd64", result, self.base, output, source)
+                    self.assertEqual(list(output.iterdir()), [])
+                finally:
+                    path.write_bytes(original)
+        result["source_artifacts"] = []
+        with self.assertRaises(builder.BuildError):
+            builder.export_download("pc-amd64", result, self.base, output, source)
+        self.assertEqual(list(output.iterdir()), [])
+
+    def test_export_rejects_changed_real_debian_package_before_writing(self):
+        result, output, source = self.export_fixture()
+        altered = self.base / "altered-packages"
+        shutil.copytree(result["component_packages_dir"], altered)
+        package = sorted(altered.glob("*.deb"))[0]
+        with package.open("ab") as stream:
+            stream.write(b"unexpected changed bytes")
+        result["component_packages_dir"] = str(altered)
+        with self.assertRaises(builder.BuildError):
+            builder.export_download("pc-amd64", result, self.base, output, source)
+        self.assertEqual(list(output.iterdir()), [])
+
     def test_candidate_profiles_cannot_activate_future_runtime_or_claim_acceptance(self):
         original_hardware = json.loads((ROOT / "profiles/hardware-targets.json").read_text())
         original_contract = json.loads((ROOT / "profiles/platform-contract-v2.json").read_text())
@@ -231,7 +362,7 @@ class DistributionTests(unittest.TestCase):
 
     def test_missing_source_does_not_finish_release(self):
         result, output, source = self.export_fixture()
-        result["source_artifacts"] = [str(self.base / "missing-source.tar")]
+        result["source_artifacts"].append(str(self.base / "missing-source.tar"))
         with mock.patch.object(builder, "render_guides"), self.assertRaises(builder.BuildError):
             builder.export_download("pc-amd64", result, self.base, output, source)
         self.assertFalse((output / "release.json").exists())
@@ -256,7 +387,12 @@ class DistributionTests(unittest.TestCase):
         builder.export_download("pc-amd64", result, self.base, output, source)
         builder.checksums(output)
         guides = list((output / "guide").glob("*.html"))
-        self.assertEqual(len(guides), len(builder.GUIDES))
+        guide_index = json.loads((output / "guide/guide-index.json").read_text())
+        self.assertFalse(guide_index["runtime_network_required"])
+        self.assertEqual({row["source"] for row in guide_index["guides"]}, {row[0] for row in builder.GUIDES})
+        self.assertEqual({path.name for path in guides}, {row["file"] for row in guide_index["html_files"]})
+        for row in guide_index["html_files"]:
+            self.assertEqual(builder.sha256(output / "guide" / row["file"]), row["sha256"])
         pages = [*guides, output / "index.html", output / "index.de.html"]
         for page in pages:
             parser = Links()
@@ -267,10 +403,12 @@ class DistributionTests(unittest.TestCase):
             self.assertIn("<h1", text)
             other = page.name.replace(".de.html", ".html") if language == "de" else page.name.replace(".html", ".de.html")
             self.assertIn(other, parser.links, (page, "missing language switch"))
+            self.assertNotIn('<script', text.lower())
             for link in parser.links:
                 url = urlsplit(link)
                 if not url.scheme and not url.netloc:
                     target = (page.parent / url.path).resolve() if url.path else page
+                    self.assertTrue(target.is_relative_to(output.resolve()), (page, "link escapes export", link))
                     self.assertTrue(target.exists(), (page, link))
                     if target.suffix == ".html":
                         other_parser = Links()

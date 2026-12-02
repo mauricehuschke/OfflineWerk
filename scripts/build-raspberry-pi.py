@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 import errno
 import fcntl
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -340,12 +341,12 @@ def regular_absolute(path, *, directory=False):
     return path
 
 
-def prepare_paths(workdir, output, deb):
+def prepare_paths(workdir, output, packages):
     workdir = regular_absolute(workdir, directory=True)
     output = regular_absolute(output, directory=True)
-    deb = regular_absolute(deb)
-    if not deb.is_file():
-        raise ValueError("OfflineWerk-.deb fehlt")
+    packages = regular_absolute(packages, directory=True)
+    if not packages.is_dir():
+        raise ValueError("Das vollständige OfflineWerk-Paketverzeichnis fehlt")
     if workdir == output or workdir in output.parents or output in workdir.parents:
         raise ValueError("Arbeits- und Ausgabeverzeichnis müssen getrennt sein")
     for path in (workdir, output):
@@ -353,7 +354,9 @@ def prepare_paths(workdir, output, deb):
             raise ValueError(f"Verzeichnis muss leer sein: {path}")
     if workdir in ROOT.parents or workdir == ROOT or output in ROOT.parents or output == ROOT:
         raise ValueError("Das Quellrepository ist kein Build-/Ausgabeverzeichnis")
-    return workdir, output, deb
+    if workdir.is_relative_to(packages) or output.is_relative_to(packages):
+        raise ValueError("Paketquellen dürfen keine Buildausgaben enthalten")
+    return workdir, output, packages
 
 
 def host_preflight():
@@ -382,9 +385,21 @@ def download(url, target):
     os.replace(temporary, target)
 
 
-def copy_input(deb, directory):
+def package_tool():
+    spec = importlib.util.spec_from_file_location("offlinewerk_pi_packages", ROOT / "scripts/build-components.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def copy_input(packages, directory, package_set=None):
+    package_set = package_set or package_tool().validate_package_set(packages, ROOT)
     directory.mkdir()
-    shutil.copyfile(deb, directory / "offlinewerk.deb")
+    (directory / "debs").mkdir()
+    for package in package_set["packages"]:
+        shutil.copyfile(packages / package["file"], directory / "debs" / package["file"])
+    shutil.copyfile(packages / "packages.json", directory / "component-packages.json")
+    shutil.copyfile(packages / "source-inputs.json", directory / "component-source-inputs.json")
     mapping = {
         ROOT / "profiles/raspberrypi-arm64.packages": "packages",
         ROOT / "scripts/collect-apt-sources.py": "collect-apt-sources.py",
@@ -479,11 +494,8 @@ def verify_image_root(root, disk_id):
 
 def build(args, profile):
     host_preflight()
-    workdir, output, deb = prepare_paths(args.workdir, args.output, args.deb)
-    fields = run(["dpkg-deb", "--field", deb, "Package", "Architecture", "Version"], capture=True).stdout
-    values = dict(line.split(": ", 1) for line in fields.splitlines() if ": " in line)
-    if values.get("Package") != "offlinewerk" or values.get("Architecture") not in {"all", "arm64"}:
-        raise ValueError("Eingabepaket ist nicht OfflineWerk/all oder OfflineWerk/arm64")
+    workdir, output, packages = prepare_paths(args.workdir, args.output, args.packages)
+    package_set = package_tool().validate_package_set(packages, ROOT)
     for path in (workdir, output):
         path.mkdir(parents=True, exist_ok=True)
     if shutil.disk_usage(workdir).free < 80 * GIB or shutil.disk_usage(output).free < 32 * GIB:
@@ -492,7 +504,7 @@ def build(args, profile):
     input_dir = workdir / "input"
     evidence = workdir / "evidence"
     evidence.mkdir()
-    copy_input(deb, input_dir)
+    copy_input(packages, input_dir, package_set)
     base = workdir / "base.img.xz"
     if args.base_image:
         source = regular_absolute(args.base_image)
@@ -565,7 +577,7 @@ def build(args, profile):
     apt_inventory = json.loads((evidence / "apt-sources/inventory.json").read_text())
     if apt_inventory.get("complete") is not True:
         raise ValueError("Korrespondierende APT-Quellen sind unvollständig")
-    version = values["Version"]
+    version = next(entry["version"] for entry in package_set["packages"] if entry["id"] == "core")
     filename_version = re.sub(r"[^A-Za-z0-9.+~-]", "_", version)
     image = output / f"offlinewerk-{filename_version}-raspberrypi-arm64.img.xz"
     temporary = output / (image.name + ".part")
@@ -575,14 +587,16 @@ def build(args, profile):
     os.replace(temporary, image)
     source_archive = output / "raspberrypi-apt-sources.tar.xz"
     run(["tar", "-cJf", source_archive, "-C", evidence, "apt-sources"])
-    own_archive = output / "raspberrypi-offlinewerk-source.tar.xz"
-    roots = [name for name in ("README.md", "README.de.md", "AGENTS.md", "AGENTS.de.md", "LICENSE", "src", "scripts", "profiles", "packaging", "live", "docs", "catalogs", "tests",
-                              "docker", "docker-compose.build.yml", ".dockerignore", ".gitattributes") if (ROOT / name).exists()]
-    run(["tar", "--exclude=__pycache__", "--exclude=*.pyc", "-cJf", own_archive, "-C", ROOT, *roots])
+    own_archive = output / "offlinewerk-components-source.tar.xz"
+    shutil.copyfile(packages / package_set["source"]["archive"], own_archive)
     for source, name in ((evidence / "apt-sources/packages.tsv", "packages.tsv"),
                          (evidence / "apt-sources/inventory.json", "source-inventory.json"),
                          (evidence / "runtime-receipt.json", "runtime-receipt.json"),
                          (evidence / "branding.json", "branding.json"),
+                         (evidence / "components.json", "components.json"),
+                         (evidence / "memory-policy.json", "memory-policy.json"),
+                         (packages / "packages.json", "component-packages.json"),
+                         (packages / "source-inputs.json", "component-source-inputs.json"),
                          (evidence / "base.info", "base.info")):
         shutil.copyfile(source, output / name)
     artifacts = sorted(path for path in output.iterdir() if path.is_file())
@@ -593,6 +607,11 @@ def build(args, profile):
         "raw_image_bytes": target_size, "models": profile["models"], "base_source": profile["base_source"],
         "packages_inventory": str(output / "packages.tsv"), "runtime_receipt": str(output / "runtime-receipt.json"),
         "branding_receipt": str(output / "branding.json"),
+        "component_receipt": str(output / "components.json"),
+        "memory_policy_receipt": str(output / "memory-policy.json"),
+        "component_package_receipt": str(output / "component-packages.json"),
+        "component_packages_dir": str(packages),
+        "component_source_receipt": str(output / "component-source-inputs.json"),
         "source_artifacts": [str(source_archive), str(own_archive)],
         "source_inventory": str(output / "source-inventory.json"),
         "hardware_validated": False, "boot_validated": False, "build_status": "image-built",
@@ -606,7 +625,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workdir", type=Path)
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--deb", type=Path)
+    parser.add_argument("--packages", type=Path, help="vollständige Ausgabe von build-deb.sh einschließlich packages.json und Quellen")
+    parser.add_argument("--deb", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--profile", type=Path, default=DEFAULT_PROFILE)
     parser.add_argument("--base-image", type=Path, help="bereits geladenes offizielles .img.xz; SHA256 bleibt verpflichtend")
     parser.add_argument("--plan", action="store_true", help="nur das geprüfte Boardprofil anzeigen")
@@ -617,8 +637,10 @@ def main(argv=None):
         if args.plan:
             print(json.dumps(profile, ensure_ascii=False, indent=2))
             return 0
-        if any(value is None for value in (args.workdir, args.output, args.deb)):
-            raise ValueError("--workdir, --output und --deb sind für den Imagebau erforderlich")
+        if args.deb is not None:
+            raise ValueError("Ein einzelnes --deb enthält seit 0.2.0 nicht alle Apps; --packages mit dem vollständigen Paketverzeichnis verwenden")
+        if any(value is None for value in (args.workdir, args.output, args.packages)):
+            raise ValueError("--workdir, --output und --packages sind für den Imagebau erforderlich")
         if not args.mount_namespace:
             host_preflight()
             # Mounts are private to the build. Only loop devices must be detached

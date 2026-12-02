@@ -200,7 +200,7 @@ def environment_preflight(builder, target, work_run, output_run, image_info):
     return info, usage
 
 
-def execute(action, target, run_id, *, source=SOURCE, work=WORK, output=OUTPUT, image_info=IMAGE_INFO):
+def execute(action, target, run_id, *, source=SOURCE, work=WORK, output=OUTPUT, image_info=IMAGE_INFO, runtime_sources=None):
     builder = load_builder(source)
     if target not in builder.TARGETS:
         raise ContainerError("Unbekanntes Buildziel.")
@@ -211,6 +211,11 @@ def execute(action, target, run_id, *, source=SOURCE, work=WORK, output=OUTPUT, 
                           "minimum_free_gib": builder.TARGETS[target]["minimum_free_gib"],
                           "privileged_container_required": True, "image_or_hardware_test": False}, indent=2))
         return 0
+    if runtime_sources is not None:
+        runtime_sources = regular_directory(Path(runtime_sources))
+        receipt = runtime_sources / "receipt.json"
+        if receipt.is_symlink() or not receipt.is_file():
+            raise ContainerError("Das optionale Runtime-Quellverzeichnis benötigt eine reguläre receipt.json.")
     owner = ownership_ids(os.environ)
     work_run, output_run = create_run(work, output, run_id)
     report = {"schema_version": 1, "run_id": run_id, "action": action, "target": target,
@@ -242,9 +247,12 @@ def execute(action, target, run_id, *, source=SOURCE, work=WORK, output=OUTPUT, 
                 report["status"] = "building"
                 write_status(status, report)
                 # The actual build runs in its own private mount namespace too.
-                run_logged(["unshare", "--mount", "--propagation", "private", sys.executable,
+                build_command = ["unshare", "--mount", "--propagation", "private", sys.executable,
                             copied / "scripts/build-distribution.py", "--target", target,
-                            "--workdir", work_run / "build", "--output", output_run / "download"])
+                            "--workdir", work_run / "build", "--output", output_run / "download"]
+                if runtime_sources is not None:
+                    build_command += ["--runtime-sources", runtime_sources]
+                run_logged(build_command)
                 release_path = output_run / "download/release.json"
                 if not release_path.is_file() or not (output_run / "download/SHA256SUMS").is_file():
                     raise ContainerError("Build meldete Erfolg, lieferte aber kein vollständiges Downloadpaket.")
@@ -285,10 +293,11 @@ def execute(action, target, run_id, *, source=SOURCE, work=WORK, output=OUTPUT, 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["build", "check", "plan"], default="build", nargs="?")
+    parser.add_argument("--runtime-sources", type=Path, help="read-only mounted corresponding-source input directory")
     args = parser.parse_args(argv)
     run_id = os.environ.get("OFFLINEWERK_RUN_ID") or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ-") + uuid.uuid4().hex[:8]
     try:
-        return execute(args.action, os.environ.get("OFFLINEWERK_TARGET", "pc-amd64"), run_id)
+        return execute(args.action, os.environ.get("OFFLINEWERK_TARGET", "pc-amd64"), run_id, runtime_sources=args.runtime_sources)
     except Exception as exc:
         print(f"Docker-Build nicht gestartet: {exc}", file=sys.stderr)
         return 1

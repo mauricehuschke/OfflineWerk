@@ -2,7 +2,7 @@
 
 English | [Deutsch](PLATFORM_CONTRACT.de.md)
 
-The [active implementation contract](../CONTRACT.md) describes the currently usable behavior. The application registry, bilingual dashboard and explicit migration to layout v2 with per-application SQLite databases are implemented; see [application platform](APP_PLATFORM.md). Other requirements in this document remain targets until their implementation and evidence exist.
+The [active implementation contract](../CONTRACT.md) describes the currently usable behavior. The application registry, bilingual dashboard and explicit migration to layout v2 with per-application SQLite databases are implemented; see [application platform](APP_PLATFORM.md). Storage lifecycle, signed component updates, files/media, guided cloud and photo imports, interactive learning packs and local Three.js views are also implemented. This contract still distinguishes implemented mechanisms from target-hardware acceptance and approved clinical content.
 
 The [machine-readable declaration](../../profiles/platform-contract-v2.json) uses `status: partial-implementation`, `runtime_enabled: true`, an explicit `implemented_capabilities` list and `replaces_current_contract: false`. This enables only the listed implemented capabilities. It does not replace hardware acceptance or public-release approval. Operational milestone tracking remains outside the repository.
 
@@ -34,10 +34,7 @@ library update; independent releases do not remove dependencies.
 
 ## 2. Component manifest obligations
 
-The following is a reserved field contract, not a live JSON schema or example
-release. No fabricated artifact URL, hash or installed capability is provided.
-The implementation introducing the format must freeze its serialization, parser
-limits and signed representation together.
+The following table records the original field obligations. The implemented wire format, parser limits and signing workflow are defined in [component maintenance](COMPONENT_UPDATES.md); installed package manifests are declared in [component packages](../../profiles/component-packages.json). Do not copy this conceptual table as a release catalog.
 
 | Proposed field | Required interpretation |
 |---|---|
@@ -99,19 +96,9 @@ must be reported as incompatible, not treated as an empty collection.
 
 ## 4. Host state, secrets and explicit exceptions
 
-Today's host configuration remains unchanged. Future protected trust state,
-minimum accepted update versions and minimal volume binding require separately
-reviewed host storage; they must not be added casually to the existing
-`host.json` schema. Personal records, profiles, downloads, caches and credentials
-remain subject to the external-volume policy, including possible swap and crash
-dump leakage.
+The minimal volume binding remains separate from administrator-owned publisher trust and anti-replay state. Runtime code and built-in documentation belong on the system disk. Personal records, profiles, downloads, caches and encrypted credentials stay on the registered external drive.
 
-The proposed portable encrypted vault is not implemented by this declaration;
-the current rclone configuration remains subject to the active contract. In the
-future default, an unlock passphrase is entered manually and kept in RAM only.
-A host-stored unlock secret needs a separately enabled exception, a documented
-location/protection/portability consequence and a removal path. A scheduled job
-does not authorize persistent secret storage.
+The portable encrypted vault is implemented. A passphrase is entered manually; active credentials and short-lived configuration leases use private RAM. The memory-policy guard checks persistent swap, hibernation and crash-dump settings before admitting credentials. No host-stored unlock secret is enabled. Legacy rclone configurations are not automatically migrated or encrypted. See [storage lifecycle](../STORAGE_LIFECYCLE.md), [cloud connections](../CLOUD_CONNECTIONS.md) and [memory protection](../MEMORY_POLICY.md).
 
 An optional small reviewed emergency library on the SSD likewise needs explicit
 consent, a declared scope and size, update behavior and removal. It is not enabled

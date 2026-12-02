@@ -2,16 +2,16 @@
 
 English | [Deutsch](CONTRACT.de.md)
 
-Status: development preview 0.1.0; no claim of completed hardware or ISO acceptance testing.
+Status: development preview 0.2.0; no claim of completed hardware or ISO acceptance testing.
 
-Target: Debian 13 (trixie) amd64, Xfce. Applications on the internal SSD; all persistent content data on a registered external ext4 HDD. Existing-volume registration never formats. Preparing a different drive requires a fresh device-bound erase confirmation and UDisks/polkit authorization. No automatic formatting or uncontrolled self-updating plugins. Debian Stable/Security; CoMaps is an explicit, signed Flathub exception pinned to specific commits. Content updates remain separate.
+Targets: Debian 13 (trixie) amd64 and the dedicated Raspberry Pi OS 13 arm64 image for Pi 4 B/Pi 5, Xfce. Applications on the internal SSD; all persistent content data on a registered external ext4 HDD. Existing-volume registration never formats. Preparing a different drive requires a fresh device-bound erase confirmation and UDisks/polkit authorization. No automatic formatting or uncontrolled self-updating plugins. Debian Stable/Security; CoMaps is an explicit, signed Flathub exception pinned to specific commits. Content updates remain separate.
 
 Python standard library including SQLite and Debian-packaged python3-cryptography/python3-gi; no pip/npm installation for the running manager. Package: `src/offlinewerk`. The common dashboard has English/German controls; the retained collection settings at `/classic` use the existing German interface.
 
 This contract defines the implementation boundaries. The architecture and
 acceptance documentation also record what has actually been verified.
 
-The [successor platform contract](maintainers/PLATFORM_CONTRACT.md) is being implemented in explicit stages. The active application registry, bilingual dashboard and layout-v2/per-application SQLite state are described in [application platform](maintainers/APP_PLATFORM.md). Legacy JSON content/cloud state and host binding are preserved. Confirmed drive preparation, the encrypted vault and backup/restore are described in [data drive setup](STORAGE_LIFECYCLE.md). Signed component bundles and independent activation/recovery are implemented; see [component updates](COMPONENT_UPDATES.md). Production signing identity and independent package publication still require release setup. [Hardware acceptance](maintainers/HARDWARE_ACCEPTANCE.md) still requires target-specific evidence.
+The [successor platform contract](maintainers/PLATFORM_CONTRACT.md) is being implemented in explicit stages. The active application registry, bilingual dashboard and layout-v2/per-application SQLite state are described in [application platform](maintainers/APP_PLATFORM.md). Legacy JSON content/cloud state and host binding are preserved. Confirmed drive preparation, the encrypted vault and backup/restore are described in [data drive setup](STORAGE_LIFECYCLE.md). Signed component bundles and independent activation/recovery are implemented; see [component updates](COMPONENT_UPDATES.md). Seventeen independently versioned Debian packages now have fixed ownership and dependency declarations. Production signing identity and publication still require release setup. [Hardware acceptance](maintainers/HARDWARE_ACCEPTANCE.md) still requires target-specific evidence.
 
 ## Operating model
 
@@ -87,3 +87,11 @@ Build scripts must not install or format anything in the current container. They
 ## Application platform endpoints
 
 The authenticated dashboard uses `GET /api/platform/status`, `GET /api/apps?lang=en|de`, `GET /api/search?q=...&lang=en|de`, and explicit `POST /api/platform/migrate` with an optional boolean `restart`. Records use `GET/POST /api/apps/<id>/records` and `POST /api/apps/<id>/records/delete`; writes carry `kind`, `id`, `data` and `expected_revision`. Reads never create application state. Unknown/newer schemas block data writes.
+
+## Installed components, memory policy and local help
+
+The package split is declared in [component packages](../profiles/component-packages.json). The core starts without optional engines. `GET /api/components/runtime` reports protected installed manifests checked against the actual configured dpkg versions; `GET /api/frontend` lists compatible packaged views. A source checkout is explicitly marked and never counts as an installed Debian dependency. An unavailable component disables its dependent views without creating replacement state. Historical update receipts still enforce downgrade protection after package removal. Content and executable component IDs must be distinct.
+
+`offlinewerk memory-policy` and `GET /api/status` report the running host's swap, hibernation and dump policy. Vault creation, unlock and plaintext leases, managed private browser launch and native application launches require that policy. The encrypted vault stays on the registered HDD. Publisher trust and anti-replay receipts are separate administrator-owned state under `/etc/offlinewerk/` and `/var/lib/offlinewerk/component-updates/`; they do not contain a vault unlock key. See [memory protection](MEMORY_POLICY.md).
+
+`GET /api/help/index` lists built-in HTML help. `/guide/<name>.html` serves only packaged read-only help with scripts disabled. It does not expose arbitrary source files or personal HDD content. The [release evidence process](maintainers/RELEASE_EVIDENCE.md) binds sign-offs to an exact image and bundle; a template or a successful source test does not grant release approval.

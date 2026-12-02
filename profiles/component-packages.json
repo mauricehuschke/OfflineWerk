@@ -1,0 +1,385 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/mauricehuschke/OfflineWerk",
+  "core_abi": {
+    "min": "0.2.0",
+    "max_exclusive": "0.3.0"
+  },
+  "data_layout": 2,
+  "state_schema": {
+    "read": [
+      1,
+      1
+    ],
+    "write": [
+      1,
+      1
+    ]
+  },
+  "source_package": "offlinewerk",
+  "license": "MIT",
+  "required_image_components": [
+    "core",
+    "dashboard",
+    "files",
+    "knowledge",
+    "maps",
+    "media",
+    "cloud",
+    "preparedness",
+    "outdoors",
+    "repair",
+    "first-aid",
+    "content",
+    "library",
+    "cloud-sync",
+    "photo-import",
+    "guides",
+    "scene3d"
+  ],
+  "components": [
+    {
+      "id": "core",
+      "type": "core",
+      "package": "offlinewerk",
+      "app_id": "dashboard",
+      "summary": "OfflineWerk platform, storage and signed component updates",
+      "depends": [
+        "python3 (>= 3.11)",
+        "python3-cryptography",
+        "python3-gi",
+        "udisks2",
+        "pkexec",
+        "util-linux",
+        "ca-certificates",
+        "openssl",
+        "systemd",
+        "dbus-user-session",
+        "dbus-daemon",
+        "xdg-utils"
+      ],
+      "recommends": [
+        "firefox-esr",
+        "libreoffice",
+        "thunar",
+        "gnome-disk-utility",
+        "cryptsetup",
+        "restic"
+      ],
+      "required": [
+        "src/offlinewerk/memory_policy.py",
+        "src/offlinewerk/runtime_components.py"
+      ],
+      "files": [],
+      "version": "0.2.0"
+    },
+    {
+      "id": "dashboard",
+      "type": "application",
+      "package": "offlinewerk-app-dashboard",
+      "app_id": "dashboard",
+      "summary": "OfflineWerk shared local dashboard",
+      "depends": [],
+      "components": [],
+      "files": [
+        "src/offlinewerk/static/dashboard.html",
+        "src/offlinewerk/static/dashboard.css",
+        "src/offlinewerk/static/dashboard.js"
+      ],
+      "entrypoint": "/dashboard.js",
+      "standalone": true,
+      "version": "0.2.0"
+    },
+    {
+      "id": "files",
+      "type": "application",
+      "package": "offlinewerk-app-files",
+      "app_id": "files",
+      "summary": "OfflineWerk file archive and local records",
+      "depends": [
+        "thunar"
+      ],
+      "components": [
+        "library"
+      ],
+      "files": [
+        "packaging/desktop/offlinewerk-files.desktop"
+      ],
+      "register": "media-view.js",
+      "version": "0.2.0"
+    },
+    {
+      "id": "knowledge",
+      "type": "application",
+      "package": "offlinewerk-app-knowledge",
+      "app_id": "knowledge",
+      "summary": "OfflineWerk offline knowledge and bookmarks",
+      "depends": [
+        "kiwix-tools",
+        "zim-tools"
+      ],
+      "components": [
+        "content",
+        "library"
+      ],
+      "files": [],
+      "register": "media-view.js",
+      "version": "0.2.0"
+    },
+    {
+      "id": "maps",
+      "type": "application",
+      "package": "offlinewerk-app-maps",
+      "app_id": "maps",
+      "summary": "OfflineWerk maps and offline navigation",
+      "depends": [
+        "qmapshack",
+        "routino",
+        "gdal-bin",
+        "flatpak",
+        "ostree",
+        "gnupg"
+      ],
+      "components": [
+        "content",
+        "library"
+      ],
+      "files": [
+        "src/offlinewerk/maps.py",
+        "src/offlinewerk/worldmaps.py",
+        "src/offlinewerk/navigation.py",
+        "src/offlinewerk/static/map.html",
+        "src/offlinewerk/static/map.js",
+        "src/offlinewerk/static/map.css",
+        "packaging/desktop/offlinewerk-maps.desktop",
+        "packaging/desktop/offlinewerk-navigation.desktop",
+        "packaging/systemd/user/offlinewerk-world.service",
+        "packaging/systemd/user/offlinewerk-world.timer",
+        "profiles/comaps*.json",
+        "profiles/flathub.flatpakrepo",
+        "catalogs/comaps.json",
+        "scripts/install-comaps.py",
+        "scripts/install-comaps.sh"
+      ],
+      "register": "media-view.js",
+      "version": "0.2.0"
+    },
+    {
+      "id": "media",
+      "type": "application",
+      "package": "offlinewerk-app-media",
+      "app_id": "media",
+      "summary": "OfflineWerk local music, pictures and video",
+      "depends": [
+        "vlc"
+      ],
+      "components": [
+        "library"
+      ],
+      "files": [],
+      "register": "media-view.js",
+      "version": "0.2.0"
+    },
+    {
+      "id": "cloud",
+      "type": "application",
+      "package": "offlinewerk-app-cloud",
+      "app_id": "cloud",
+      "summary": "Cloud2OfflineWerk guided cloud and NAS copies",
+      "depends": [],
+      "components": [
+        "cloud-sync",
+        "photo-import"
+      ],
+      "files": [
+        "src/offlinewerk/cloud_http.py",
+        "src/offlinewerk/static/cloud-view.js",
+        "src/offlinewerk/static/import-view.js",
+        "packaging/desktop/offlinewerk-cloud.desktop"
+      ],
+      "register": "cloud-view.js",
+      "extra_entrypoints": [
+        "/import-view.js"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "id": "preparedness",
+      "type": "application",
+      "package": "offlinewerk-app-preparedness",
+      "app_id": "preparedness",
+      "summary": "OfflineWerk preparedness guides and personal records",
+      "depends": [],
+      "components": [
+        "guides"
+      ],
+      "files": [],
+      "register": "instructions-view.js",
+      "version": "0.2.0"
+    },
+    {
+      "id": "outdoors",
+      "type": "application",
+      "package": "offlinewerk-app-outdoors",
+      "app_id": "outdoors",
+      "summary": "OfflineWerk outdoors guides and personal records",
+      "depends": [],
+      "components": [
+        "guides"
+      ],
+      "files": [],
+      "register": "instructions-view.js",
+      "version": "0.2.0"
+    },
+    {
+      "id": "repair",
+      "type": "application",
+      "package": "offlinewerk-app-repair",
+      "app_id": "repair",
+      "summary": "OfflineWerk repair guides and personal records",
+      "depends": [],
+      "components": [
+        "guides"
+      ],
+      "files": [],
+      "register": "instructions-view.js",
+      "version": "0.2.0"
+    },
+    {
+      "id": "first-aid",
+      "type": "application",
+      "package": "offlinewerk-app-first-aid",
+      "app_id": "first-aid",
+      "summary": "OfflineWerk first-aid guides and personal records",
+      "depends": [],
+      "components": [
+        "guides"
+      ],
+      "files": [],
+      "register": "instructions-view.js",
+      "version": "0.2.0"
+    },
+    {
+      "id": "content",
+      "type": "connector",
+      "package": "offlinewerk-connector-content",
+      "app_id": "knowledge",
+      "summary": "OfflineWerk verified content and Kiwix engine",
+      "depends": [
+        "kiwix-tools",
+        "zim-tools"
+      ],
+      "components": [],
+      "files": [
+        "src/offlinewerk/content.py",
+        "src/offlinewerk/catalog.py",
+        "catalogs/default.json",
+        "packaging/systemd/user/offlinewerk-content.service",
+        "packaging/systemd/user/offlinewerk-content.timer",
+        "packaging/systemd/user/offlinewerk-kiwix.service"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "id": "library",
+      "type": "connector",
+      "package": "offlinewerk-connector-library",
+      "app_id": "media",
+      "summary": "OfflineWerk shared file and media indexing engine",
+      "depends": [
+        "python3-pil",
+        "ffmpeg"
+      ],
+      "components": [],
+      "files": [
+        "src/offlinewerk/library.py",
+        "src/offlinewerk/media_http.py",
+        "src/offlinewerk/static/media-view.js"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "id": "cloud-sync",
+      "type": "connector",
+      "package": "offlinewerk-connector-cloud-sync",
+      "app_id": "cloud",
+      "summary": "OfflineWerk one-way rclone cloud and NAS engine",
+      "depends": [
+        "rclone",
+        "xfce4-terminal"
+      ],
+      "components": [
+        "content"
+      ],
+      "files": [
+        "src/offlinewerk/cloud.py",
+        "src/offlinewerk/connectors.py",
+        "src/offlinewerk/cloud_setup.py",
+        "src/offlinewerk/cloud_providers_extra.py",
+        "packaging/systemd/user/offlinewerk-cloud.service",
+        "packaging/systemd/user/offlinewerk-cloud.timer",
+        "packaging/systemd/user/offlinewerk-connectors.service",
+        "packaging/systemd/user/offlinewerk-connectors.timer"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "id": "photo-import",
+      "type": "connector",
+      "package": "offlinewerk-connector-photo-import",
+      "app_id": "cloud",
+      "summary": "OfflineWerk Google Photos Takeout import engine",
+      "depends": [],
+      "components": [],
+      "files": [
+        "src/offlinewerk/photo_import.py",
+        "src/offlinewerk/import_http.py"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "id": "guides",
+      "type": "connector",
+      "package": "offlinewerk-connector-guides",
+      "app_id": "preparedness",
+      "summary": "OfflineWerk signed instruction and review engine",
+      "depends": [],
+      "components": [],
+      "files": [
+        "src/offlinewerk/instructions.py",
+        "src/offlinewerk/instruction_http.py",
+        "src/offlinewerk/static/instructions-view.js",
+        "catalogs/instructions/*.json",
+        "profiles/instruction-trust.json",
+        "scripts/instruction-review.py"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "id": "scene3d",
+      "type": "connector",
+      "package": "offlinewerk-connector-scene3d",
+      "app_id": "dashboard",
+      "summary": "OfflineWerk fully local Three.js scene and fallback engine",
+      "depends": [],
+      "components": [
+        "library"
+      ],
+      "files": [
+        "src/offlinewerk/scene3d.py",
+        "src/offlinewerk/static/scene3d-view.js",
+        "src/offlinewerk/static/scene3d-models.js",
+        "src/offlinewerk/static/scene3d.css",
+        "src/offlinewerk/static/vendor/three/0.180.0/*"
+      ],
+      "required": [
+        "src/offlinewerk/static/vendor/three/0.180.0/PROVENANCE.json",
+        "src/offlinewerk/static/vendor/three/0.180.0/LICENSE",
+        "src/offlinewerk/static/vendor/three/0.180.0/three.module.min.js",
+        "src/offlinewerk/static/vendor/three/0.180.0/three.core.min.js"
+      ],
+      "entrypoint": "/scene3d-view.js",
+      "version": "0.2.0"
+    }
+  ]
+}

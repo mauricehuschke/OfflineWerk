@@ -2,7 +2,7 @@
 
 [English](PLATFORM_CONTRACT.md) | Deutsch
 
-Der [aktive Implementierungsvertrag](../CONTRACT.de.md) beschreibt den jeweils nutzbaren Stand. Das Anwendungsregister, das zweisprachige Dashboard und die ausdrückliche Migration auf Layout v2 mit eigenen SQLite-Datenbanken sind umgesetzt; siehe [Anwendungsplattform](APP_PLATFORM.de.md). Andere Anforderungen in diesem Dokument bleiben Zielvorgaben, bis ihre Implementierung und Nachweise vorliegen.
+Der [aktive Implementierungsvertrag](../CONTRACT.de.md) beschreibt den jeweils nutzbaren Stand. Das Anwendungsregister, das zweisprachige Dashboard und die ausdrückliche Migration auf Layout v2 mit eigenen SQLite-Datenbanken sind umgesetzt; siehe [Anwendungsplattform](APP_PLATFORM.de.md). Datenträgerverwaltung, signierte Komponentenupdates, Dateien/Medien, geführte Cloud- und Fotoimporte, interaktive Lernpakete und lokale Three.js-Ansichten sind ebenfalls implementiert. Dieser Vertrag unterscheidet weiterhin implementierte Mechanismen von Zielhardwareabnahme und freigegebenen medizinischen Inhalten.
 
 Die [maschinenlesbare Deklaration](../../profiles/platform-contract-v2.json) verwendet `status: partial-implementation`, `runtime_enabled: true`, eine ausdrückliche Liste `implemented_capabilities` und `replaces_current_contract: false`. Das aktiviert nur die aufgeführten implementierten Fähigkeiten. Es ersetzt keine Hardwareabnahme oder öffentliche Freigabe. Die operative Meilensteinverfolgung liegt außerhalb des Repositorys.
 
@@ -37,10 +37,7 @@ beseitigen keine Abhängigkeiten.
 
 ## 2. Anforderungen an Komponentenmanifeste
 
-Die folgenden Felder bilden einen reservierten Vertrag, kein aktives JSON-Schema
-und kein Beispielrelease. Es werden keine Artefakt-URLs, Hashes oder installierten
-Fähigkeiten erfunden. Die Implementierung, die das Format einführt, muss
-Serialisierung, Parsergrenzen und signierte Darstellung gemeinsam festlegen.
+Die folgende Tabelle hält die ursprünglichen Feldpflichten fest. Das implementierte Übertragungsformat, Parsergrenzen und Signaturverfahren stehen in [Komponentenpflege](COMPONENT_UPDATES.de.md); installierte Paketmanifeste sind in [Komponentenpakete](../../profiles/component-packages.json) deklariert. Diese Begriffstabelle ist keine Kopiervorlage für einen Release-Katalog.
 
 | Vorgeschlagenes Feld | Erforderliche Interpretation |
 |---|---|
@@ -109,21 +106,9 @@ nicht als leere Sammlung behandelt.
 
 ## 4. Hostzustand, Geheimnisse und ausdrückliche Ausnahmen
 
-Die heutige Hostkonfiguration bleibt unverändert. Künftiger geschützter
-Vertrauenszustand, minimale angenommene Update-Versionen und minimale
-Datenträgerbindung erfordern gesondert geprüfte Hostablage; sie werden nicht
-beiläufig zum bisherigen `host.json`-Schema hinzugefügt. Persönliche Einträge,
-Profile, Downloads, Caches und Zugangsdaten unterliegen weiterhin der Regel für
-den externen Datenträger, einschließlich möglicher Ablage durch Swap und
-Absturzabbilder.
+Die minimale Datenträgerbindung bleibt von administratorgeschütztem Herausgebervertrauen und Zuständen gegen wiederholte alte Updates getrennt. Laufzeitcode und mitgelieferte Dokumentation gehören auf den Systemdatenträger. Persönliche Einträge, Profile, Downloads, Caches und verschlüsselte Zugangsdaten bleiben auf der registrierten externen Platte.
 
-Der vorgeschlagene portable verschlüsselte Tresor wird durch diese Deklaration
-nicht implementiert; für die aktuelle rclone-Konfiguration gilt der aktive Vertrag.
-Im künftigen Standard wird eine Passphrase manuell eingegeben und ausschließlich
-im RAM gehalten. Ein auf dem Host gespeichertes Entsperrgeheimnis benötigt eine
-gesondert aktivierte Ausnahme mit dokumentiertem Speicherort, Schutz,
-Portabilitätsfolge und Löschmöglichkeit. Ein geplanter Job autorisiert keine
-dauerhafte Speicherung von Geheimnissen.
+Der portable verschlüsselte Tresor ist implementiert. Eine Passphrase wird manuell eingegeben; aktive Zugangsdaten und kurzlebige Konfigurations-Leihdateien verwenden privaten RAM. Die Speicherrichtlinie prüft persistenten Swap, Ruhezustand und Absturzabbilder vor der Annahme von Zugangsdaten. Es ist kein auf dem Host gespeichertes Entsperrgeheimnis aktiviert. Alte rclone-Konfigurationen werden nicht automatisch migriert oder verschlüsselt. Siehe [Datenträgerverwaltung](../STORAGE_LIFECYCLE.de.md), [Cloud-Verbindungen](../CLOUD_CONNECTIONS.de.md) und [Speicherschutz](../MEMORY_POLICY.de.md).
 
 Eine optionale kleine geprüfte Notfallbibliothek auf der SSD benötigt ebenfalls
 ausdrückliche Zustimmung, festgelegten Umfang und Größe, Update-Verhalten und

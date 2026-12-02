@@ -18,13 +18,15 @@ import urllib.request
 
 from . import __version__
 from .config import get_storage
-from .content import ContentManager
+from .optional import load_module
 from .errors import OfflineError
 from .manager import Manager
 
 
 def application_environment(storage, name):
     """Only managed launchers get HDD profiles; the operating system stays on SSD."""
+    from .memory_policy import require_private_memory
+    require_private_memory()
     storage.validate()
     env = dict(os.environ)
     paths = {"XDG_CONFIG_HOME": f"config/apps/{name}", "XDG_DATA_HOME": f"state/apps/{name}/data",
@@ -63,7 +65,7 @@ def run_managed(command, storage=None, env=None):
 
 def active_zim_paths(storage):
     paths = []
-    for item in ContentManager(storage).inventory()["items"]:
+    for item in load_module('content').ContentManager(storage).inventory()["items"]:
         if item.get("kind") == "zim" and item.get("active_path"):
             path = storage.safe_path(item["active_path"])
             if path.is_file():
@@ -131,7 +133,11 @@ def _read_ui_token(port):
     return None
 
 
-def open_interface(config_path=None, port=8090):
+def open_interface(config_path=None, port=8090, view='dashboard'):
+    from .memory_policy import require_private_memory
+    require_private_memory()
+    if view not in {'dashboard', 'cloud'}:
+        raise OfflineError('Unknown launch view.', 'invalid_request')
     firefox = shutil.which("firefox-esr") or shutil.which("firefox")
     if not firefox:
         raise OfflineError("Firefox ESR fehlt. Bitte das Debian-Paket installieren.", "tool_missing")
@@ -169,18 +175,19 @@ def open_interface(config_path=None, port=8090):
             "signon.rememberSignons": False, "browser.formfill.enable": False,
         }
         (profile / "user.js").write_text("\n".join(f"user_pref({json.dumps(k)}, {json.dumps(v)});" for k, v in preferences.items()) + "\n")
-        command = [firefox, "--no-remote", "--profile", str(profile), f"http://127.0.0.1:{port}/#token={token}"]
+        command = [firefox, "--no-remote", "--profile", str(profile), f"http://127.0.0.1:{port}/#token={token}" + ("&app=cloud" if view == "cloud" else "")]
         # The authenticated API enforces the HDD boundary for each operation.
         # The shell remains usable when that drive is absent or safely ejected.
         return run_managed(command, storage=None, env=env)
 
 
 def launch_app(storage, app, extra):
+    from .memory_policy import require_private_memory
+    require_private_memory()
     if app == "navigation":
         if extra:
             raise OfflineError("Der verwaltete Navigationsstarter akzeptiert keine zusätzlichen Optionen.", "invalid_request")
-        from .navigation import launch
-        return launch(storage)
+        return load_module('navigation').launch(storage)
     programs = {"office": "libreoffice", "maps": "qmapshack", "files": "thunar"}
     executable = shutil.which(programs[app])
     if not executable:
@@ -200,26 +207,6 @@ def launch_app(storage, app, extra):
         command.append(str(storage.safe_path("work")))
     command.extend(extra)
     return run_managed(command, storage, env)
-
-
-def configure_rclone(storage):
-    executable = shutil.which("rclone")
-    if not executable:
-        raise OfflineError("rclone ist noch nicht installiert.", "tool_missing")
-    path = storage.safe_path("config/rclone.conf")
-    env = application_environment(storage, "rclone")
-    with storage.lock():
-        if path.exists():
-            os.chmod(path, 0o600)
-        previous_umask = os.umask(0o077)
-        try:
-            code = run_managed([executable, "--config", str(path), "--cache-dir", env["XDG_CACHE_HOME"], "config"], storage, env)
-        finally:
-            os.umask(previous_umask)
-            storage.validate()
-            if path.exists():
-                os.chmod(path, 0o600)
-    return code
 
 
 def reconcile_connections(port=8090):
@@ -251,11 +238,13 @@ def parser():
     for name in ("serve", "open"):
         command = commands.add_parser(name)
         command.add_argument("--port", type=int, default=8090)
+        if name == "open":
+            command.add_argument("--view", choices=("dashboard", "cloud"), default="dashboard")
     reader = commands.add_parser("kiwix")
     reader.add_argument("--port", type=int, default=8091)
     connection_check = commands.add_parser('reconcile-connections', help='Check durable jobs through the logged-in manager')
     connection_check.add_argument('--port', type=int, default=8090)
-    for name in ("storage-ready", "status", "doctor", "rclone-config"):
+    for name in ("storage-ready", "status", "doctor", "rclone-config", "memory-policy"):
         commands.add_parser(name)
     for name in ("update", "cloud-sync"):
         command = commands.add_parser(name)
@@ -283,12 +272,21 @@ def main(argv=None):
     try:
         if os.getuid() == 0:
             raise OfflineError("OfflineWerk als normaler Desktopbenutzer starten, nicht mit sudo.", "root_forbidden")
+        from .memory_policy import harden_process
+        harden_process()
         if args.command == "serve":
             from .server import serve
             serve(args.config, args.port)
             return 0
         if args.command == "open":
-            return open_interface(args.config, args.port)
+            return open_interface(args.config, args.port, args.view)
+        if args.command == "rclone-config":
+            return open_interface(args.config, view='cloud')
+        if args.command == "memory-policy":
+            from .memory_policy import status
+            result = status()
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+            return 0 if result['qualified'] else 1
         if args.command == "kiwix":
             return supervise_kiwix(args.config, args.port)
         manager = Manager(args.config)
@@ -301,8 +299,7 @@ def main(argv=None):
         elif args.command == "attach":
             result = manager.setup({"mount_path": args.mount_path, "filesystem_uuid": args.filesystem_uuid})
         elif args.command == "world" and args.action == "status":
-            from .worldmaps import WorldMapManager
-            result = WorldMapManager(manager.storage()).status()
+            result = load_module('worldmaps').WorldMapManager(manager.storage()).status()
         elif args.command in ("update", "cloud-sync", "world"):
             kind = "world-" + args.action if args.command == "world" else "content" if args.command == "update" else "cloud"
             manager._run_job(manager.storage(), kind, getattr(args, "ids", None) or None)
@@ -314,14 +311,12 @@ def main(argv=None):
             storage = manager.storage()
             if args.command == "storage-ready":
                 return 0
-            if args.command == "rclone-config":
-                return configure_rclone(storage)
             if args.command == "app":
                 return launch_app(storage, args.app, args.arguments)
             if args.command == "import-map":
-                result = ContentManager(storage).import_local(args.path, args.id, args.title, args.sha256, kind="map")
+                result = load_module('content').ContentManager(storage).import_local(args.path, args.id, args.title, args.sha256, kind="map")
             elif args.command == "rollback":
-                result = ContentManager(storage).rollback(args.id)
+                result = load_module('content').ContentManager(storage).rollback(args.id)
             else:
                 raise OfflineError("Unbekannter Befehl.", "invalid_request")
         print(json.dumps(result, indent=2, ensure_ascii=False))

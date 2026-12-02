@@ -415,6 +415,10 @@ class SourcesAndFormats(unittest.TestCase):
 
 class CloudSafety(unittest.TestCase):
     def setUp(self):
+        from test_storage import qualified_memory_patch
+        memory = qualified_memory_patch()
+        memory.start()
+        self.addCleanup(memory.stop)
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.storage = TestStorage(self.temporary.name)

@@ -77,6 +77,9 @@ finally: server.server_close();fixture.doCleanups()
   await page.locator('#navigation').getByRole('link',{name:'Overview',exact:true}).click();
   await page.locator('#navigation').getByRole('link',{name:'Updates',exact:true}).click();
   await page.getByRole('heading',{name:'Release trust',exact:true}).waitFor();
+  await page.getByText('Running from a source checkout. These declarations are not installed Debian package evidence.',{exact:true}).waitFor();
+  await page.getByText('Show component versions',{exact:true}).click();
+  assert.equal(await page.locator('#view details li').count(),17);
   assert.equal(await page.getByRole('button',{name:'Apply verified bundle',exact:true}).isDisabled(),true);
   await page.getByText('No approved publisher key is enrolled.',{exact:false}).waitFor();
   await page.locator('#navigation').getByRole('link',{name:'Cloud2OfflineWerk',exact:true}).click();
@@ -164,7 +167,17 @@ finally: server.server_close();fixture.doCleanups()
   await page.setViewportSize({width:390,height:844});
   await page.screenshot({path:path.join(root,'artifacts/m1-dashboard-de-mobile.png'),fullPage:true});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No horizontal document overflow');
+  // UI-only policy-loss fixture. Real backend denial and session locking are
+  // covered by test_release_integration; this proves no password form appears.
+  const blockedPolicy={schema_version:1,qualified:false,reasons:[{code:'persistent_swap',message:'Synthetic browser test: persistent swap'}]};
+  for(const endpoint of ['/api/status','/api/vault/status'])await context.route('**'+endpoint,async route=>{const response=await route.fetch();const value=await response.json();await route.fulfill({response,json:{...value,memory_policy:blockedPolicy}});});
+  await page.locator('#language').selectOption('en');
+  await page.getByRole('heading',{name:'Credential protection needs attention',exact:true}).waitFor();
+  await page.locator('#navigation').getByRole('link',{name:'Data drive',exact:true}).click();
+  await page.getByText('Credential entry is blocked until this host meets the memory policy. Check offlinewerk memory-policy and the offline help.',{exact:true}).waitFor();
+  assert.equal(await page.locator('input[type=password]').count(),0);
+  await page.screenshot({path:path.join(root,'artifacts/m9-memory-guard-mobile.png'),fullPage:true});
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-  console.log('Dashboard browser acceptance passed: real API, migration, SQLite persistence, search, XSS-safe text, vault, update trust, cloud connection persistence, instruction installation/progress/clinical-gate views, actual Takeout ZIP import/metadata, actual media playback/seek/resume/playlists, file preview, EN/DE, mobile, no external requests.');
+  console.log('Dashboard browser acceptance passed: real API, migration, SQLite persistence, search, XSS-safe text, vault, update trust, seventeen source-declared component versions, cloud connection persistence, instruction installation/progress/clinical-gate views, actual Takeout ZIP import/metadata, actual media playback/seek/resume/playlists, file preview, EN/DE, mobile, password form suppressed on simulated memory-policy loss, no external requests.');
  }finally{if(browser)await browser.close();child.kill('SIGTERM');}
 })().catch(error=>{console.error(error);process.exitCode=1;});
