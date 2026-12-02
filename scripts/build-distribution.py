@@ -333,6 +333,10 @@ GUIDES = (
     ("docs/DASHBOARD.de.md", "DASHBOARD.de.html", "de"),
     ("docs/STORAGE_LIFECYCLE.md", "STORAGE_LIFECYCLE.html", "en"),
     ("docs/STORAGE_LIFECYCLE.de.md", "STORAGE_LIFECYCLE.de.html", "de"),
+    ("docs/COMPONENT_UPDATES.md", "COMPONENT_UPDATES.html", "en"),
+    ("docs/COMPONENT_UPDATES.de.md", "COMPONENT_UPDATES.de.html", "de"),
+    ("docs/maintainers/COMPONENT_UPDATES.md", "COMPONENT_ADMIN.html", "en"),
+    ("docs/maintainers/COMPONENT_UPDATES.de.md", "COMPONENT_ADMIN.de.html", "de"),
     ("catalogs/README.md", "CONTENT.html", "en"),
     ("catalogs/README.de.md", "CONTENT.de.html", "de"),
 )

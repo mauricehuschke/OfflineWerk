@@ -84,6 +84,9 @@
     "credential-vault",
     "verified-import",
     "verified-backup-restore",
-    "safe-eject"
+    "safe-eject",
+    "signed-components",
+    "offline-component-bundles",
+    "component-recovery"
   ]
 }

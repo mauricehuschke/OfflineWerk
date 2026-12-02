@@ -49,6 +49,13 @@ finds these records through each application's search interface. This is not a
 full-text search across every ZIM, video or cloud account; Kiwix and native maps
 keep their own search functions.
 
+## Independent updates
+
+Open **Updates** to inspect signed local bundles, download an approved release,
+apply compatible components or resume an interrupted transaction. The first
+release requires administrator enrollment of a verified publisher key.
+[Application and content updates](COMPONENT_UPDATES.md) explains the workflow.
+
 ## Existing collections
 
 The **Collection and source settings** link opens the existing collection

@@ -62,6 +62,11 @@ finally: server.server_close();fixture.doCleanups()
   await page.getByRole('button',{name:'Unlock',exact:true}).click();
   await page.getByText('Unlocked in this session.',{exact:true}).waitFor();
   await page.locator('#navigation').getByRole('link',{name:'Overview',exact:true}).click();
+  await page.locator('#navigation').getByRole('link',{name:'Updates',exact:true}).click();
+  await page.getByRole('heading',{name:'Release trust',exact:true}).waitFor();
+  assert.equal(await page.getByRole('button',{name:'Apply verified bundle',exact:true}).isDisabled(),true);
+  await page.getByText('No approved publisher key is enrolled.',{exact:false}).waitFor();
+  await page.locator('#navigation').getByRole('link',{name:'Overview',exact:true}).click();
   await fs.mkdir(path.join(root,'artifacts'),{recursive:true});
   await page.screenshot({path:path.join(root,'artifacts/m1-dashboard-en.png'),fullPage:true});
   await page.locator('#language').selectOption('de');

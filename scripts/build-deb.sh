@@ -29,6 +29,8 @@ mapping = {
     'packaging/icons': 'usr/share/icons/hicolor/scalable/apps',
     'packaging/branding': 'usr/share/offlinewerk/branding',
     'packaging/autostart': 'etc/xdg/autostart',
+    'packaging/helpers': 'usr/lib/offlinewerk',
+    'packaging/polkit': 'usr/share/polkit-1/actions',
 }
 for source, target in mapping.items():
     shutil.copytree(repo/source, stage/target, dirs_exist_ok=True)
@@ -49,7 +51,7 @@ if (repo/'catalogs').exists():
 shutil.copytree(repo/'profiles', stage/'usr/share/offlinewerk/profiles')
 installers = stage/'usr/share/offlinewerk/scripts'
 installers.mkdir(parents=True)
-for source in ['install-comaps.sh', 'install-comaps.py', 'apply-image-branding.py']:
+for source in ['install-comaps.sh', 'install-comaps.py', 'apply-image-branding.py', 'component-release.py']:
     shutil.copy2(repo/'scripts'/source, installers/source)
 docs = stage/'usr/share/doc/offlinewerk'
 docs.mkdir(parents=True)
@@ -65,6 +67,11 @@ shutil.copytree(repo/'profiles', docs/'profiles')
 shutil.copytree(repo/'packaging', docs/'packaging')
 (docs/'scripts').mkdir()
 shutil.copy2(repo/'scripts/apply-image-branding.py', docs/'scripts/apply-image-branding.py')
+shutil.copy2(repo/'scripts/component-release.py', docs/'scripts/component-release.py')
+trust = stage/'etc/offlinewerk/components-trust.json'
+trust.parent.mkdir(parents=True, exist_ok=True)
+shutil.copy2(repo/'profiles/components-trust.json', trust)
+(metadata/'conffiles').write_text('/etc/offlinewerk/components-trust.json\n')
 if (repo/'LICENSE').is_file():
     shutil.copy2(repo/'LICENSE', docs/'copyright')
 for name in ['postinst', 'prerm', 'postrm']:
@@ -82,7 +89,7 @@ for item in sorted(stage.rglob('*')):
     if item.is_dir():
         item.chmod(0o755)
     else:
-        executable = item.parent == stage/'usr/bin' or item.parent == metadata and item.name in {'postinst', 'prerm', 'postrm'}
+        executable = item.parent in (stage/'usr/bin', stage/'usr/lib/offlinewerk') or item.parent == metadata and item.name in {'postinst', 'prerm', 'postrm'}
         item.chmod(0o755 if executable else 0o644)
         if metadata not in item.parents:
             checksums.append(f'{hashlib.md5(item.read_bytes(), usedforsecurity=False).hexdigest()}  {item.relative_to(stage)}')

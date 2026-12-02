@@ -11,7 +11,7 @@ Python standard library including SQLite and Debian-packaged python3-cryptograph
 This contract defines the implementation boundaries. The architecture and
 acceptance documentation also record what has actually been verified.
 
-The [successor platform contract](maintainers/PLATFORM_CONTRACT.md) is being implemented in explicit stages. The active application registry, bilingual dashboard and layout-v2/per-application SQLite state are described in [application platform](maintainers/APP_PLATFORM.md). Legacy JSON content/cloud state and host binding are preserved. Confirmed drive preparation, the encrypted vault and backup/restore are described in [data drive setup](STORAGE_LIFECYCLE.md). Modular updates remain a separate capability until implemented. [Hardware acceptance](maintainers/HARDWARE_ACCEPTANCE.md) still requires target-specific evidence.
+The [successor platform contract](maintainers/PLATFORM_CONTRACT.md) is being implemented in explicit stages. The active application registry, bilingual dashboard and layout-v2/per-application SQLite state are described in [application platform](maintainers/APP_PLATFORM.md). Legacy JSON content/cloud state and host binding are preserved. Confirmed drive preparation, the encrypted vault and backup/restore are described in [data drive setup](STORAGE_LIFECYCLE.md). Signed component bundles and independent activation/recovery are implemented; see [component updates](COMPONENT_UPDATES.md). Production signing identity and independent package publication still require release setup. [Hardware acceptance](maintainers/HARDWARE_ACCEPTANCE.md) still requires target-specific evidence.
 
 ## Operating model
 

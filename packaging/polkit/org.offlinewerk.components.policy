@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>OfflineWerk</vendor>
+  <vendor_url>https://github.com/mauricehuschke/OfflineWerk</vendor_url>
+  <action id="org.offlinewerk.components.install">
+    <description>Install a signed OfflineWerk application update</description>
+    <description xml:lang="de">Ein signiertes OfflineWerk-Anwendungsupdate installieren</description>
+    <message>Administrator authentication is required to install verified OfflineWerk software.</message>
+    <message xml:lang="de">Administrator-Authentifizierung ist für die Installation geprüfter OfflineWerk-Software erforderlich.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/offlinewerk/offlinewerk-component-install</annotate>
+  </action>
+</policyconfig>

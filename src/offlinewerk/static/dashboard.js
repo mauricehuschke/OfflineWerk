@@ -48,4 +48,5 @@ async function initialize(){const fragment=new URLSearchParams(location.hash.sli
 }
 const kit={ctx,t,local,el,button,field,card,notice,showError,bytes,date,api,badge,navigate,refreshStatus,render,register};
 const storageFeature=await import('/storage-view.js');storageFeature.default(kit);
+const updatesFeature=await import('/updates-view.js');updatesFeature.default(kit);
 await initialize();

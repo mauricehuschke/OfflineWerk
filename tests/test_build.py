@@ -107,6 +107,11 @@ class BuildContractTests(unittest.TestCase):
             for path in [
                 'usr/bin/offlinewerk',
                 'usr/bin/offlinewerk-session',
+                'usr/bin/offlinewerk-components',
+                'usr/lib/offlinewerk/offlinewerk-component-install',
+                'usr/share/polkit-1/actions/org.offlinewerk.components.policy',
+                'etc/offlinewerk/components-trust.json',
+                'etc/xdg/autostart/offlinewerk-polkit.desktop',
                 'usr/lib/python3/dist-packages/offlinewerk/__init__.py',
                 'usr/lib/python3/dist-packages/offlinewerk/cli.py',
                 'usr/lib/python3/dist-packages/offlinewerk/__main__.py',

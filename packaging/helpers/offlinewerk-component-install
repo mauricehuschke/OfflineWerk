@@ -1,0 +1,15 @@
+#!/usr/bin/python3 -I
+"""Fixed polkit entry point: only a signed component bundle may be installed."""
+import json
+from pathlib import Path
+import sys
+from offlinewerk.components import install_code_bundle
+from offlinewerk.errors import OfflineError
+
+if len(sys.argv) != 2 or not Path(sys.argv[1]).is_absolute():
+    raise SystemExit("Usage: offlinewerk-component-install /absolute/bundle-directory")
+try:
+    print(json.dumps(install_code_bundle(sys.argv[1]), sort_keys=True))
+except (OfflineError, OSError, ValueError) as error:
+    print(json.dumps({"ok": False, "code": getattr(error, "code", "installation_failed")}), file=sys.stderr)
+    raise SystemExit(1)
