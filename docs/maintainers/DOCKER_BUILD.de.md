@@ -194,6 +194,35 @@ ein geprüfter Debian-13-Image-Digest festgelegt werden. Ein solcher Digest
 friert die später aus APT heruntergeladenen Pakete nicht mit ein; daraus folgt
 keine vollständige Bit-Reproduzierbarkeit.
 
+## Öffentliches Update-Vertrauen und korrespondierende Quellen mitgeben
+
+Die Hoststarter können zwei ausdrücklich gewählte Inputs nur lesend einbinden.
+Führe die [Signiereinrichtung des Herausgebers](PUBLISHING.de.md) einmal aus;
+übergib deren öffentliche Richtlinie, niemals den privaten Schlüssel. Das
+optionale Runtime-Quellverzeichnis muss den Nachweis und die genauen Archive aus
+der [Quellenannahme](SOURCE_INTAKE.de.md) enthalten.
+
+```bash
+bash scripts/build-docker.sh --target pc-amd64 \
+  --update-trust /srv/offlinewerk/publisher-public.json \
+  --runtime-sources /srv/offlinewerk/runtime-sources
+```
+
+```powershell
+.\scripts\Build-OfflineWerkDocker.ps1 -Target pc-amd64 `
+  -UpdateTrust 'D:\OfflineWerk\publisher-public.json' `
+  -RuntimeSources 'D:\OfflineWerk\runtime-sources'
+```
+
+Beide Optionen funktionieren auch mit dem Pi-Ziel auf dessen nativem
+arm64-Builder. `--plan` beziehungsweise `-Plan` zeigt die vorgesehenen nur
+lesenden Einbindungen, ohne die optionalen Inputs zu öffnen oder Docker zu
+kontaktieren. Echte Läufe lehnen fehlende/nichtreguläre Inputs ab; der
+Linux-Controller prüft das öffentliche Richtlinienschema vor der Imagearbeit.
+Die kopierte Image-Richtlinie wird erneut geprüft und in den Downloadmetadaten
+erfasst. Ohne Vertrauen entsteht ein ausdrücklich nicht eingerichtetes
+Entwicklungsimage, kein funktionierender authentifizierter Updatebezug.
+
 ## Pi-Abbild bauen
 
 Auf einem **nativen arm64-Linux-Docker-Server**:

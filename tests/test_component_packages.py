@@ -41,6 +41,12 @@ class ComponentPackageTests(unittest.TestCase):
             target = self.root / name; target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, target)
         profile = json.loads((ROOT / "profiles/component-packages.json").read_text())
+        # An explicit older synthetic baseline keeps this independent-version
+        # case stable while the actual product version continues to advance.
+        (self.root / "src/offlinewerk/__init__.py").write_text('__version__ = "0.2.0"\n')
+        profile["core_abi"]["min"] = "0.2.0"
+        for item in profile["components"]:
+            item["version"] = "0.2.0"
         profile["components"] = [copy.deepcopy(item) for item in profile["components"] if item["id"] in {"core", "library", "media"}]
         profile["required_image_components"] = [item["id"] for item in profile["components"]]
         for item in profile["components"]:

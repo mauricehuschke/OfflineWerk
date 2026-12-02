@@ -8,7 +8,7 @@ OfflineWerk OS ist ein Linux-System auf Debian-Basis, das du auf einem geeignete
 
 ## Verfügbarkeit
 
-**OfflineWerk OS 0.2.0 ist eine Vorabversion. Es gibt derzeit noch kein auf echter Hardware freigegebenes Installationsabbild zum Herunterladen.** Verwende diese Fassung noch nicht als einzige Informations- oder Navigationsquelle für einen Netzausfall.
+**OfflineWerk OS 0.2.1 ist eine Vorabversion. Es gibt derzeit noch kein auf echter Hardware freigegebenes Installationsabbild zum Herunterladen.** Verwende diese Fassung noch nicht als einzige Informations- oder Navigationsquelle für einen Netzausfall.
 
 Ein ZIP-Archiv des Repositorys oder ein als „Source code“ bezeichnetes Downloadarchiv ist kein Installationsmedium. Wenn ein installierbares Abbild freigegeben wird, werden sein Gerätetyp, sein Freigabestand und die zugehörige Prüfsumme ausdrücklich angegeben. Bis dahin steht hier kein Installationsdownload bereit.
 
@@ -84,6 +84,8 @@ Grenzen der einzelnen Anbieter.
 Öffne „OfflineWerk“, verbinde deine Datenplatte und prüfe die **Übersicht**. **Wissen**, **Karten**, **Dateien**, **Medien** und **Cloud2OfflineWerk** öffnen deine Sammlungen und Werkzeuge. Über die Sprachauswahl wechselst du zwischen Englisch und Deutsch. Erweiterte Quellen- und Weltkarteneinstellungen bleiben unter **Sammlungen und Quellen einrichten** verfügbar; diese Steuerungen sind derzeit auf Deutsch.
 
 Automatische Aktualisierungen benötigen ein eingeschaltetes Gerät, eine angemeldete Sitzung und die verfügbare Datenplatte. Cloud-Aufgaben warten zusätzlich auf das manuelle Entsperren des Tresors und eine erreichbare Quelle; ein NAS im LAN funktioniert auch ohne öffentliches Internet. Ein fehlgeschlagener Download wird nicht als neue verfügbare Archivfassung angezeigt. Wiederhole deinen praktischen Test ohne Netzwerk nach wichtigen Änderungen.
+
+Updates einer bestehenden Installation beschreibt [OfflineWerk aktuell halten](docs/MAINTENANCE.de.md). Kompatible App- und Inhaltsupdates erhalten deine Daten und benötigen kein neues Installationsabbild.
 
 ## Lizenz und Quellen
 

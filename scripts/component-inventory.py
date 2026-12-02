@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import re
@@ -77,14 +78,34 @@ def collect(root=Path("/"), *, raw_packages=None):
                 or installed.get("source_package") != "offlinewerk"
                 or installed.get("source_version") != manifest.get("source", {}).get("source_version")):
             raise ValueError("Installed component manifest, profile and dpkg identity disagree: " + component["id"])
+        overrides = []
         for entry in manifest.get("files", []):
             target = safe_path(root, entry.get("path", ""))
-            if entry["path"] in owners or not target.is_file() or target.stat().st_size != entry.get("bytes") or digest(target) != entry.get("sha256"):
+            if entry["path"] in owners or not target.is_file():
                 raise ValueError("Installed component bytes are missing, changed or multiply owned: " + str(entry.get("path")))
+            actual_hash, actual_bytes = digest(target), target.stat().st_size
+            if actual_bytes != entry.get("bytes") or actual_hash != entry.get("sha256"):
+                # The only image-selected package conffile exception is the
+                # public update policy, independently validated and recorded.
+                # Executable bytes and every other file retain exact matching.
+                if entry["path"] != "/etc/offlinewerk/components-trust.json" or component["id"] != "core":
+                    raise ValueError("Installed component bytes changed: " + entry["path"])
+                spec = importlib.util.spec_from_file_location("inventory_update_trust", Path(__file__).with_name("apply-update-trust.py"))
+                trust = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(trust)
+                receipt_path = safe_path(root, trust.RECEIPT_PATH)
+                receipt_value = json.loads(receipt_path.read_text())
+                receipt = trust.verify_receipt(receipt_path, receipt_value.get("target"))
+                policy = trust.load_policy(target, require_keys=False)
+                if actual_hash != receipt["policy_sha256"] or policy != receipt["policy"]:
+                    raise ValueError("The installed public policy differs from its image receipt.")
+                overrides.append({"path": entry["path"], "bytes": actual_bytes, "sha256": actual_hash,
+                                  "packaged_sha256": entry["sha256"], "receipt_sha256": digest(receipt_path)})
             owners.add(entry["path"])
         if not manifest.get("files"):
             raise ValueError("An installed component has no file inventory.")
-        entries.append({"manifest": manifest, "manifest_sha256": digest(path), "dpkg": installed})
+        entries.append({"manifest": manifest, "manifest_sha256": digest(path), "dpkg": installed,
+                        "configuration_overrides": overrides})
     if {entry["manifest"]["id"] for entry in entries} != set(profile["required_image_components"]):
         raise ValueError("The complete image component set was not installed.")
     return {"schema_version": 1, "complete": True, "scope": "image-installed-files-and-dpkg",
@@ -116,6 +137,16 @@ def verify_receipt(value, profile):
                 or entry.get("dpkg", {}).get("source_package") != "offlinewerk"
                 or not re.fullmatch(r"[a-f0-9]{64}", entry.get("manifest_sha256", ""))):
             raise ValueError("Component receipt does not match the reviewed package declaration.")
+        overrides = entry.get("configuration_overrides", [])
+        if not isinstance(overrides, list) or len(overrides) > 1:
+            raise ValueError("Invalid image configuration override list.")
+        for override in overrides:
+            original = next((item for item in manifest.get("files", []) if item["path"] == override.get("path")), {})
+            if (component_id != "core" or override.get("path") != "/etc/offlinewerk/components-trust.json"
+                    or not original or override.get("packaged_sha256") != original["sha256"]
+                    or type(override.get("bytes")) is not int or not 1 <= override["bytes"] <= 65536
+                    or any(not isinstance(override.get(field), str) or not re.fullmatch(r"[a-f0-9]{64}", override[field]) for field in ("sha256", "receipt_sha256"))):
+                raise ValueError("Only the separately verified public update policy may differ from packaged bytes.")
         seen.add(component_id)
     if seen != set(profile["required_image_components"]) or set(value.get("required_image_components", [])) != seen:
         raise ValueError("Installed component receipt is incomplete.")

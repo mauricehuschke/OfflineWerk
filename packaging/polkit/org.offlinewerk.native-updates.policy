@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>OfflineWerk</vendor>
+  <vendor_url>https://github.com/mauricehuschke/OfflineWerk</vendor_url>
+  <action id="org.offlinewerk.native-updates.maintain">
+    <description>Update Debian packages or the pinned offline maps application</description>
+    <description xml:lang="de">Debian-Pakete oder die festgelegte Offline-Kartenanwendung aktualisieren</description>
+    <message>Administrator authentication is required for native software maintenance.</message>
+    <message xml:lang="de">Administrator-Authentifizierung ist für die Wartung nativer Programme erforderlich.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/offlinewerk/offlinewerk-native-maintenance</annotate>
+  </action>
+</policyconfig>

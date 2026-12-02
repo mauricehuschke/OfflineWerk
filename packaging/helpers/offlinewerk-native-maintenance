@@ -1,0 +1,14 @@
+#!/usr/bin/python3 -I
+"""Fixed polkit entry point: Debian 13 maintenance and the packaged CoMaps pin."""
+import json
+import sys
+from offlinewerk.errors import OfflineError
+from offlinewerk.native_updates import ACTIONS, launch
+
+try:
+    if len(sys.argv) not in (2, 3) or sys.argv[1] not in ACTIONS or (sys.argv[1] == 'check') != (len(sys.argv) == 2):
+        raise ValueError('Invalid native maintenance arguments')
+    print(json.dumps(launch(sys.argv[1], sys.argv[2] if len(sys.argv) == 3 else None), sort_keys=True))
+except (OfflineError, OSError, ValueError) as error:
+    print(json.dumps({'ok': False, 'code': getattr(error, 'code', 'native_update_failed')}), file=sys.stderr)
+    raise SystemExit(1)

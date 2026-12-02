@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import contextlib
 import json
 import os
 from pathlib import Path
@@ -9,10 +10,12 @@ import shutil
 import subprocess
 import sys
 import threading
+import time
 from datetime import datetime, timezone
 
 from . import __version__
 from .config import get_storage, load_config, save_config
+from .components import protected_update_jobs
 from .errors import OfflineError
 from .storage import list_volumes, register_volume
 from .optional import load_module
@@ -58,6 +61,122 @@ class Manager:
         self._cloud_guard = threading.Lock()
         self._cloud_login_pending = True
         self._cloud_status = {'waiting': 'not_checked'}
+        self._updates_status = {'waiting': 'not_checked'}
+        self._updates_stop = threading.Event()
+        self._maintenance = False
+        self._requests = threading.Condition()
+        self._active_requests = 0
+        self._external_updates = {'blocked': False, 'running': False, 'recovery': [], 'jobs': []}
+        self._check_external_updates()
+
+    def _check_external_updates(self):
+        """A new login must not race a root worker left by the old session."""
+        self._external_updates = protected_update_jobs()
+        own_readonly_check = (self._job['running'] and self._job['kind'] == 'native-check'
+                             and all(job['kind'] == 'native' and job['action'] == 'check'
+                                     for job in self._external_updates['jobs']))
+        if self._external_updates['blocked'] and not own_readonly_check and not self._maintenance:
+            self.lock_vault()
+            # Do not import optional application code while APT replaces it.
+            self._maintenance_status = {'version': __version__, 'configured': False,
+                'storage': {'available': False}, 'last_update': None, 'tools': [],
+                'cloud_scheduler': {'waiting': 'maintenance'}, 'update_scheduler': {'waiting': 'maintenance'}}
+            self._maintenance = True
+        return self._external_updates
+
+    @contextlib.contextmanager
+    def request_scope(self):
+        """Drain requests already using Python code before package replacement."""
+        if not self._maintenance:
+            self._check_external_updates()
+        with self._requests:
+            tracked = not self._maintenance
+            if tracked:
+                self._active_requests += 1
+        try:
+            yield
+        finally:
+            if tracked:
+                with self._requests:
+                    self._active_requests -= 1
+                    self._requests.notify_all()
+
+    def update_channel(self):
+        from .components import ComponentUpdater
+        from .update_channel import UpdateChannel
+        return UpdateChannel(ComponentUpdater(self.storage()))
+
+    def start_update_scheduler(self):
+        """One logged-in process checks persisted due times; no root timer."""
+        def watch():
+            while not self._updates_stop.is_set():
+                try:
+                    self._updates_status = self.reconcile_updates()
+                except (OfflineError, OSError) as exc:
+                    self._updates_status = {'ok': False, 'waiting': getattr(exc, 'code', 'io_error')}
+                self._updates_stop.wait(60)
+        threading.Thread(target=watch, daemon=True, name='offlinewerk-update-scheduler').start()
+
+    def reconcile_updates(self):
+        with self._guard:
+            if self._job['running'] or self._maintenance:
+                return {'ok': True, 'waiting': 'busy'}
+        channel = self.update_channel()
+        status = channel.status()
+        if status['policy']['mode'] == 'manual':
+            return {'ok': True, 'waiting': 'manual'}
+        if status['state'].get('next_check_at', 0) > time.time():
+            return {'ok': True, 'waiting': 'not_due', 'next_check_at': status['state']['next_check_at']}
+        return self.start_action('component-scheduled', channel.reconcile)
+
+    def begin_code_update(self):
+        # APT may replace files currently imported by this process. Keep all
+        # other application APIs stopped until a fresh process is running.
+        self.lock_vault()
+        self._maintenance_status = self.status()
+        with self._requests:
+            self._maintenance = True
+            deadline = time.monotonic() + 35
+            while self._active_requests:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    self._maintenance = False
+                    raise OfflineError('Close active streams and retry the software update.', 'busy')
+                self._requests.wait(min(remaining, 1))
+
+    def component_request_allowed(self, path, *, mutate=False):
+        if not self._maintenance:
+            return
+        external = self._check_external_updates()
+        if mutate and external['running']:
+            raise OfflineError('Wait for the protected system software operation to finish.', 'busy')
+        if path == '/api/native-updates/check' and 'native' in external['recovery']:
+            return
+        if mutate and path not in {'/api/components/restart', '/api/components/recover', '/api/components/cancel'}:
+            raise OfflineError('Finish recovery and restart the interface before changing settings.', 'restart_required')
+        if path not in {'/api/status', '/api/components/status', '/api/components/policy',
+                        '/api/components/restart', '/api/components/recover', '/api/components/cancel',
+                        '/api/native-updates/status'}:
+            raise OfflineError('Software activation requires restarting the OfflineWerk interface.', 'restart_required')
+
+    def restart_interface(self):
+        if self._check_external_updates()['blocked']:
+            raise OfflineError('A protected software operation is running or needs recovery before restarting.', 'busy')
+        with self._guard:
+            if self._job['running']:
+                raise OfflineError('Wait for the current operation before restarting.', 'busy')
+        self.lock_vault()
+        # The timer runs outside this service's cgroup and survives stopping
+        # it. Arguments are fixed; no browser field becomes a command.
+        command = ['/usr/bin/systemd-run', '--user', '--collect', '--quiet', '--on-active=2s',
+                   '/usr/bin/systemctl', '--user', 'restart', 'offlinewerk-manager.service']
+        try:
+            result = subprocess.run(command, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=15, check=False)
+        except (OSError, subprocess.SubprocessError) as exc:
+            raise OfflineError('The desktop service could not be restarted.', 'restart_failed') from exc
+        if result.returncode:
+            raise OfflineError('The desktop service could not be restarted. Reopen OfflineWerk from its desktop launcher.', 'restart_failed')
+        return {'ok': True, 'restarting': True}
 
     def schedule_connection_check(self, on_login=False):
         def check():
@@ -82,7 +201,7 @@ class Manager:
         with self._cloud_guard:
             self._cloud_login_pending = self._cloud_login_pending or on_login
             with self._guard:
-                if self._job['running']:
+                if self._job['running'] or self._maintenance:
                     return {'ok': True, 'deferred': 'busy'}
             try:
                 service = ConnectorManager(self.storage(), self.vault())
@@ -137,6 +256,11 @@ class Manager:
         Destructive plans remain RAM-only and are never retried at startup.
         The callback is package code, never a request-supplied command.
         """
+        external = self._check_external_updates()
+        if external['running']:
+            raise OfflineError('A system software operation is still running or cannot be observed safely.', 'busy')
+        if self._maintenance and kind not in {'component-recover', 'component-cancel', 'native-check'}:
+            raise OfflineError('Finish recovery and restart the interface before starting another operation.', 'restart_required')
         with self._guard:
             if self._job["running"]:
                 raise OfflineError("Eine Aufgabe läuft bereits.", "busy")
@@ -161,6 +285,17 @@ class Manager:
         return store
 
     def status(self):
+        external = self._check_external_updates()
+        if self._maintenance:
+            value = copy.deepcopy(self._maintenance_status)
+            with self._guard:
+                value['job'] = copy.deepcopy(self._job)
+            if external['running']:
+                value['job'].update(running=True, kind='system-update')
+            value['protected_updates'] = external
+            value['restart_allowed'] = not external['blocked'] and not value['job']['running']
+            value['restart_required'] = True
+            return value
         from .memory_policy import status as memory_status
         memory = memory_status()
         if not memory['qualified']:
@@ -194,6 +329,7 @@ class Manager:
             navigation["reason"] += " " + navigation["launch_error"]
         return {"version": __version__, "configured": bool(config), "storage": storage_info,
                 "job": job, "last_update": last_update, "cloud_scheduler": copy.deepcopy(self._cloud_status),
+                'update_scheduler': copy.deepcopy(self._updates_status), 'restart_required': self._maintenance,
                 "navigation": navigation, "memory_policy": memory,
                 "tools": [{"id": key, "name": name, "available": bool(shutil.which(executable))}
                           for key, name, executable in TOOLS]}

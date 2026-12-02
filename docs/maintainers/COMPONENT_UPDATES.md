@@ -12,15 +12,16 @@ The [user guide](../COMPONENT_UPDATES.md) contains operational commands.
 Code remains packaged on the system disk. Content and personal state remain on
 the registered external volume. Content archives cannot install Python,
 JavaScript, shell scripts, HTML, native executables or arbitrary migration hooks.
-`migration: none` is the currently supported migration selector. A schema-changing
-update is rejected until a reviewed packaged migration path exists. Recovery
+`migration: none` preserves the database. The reviewed code-only
+`app-state-index-v1` selector adds an index without changing schema 1. An unknown
+selector or incompatible schema change is rejected. Recovery
 resumes activation; it never restores an old personal database automatically.
 
-This installer does not itself split the existing monolithic package into
-independently releasable application packages. The package production pipeline
-must produce the declared identities and ownership before publishing those
-releases. No project signing key, signed production catalog, live privileged
-installation or real target acceptance is claimed by this implementation.
+The [component package pipeline](COMPONENT_PACKAGES.md) produces 17 independent
+Debian packages with disjoint ownership. The [publisher](PUBLISHING.md) prepares
+cumulative app/engine/content catalogs, signs them with explicitly configured
+keys and publishes immutable GitHub assets plus stable channel aliases. No
+production signing key or release is created merely by installing this software.
 
 ## Packaging integration
 
@@ -38,7 +39,9 @@ root-owned resources with the package:
 
 Never replace enrolled trust with the empty template during an upgrade. No test
 key belongs in the shipped trust file. The privileged helper has exactly one
-positional input: an absolute bundle-directory path. It provides no command,
+positional input: an absolute bundle-directory path. A selected update also binds
+`--catalog-sha256` and `--components` to the complete signed catalog; neither can
+change signed metadata or select an undeclared package. It provides no command,
 trust-path, state-path or staging-path override.
 
 The hardened web service retains `NoNewPrivileges=true`. It invokes a fixed
@@ -86,7 +89,7 @@ Each component declares:
 | `content_schema` | Required integer `1` for content containers; app readers still validate their own lesson/database formats |
 | `dependencies` | Ordered prerequisites `{id, minimum, maximum?}`; missing/incompatible dependencies fail before activation |
 | `requires_capabilities` | Optional subset of `sqlite-app-state-v1`, `data-layout-v2`, `ed25519-components-v1`, `local-http-v1` |
-| `migration` | `none`, or omitted; arbitrary code and unknown selectors are rejected |
+| `migration` | `none` or omitted, or the reviewed code-only `app-state-index-v1`; arbitrary code, content-triggered migrations and unknown selectors are rejected |
 | `artifact` | Unique basename `file`, exact `bytes`, lowercase SHA-256 `sha256`, optional GitHub release HTTPS `url` |
 | `source` | Nonempty `license`, `url` and exact `revision`; a publisher declaration, not automatic license/legal clearance |
 | `package` | Required exact Debian identity for executable components |
@@ -190,10 +193,12 @@ builds a real Debian package and inspects its control data, but mocks APT,
 privilege and host-base probes inside private temporary directories. It does not
 install software on the test host.
 
-Real polkit desktop prompts, signed project release publication, independent
-package ownership, live Debian installation and PC/Pi acceptance remain required
-integration/release checks. The absence of enrolled production keys is visible
-and blocks distribution updates; tests do not establish a release identity.
+Independent package ownership is exercised by actual package builds/extraction.
+Publication uses real signed artifacts with a controlled GitHub API double;
+actual project publication and polkit desktop prompts still require their own
+acceptance. Live Debian installation and PC/Pi hardware evidence are distinct
+from these checks. Missing production trust is visible and blocks component
+updates; tests do not establish a release identity.
 
 Primary references:
 

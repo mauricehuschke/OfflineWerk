@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOTS = ("README.md", "README.de.md", "AGENTS.md", "AGENTS.de.md", "LICENSE", "pyproject.toml", "src", "catalogs", "profiles", "docs", "scripts", "packaging", "live", "tests", "docker", "docker-compose.build.yml", ".dockerignore", ".gitattributes", ".gitignore")
 VERSION = re.compile(r"[0-9][0-9A-Za-z.+~:-]*\Z")
 IDENTIFIER = re.compile(r"[a-z][a-z0-9-]{0,63}\Z")
-INSTALLED_SCRIPTS = {"apply-image-branding.py", "component-release.py", "apply-memory-policy.py", "component-inventory.py", "runtime-source-bundle.py"}
+INSTALLED_SCRIPTS = {"apply-image-branding.py", "component-release.py", "apply-memory-policy.py", "apply-update-trust.py", "component-inventory.py", "runtime-source-bundle.py", "accept-installed.py"}
 
 
 def load_script(path, name):
@@ -76,6 +76,8 @@ def profile(root):
                 or component_id in ids or component.get("package") != expected or expected in packages
                 or not VERSION.fullmatch(component.get("version", ""))):
             raise ValueError("Invalid, duplicate or unassigned component package identity.")
+        if component.get("migration", "none") not in {"none", "app-state-index-v1"}:
+            raise ValueError("Only fixed packaged state migrations may be declared.")
         ids.add(component_id)
         packages.add(expected)
     if ids != set(value.get("required_image_components", [])) or "core" not in ids:
@@ -250,7 +252,7 @@ def component_manifest(component, definition, source):
                 "version": component["version"], "app_id": component["app_id"], "base": "debian-13", "architectures": ["all"],
                 "core_api": {"min": 1, "max": 1}, "data_layout": {"min": 2, "max": 2},
                 "state_schema": {"read": {"min": 1, "max": 1}, "write": {"min": 1, "max": 1}, "after": 1},
-                "migration": "none", "dependencies": [{"id": name, "minimum": definition["core_abi"]["min"]} for name in deps],
+                "migration": component.get("migration", "none"), "dependencies": [{"id": name, "minimum": definition["core_abi"]["min"]} for name in deps],
                 "core_package_range": {"minimum": definition["core_abi"]["min"], "maximum_exclusive": definition["core_abi"]["max_exclusive"]},
                 "source": {"license": definition["license"], "url": definition["repository"],
                            "revision": source["git_revision"] or "sha256:" + source["tree_sha256"],

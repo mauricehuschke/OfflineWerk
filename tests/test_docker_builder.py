@@ -170,6 +170,25 @@ class DockerBuilderTests(unittest.TestCase):
                           output=self.out, runtime_sources=sources)
         self.assertEqual(list(self.out.iterdir()), [])
 
+    def test_public_update_policy_is_validated_and_forwarded_read_only(self):
+        from test_image_update_trust import public_policy
+        policy = self.base / "selected-trust.json"
+        policy.write_text(json.dumps(public_policy()))
+        with self.quiet(), mock.patch.dict(os.environ, {}, clear=True), \
+             mock.patch.object(entry, "environment_preflight", return_value=({}, {})), \
+             mock.patch.object(entry, "run_logged") as run:
+            code = entry.execute("build", "pc-amd64", "trust-input", source=ROOT, work=self.work,
+                                 output=self.out, update_trust=policy)
+        self.assertEqual(code, 1)  # No actual OS artifact from the subprocess fixture.
+        self.assertEqual(run.call_args_list[-1].args[0][-2:], ["--update-trust", policy])
+        value = json.loads(policy.read_text())
+        value["private_key"] = "must not be staged"
+        policy.write_text(json.dumps(value))
+        with self.assertRaises(entry.ContainerError):
+            entry.execute("build", "pc-amd64", "private-refused", source=ROOT, work=self.work,
+                          output=self.out, update_trust=policy)
+        self.assertFalse((self.out / "private-refused").exists())
+
     def test_owner_ids_must_be_complete_and_chown_does_not_follow_links(self):
         self.assertIsNone(entry.ownership_ids({}))
         self.assertEqual(entry.ownership_ids({"OFFLINEWERK_HOST_UID": "1000", "OFFLINEWERK_HOST_GID": "1001"}), (1000, 1001))

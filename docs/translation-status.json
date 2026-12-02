@@ -13,8 +13,8 @@
     {
       "english": "README.md",
       "german": "README.de.md",
-      "english_sha256": "0fe8443f3a4442fd4920b2b900a383c75edd50d8b389bf90560e0e85448999aa",
-      "german_sha256": "46b8b9dc97b21e7d71ea677dd89483112ca62109114e4dbc4c50be8546577083"
+      "english_sha256": "9aa99849ef99572fd3b5f6ba5c4cbe391166e423d170571fa7fb884486413dbc",
+      "german_sha256": "d4e60b6b0bef54f1257488fee4bd0a7fc29c2c53e84c10099739d1d646e69c3e"
     },
     {
       "english": "catalogs/README.md",
@@ -49,8 +49,8 @@
     {
       "english": "docs/COMPONENT_UPDATES.md",
       "german": "docs/COMPONENT_UPDATES.de.md",
-      "english_sha256": "61b268844f7ca588d63ca674196c13fc744aa0d49a570a03e8d8afa8925c12e7",
-      "german_sha256": "993b3b2c3e0003874771e839b1d4a61b10331ce5c4e859cb3fcf78c99d0a6160"
+      "english_sha256": "741e2c67f011801d771cd27ca1f46efb73c1e47a22c3761066c184421d19fc69",
+      "german_sha256": "38e74a103db34777554becf5735512468034af0bba25d99e684e2b42d47f1833"
     },
     {
       "english": "docs/CONTRACT.md",
@@ -81,6 +81,12 @@
       "german": "docs/INSTRUCTIONS.de.md",
       "english_sha256": "f9c4b9c572a6da2265a243412267f9a1365463a1319a8f0757aa7cf07690b07f",
       "german_sha256": "677137689e89d1d5644f83f5dff0019bc7ce9bb692320ba0aa354d328e860307"
+    },
+    {
+      "english": "docs/MAINTENANCE.md",
+      "german": "docs/MAINTENANCE.de.md",
+      "english_sha256": "d968ab12515b3001dc1ca6e5435fd9192dbd1f6e7672706fc84738ce08da378e",
+      "german_sha256": "c7c467ac131c626bb3c1de645c0ff8b2706f7ae993cd7c81c3733b0ddc0d5e9d"
     },
     {
       "english": "docs/MEDIA.md",
@@ -121,14 +127,20 @@
     {
       "english": "docs/VALIDATION.md",
       "german": "docs/VALIDATION.de.md",
-      "english_sha256": "2f4eba87210d27762a8df9c28f05ed0635765088ba7869cd22c6794b0b5b8b17",
-      "german_sha256": "404798221ff18a2163df034b76b34296d8abb2777301bc27c4fee5eb2132a5d0"
+      "english_sha256": "4a1e91f6eadbd9b9d1e432b99d42aa5c5f6227c2092b5b867e5fa33cafb5b589",
+      "german_sha256": "c8f992fe580c65e70ae72b94aa3974d22d8d1f68127bac52d24997a87bed2a54"
     },
     {
       "english": "docs/WORLD_MAPS.md",
       "german": "docs/WORLD_MAPS.de.md",
       "english_sha256": "311d5d6d1f31028fc65c67db8494dd5d4744de15aae242fad18d1a310ab509b3",
       "german_sha256": "07cbf9ed33e890d685314266f4f822e08e6f3ead8834f64601583edcc86314d4"
+    },
+    {
+      "english": "docs/maintainers/ACCEPTANCE.md",
+      "german": "docs/maintainers/ACCEPTANCE.de.md",
+      "english_sha256": "1684f4619ff6e1b260d11f64105060bd483ba0e06c5569993584cfa215058da6",
+      "german_sha256": "50a20d57a7de3198a7f049c8805eac8ad71cc6b7013c24eba8c2813bfe48f705"
     },
     {
       "english": "docs/maintainers/APP_PLATFORM.md",
@@ -145,8 +157,8 @@
     {
       "english": "docs/maintainers/BUILD.md",
       "german": "docs/maintainers/BUILD.de.md",
-      "english_sha256": "9001712ffbdd0210b3e8a751e878ffe3cc2c68ff086c9a7675b2de42f7c1925b",
-      "german_sha256": "8865399e60f25916dcd59e566a2ca9eed584c2830db6cb15c96d8e1bd9c22306"
+      "english_sha256": "6bc787d1442f09ddf2dc40d4596097f72b2d972336b5ea9ddc1cb9b09922deb3",
+      "german_sha256": "60f775ffb2058b75d2f0570452b2eaffe373c9dfee89570f97c1366a708dfaf7"
     },
     {
       "english": "docs/maintainers/CLOUD_ENGINE.md",
@@ -175,8 +187,8 @@
     {
       "english": "docs/maintainers/COMPONENT_UPDATES.md",
       "german": "docs/maintainers/COMPONENT_UPDATES.de.md",
-      "english_sha256": "d31ca2fc7a82655a623c736a3d9e120bb94532a6cc4b0ea0d0aac36116a0390f",
-      "german_sha256": "2c7d7d0084dfd8a0cb9a7d19efce32a85d4cfdb1009f19b3f2dbbb5d54bafc40"
+      "english_sha256": "d8de24c4c25b8b6f2b6575b6b85f556b1b4fa8839faa5e29f3e06da813396c6e",
+      "german_sha256": "a12bd9f372b9eb3c51ce0f81afde8d383bebc8494c29e312815ce6ac374483ca"
     },
     {
       "english": "docs/maintainers/CONTENT_PACKS.md",
@@ -199,8 +211,8 @@
     {
       "english": "docs/maintainers/DOCKER_BUILD.md",
       "german": "docs/maintainers/DOCKER_BUILD.de.md",
-      "english_sha256": "6bd80f7c73d45ff0d0f523bc776f4207fba78568d2225e01869649921807799e",
-      "german_sha256": "6debc0d128153cfb4faac36c09dee7318894957730a2e302a04ae4630c3178b6"
+      "english_sha256": "bb4ac104eedad9bff21b8ace913780ef0e7f989d655cd67fc9844d368ea9b26b",
+      "german_sha256": "be22b013d8c12860a648b078f3362016070d28056d986215e78cd3bcbf5b7204"
     },
     {
       "english": "docs/maintainers/HARDWARE_ACCEPTANCE.md",
@@ -225,6 +237,12 @@
       "german": "docs/maintainers/PLATFORM_PLAN.de.md",
       "english_sha256": "8224401c57cc7aa9303fadcb89e73c600fe9c0350513d39547bc99677ef5bcf4",
       "german_sha256": "0a98ecba68708bcdcc2b86a0e5f31d8bc5278dd1a11a4c7ec92937f11244f769"
+    },
+    {
+      "english": "docs/maintainers/PUBLISHING.md",
+      "german": "docs/maintainers/PUBLISHING.de.md",
+      "english_sha256": "549e77db3bf3f13c8686af540b3b11c3685e16bc65bf1eb2cb667abf1adb618c",
+      "german_sha256": "999daa55bbe9690445b24cb2263aae2d96c1dea55946b647fb56628d1d2d4611"
     },
     {
       "english": "docs/maintainers/RASPBERRY_PI.md",

@@ -91,6 +91,31 @@ already configured GPG key. Private keys belong neither in the repository nor
 in the image. A published checksum alone detects damaged downloads; verifying
 their origin also requires obtaining the signing key through a trusted channel.
 
+## Embed the publisher's public update policy
+
+Complete the one-time signing setup in [publishing updates](PUBLISHING.md), then
+pass only its independently verified public policy to the image builder:
+
+```bash
+sudo bash scripts/build-distribution.sh --target pc-amd64 \
+  --workdir /srv/offlinewerk/work-pc --output /srv/offlinewerk/download-pc \
+  --update-trust /srv/offlinewerk/publisher-public.json
+```
+
+The same `--update-trust` option is supported for `raspberrypi-arm64` and by the
+lower-level Pi builder. `prepare-live.sh BUILD_DIR PUBLIC_POLICY` accepts the
+public input as its optional second argument. No private signing key belongs in
+an image or source archive. The image hook validates the policy, installs it as
+an administrator-owned conffile, and records its public key identities and hash
+in `metadata/update-trust.json`. The component inventory records this one
+verified configuration difference while retaining exact checks for code files.
+
+Without a selected nonempty public policy, a development image stays explicitly
+unconfigured for component updates. This is visible in `release.json` and the
+UI. Ordinary `.deb` upgrades preserve the administrator's enrolled policy.
+See [maintaining an installed system](../MAINTENANCE.md) for the UI workflow;
+new image builds and updates to existing installations are separate operations.
+
 ## What the image contains
 
 The build freezes the current source tree, including local changes. Every

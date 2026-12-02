@@ -15,6 +15,8 @@ param(
     [ValidateSet('build', 'check', 'plan')]
     [string]$Action = 'build',
     [string]$DebianImage = 'debian:trixie-slim',
+    [string]$UpdateTrust,
+    [string]$RuntimeSources,
     [switch]$Plan,
     [switch]$Check
 )
@@ -118,7 +120,37 @@ try {
     $ComposeArguments = @('compose', '--project-name', 'offlinewerk-build', '--project-directory', $ProjectDirectory, '--file', $ComposeFile)
     $BuildArguments = $ComposeArguments + @('build', '--pull', 'builder')
     $ImageArguments = @('image', 'inspect', $ImageTag, '--format', '{{.Id}} {{.Os}} {{.Architecture}}')
-    $RunArguments = $ComposeArguments + @('run', '--rm', '--no-deps', '--name', $ContainerName, 'builder', $Action)
+    $MountArguments = @()
+    $BuilderArguments = @($Action)
+    if ($UpdateTrust) {
+        if ($UpdateTrust.IndexOfAny([char[]]"`r`n") -ge 0) { throw 'Nicht unterstuetzter Update-Policy-Pfad.' }
+        $UpdateTrust = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($UpdateTrust)
+        if ($Action -ne 'plan') {
+            $PolicyFile = Get-Item -LiteralPath $UpdateTrust -Force
+            if ($PolicyFile.PSIsContainer -or ($PolicyFile.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                throw 'Die oeffentliche Update-Policy muss eine regulaere Datei sein.'
+            }
+            $UpdateTrust = $PolicyFile.FullName
+        }
+        $MountArguments += @('--volume', "${UpdateTrust}:/inputs/components-trust.json:ro")
+        $BuilderArguments += @('--update-trust', '/inputs/components-trust.json')
+    }
+    if ($RuntimeSources) {
+        if ($RuntimeSources.IndexOfAny([char[]]"`r`n") -ge 0) { throw 'Nicht unterstuetzter Runtime-Quellpfad.' }
+        $RuntimeSources = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($RuntimeSources)
+        if ($Action -ne 'plan') {
+            $SourceDirectory = Get-Item -LiteralPath $RuntimeSources -Force
+            $SourceReceipt = Get-Item -LiteralPath (Join-Path $RuntimeSources 'receipt.json') -Force
+            if (-not $SourceDirectory.PSIsContainer -or ($SourceDirectory.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+                $SourceReceipt.PSIsContainer -or ($SourceReceipt.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                throw 'Runtime-Quellen benoetigen ein Verzeichnis mit regulaerer receipt.json.'
+            }
+            $RuntimeSources = $SourceDirectory.FullName
+        }
+        $MountArguments += @('--volume', "${RuntimeSources}:/inputs/runtime-sources:ro")
+        $BuilderArguments += @('--runtime-sources', '/inputs/runtime-sources')
+    }
+    $RunArguments = $ComposeArguments + @('run', '--rm', '--no-deps', '--name', $ContainerName) + $MountArguments + @('builder') + $BuilderArguments
 
     Write-Host "OfflineWerk - Ziel $Target - Aktion $Action"
     Write-Host "Laufkennung: $RunId"

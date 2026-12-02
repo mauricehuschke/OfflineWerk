@@ -2,7 +2,7 @@
 
 English | [Deutsch](VALIDATION.de.md)
 
-Validation update: **December 1, 2026**. This record covers the M1–M9
+Validation update: **December 2, 2026**. This record covers the M1–M10
 implementation, local application tests, browser tests and package verification.
 The image targets remain `pc-amd64` and `raspberrypi-arm64` for Pi 4 Model B and
 Pi 5. No complete operating system image was built, booted or installed on a
@@ -11,12 +11,20 @@ qualification or permission to publish an installable release.
 
 ## Current milestone checks
 
-**Integrated M9 Python suite: 446 discovered, 442 passed and 4 skipped.**
-The four skipped tests need PowerShell, which is unavailable in this environment;
-Windows/PowerShell execution is not verified by this run. All other tests,
-including rendered guide/export checks, ran. The historical 166-test result below
-belongs to an earlier source baseline. The current documentation check covers
-**37 maintained English/German pairs**.
+**Integrated M10 Python suite: 549 tests passed, with no skips**, for version
+0.2.1. Portable PowerShell 7.6.10 ran the launcher tests on Linux, including those
+previously skipped in M9. This does not establish Windows or Docker Desktop
+execution. The historical M9 result was 446 discovered, 442 passed and 4 skipped;
+the 166-test result below also belongs to its earlier baseline. The current
+documentation check covers **43 maintained English/German pairs**.
+
+After the complete test run, the current main branch’s three previously reviewed
+planning pairs and their build-guide links were retained in an additive merge
+through M0–M10. Application, runtime and test bytes remain unchanged. The
+single packaging fix in `scripts/build-components.py` includes the source tree
+under `usr/share/doc/offlinewerk/src` so the historical planning documents’
+local source links also work in the installed documentation. The
+documentation/package build gate was rerun for that combined source tree.
 
 | Area | Checks actually exercised |
 | --- | --- |
@@ -39,6 +47,39 @@ archive parsing and the browser execute within those boundaries. Graphical
 native application launches in HTTP tests are intercepted; this does not test
 VLC on a target machine, a real USB/LUKS operation or a completed provider login.
 
+## Existing-installation update acceptance
+
+The new [maintenance interface](MAINTENANCE.md) supports automatic checks,
+optional downloads/content activation and administrator-authorized code
+installation. Tests cover cumulative catalogs, skipped releases, saved policies,
+retries, signatures, exact artifact/source bytes, publication races and interrupted
+uploads. Code replacement drains active requests, pauses application APIs and
+locks the vault. New-login worker observations and fixed restart/recovery actions
+are tested. GitHub writes and systemd/polkit are explicit controlled boundaries;
+no actual graphical-session update, logout or power-loss recovery is claimed.
+
+Three actual isolated APT-solver tests checked Debian 13/security selection and
+exclusion of OfflineWerk/next-release packages. Modeled native installations cover
+exact versions, stale plans, failed indexes and post-install verification. Real
+HTTP tests protect their routes. Image tests actually extract packages and bind
+public-key enrollment to image receipts. Read-only SQLite/HTTP observations omit
+personal file contents, session tokens and personal swap paths.
+
+A separate audit built 17 version-0.2.1 packages and three nonclinical data packs,
+signed a first cumulative catalog with a temporary test key and completed a
+publisher dry run. The unchanged M9 verifier accepted the catalog for amd64 and
+arm64; publisher/image public-policy formats matched. This audit preceded final
+runtime integration; the complete suite subsequently tested the integrated code.
+No production signing key was created or enrolled.
+
+The [publishing workflow](maintainers/PUBLISHING.md) requires the
+[real Debian lifecycle container](maintainers/ACCEPTANCE.md): install an older
+package set, upgrade through its installed signed updater, restart the backend,
+retain personal state/content and remove packages without removing personal data.
+This environment has no Docker engine for that run. Orchestration and receipt
+binding tests passed; the actual lifecycle remains **not run**. An unavailable
+or failed gate blocks publication, including the workflow dry run.
+
 ## Executed browser checks
 
 The [dashboard harness](../tests/dashboard_smoke.cjs) ran with an actual local
@@ -53,6 +94,13 @@ playlists, opened a literal text preview, switched English/German and checked a
 server were intercepted and refused; the run observed none and no page errors.
 A separate UI-only policy-loss fixture verified that password fields disappear;
 backend tests independently verified that unsafe memory blocks secret access and locks the vault.
+
+The M10 dashboard run additionally checked the stable/24-hour default, saved and
+reloaded a different channel/mode/interval through the actual API, displayed
+native maintenance and downloaded an actual local observation report as JSON.
+The source checkout correctly failed installed-system acceptance; the report
+kept release/hardware acceptance false and contained no session token. No native
+installation or provider authorization was performed by this browser run.
 
 The [3D harness](../tests/scene3d_smoke.cjs) performed real WebGL 2 draws for
 `body-orientation`, `shelter-frame`, `knot-overhand` and `panorama-grid`. It checked
@@ -151,6 +199,9 @@ need to remain readable without network access.
 
 ## Acceptance still outstanding
 
+- The actual Docker package lifecycle and live GitHub publishing workflow,
+  followed by desktop polkit/systemd update, logout and recovery tests. The
+  publisher must complete the one-time production signing setup.
 - A complete Debian Live ISO build and native arm64 Pi image build using a
   suitable builder; actual Docker image build and privileged container probe.
 - Actual Flatpak pulls and application/runtime deployment in the resulting
@@ -176,6 +227,9 @@ need to remain readable without network access.
 
 ## Evidence and next steps
 
+- [Update an installed system](MAINTENANCE.md)
+- [Installation observations and real package lifecycle](maintainers/ACCEPTANCE.md)
+- [Publish signed app and data updates](maintainers/PUBLISHING.md)
 - [Build and download package](maintainers/BUILD.md)
 - [Docker build environment](maintainers/DOCKER_BUILD.md)
 - [Raspberry Pi build](maintainers/RASPBERRY_PI.md)

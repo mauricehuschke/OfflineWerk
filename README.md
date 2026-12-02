@@ -8,7 +8,7 @@ OfflineWerk OS is a Debian-based Linux system that you install on a suitable com
 
 ## Availability
 
-**OfflineWerk OS 0.2.0 is a preview release. There is currently no installation image approved through testing on real hardware available to download.** Do not yet rely on this version as your only source of information or navigation during an internet outage.
+**OfflineWerk OS 0.2.1 is a preview release. There is currently no installation image approved through testing on real hardware available to download.** Do not yet rely on this version as your only source of information or navigation during an internet outage.
 
 A ZIP archive of the repository, or a download labelled “Source code”, is not installation media. When an installable image is released, its intended devices, validation status, and checksum will be stated explicitly. Until then, no installation download is available here.
 
@@ -83,6 +83,8 @@ for provider-specific setup and limits.
 Open “OfflineWerk”, connect your data drive, and check **Overview**. **Knowledge**, **Maps**, **Files**, **Media**, and **Cloud2OfflineWerk** open your collections and tools. Use the language selector for English or German. Advanced source and world-map settings remain in **Collection and source settings**, whose controls currently use German labels.
 
 Automatic updates require the computer to be on, a logged-in session and the data drive to be available. Cloud jobs additionally wait for manual vault unlock and source connectivity; a LAN NAS can work without public internet. A failed download is not shown as a newly available archive version. Repeat your practical test without a network connection after important changes.
+
+Updates for an existing installation are explained in [keeping OfflineWerk up to date](docs/MAINTENANCE.md). Compatible app and content updates preserve your data and do not require a new installation image.
 
 ## License and sources
 

@@ -7,6 +7,8 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
+import stat
 import sys
 import time
 
@@ -33,16 +35,110 @@ def key_record(public):
     return {"id": hashlib.sha256(raw).hexdigest(), "public_key": base64.b64encode(raw).decode()}
 
 
+def secret_file(path):
+    """Read an explicitly selected owner-only secret, never a command argument."""
+    path = Path(path).absolute()
+    info = path.lstat()
+    if path != path.resolve() or not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+        raise OfflineError("Secret files must be regular, owned by this user and mode 0600 or stricter.", "unsafe_secret")
+    return read_regular(path)
+
+
+def passphrase(path=None, *, creating=False):
+    if path is not None:
+        value = secret_file(path).rstrip(b"\r\n")
+        if not value:
+            raise OfflineError("The passphrase file is empty.")
+    else:
+        value = getpass.getpass("New signing-key passphrase: " if creating else "Signing-key passphrase: ").encode()
+        if creating and value != getpass.getpass("Repeat passphrase: ").encode():
+            raise OfflineError("The passphrases do not match.")
+    if creating and len(value) < 12:
+        raise OfflineError("Use a passphrase with at least 12 bytes.")
+    return value
+
+
+def validate_policy(trust):
+    """Validate the public image/host trust format without inventing authority."""
+    if (not isinstance(trust, dict) or set(trust) != {"schema_version", "repository", "keys", "revoked_key_ids"}
+            or trust["schema_version"] != 1 or trust["repository"] != REPOSITORY
+            or not isinstance(trust["keys"], list) or not 1 <= len(trust["keys"]) <= 64
+            or not isinstance(trust["revoked_key_ids"], list)):
+        raise OfflineError("A nonempty public-only OfflineWerk signing policy is required.", "unsafe_trust")
+    ids = set()
+    from offlinewerk.storage import identifier
+    for key in trust["keys"]:
+        if not isinstance(key, dict) or set(key) != {"id", "public_key", "roles", "components"}:
+            raise OfflineError("Trust records must contain public key, fingerprint, roles and component scope only.", "unsafe_trust")
+        raw = base64.b64decode(key["public_key"], validate=True)
+        if len(raw) != 32 or hashlib.sha256(raw).hexdigest() != key["id"] or key["id"] in ids:
+            raise OfflineError("An enrolled public-key fingerprint is invalid or duplicated.", "unsafe_trust")
+        if (not isinstance(key["roles"], list) or not key["roles"] or len(set(key["roles"])) != len(key["roles"])
+                or not set(key["roles"]) <= {"code", "content"}
+                or not isinstance(key["components"], list) or not key["components"]
+                or len(set(key["components"])) != len(key["components"])):
+            raise OfflineError("Invalid signing role or component scope.", "unsafe_trust")
+        for component in key["components"]:
+            if component != "*":
+                identifier(component)
+        ids.add(key["id"])
+    revoked = trust["revoked_key_ids"]
+    if len(set(revoked)) != len(revoked) or not all(isinstance(value, str) and re.fullmatch(r"[a-f0-9]{64}", value) for value in revoked):
+        raise OfflineError("Invalid revoked-key fingerprints.", "unsafe_trust")
+    if not ids - set(revoked):
+        raise OfflineError("At least one non-revoked public signing key is required.", "unsafe_trust")
+    return trust
+
+
+def public_policy(public_file, fingerprint, roles, components, *, existing=None):
+    record = decode(read_regular(Path(public_file).absolute()))
+    if not isinstance(record, dict) or set(record) != {"id", "public_key"}:
+        raise OfflineError("Supply the public record, never a private signing key.", "unsafe_trust")
+    raw = base64.b64decode(record["public_key"], validate=True)
+    if len(raw) != 32 or hashlib.sha256(raw).hexdigest() != fingerprint or record["id"] != fingerprint:
+        raise OfflineError("The independently obtained fingerprint does not match the public key.")
+    trust = decode(read_regular(Path(existing).absolute())) if existing else {"schema_version": 1, "repository": REPOSITORY, "keys": [], "revoked_key_ids": []}
+    if existing:
+        validate_policy(trust)
+    if any(key["id"] == fingerprint for key in trust["keys"]) or fingerprint in trust["revoked_key_ids"]:
+        raise OfflineError("An existing/revoked key cannot be silently re-enrolled or gain authority.")
+    trust["keys"].append({**record, "roles": sorted(set(roles)), "components": sorted(set(components))})
+    return validate_policy(trust)
+
+
+def sign_catalog(catalog_file, private_file, password, output):
+    key = serialization.load_pem_private_key(secret_file(private_file), password=password)
+    if not isinstance(key, Ed25519PrivateKey):
+        raise OfflineError("Only encrypted Ed25519 signing keys are supported.")
+    catalog = decode(read_regular(Path(catalog_file).absolute()))
+    envelope = catalog if isinstance(catalog, dict) and "signed" in catalog else {"signed": catalog, "signatures": []}
+    public = key_record(key.public_key())
+    signature = {"key_id": public["id"], "signature": base64.b64encode(key.sign(canonical(envelope["signed"]))).decode()}
+    envelope["signatures"] = [s for s in envelope["signatures"] if s.get("key_id") != public["id"]] + [signature]
+    verify_envelope(envelope, {"keys": [{**public, "roles": ["code", "content"], "components": ["*"]}], "revoked_key_ids": []})
+    write_new(output, canonical(envelope) + b"\n", 0o644)
+    return {"signed": str(output), "fingerprint": public["id"]}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="OfflineWerk release signing and explicit host trust enrollment")
     commands = parser.add_subparsers(dest="action", required=True)
     generate = commands.add_parser("keygen")
     generate.add_argument("--private", type=Path, required=True)
     generate.add_argument("--public", type=Path, required=True)
+    generate.add_argument("--passphrase-file", type=Path)
     sign = commands.add_parser("sign")
     sign.add_argument("--catalog", type=Path, required=True)
     sign.add_argument("--private", type=Path, required=True)
     sign.add_argument("--output", type=Path, required=True)
+    sign.add_argument("--passphrase-file", type=Path)
+    policy = commands.add_parser("trust-policy", help="Create a public-only policy for an image builder")
+    policy.add_argument("--public", type=Path, required=True)
+    policy.add_argument("--fingerprint", required=True)
+    policy.add_argument("--role", choices=("code", "content"), action="append", required=True)
+    policy.add_argument("--component", action="append", required=True)
+    policy.add_argument("--existing", type=Path)
+    policy.add_argument("--output", type=Path, required=True)
     enroll = commands.add_parser("enroll")
     enroll.add_argument("--public", type=Path, required=True)
     enroll.add_argument("--fingerprint", required=True)
@@ -52,29 +148,19 @@ def main(argv=None):
     revoke.add_argument("--fingerprint", required=True)
     args = parser.parse_args(argv)
     if args.action == "keygen":
-        password = getpass.getpass("New signing-key passphrase: ")
-        if len(password) < 12 or password != getpass.getpass("Repeat passphrase: "):
-            raise OfflineError("Use a matching passphrase with at least 12 characters.")
+        password = passphrase(args.passphrase_file, creating=True)
         key = Ed25519PrivateKey.generate()
-        pem = key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.BestAvailableEncryption(password.encode()))
+        pem = key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.BestAvailableEncryption(password))
         record = key_record(key.public_key())
         write_new(args.private, pem)
         write_new(args.public, canonical(record) + b"\n", 0o644)
         print(json.dumps({"fingerprint": record["id"], "public_file": str(args.public)}))
     elif args.action == "sign":
-        password = getpass.getpass("Signing-key passphrase: ").encode()
-        key = serialization.load_pem_private_key(read_regular(args.private.absolute()), password=password)
-        if not isinstance(key, Ed25519PrivateKey):
-            raise OfflineError("Only Ed25519 signing keys are supported.")
-        catalog = decode(read_regular(args.catalog.absolute()))
-        envelope = catalog if isinstance(catalog, dict) and "signed" in catalog else {"signed": catalog, "signatures": []}
-        public = key_record(key.public_key())
-        signature = {"key_id": public["id"], "signature": base64.b64encode(key.sign(canonical(envelope["signed"]))).decode()}
-        envelope["signatures"] = [s for s in envelope["signatures"] if s.get("key_id") != public["id"]] + [signature]
-        # Validate structure and signature using a temporary local authoring scope.
-        verify_envelope(envelope, {"keys": [{**public, "roles": ["code", "content"], "components": ["*"]}], "revoked_key_ids": []})
-        write_new(args.output, canonical(envelope) + b"\n", 0o644)
-        print(json.dumps({"signed": str(args.output), "fingerprint": public["id"]}))
+        print(json.dumps(sign_catalog(args.catalog, args.private, passphrase(args.passphrase_file), args.output)))
+    elif args.action == "trust-policy":
+        trust = public_policy(args.public, args.fingerprint, args.role, args.component, existing=args.existing)
+        write_new(args.output, canonical(trust) + b"\n", 0o644)
+        print(json.dumps({"policy": str(args.output), "keys": [key["id"] for key in trust["keys"]], "private_key_included": False}))
     else:
         if os.getuid() != 0:
             raise OfflineError("Trust enrollment and revocation require an administrator.", "authorization_required")
@@ -106,6 +192,6 @@ def main(argv=None):
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
-    except (OfflineError, OSError, ValueError, KeyError) as error:
+    except (OfflineError, OSError, ValueError, KeyError, TypeError) as error:
         print("OfflineWerk: " + str(error), file=sys.stderr)
         raise SystemExit(1)

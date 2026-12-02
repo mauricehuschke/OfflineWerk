@@ -237,7 +237,7 @@ def _manifest(component_id, value):
     if (not isinstance(schema, dict) or set(schema) != {"read", "write", "after"}
             or not _range(schema.get("read"), STATE_SCHEMA) or not _range(schema.get("write"), STATE_SCHEMA)
             or type(schema.get("after")) is not int or schema.get("after") != STATE_SCHEMA
-            or value.get("migration") != "none"):
+            or value.get("migration") not in ('none', 'app-state-index-v1')):
         _reject("component_incompatible", "The component state schema or migration is unsupported.")
     bounds = value.get("core_package_range")
     if not isinstance(bounds, dict) or set(bounds) != {"minimum", "maximum_exclusive"}:
@@ -381,6 +381,8 @@ def _profile(root):
             _reject("invalid_source_profile", "The source checkout component identity is invalid.")
         component_id = row["id"]
         _identity(component_id, row, source=True)
+        if row.get('migration', 'none') not in ('none', 'app-state-index-v1'):
+            _reject('component_incompatible', 'The source profile names an unsupported packaged migration.')
         if row.get("components", []) != list(_COMPONENTS[component_id]["dependencies"]):
             _reject("invalid_source_profile", "The source checkout component dependencies are not approved.")
         for field in ("files", "required"):

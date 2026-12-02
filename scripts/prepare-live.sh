@@ -3,6 +3,17 @@
 set -euo pipefail
 repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 build_dir=${1:-"$repo_dir/build/live"}
+update_trust=${2:-}
+if [ -n "$update_trust" ]; then
+    # Validate before building packages; no private key can enter the image.
+    python3 - "$repo_dir" "$update_trust" <<'PY'
+import importlib.util, pathlib, sys
+spec = importlib.util.spec_from_file_location('image_trust', pathlib.Path(sys.argv[1])/'scripts/apply-update-trust.py')
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+module.load_policy(sys.argv[2])
+PY
+fi
 mkdir -p -- "$build_dir"
 build_dir=$(cd -- "$build_dir" && pwd)
 if [ -n "$(ls -A -- "$build_dir")" ]; then
@@ -17,6 +28,18 @@ mkdir -p -- "$build_dir/config/includes.binary/sources" "$build_dir/config/inclu
 cp -- "$build_dir/component-packages/offlinewerk-components-source.tar.xz" "$build_dir/config/includes.binary/sources/"
 cp -- "$build_dir/component-packages/packages.json" "$build_dir/config/includes.chroot/usr/share/offlinewerk/build/component-packages.json"
 cp -- "$build_dir/component-packages/source-inputs.json" "$build_dir/config/includes.chroot/usr/share/offlinewerk/build/component-source-inputs.json"
+if [ -n "$update_trust" ]; then
+    mkdir -p -- "$build_dir/config/includes.chroot/usr/share/offlinewerk/build-inputs"
+    python3 - "$repo_dir" "$update_trust" "$build_dir" <<'PY'
+import importlib.util, pathlib, sys
+spec = importlib.util.spec_from_file_location('image_trust', pathlib.Path(sys.argv[1])/'scripts/apply-update-trust.py')
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+destination = pathlib.Path(sys.argv[3])/'config/includes.chroot/usr/share/offlinewerk/build-inputs/components-trust.json'
+destination.write_bytes(module.canonical(module.load_policy(sys.argv[2])))
+destination.chmod(0o644)
+PY
+fi
 python3 - "$repo_dir" "$build_dir" <<'PY'
 from pathlib import Path
 import os, tarfile, sys

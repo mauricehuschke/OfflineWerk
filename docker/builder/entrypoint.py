@@ -200,7 +200,7 @@ def environment_preflight(builder, target, work_run, output_run, image_info):
     return info, usage
 
 
-def execute(action, target, run_id, *, source=SOURCE, work=WORK, output=OUTPUT, image_info=IMAGE_INFO, runtime_sources=None):
+def execute(action, target, run_id, *, source=SOURCE, work=WORK, output=OUTPUT, image_info=IMAGE_INFO, runtime_sources=None, update_trust=None):
     builder = load_builder(source)
     if target not in builder.TARGETS:
         raise ContainerError("Unbekanntes Buildziel.")
@@ -216,6 +216,15 @@ def execute(action, target, run_id, *, source=SOURCE, work=WORK, output=OUTPUT, 
         receipt = runtime_sources / "receipt.json"
         if receipt.is_symlink() or not receipt.is_file():
             raise ContainerError("Das optionale Runtime-Quellverzeichnis benötigt eine reguläre receipt.json.")
+    if update_trust is not None:
+        update_trust = Path(update_trust).absolute()
+        try:
+            spec = importlib.util.spec_from_file_location("docker_update_trust", source / "scripts/apply-update-trust.py")
+            trust_tool = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(trust_tool)
+            trust_tool.load_policy(update_trust)
+        except (OSError, ValueError, TypeError) as error:
+            raise ContainerError("Die Update-Vertrauensrichtlinie muss eine gültige öffentliche Policy sein.") from error
     owner = ownership_ids(os.environ)
     work_run, output_run = create_run(work, output, run_id)
     report = {"schema_version": 1, "run_id": run_id, "action": action, "target": target,
@@ -252,6 +261,8 @@ def execute(action, target, run_id, *, source=SOURCE, work=WORK, output=OUTPUT, 
                             "--workdir", work_run / "build", "--output", output_run / "download"]
                 if runtime_sources is not None:
                     build_command += ["--runtime-sources", runtime_sources]
+                if update_trust is not None:
+                    build_command += ["--update-trust", update_trust]
                 run_logged(build_command)
                 release_path = output_run / "download/release.json"
                 if not release_path.is_file() or not (output_run / "download/SHA256SUMS").is_file():
@@ -294,10 +305,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["build", "check", "plan"], default="build", nargs="?")
     parser.add_argument("--runtime-sources", type=Path, help="read-only mounted corresponding-source input directory")
+    parser.add_argument("--update-trust", type=Path, help="read-only mounted public update signing policy")
     args = parser.parse_args(argv)
     run_id = os.environ.get("OFFLINEWERK_RUN_ID") or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ-") + uuid.uuid4().hex[:8]
     try:
-        return execute(args.action, os.environ.get("OFFLINEWERK_TARGET", "pc-amd64"), run_id, runtime_sources=args.runtime_sources)
+        return execute(args.action, os.environ.get("OFFLINEWERK_TARGET", "pc-amd64"), run_id, runtime_sources=args.runtime_sources, update_trust=args.update_trust)
     except Exception as exc:
         print(f"Docker-Build nicht gestartet: {exc}", file=sys.stderr)
         return 1

@@ -99,6 +99,29 @@ else: sys.exit(subprocess.call(['/usr/bin/id',*sys.argv[1:]]))
 
 @unittest.skipUnless(BASH, 'Bash POSIX execution is unavailable')
 class BashDockerLauncher(LauncherFixture):
+    def test_explicit_public_trust_and_sources_are_readonly_bind_inputs(self):
+        policy = self.directory/'public key policy.json'
+        policy.write_text('{"public_only":true}')
+        sources = self.directory/'runtime source inputs'
+        sources.mkdir()
+        (sources/'receipt.json').write_text('{}')
+        result = self.invoke(['--update-trust',str(policy),'--runtime-sources',str(sources)])
+        self.assertEqual(result.returncode,0,result.stderr)
+        argv = self.container_calls()[0]['argv']
+        self.assertIn(str(policy)+':/inputs/components-trust.json:ro',argv)
+        self.assertIn(str(sources)+':/inputs/runtime-sources:ro',argv)
+        self.assertEqual(argv[-6:], ['builder','build','--update-trust','/inputs/components-trust.json','--runtime-sources','/inputs/runtime-sources'])
+
+    def test_missing_optional_input_fails_before_docker_and_plan_stays_readonly(self):
+        missing = self.directory/'not supplied.json'
+        result = self.invoke(['--update-trust',str(missing)])
+        self.assertNotEqual(result.returncode,0)
+        self.assertEqual(self.calls(),[])
+        self.assertFalse((self.repo/'dist').exists())
+        plan = self.invoke(['--plan','--update-trust',str(missing)])
+        self.assertEqual(plan.returncode,0,plan.stderr)
+        self.assertEqual(self.calls(),[])
+
     def test_plan_never_calls_docker_or_creates_output(self):
         result = self.invoke(['--plan', '--target', 'raspberrypi-arm64'])
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -213,6 +236,19 @@ class BashDockerLauncher(LauncherFixture):
 
 @unittest.skipUnless(POWERSHELL, 'PowerShell unavailable: Windows/PowerShell execution not verified here')
 class PowerShellDockerLauncher(LauncherFixture):
+    def test_public_trust_and_runtime_sources_are_forwarded_as_readonly_binds(self):
+        policy = self.directory/'public policy.json'
+        policy.write_text('{"public_only":true}')
+        sources = self.directory/'runtime source inputs'
+        sources.mkdir()
+        (sources/'receipt.json').write_text('{}')
+        result = self.invoke(['-UpdateTrust',str(policy),'-RuntimeSources',str(sources)],powershell=True)
+        self.assertEqual(result.returncode,0,result.stderr)
+        argv = self.container_calls()[0]['argv']
+        self.assertIn(str(policy)+':/inputs/components-trust.json:ro',argv)
+        self.assertIn(str(sources)+':/inputs/runtime-sources:ro',argv)
+        self.assertEqual(argv[-6:], ['builder','build','--update-trust','/inputs/components-trust.json','--runtime-sources','/inputs/runtime-sources'])
+
     def test_plan_without_docker_or_output_writes(self):
         result = self.invoke(['-Plan','-Target','raspberrypi-arm64'], powershell=True)
         self.assertEqual(result.returncode, 0, result.stderr)
