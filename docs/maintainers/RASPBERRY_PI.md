@@ -111,7 +111,7 @@ sudo ./scripts/build-raspberry-pi.sh \
   --packages /srv/offlinewerk/packages
 ```
 
-All 17 declared packages must be present and match their recorded bytes.
+All 18 declared packages must be present and match their recorded bytes.
 The old single-package `--deb` form is rejected from 0.2.0 onwards.
 Optionally, `--profile /absoluter/pfad/raspberrypi-arm64.json` accepts another
 board profile that you have deliberately reviewed.
@@ -221,7 +221,7 @@ enforces APT signature and validity checks, and reads `${source:Package}` and
 `${source:Version}` from dpkg. For example, this prevents a binary rebuild
 suffix such as `+b1` from being mistaken for part of the source version. The
 matching `.dsc` must then be present for every required version. Missing source
-versions are not replaced with newer versions. Only the 17 explicitly declared
+versions are not replaced with newer versions. Only the 18 explicitly declared
 OfflineWerk packages are excluded, with their exact corresponding source
 archive and receipt required. A prefix alone cannot exempt an unknown package.
 

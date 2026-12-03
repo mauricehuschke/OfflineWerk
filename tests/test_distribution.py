@@ -42,7 +42,7 @@ class DistributionTests(unittest.TestCase):
         package_set = json.loads((output / "packages.json").read_text())
         declarations = json.loads((ROOT / "profiles/component-packages.json").read_text())
         self.assertTrue(package_set["complete"])
-        self.assertEqual(len(package_set["packages"]), 17)
+        self.assertEqual(len(package_set["packages"]), 18)
         self.assertEqual({item["id"] for item in package_set["packages"]}, set(declarations["required_image_components"]))
         rows = []
         for package in package_set["packages"]:
@@ -276,7 +276,7 @@ class DistributionTests(unittest.TestCase):
         self.assertEqual(manifest["hardware_candidates"], ["thinkpad-x270"])
         self.assertTrue(manifest["successor_contract"]["runtime_enabled"])
         self.assertEqual(manifest["validation"]["branding_receipt"], "checked")
-        self.assertEqual(len(manifest["components"]), 17)
+        self.assertEqual(len(manifest["components"]), 18)
         self.assertEqual(manifest["component_updates"]["trust_status"], "unconfigured")
         self.assertEqual(json.loads((output / "metadata/update-trust.json").read_text()), json.loads(Path(result["update_trust_receipt"]).read_text()))
         expected = json.loads(Path(result["component_package_receipt"]).read_text())["packages"]

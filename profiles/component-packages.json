@@ -2,7 +2,7 @@
   "schema_version": 1,
   "repository": "https://github.com/mauricehuschke/OfflineWerk",
   "core_abi": {
-    "min": "0.2.1",
+    "min": "0.2.2",
     "max_exclusive": "0.3.0"
   },
   "data_layout": 2,
@@ -30,6 +30,7 @@
     "outdoors",
     "repair",
     "first-aid",
+    "nature",
     "content",
     "library",
     "cloud-sync",
@@ -68,10 +69,12 @@
       ],
       "required": [
         "src/offlinewerk/memory_policy.py",
-        "src/offlinewerk/runtime_components.py"
+        "src/offlinewerk/runtime_components.py",
+        "src/offlinewerk/field_art.py",
+        "src/offlinewerk/field-scenes.json"
       ],
       "files": [],
-      "version": "0.2.1"
+      "version": "0.2.2"
     },
     {
       "id": "dashboard",
@@ -88,7 +91,7 @@
       ],
       "entrypoint": "/dashboard.js",
       "standalone": true,
-      "version": "0.2.1"
+      "version": "0.2.2"
     },
     {
       "id": "files",
@@ -106,7 +109,7 @@
         "packaging/desktop/offlinewerk-files.desktop"
       ],
       "register": "media-view.js",
-      "version": "0.2.1"
+      "version": "0.2.2"
     },
     {
       "id": "knowledge",
@@ -124,7 +127,7 @@
       ],
       "files": [],
       "register": "media-view.js",
-      "version": "0.2.1"
+      "version": "0.2.2"
     },
     {
       "id": "maps",
@@ -162,7 +165,7 @@
         "scripts/install-comaps.sh"
       ],
       "register": "media-view.js",
-      "version": "0.2.1"
+      "version": "0.2.2"
     },
     {
       "id": "media",
@@ -178,7 +181,7 @@
       ],
       "files": [],
       "register": "media-view.js",
-      "version": "0.2.1"
+      "version": "0.2.2"
     },
     {
       "id": "cloud",
@@ -201,7 +204,7 @@
       "extra_entrypoints": [
         "/import-view.js"
       ],
-      "version": "0.2.1"
+      "version": "0.2.2"
     },
     {
       "id": "preparedness",
@@ -215,7 +218,7 @@
       ],
       "files": [],
       "register": "instructions-view.js",
-      "version": "0.2.1"
+      "version": "0.2.2"
     },
     {
       "id": "outdoors",
@@ -229,7 +232,7 @@
       ],
       "files": [],
       "register": "instructions-view.js",
-      "version": "0.2.1"
+      "version": "0.2.2"
     },
     {
       "id": "repair",
@@ -243,7 +246,7 @@
       ],
       "files": [],
       "register": "instructions-view.js",
-      "version": "0.2.1"
+      "version": "0.2.2"
     },
     {
       "id": "first-aid",
@@ -257,7 +260,21 @@
       ],
       "files": [],
       "register": "instructions-view.js",
-      "version": "0.2.1"
+      "version": "0.2.2"
+    },
+    {
+      "id": "nature",
+      "type": "application",
+      "package": "offlinewerk-app-nature",
+      "app_id": "nature",
+      "summary": "OfflineWerk European nature fieldbook",
+      "depends": [],
+      "components": [
+        "guides"
+      ],
+      "files": [],
+      "register": "instructions-view.js",
+      "version": "0.2.2"
     },
     {
       "id": "content",
@@ -278,7 +295,7 @@
         "packaging/systemd/user/offlinewerk-content.timer",
         "packaging/systemd/user/offlinewerk-kiwix.service"
       ],
-      "version": "0.2.1"
+      "version": "0.2.2"
     },
     {
       "id": "library",
@@ -296,7 +313,7 @@
         "src/offlinewerk/media_http.py",
         "src/offlinewerk/static/media-view.js"
       ],
-      "version": "0.2.1"
+      "version": "0.2.2"
     },
     {
       "id": "cloud-sync",
@@ -321,7 +338,7 @@
         "packaging/systemd/user/offlinewerk-connectors.service",
         "packaging/systemd/user/offlinewerk-connectors.timer"
       ],
-      "version": "0.2.1"
+      "version": "0.2.2"
     },
     {
       "id": "photo-import",
@@ -335,7 +352,7 @@
         "src/offlinewerk/photo_import.py",
         "src/offlinewerk/import_http.py"
       ],
-      "version": "0.2.1"
+      "version": "0.2.2"
     },
     {
       "id": "guides",
@@ -353,7 +370,13 @@
         "profiles/instruction-trust.json",
         "scripts/instruction-review.py"
       ],
-      "version": "0.2.1"
+      "version": "0.2.2",
+      "required": [
+        "catalogs/instructions/nature-europe.json",
+        "catalogs/instructions/outdoors-basics.json",
+        "catalogs/instructions/preparedness-basics.json",
+        "catalogs/instructions/repair-basics.json"
+      ]
     },
     {
       "id": "scene3d",
@@ -370,7 +393,9 @@
         "src/offlinewerk/static/scene3d-view.js",
         "src/offlinewerk/static/scene3d-models.js",
         "src/offlinewerk/static/scene3d.css",
-        "src/offlinewerk/static/vendor/three/0.180.0/*"
+        "src/offlinewerk/static/vendor/three/0.180.0/*",
+        "src/offlinewerk/static/field-model.js",
+        "src/offlinewerk/static/field/*.glb"
       ],
       "required": [
         "src/offlinewerk/static/vendor/three/0.180.0/PROVENANCE.json",
@@ -379,7 +404,7 @@
         "src/offlinewerk/static/vendor/three/0.180.0/three.core.min.js"
       ],
       "entrypoint": "/scene3d-view.js",
-      "version": "0.2.1"
+      "version": "0.2.2"
     }
   ]
 }

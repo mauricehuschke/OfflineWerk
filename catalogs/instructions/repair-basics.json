@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "guide-repair-basics",
   "app_id": "repair",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "safety_class": "nonclinical",
   "title": {
     "en": "Equipment, light and energy practice",
@@ -23,15 +23,15 @@
     "authors": [
       "OfflineWerk contributors"
     ],
-    "created_at": "2026-12-01",
+    "created_at": "2026-12-02",
     "note": {
-      "en": "Original bilingual learning text and exercises. Linked sources support specific safety constraints; their pages and images are not redistributed.",
-      "de": "Eigene zweisprachige Lerntexte und Übungen. Verlinkte Quellen stützen einzelne Sicherheitsgrenzen; ihre Seiten und Bilder werden nicht weiterverteilt."
+      "en": "Original bilingual OfflineWerk field edition. Linked third-party material serves as a reference.",
+      "de": "Eigene zweisprachige Feldausgabe von OfflineWerk. Verlinktes Fremdmaterial dient als Quelle."
     }
   },
   "review": {
     "status": "original-draft",
-    "reviewed_at": "2026-12-01",
+    "reviewed_at": "2026-12-02",
     "review_due": "2027-12-01",
     "note": {
       "en": "Original practice guide with paired English/German drafting review. Independent subject-specialist review is pending. No clinical approval or practical certification is claimed.",
@@ -130,6 +130,28 @@
             "en": "If a generator is part of your plan, obtain professional advice and follow the manufacturer’s outdoor placement instructions away from openings. Never feed a building through a wall socket. Mark any unapproved connection plan as unavailable until a qualified installer resolves it.",
             "de": "Lass dich bei geplantem Stromerzeuger fachlich beraten und befolge die Herstellerhinweise zur Aufstellung draußen fern von Öffnungen. Speise ein Gebäude niemals über eine Wandsteckdose. Markiere ungeprüfte Anschlusspläne bis zur Klärung durch Fachpersonal als nicht verfügbar."
           }
+        },
+        {
+          "id": "escape",
+          "title": {
+            "en": "Find the exit in the dark",
+            "de": "Ausgang im Dunkeln finden"
+          },
+          "text": {
+            "en": "Test the battery light at the bedside and on the way to the exit. Clear the route and place spare batteries where others can find them.",
+            "de": "Prüfe die Batterieleuchte am Bett und auf dem Weg zum Ausgang. Räume den Weg frei und lege Ersatzbatterien auffindbar ab."
+          }
+        },
+        {
+          "id": "evacuate",
+          "title": {
+            "en": "Respond to a CO alarm",
+            "de": "Auf CO-Alarm reagieren"
+          },
+          "text": {
+            "en": "If a carbon monoxide alarm sounds, get everyone into fresh air immediately, call emergency services from outside and await clearance before re-entry.",
+            "de": "Bringe bei CO-Alarm sofort alle ins Freie, rufe von draußen den Rettungsdienst und warte vor dem Wiederbetreten auf Freigabe."
+          }
         }
       ],
       "supplies": [
@@ -224,7 +246,8 @@
           "Stromerzeuger",
           "Beleuchtung"
         ]
-      }
+      },
+      "illustration_id": "fire-and-co-prevention"
     },
     {
       "id": "equipment-triage",
@@ -284,6 +307,28 @@
           "text": {
             "en": "Label suspect equipment as out of service and prevent accidental reuse. Use only manufacturer-approved routine actions within your competence. Record the service contact, required spare part and next review. Do not bypass a fuse, interlock or protective cover to make the device run.",
             "de": "Kennzeichne verdächtige Geräte als außer Betrieb und verhindere versehentliche Nutzung. Führe nur herstellerfreigegebene Routinearbeiten innerhalb deiner Fähigkeiten aus. Notiere Servicekontakt, benötigtes Ersatzteil und nächsten Prüftermin. Überbrücke keine Sicherung, Verriegelung oder Schutzabdeckung."
+          }
+        },
+        {
+          "id": "label",
+          "title": {
+            "en": "Label a defective item",
+            "de": "Defektes Gerät kennzeichnen"
+          },
+          "text": {
+            "en": "Tie a visible out-of-service tag to a safe, disconnected device. Note the symptom, date and model; keep others from reconnecting it during the outage.",
+            "de": "Kennzeichne ein sicher getrenntes Gerät sichtbar als außer Betrieb. Notiere Symptom, Datum und Modell. Verhindere, dass andere es beim Ausfall anschließen."
+          }
+        },
+        {
+          "id": "handover",
+          "title": {
+            "en": "Arrange service",
+            "de": "Prüfung organisieren"
+          },
+          "text": {
+            "en": "Give the service provider the model, fault symptoms and any heat, smell or liquid exposure. Resume use only after the indicated repair and checks.",
+            "de": "Gib Modell, Fehlerbild sowie Hinweise auf Hitze, Geruch oder Flüssigkeit an den Service. Nutze das Gerät erst nach der vorgesehenen Reparatur und Prüfung wieder."
           }
         }
       ],
@@ -361,7 +406,8 @@
           "Handbuch",
           "Wartung"
         ]
-      }
+      },
+      "illustration_id": "equipment-triage"
     },
     {
       "id": "small-device-energy-budget",
@@ -421,6 +467,28 @@
           "text": {
             "en": "With approved compatible equipment, run a supervised normal-use trial and record starting state, duration and remaining charge. Stop for abnormal heat, damage or manufacturer warnings. Save your result with the device model and repeat after major equipment changes.",
             "de": "Führe mit freigegebener kompatibler Ausrüstung einen beaufsichtigten normalen Nutzungstest durch und notiere Startzustand, Dauer und Restladung. Stoppe bei ungewöhnlicher Wärme, Schäden oder Herstellerwarnungen. Speichere das Ergebnis mit Gerätemodell und wiederhole nach größeren Änderungen."
+          }
+        },
+        {
+          "id": "reserve",
+          "title": {
+            "en": "Allow a reserve",
+            "de": "Reserve einplanen"
+          },
+          "text": {
+            "en": "List essential loads first. Compare their summed watt-hours with usable output capacity and reserve power for one further check-in; reduce optional loads if short.",
+            "de": "Liste wichtige Verbraucher zuerst. Vergleiche ihre Wattstunden mit der nutzbaren Ausgangskapazität und reserviere Energie für eine weitere Rückmeldung. Streiche bei Bedarf optionale Verbraucher."
+          }
+        },
+        {
+          "id": "record",
+          "title": {
+            "en": "Log the actual runtime",
+            "de": "Echte Laufzeit protokollieren"
+          },
+          "text": {
+            "en": "Write down the devices, start level, end level and elapsed time. Repeat after changing a battery, cable or device setting before relying on the estimate.",
+            "de": "Dokumentiere Geräte, Start- und Endstand sowie Laufzeit. Wiederhole die Messung nach Wechsel von Akku, Kabel oder Einstellung, bevor du dich auf die Schätzung verlässt."
           }
         }
       ],
@@ -498,7 +566,146 @@
           "Energie",
           "Wattstunden"
         ]
-      }
+      },
+      "illustration_id": "small-device-energy-budget"
+    },
+    {
+      "id": "zipper-repair",
+      "title": {
+        "en": "Free a trapped pack zipper",
+        "de": "Eingeklemmten Rucksackreißverschluss lösen"
+      },
+      "summary": {
+        "en": "Inspect a jammed zipper on an unloaded, ordinary equipment pouch. Use only gentle movement and stop if a tooth or slider is damaged.",
+        "de": "Untersuche einen klemmenden Reißverschluss an einer leeren gewöhnlichen Tasche. Bewege ihn vorsichtig und brich bei beschädigtem Zahn oder Schieber ab."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Practise on an ordinary pouch. Safety equipment and load-bearing closures need manufacturer service.",
+        "de": "Übe an einer gewöhnlichen Tasche. Sicherheitsausrüstung und tragende Verschlüsse gehören zum Herstellerservice."
+      },
+      "steps": [
+        {
+          "id": "step-1",
+          "title": {
+            "en": "Unload the bag",
+            "de": "Tasche entlasten"
+          },
+          "text": {
+            "en": "Set the bag on a well-lit table and remove the load pulling the two sides apart. Keep fingers clear of the slider and place loose contents in a tray.",
+            "de": "Lege die Tasche auf einen gut beleuchteten Tisch und nimm die Last heraus, die beide Seiten auseinanderzieht. Halte Finger vom Schieber fern und lege den Inhalt in eine Schale."
+          }
+        },
+        {
+          "id": "step-2",
+          "title": {
+            "en": "Find the obstruction",
+            "de": "Blockade finden"
+          },
+          "text": {
+            "en": "Trace both rows of teeth to the slider. Look for lining, thread or grit trapped at its entrance. Photograph any missing tooth or damaged stop before attempting movement.",
+            "de": "Verfolge beide Zahnreihen bis zum Schieber. Suche am Einlauf nach Futter, Faden oder Sand. Fotografiere fehlende Zähne oder beschädigte Anschläge vor dem Bewegen."
+          }
+        },
+        {
+          "id": "step-3",
+          "title": {
+            "en": "Create slack",
+            "de": "Spiel schaffen"
+          },
+          "text": {
+            "en": "Bring the fabric sides together to release tension. Hold the fabric close to the jam, then ease the slider a few millimetres back along its previous path.",
+            "de": "Führe die Stoffseiten zusammen, damit die Spannung nachlässt. Halte den Stoff nahe der Klemmstelle und bewege den Schieber wenige Millimeter auf seinem bisherigen Weg zurück."
+          }
+        },
+        {
+          "id": "step-4",
+          "title": {
+            "en": "Free the lining",
+            "de": "Futter lösen"
+          },
+          "text": {
+            "en": "Gently draw the trapped lining out sideways as slack appears. Brush away loose dry grit. Stop if it requires pliers, cutting or force that bends the slider.",
+            "de": "Ziehe eingeklemmtes Futter bei entstehendem Spiel vorsichtig seitlich heraus. Bürste losen trockenen Sand weg. Brich ab, wenn Zange, Schneiden oder verbiegende Kraft nötig wären."
+          }
+        },
+        {
+          "id": "step-5",
+          "title": {
+            "en": "Test on the table",
+            "de": "Am Tisch prüfen"
+          },
+          "text": {
+            "en": "Run the empty zipper through a short length, then once over its entire path. Check that the closed sides stay joined and the lining remains clear.",
+            "de": "Bewege den unbelasteten Verschluss zunächst ein kurzes Stück, dann einmal vollständig. Prüfe, ob geschlossene Seiten verbunden bleiben und das Futter frei liegt."
+          }
+        },
+        {
+          "id": "step-6",
+          "title": {
+            "en": "Decide on service",
+            "de": "Reparaturbedarf entscheiden"
+          },
+          "text": {
+            "en": "If teeth separate behind the slider or stops are missing, mark the pouch for repair. Replace or service damaged parts according to the maker before relying on the closure.",
+            "de": "Öffnen sich Zähne hinter dem Schieber oder fehlen Anschläge, kennzeichne die Tasche zur Reparatur. Lasse defekte Teile nach Herstellervorgabe ersetzen, bevor du dich auf den Verschluss verlässt."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "kit",
+          "text": {
+            "en": "Empty pouch, good light and a soft dry brush",
+            "de": "Leere Tasche, gutes Licht und weiche trockene Bürste"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "result",
+          "text": {
+            "en": "The empty closure stays joined along its entire length.",
+            "de": "Der leere Verschluss bleibt auf ganzer Länge geschlossen."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "decision",
+          "prompt": {
+            "en": "What if the teeth separate again?",
+            "de": "Was tun, wenn sich die Zähne wieder trennen?"
+          },
+          "options": [
+            {
+              "id": "act",
+              "text": {
+                "en": "Mark the bag for service.",
+                "de": "Tasche als reparaturbedürftig kennzeichnen."
+              }
+            },
+            {
+              "id": "stop",
+              "text": {
+                "en": "Pull the slider harder.",
+                "de": "Kräftiger am Schieber ziehen."
+              }
+            }
+          ],
+          "answer": "act",
+          "explanation": {
+            "en": "Practise on an ordinary pouch. Safety equipment and load-bearing closures need manufacturer service.",
+            "de": "Übe an einer gewöhnlichen Tasche. Sicherheitsausrüstung und tragende Verschlüsse gehören zum Herstellerservice."
+          }
+        }
+      ],
+      "references": [],
+      "tags": {
+        "en": [],
+        "de": []
+      },
+      "illustration_id": "zipper-repair"
     }
   ]
 }

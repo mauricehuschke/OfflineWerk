@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "guide-preparedness-basics",
   "app_id": "preparedness",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "safety_class": "nonclinical",
   "title": {
     "en": "Household preparedness practice",
@@ -23,15 +23,15 @@
     "authors": [
       "OfflineWerk contributors"
     ],
-    "created_at": "2026-12-01",
+    "created_at": "2026-12-02",
     "note": {
-      "en": "Original bilingual learning text and exercises. Linked sources support specific safety constraints; their pages and images are not redistributed.",
-      "de": "Eigene zweisprachige Lerntexte und Übungen. Verlinkte Quellen stützen einzelne Sicherheitsgrenzen; ihre Seiten und Bilder werden nicht weiterverteilt."
+      "en": "Original bilingual OfflineWerk field edition. Linked third-party material serves as a reference.",
+      "de": "Eigene zweisprachige Feldausgabe von OfflineWerk. Verlinktes Fremdmaterial dient als Quelle."
     }
   },
   "review": {
     "status": "original-draft",
-    "reviewed_at": "2026-12-01",
+    "reviewed_at": "2026-12-02",
     "review_due": "2027-12-01",
     "note": {
       "en": "Original practice guide with paired English/German drafting review. Independent subject-specialist review is pending. No clinical approval or practical certification is claimed.",
@@ -57,6 +57,16 @@
       },
       "url": "https://digital-strategy.ec.europa.eu/en/policies/112",
       "checked_at": "2026-12-01",
+      "use": "reference-only"
+    },
+    {
+      "id": "bbk-water",
+      "title": {
+        "en": "BBK household preparedness",
+        "de": "BBK-Ratgeber zur Notfallvorsorge"
+      },
+      "url": "https://www.bbk.bund.de/SharedDocs/Downloads/DE/Mediathek/Publikationen/Buergerinformationen/Ratgeber/BBK-Vorsorgen-fuer-Krisen-und-Katastrophen.pdf?__blob=publicationFile",
+      "checked_at": "2026-12-02",
       "use": "reference-only"
     }
   ],
@@ -130,6 +140,17 @@
           "text": {
             "en": "Give each gap an owner and a review date. Replace unclear directions with specific locations or names. Repeat the rehearsal after a move, a household change or replacement of important equipment.",
             "de": "Ordne jeder Lücke eine verantwortliche Person und einen Prüftermin zu. Ersetze unklare Hinweise durch konkrete Orte oder Namen. Wiederhole die Übung nach Umzug, Haushaltsänderungen oder Austausch wichtiger Geräte."
+          }
+        },
+        {
+          "id": "paper",
+          "title": {
+            "en": "Test the paper copy",
+            "de": "Papierfassung erproben"
+          },
+          "text": {
+            "en": "Switch off the test phone screen. Ask a second household member to find the plan, contact numbers, torch and agreed meeting place without your help.",
+            "de": "Schalte das Testtelefon aus. Lass eine zweite Person ohne deine Hilfe Plan, Telefonnummern, Lampe und vereinbarten Treffpunkt finden."
           }
         }
       ],
@@ -214,7 +235,8 @@
           "Stromausfall",
           "Haushalt"
         ]
-      }
+      },
+      "illustration_id": "household-outage-plan"
     },
     {
       "id": "contacts-and-meeting-points",
@@ -274,6 +296,28 @@
           "text": {
             "en": "Ask another household member to find the card and explain the meeting plan back to you. Correct ambiguities. Update numbers after changes. In an immediate emergency in the EU, 112 reaches emergency services; an outage plan cannot guarantee working telephone networks.",
             "de": "Bitte eine andere Person, die Karte zu finden und den Treffplan mit eigenen Worten zu erklären. Korrigiert Unklarheiten. Aktualisiert geänderte Nummern. Bei einem akuten Notfall in der EU erreicht die 112 den Rettungsdienst; ein Ausfallplan garantiert keine funktionierenden Telefonnetze."
+          }
+        },
+        {
+          "id": "alternative",
+          "title": {
+            "en": "Mark a backup meeting point",
+            "de": "Ersatztreffpunkt markieren"
+          },
+          "text": {
+            "en": "Choose a second accessible place in case the first one cannot be reached. Mark the route on paper and agree how long someone should wait before moving on.",
+            "de": "Wähle einen zweiten erreichbaren Ort, falls der erste ausfällt. Zeichne den Weg auf Papier ein und vereinbare, wann ihr weitergeht."
+          }
+        },
+        {
+          "id": "copies",
+          "title": {
+            "en": "Distribute and date copies",
+            "de": "Kopien datieren und verteilen"
+          },
+          "text": {
+            "en": "Give each participant a dated card; keep one where it is accessible in the dark. Check phone numbers with the contacts after changes; never place a test emergency call.",
+            "de": "Gib jeder Person eine datierte Karte. Bewahre eine im Dunkeln auffindbar auf. Prüfe Nummern nach Änderungen bei den Kontakten. Tätige keinen Testnotruf."
           }
         }
       ],
@@ -351,7 +395,8 @@
           "Kontakte",
           "Treffpunkt"
         ]
-      }
+      },
+      "illustration_id": "contacts-and-meeting-points"
     },
     {
       "id": "inventory-and-rotation",
@@ -411,6 +456,28 @@
           "text": {
             "en": "Find three items using only the inventory. Test a lamp with its matching batteries and read a device manual offline. Correct the list immediately when something is used. Set a recurring household review date.",
             "de": "Finde drei Artikel nur anhand der Liste. Prüfe eine Lampe mit passenden Batterien und lies eine Geräteanleitung offline. Korrigiere den Bestand unmittelbar nach einer Entnahme. Vereinbare einen regelmäßigen Prüftermin."
+          }
+        },
+        {
+          "id": "count",
+          "title": {
+            "en": "Count what is usable",
+            "de": "Nutzbaren Bestand zählen"
+          },
+          "text": {
+            "en": "Count complete portions and sealed containers. Put leaking or damaged stock aside so it does not enter the available total. Include a manual opener if tins need one.",
+            "de": "Zähle vollständige Portionen und dichte Gebinde. Trenne undichte oder beschädigte Vorräte und rechne sie nicht mit. Lege für Dosen bei Bedarf einen Handöffner bereit."
+          }
+        },
+        {
+          "id": "replace",
+          "title": {
+            "en": "Set a reorder point",
+            "de": "Nachkaufgrenze setzen"
+          },
+          "text": {
+            "en": "Write the minimum quantity next to each item. After taking food out, compare the remaining quantity with that threshold and add missing items to the shopping list.",
+            "de": "Notiere je Artikel den Mindestbestand. Vergleiche nach einer Entnahme den Rest mit dieser Grenze und setze Fehlendes auf die Einkaufsliste."
           }
         }
       ],
@@ -486,7 +553,148 @@
           "Vorräte",
           "Bestand"
         ]
-      }
+      },
+      "illustration_id": "inventory-and-rotation"
+    },
+    {
+      "id": "water-stock",
+      "title": {
+        "en": "Plan and rotate stored drinking water",
+        "de": "Trinkwasservorrat planen und rotieren"
+      },
+      "summary": {
+        "en": "Build a dated stock from sealed drinking water. Size it for your household and the number of outage days in your local preparedness plan.",
+        "de": "Lege einen datierten Vorrat aus verschlossenem Trinkwasser an. Richte die Menge nach deinem Haushalt und der Zahl der Ausfalltage im örtlichen Vorsorgeplan."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Use potable water and follow local drinking-water advisories. This exercise cannot assess the safety of a natural water source.",
+        "de": "Nutze Trinkwasser und halte örtliche Trinkwasserhinweise ein. Diese Übung beurteilt keine natürliche Wasserquelle."
+      },
+      "steps": [
+        {
+          "id": "step-1",
+          "title": {
+            "en": "Count demand",
+            "de": "Bedarf erfassen"
+          },
+          "text": {
+            "en": "List the people who will depend on the stock, along with pets, cooking needs and any medical requirements. Note the number of days the plan needs to cover.",
+            "de": "Notiere Personen, Haustiere, Kochbedarf und besondere medizinische Anforderungen. Halte die Zahl der zu überbrückenden Tage fest."
+          }
+        },
+        {
+          "id": "step-2",
+          "title": {
+            "en": "Work an example",
+            "de": "Beispiel durchrechnen"
+          },
+          "text": {
+            "en": "For two adults at the German BBK planning figure of two litres per adult per day, three days require 2 × 2 × 3 = 12 litres. Allow separately for pets, individual needs and hygiene.",
+            "de": "Für zwei Erwachsene ergeben sich beim BBK-Planwert von zwei Litern je Erwachsenem und Tag für drei Tage 2 × 2 × 3 = 12 Liter. Berücksichtige Haustiere, individuelle Bedürfnisse und Hygiene zusätzlich."
+          }
+        },
+        {
+          "id": "step-3",
+          "title": {
+            "en": "Choose containers",
+            "de": "Behälter auswählen"
+          },
+          "text": {
+            "en": "Use containers sold for drinking water; keep seals and labels intact. Never repurpose containers that held fuel, cleaners or chemicals. Choose sizes the household can actually lift.",
+            "de": "Nutze für Trinkwasser vorgesehene Gebinde. Bewahre Verschlüsse und Etiketten. Verwende nie frühere Kraftstoff-, Reinigungsmittel- oder Chemikalienbehälter. Wähle tragbare Größen."
+          }
+        },
+        {
+          "id": "step-4",
+          "title": {
+            "en": "Arrange the stock",
+            "de": "Vorrat einräumen"
+          },
+          "text": {
+            "en": "Use a stable shelf or floor space away from sunlight and household chemicals. Put the earliest date at the front. Mark the location on the household plan.",
+            "de": "Wähle einen stabilen, vor Sonne und Haushaltschemikalien geschützten Lagerplatz. Stelle das früheste Datum nach vorn. Markiere den Platz im Haushaltsplan."
+          }
+        },
+        {
+          "id": "step-5",
+          "title": {
+            "en": "Practise access",
+            "de": "Zugriff erproben"
+          },
+          "text": {
+            "en": "Ask someone else to locate and carry a container. Check the lid opens with the equipment available. If a bottle leaks, move it away from dry supplies and replace it.",
+            "de": "Lass eine zweite Person ein Gebinde finden und tragen. Prüfe, ob es sich mit vorhandenen Mitteln öffnen lässt. Trenne und ersetze undichte Flaschen."
+          }
+        },
+        {
+          "id": "step-6",
+          "title": {
+            "en": "Rotate and recount",
+            "de": "Rotieren und nachzählen"
+          },
+          "text": {
+            "en": "Use the oldest sound containers in everyday life and replace each withdrawal. Record the date, quantity left and next check. Follow local notices if tap-water quality changes.",
+            "de": "Nutze die ältesten einwandfreien Gebinde im Alltag und ersetze Entnahmen. Notiere Datum, Restmenge und nächsten Prüftermin. Beachte örtliche Hinweise bei veränderter Leitungswasserqualität."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "kit",
+          "text": {
+            "en": "Sealed water, household list, pen and storage labels",
+            "de": "Verschlossenes Trinkwasser, Haushaltsliste, Stift und Etiketten"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "result",
+          "text": {
+            "en": "The remaining litres match my list.",
+            "de": "Restmenge und Liste stimmen überein."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "decision",
+          "prompt": {
+            "en": "What counts toward your reserve?",
+            "de": "Was zählt zum Vorrat?"
+          },
+          "options": [
+            {
+              "id": "act",
+              "text": {
+                "en": "Intact drinking-water containers.",
+                "de": "Einwandfreie Trinkwassergebinde."
+              }
+            },
+            {
+              "id": "stop",
+              "text": {
+                "en": "All liquids on the shelf.",
+                "de": "Alle Flüssigkeiten im Regal."
+              }
+            }
+          ],
+          "answer": "act",
+          "explanation": {
+            "en": "Use potable water and follow local drinking-water advisories. This exercise cannot assess the safety of a natural water source.",
+            "de": "Nutze Trinkwasser und halte örtliche Trinkwasserhinweise ein. Diese Übung beurteilt keine natürliche Wasserquelle."
+          }
+        }
+      ],
+      "references": [
+        "bbk-water"
+      ],
+      "tags": {
+        "en": [],
+        "de": []
+      },
+      "illustration_id": "water-stock"
     }
   ]
 }

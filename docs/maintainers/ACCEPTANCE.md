@@ -65,7 +65,7 @@ database is busy, stop the relevant work normally and run the observation again.
 ## Test actual installed package updates in Docker
 
 This test uses real APT/dpkg installation and the **installed** OfflineWerk
-update engine. Supply a complete older 17-package build and a newer signed
+update engine. Supply a complete older package build and a newer signed
 bundle containing a higher core version, at least one higher application and
 engine version, and a content pack. For example, use the actual `0.2.0` package
 set as a baseline for `0.2.1`. Building source twice with unchanged versions does
@@ -111,7 +111,7 @@ paths would refer to another machine.
 The runner performs these steps:
 
 1. Verify the baseline package bytes against their build receipt; install all
-   17 with actual APT, dependency checks and `--no-download`.
+   of them with actual APT, dependency checks and `--no-download`.
 2. Verify actual installed manifests/dpkg versions and create synthetic records
    in every application database plus a personal-file sentinel.
 3. Start the installed backend and check its actual HTTP version.
@@ -121,7 +121,7 @@ The runner performs these steps:
 5. Start a fresh backend process; check that it loads the new core version.
    Verify records and unchanged-schema personal database/file bytes, plus
    activated content pointers, versions and actual payload hashes.
-6. Purge the 17 packages, audit dpkg and verify that personal database/file
+6. Purge all installed OfflineWerk packages, audit dpkg and verify that personal database/file
    bytes remain intact.
 
 The report explicitly identifies two test boundaries: physical ext4/USB mount

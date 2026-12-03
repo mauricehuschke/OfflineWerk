@@ -10,14 +10,15 @@ unabhängige Freigaberichtlinie. Sie importiert weder Code noch beliebige
 3D-Modelle oder öffentliche Schlüssel aus einem Inhaltspaket.
 
 Der Anwenderablauf steht in der [Anleitung](../INSTRUCTIONS.de.md). Die
-mitgelieferten Originale enthalten drei Pakete, zehn Anleitungen und 44
-praktische Schritte. Es sind keine unabhängig zertifizierten Fachinhalte.
+mitgelieferten Originale enthalten vier Pakete, dreizehn praktische Anleitungen mit 78 Schritten und zwölf Artensteckbriefe. Es sind keine unabhängig zertifizierten Fachinhalte.
 Weder medizinische Pakete noch produktive Prüfschlüssel werden mitgeliefert.
+
+Die sieben klinischen Entwürfe mit 42 Schritten stehen unter `docs/maintainers/review-inputs/first-aid-field.json`. Sie gehören nicht zum Satz installierbarer Übungspakete. Erzeuge die 32 Studien vom Repository-Stamm mit Blender 5 und `blender -b --factory-startup --python-exit-code 5 --python scripts/blender-field-guides.py`. Prüfe vor Veröffentlichung Original, GLB und Renderbild gegen Quellen und Fachfreigabe. Die Quellenhinweise stehen im [Feldbuch](../FIELD_GUIDES.de.md).
 
 ## Inhaltsschema und unveränderliche Ausgaben
 
 Verwende eine Inhaltskomponenten-ID mit `guide-` am Anfang, einen der Werte
-`preparedness`, `outdoors`, `repair` oder `first-aid` als `app_id` und eine neue
+`preparedness`, `outdoors`, `repair`, `nature` oder `first-aid` als `app_id` und eine neue
 Version, sobald irgendein Byte einer veröffentlichten Ausgabe geändert wird.
 Lege `pack.json` in die Komponenten-ZIP. IDs und Version müssen zum signierten
 Komponentenkatalog passen. Jedes Paket enthält:
@@ -29,10 +30,10 @@ Komponentenkatalog passen. Jedes Paket enthält:
 - Referenzen mit HTTPS-URLs und Prüfdaten, Urheberschaft, vollständigen
   Lizenzhinweis und Prüffrist;
 - `safety_class`, mit zwingendem `clinical` für `first-aid` und `nonclinical`
-  für die anderen drei Anwendungen;
+  für die anderen vier Anwendungen;
 - `mode: learning` oder nur bei authentifiziert freigegebenen medizinischen
   Paketen `mode: emergency`;
-- optionale freigegebene Werte für `scene_id` und `scene_step`;
+- optionale freigegebene Werte für `scene_id`, `scene_step` und `illustration_id`;
 - bei medizinischen Paketen die zweisprachigen Felder von `clinical_context`:
   `audience`, `jurisdiction`, `population` einschließlich Ausschlüssen und
   `source_edition`.

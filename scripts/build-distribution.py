@@ -21,7 +21,7 @@ from urllib.parse import unquote, urlsplit, urlunsplit
 ROOT = Path(__file__).resolve().parents[1]
 GIB = 1024 ** 3
 PRODUCT = "OfflineWerk OS"
-SOURCE_ROOTS = ("README.md", "README.de.md", "AGENTS.md", "AGENTS.de.md", "LICENSE", "pyproject.toml", "src", "catalogs", "profiles", "docs", "scripts", "packaging", "live", "tests",
+SOURCE_ROOTS = ("README.md", "README.de.md", "AGENTS.md", "AGENTS.de.md", "LICENSE", "pyproject.toml", "src", "artwork", "catalogs", "profiles", "docs", "scripts", "packaging", "live", "tests",
                 "docker", "docker-compose.build.yml", ".dockerignore", ".gitattributes", ".gitignore")
 TARGETS = {
     "pc-amd64": {
@@ -430,6 +430,7 @@ def source_notice(language="en", complete=False):
             "OfflineWerk's source code and the operating system sources collected during the build are in `sources`. "
             "Package versions, the pinned CoMaps profile and its installation receipt are in `metadata`. "
             "Installed Debian packages provide their licence notices under `/usr/share/doc`.\n\n"
+            "Anatomical reference models: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan. The source archive includes the STL inputs, Blender sources and attribution under artwork/. Botanical plates: Edward Step (1895), public domain.\n\n"
             + verified + "A project URL does not replace source provision. "
             "The exact receipts and blockers are in `metadata/source-closure.json`; image status is in `release.json`.\n\n"
             "Maps and knowledge archives are downloaded separately; their licences and provenance are recorded in the respective catalogue.\n")
@@ -439,6 +440,7 @@ def source_notice(language="en", complete=False):
         "Die OfflineWerk-Quellen und mit dem Build erfassten Betriebssystemquellen liegen im Ordner `sources`. "
         "Paketversionen, das festgelegte CoMaps-Profil und dessen Installationsnachweis liegen in `metadata`. "
         "Die installierten Debian-Pakete bringen ihre Lizenzhinweise unter `/usr/share/doc` mit.\n\n"
+        "Anatomische Referenzmodelle: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan. Das Quellarchiv enthält STL-Eingaben, Blender-Dateien und Urheberangaben unter artwork/. Historische Naturtafeln: Edward Step (1895), gemeinfrei.\n\n"
         + verified_de + "Eine Projekt-URL ersetzt die Quellbereitstellung nicht. "
         "Die genauen Nachweise und Sperrgründe stehen in `metadata/source-closure.json`, der Abbildstatus in `release.json`.\n\n"
         "Karten und Wissensarchive werden separat geladen; deren Lizenzen und Herkunft stehen im jeweiligen Katalog.\n")

@@ -1,0 +1,809 @@
+{
+  "schema_version": 1,
+  "id": "guide-first-aid-field",
+  "app_id": "first-aid",
+  "version": "1.0.0",
+  "safety_class": "clinical",
+  "title": {
+    "en": "Adult field first aid · review draft",
+    "de": "Erste Hilfe für Erwachsene · Prüfentwurf"
+  },
+  "summary": {
+    "en": "Seven adult first-aid sequences awaiting independent clinical, editorial and translation review.",
+    "de": "Sieben Abläufe für Erwachsene zur unabhängigen medizinischen, redaktionellen und sprachlichen Prüfung."
+  },
+  "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/mauricehuschke/OfflineWerk/blob/main/LICENSE",
+    "attribution": "Original text and exercises: OfflineWerk contributors, 2026. Referenced organizations do not endorse this pack.",
+    "notice": "MIT License\n\nCopyright (c) 2026 OfflineWerk contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+  },
+  "provenance": {
+    "kind": "original",
+    "authors": [
+      "OfflineWerk contributors"
+    ],
+    "created_at": "2026-12-02",
+    "note": {
+      "en": "Original bilingual OfflineWerk field edition. Linked third-party material serves as a reference.",
+      "de": "Eigene zweisprachige Feldausgabe von OfflineWerk. Verlinktes Fremdmaterial dient als Quelle."
+    }
+  },
+  "review": {
+    "status": "awaiting-independent-approval",
+    "reviewed_at": "2026-12-02",
+    "review_due": "2027-12-01",
+    "note": {
+      "en": "Seven adult first-aid sequences awaiting independent clinical, editorial and translation review.",
+      "de": "Sieben Abläufe für Erwachsene zur unabhängigen medizinischen, redaktionellen und sprachlichen Prüfung."
+    }
+  },
+  "references": [
+    {
+      "id": "severe-bleeding",
+      "title": {
+        "en": "British Red Cross · Heavy external bleeding",
+        "de": "Britisches Rotes Kreuz · Starke äußere Blutung"
+      },
+      "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/bleeding-heavily",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "thermal-burn",
+      "title": {
+        "en": "British Red Cross · Thermal burn or scald",
+        "de": "Britisches Rotes Kreuz · Verbrennung oder Verbrühung"
+      },
+      "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/burns",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "forearm-fracture",
+      "title": {
+        "en": "British Red Cross · Suspected limb fracture",
+        "de": "Britisches Rotes Kreuz · Verdacht auf Knochenbruch"
+      },
+      "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/broken-bone",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "ankle-sprain",
+      "title": {
+        "en": "British Red Cross · Painful ankle after twisting",
+        "de": "Britisches Rotes Kreuz · Schmerzendes Sprunggelenk nach Umknicken"
+      },
+      "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/strains-and-sprains",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "cold-exposure",
+      "title": {
+        "en": "British Red Cross · Suspected hypothermia",
+        "de": "Britisches Rotes Kreuz · Verdacht auf Unterkühlung"
+      },
+      "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/hypothermia",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "head-impact",
+      "title": {
+        "en": "British Red Cross · Head injury after an impact",
+        "de": "Britisches Rotes Kreuz · Kopfverletzung nach einem Aufprall"
+      },
+      "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/head-injury",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "breathing-check",
+      "title": {
+        "en": "British Red Cross · Unresponsive adult and breathing check",
+        "de": "Britisches Rotes Kreuz · Bewusstlose erwachsene Person und Atemkontrolle"
+      },
+      "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/unresponsive-and-breathing",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "bls-2025",
+      "title": {
+        "en": "Adult basic life support 2025",
+        "de": "Basismaßnahmen der Wiederbelebung 2025"
+      },
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "severe-bleeding",
+      "title": {
+        "en": "Heavy external bleeding",
+        "de": "Starke äußere Blutung"
+      },
+      "summary": {
+        "en": "Blood loss that continues or rapidly soaks clothing needs immediate help. A small opening may hide a much deeper injury.",
+        "de": "Anhaltender Blutverlust oder rasch durchblutete Kleidung erfordern sofortige Hilfe. Eine kleine Öffnung kann eine tiefe Verletzung verbergen."
+      },
+      "mode": "emergency",
+      "safety": {
+        "en": "EU emergency number 112; elsewhere use the local number. Follow dispatcher instructions.",
+        "de": "EU-Notruf 112, andernorts die örtliche Notrufnummer. Folge den Anweisungen der Leitstelle."
+      },
+      "steps": [
+        {
+          "id": "step-1",
+          "title": {
+            "en": "Protect and press",
+            "de": "Schützen und drücken"
+          },
+          "text": {
+            "en": "Check that you can approach safely. Use gloves if immediately available. Press firmly on the bleeding point with a dressing or clean folded cloth at once.",
+            "de": "Achte auf einen sicheren Zugang. Nutze griffbereite Handschuhe. Drücke sofort mit einer Wundauflage oder einem sauberen gefalteten Tuch kräftig auf die Blutungsstelle."
+          }
+        },
+        {
+          "id": "step-2",
+          "title": {
+            "en": "Call for help",
+            "de": "Hilfe rufen"
+          },
+          "text": {
+            "en": "Send someone to make the emergency call immediately. If alone, use the phone on speaker while maintaining pressure. Give the location and report severe bleeding.",
+            "de": "Lass sofort den Notruf wählen. Bist du allein, nutze den Lautsprecher und halte den Druck aufrecht. Nenne Standort und starke Blutung."
+          }
+        },
+        {
+          "id": "step-3",
+          "title": {
+            "en": "Work around embedded objects",
+            "de": "Fremdkörper aussparen"
+          },
+          "text": {
+            "en": "Leave an embedded object in place. Press on either side of it and avoid pushing it deeper. Do not pack the wound with leaves, soil or loose fibres.",
+            "de": "Belasse einen feststeckenden Gegenstand in der Wunde. Drücke beidseits daneben, ohne ihn tiefer zu schieben. Stopfe weder Blätter noch Erde oder lose Fasern hinein."
+          }
+        },
+        {
+          "id": "step-4",
+          "title": {
+            "en": "Maintain pressure",
+            "de": "Druck halten"
+          },
+          "text": {
+            "en": "Keep pressing continuously. If blood comes through, keep pressure at the source, use further clean material as needed and follow the operator. Avoid repeatedly lifting the pad to inspect.",
+            "de": "Drücke ohne Unterbrechung weiter. Dringt Blut durch, halte den Druck an der Quelle, nimm bei Bedarf weiteres sauberes Material und folge der Leitstelle. Hebe die Auflage nicht wiederholt zur Kontrolle an."
+          }
+        },
+        {
+          "id": "step-5",
+          "title": {
+            "en": "Stay with the person",
+            "de": "Bei der Person bleiben"
+          },
+          "text": {
+            "en": "Help the person rest, protect them from cold and observe responsiveness and breathing. If breathing becomes abnormal, tell the operator immediately.",
+            "de": "Lass die Person ruhen, schütze sie vor Kälte und beobachte Ansprechbarkeit und Atmung. Melde eine auffällige Atmung sofort der Leitstelle."
+          }
+        },
+        {
+          "id": "step-6",
+          "title": {
+            "en": "Hand over",
+            "de": "Übergeben"
+          },
+          "text": {
+            "en": "Tell responders when the bleeding began, what caused it, where pressure was applied and what changed. Continue pressing until someone takes over.",
+            "de": "Sage dem Rettungsdienst, wann die Blutung begann, was sie ausgelöst hat, wo du drückst und was sich verändert hat. Halte den Druck bis zur Übernahme."
+          }
+        }
+      ],
+      "supplies": [],
+      "checklist": [],
+      "questions": [],
+      "references": [
+        "severe-bleeding"
+      ],
+      "tags": {
+        "en": [],
+        "de": []
+      },
+      "illustration_id": "severe-bleeding"
+    },
+    {
+      "id": "thermal-burn",
+      "title": {
+        "en": "Thermal burn or scald",
+        "de": "Verbrennung oder Verbrühung"
+      },
+      "summary": {
+        "en": "For adults exposed to heat or hot liquid. Electrical and chemical injuries need separate urgent advice. Appearance alone cannot reliably show depth.",
+        "de": "Für Erwachsene nach Kontakt mit Hitze oder heißer Flüssigkeit. Strom- und Chemieunfälle erfordern eigene dringliche Maßnahmen. Die Tiefe lässt sich am Aussehen allein nicht zuverlässig bestimmen."
+      },
+      "mode": "emergency",
+      "safety": {
+        "en": "EU emergency number 112; elsewhere use the local number. Follow dispatcher instructions.",
+        "de": "EU-Notruf 112, andernorts die örtliche Notrufnummer. Folge den Anweisungen der Leitstelle."
+      },
+      "steps": [
+        {
+          "id": "step-1",
+          "title": {
+            "en": "End the exposure",
+            "de": "Hitzeeinwirkung beenden"
+          },
+          "text": {
+            "en": "Help the person away from the heat once safe. Do not enter a burning room. Call emergency services immediately for breathing difficulty, smoke inhalation or a severe or extensive burn.",
+            "de": "Hilf der Person aus dem Hitzebereich, sobald das gefahrlos möglich ist. Betritt keinen brennenden Raum. Bei Atemproblemen, Rauchinhalation, schweren oder ausgedehnten Verbrennungen sofort den Notruf wählen."
+          }
+        },
+        {
+          "id": "step-2",
+          "title": {
+            "en": "Start cooling",
+            "de": "Kühlen beginnen"
+          },
+          "text": {
+            "en": "Put the burned area under cool running water promptly. Continue for at least 20 minutes. Cool the injury while keeping the rest of the person warm.",
+            "de": "Halte die verbrannte Stelle zügig unter kühles fließendes Wasser. Kühle mindestens 20 Minuten. Halte dabei den übrigen Körper warm."
+          }
+        },
+        {
+          "id": "step-3",
+          "title": {
+            "en": "Remove constricting items",
+            "de": "Einengendes entfernen"
+          },
+          "text": {
+            "en": "As you cool, gently remove rings, watches or loose clothing nearby before swelling increases. Leave anything stuck to the skin in place.",
+            "de": "Entferne beim Kühlen vorsichtig Ringe, Uhren und lose Kleidung in der Umgebung, bevor die Schwellung zunimmt. Lasse festhaftendes Material auf der Haut."
+          }
+        },
+        {
+          "id": "step-4",
+          "title": {
+            "en": "Protect the cooled area",
+            "de": "Gekühlte Stelle schützen"
+          },
+          "text": {
+            "en": "After cooling, lay a clean non-stick cover loosely over the area. Keep it off the face and avoid wrapping a limb tightly. Do not burst blisters.",
+            "de": "Lege nach dem Kühlen eine saubere, nicht haftende Abdeckung locker auf. Halte sie vom Gesicht fern und wickle sie nicht straff um Gliedmaßen. Öffne keine Blasen."
+          }
+        },
+        {
+          "id": "step-5",
+          "title": {
+            "en": "Avoid further damage",
+            "de": "Weiteren Schaden vermeiden"
+          },
+          "text": {
+            "en": "Do not use ice, fat, toothpaste, plant material or creams. Keep the person comfortably warm during transport without heating the burned area.",
+            "de": "Verwende weder Eis, Fett, Zahnpasta, Pflanzenmaterial noch Cremes. Halte die Person auf dem Transport warm, ohne die verletzte Stelle zu erhitzen."
+          }
+        },
+        {
+          "id": "step-6",
+          "title": {
+            "en": "Arrange assessment",
+            "de": "Ärztlich beurteilen lassen"
+          },
+          "text": {
+            "en": "Seek urgent assessment for deep or large burns and burns to the face, hands, feet, genitals or major joints. Report the heat source, exposure time and duration of cooling.",
+            "de": "Lass tiefe oder große Verbrennungen sowie Verletzungen an Gesicht, Händen, Füßen, Genitalien oder großen Gelenken dringend beurteilen. Berichte über Hitzequelle, Einwirkzeit und Kühldauer."
+          }
+        }
+      ],
+      "supplies": [],
+      "checklist": [],
+      "questions": [],
+      "references": [
+        "thermal-burn"
+      ],
+      "tags": {
+        "en": [],
+        "de": []
+      },
+      "illustration_id": "thermal-burn"
+    },
+    {
+      "id": "forearm-fracture",
+      "title": {
+        "en": "Suspected limb fracture",
+        "de": "Verdacht auf Knochenbruch"
+      },
+      "summary": {
+        "en": "Pain, swelling, deformity or impaired use after an impact can indicate a fracture. Moving the limb or looking at a model cannot rule one out.",
+        "de": "Schmerz, Schwellung, Fehlstellung oder eingeschränkte Nutzung nach Gewalteinwirkung können für einen Bruch sprechen. Bewegung oder Modellvergleich schließen ihn nicht aus."
+      },
+      "mode": "emergency",
+      "safety": {
+        "en": "EU emergency number 112; elsewhere use the local number. Follow dispatcher instructions.",
+        "de": "EU-Notruf 112, andernorts die örtliche Notrufnummer. Folge den Anweisungen der Leitstelle."
+      },
+      "steps": [
+        {
+          "id": "step-1",
+          "title": {
+            "en": "Keep still",
+            "de": "Ruhig halten"
+          },
+          "text": {
+            "en": "Ask the person to leave the injured limb in the position they find most comfortable. Do not test range of motion or ask them to bear weight.",
+            "de": "Bitte die Person, die Gliedmaße in der angenehmsten Stellung zu lassen. Prüfe den Bewegungsumfang nicht und lass sie nicht zur Probe auftreten."
+          }
+        },
+        {
+          "id": "step-2",
+          "title": {
+            "en": "Seek urgent help",
+            "de": "Dringende Hilfe holen"
+          },
+          "text": {
+            "en": "Arrange professional assessment. Call emergency services for an open injury, major deformity, severe pain, numb or cold extremity, high-energy accident or unsafe transport.",
+            "de": "Veranlasse eine fachliche Untersuchung. Bei offener Verletzung, starker Fehlstellung, heftigen Schmerzen, taubem oder kaltem Gliedmaßenende, schwerem Unfall oder unsicherem Transport den Notruf wählen."
+          }
+        },
+        {
+          "id": "step-3",
+          "title": {
+            "en": "Support in place",
+            "de": "In vorgefundener Stellung stützen"
+          },
+          "text": {
+            "en": "Use folded clothing or a cushion to support the limb on either side of the injury. Let the person support an injured arm with their other hand if comfortable.",
+            "de": "Stütze beidseits der Verletzung mit gefalteter Kleidung oder einem Kissen. Die Person kann den verletzten Arm mit der anderen Hand halten, wenn das angenehm ist."
+          }
+        },
+        {
+          "id": "step-4",
+          "title": {
+            "en": "Protect damaged skin",
+            "de": "Offene Stelle schützen"
+          },
+          "text": {
+            "en": "Cover an open wound with a clean dressing. Do not push exposed bone back or press directly on it. Tell the operator about bleeding.",
+            "de": "Decke eine offene Wunde mit einer sauberen Auflage ab. Schiebe sichtbaren Knochen nicht zurück und drücke nicht darauf. Melde eine Blutung der Leitstelle."
+          }
+        },
+        {
+          "id": "step-5",
+          "title": {
+            "en": "Observe beyond the injury",
+            "de": "Gliedmaßenende beobachten"
+          },
+          "text": {
+            "en": "Ask about new tingling or loss of feeling. Note changes of warmth or colour in the fingers or toes. Avoid tight wrapping, traction or improvised straightening.",
+            "de": "Frage nach neuem Kribbeln oder Gefühlsverlust. Achte auf veränderte Wärme oder Farbe an Fingern oder Zehen. Vermeide straffes Wickeln, Zug oder eigenständiges Richten."
+          }
+        },
+        {
+          "id": "step-6",
+          "title": {
+            "en": "Give a handover",
+            "de": "Beobachtungen übergeben"
+          },
+          "text": {
+            "en": "Keep support in place until help takes over. Tell responders how the injury happened, where the pain started and whether sensation changed.",
+            "de": "Stütze bis zur Übernahme weiter. Berichte über Unfallhergang, ursprünglichen Schmerzort und Veränderungen des Gefühls."
+          }
+        }
+      ],
+      "supplies": [],
+      "checklist": [],
+      "questions": [],
+      "references": [
+        "forearm-fracture"
+      ],
+      "tags": {
+        "en": [],
+        "de": []
+      },
+      "illustration_id": "forearm-fracture"
+    },
+    {
+      "id": "ankle-sprain",
+      "title": {
+        "en": "Painful ankle after twisting",
+        "de": "Schmerzendes Sprunggelenk nach Umknicken"
+      },
+      "summary": {
+        "en": "Swelling and bruising overlap with fracture symptoms. A person able to walk may still have a fracture. This draft concerns initial support.",
+        "de": "Schwellung und Bluterguss kommen auch bei Brüchen vor. Selbst wer gehen kann, kann einen Bruch haben. Dieser Entwurf behandelt die Erstversorgung."
+      },
+      "mode": "emergency",
+      "safety": {
+        "en": "EU emergency number 112; elsewhere use the local number. Follow dispatcher instructions.",
+        "de": "EU-Notruf 112, andernorts die örtliche Notrufnummer. Folge den Anweisungen der Leitstelle."
+      },
+      "steps": [
+        {
+          "id": "step-1",
+          "title": {
+            "en": "Stop activity",
+            "de": "Belastung beenden"
+          },
+          "text": {
+            "en": "Help the person sit down safely. Ask how the ankle twisted and where it hurts. Do not ask them to repeat the movement or walk for comparison.",
+            "de": "Hilf der Person, sich sicher hinzusetzen. Erfrage Hergang und Schmerzort. Lass sie weder die Bewegung wiederholen noch zum Vergleich gehen."
+          }
+        },
+        {
+          "id": "step-2",
+          "title": {
+            "en": "Check for urgent signs",
+            "de": "Warnzeichen erfragen"
+          },
+          "text": {
+            "en": "Severe deformity, an open wound, increasing numbness, a cold foot or a major fall needs urgent help. Treat any possible fracture as a fracture until assessed.",
+            "de": "Starke Fehlstellung, offene Wunde, zunehmende Taubheit, kalter Fuß oder schwerer Sturz erfordern dringende Hilfe. Behandle einen möglichen Bruch bis zur Abklärung als Bruch."
+          }
+        },
+        {
+          "id": "step-3",
+          "title": {
+            "en": "Support comfortably",
+            "de": "Bequem abstützen"
+          },
+          "text": {
+            "en": "Support the ankle with a cushion or folded clothing, in a position of comfort. Avoid pulling, forcing the shoe off or trying to align the joint.",
+            "de": "Stütze den Knöchel in angenehmer Stellung mit einem Kissen oder gefalteter Kleidung. Vermeide Zug, gewaltsames Ausziehen des Schuhs und Einrenken."
+          }
+        },
+        {
+          "id": "step-4",
+          "title": {
+            "en": "Cool through cloth",
+            "de": "Durch ein Tuch kühlen"
+          },
+          "text": {
+            "en": "For comfort, place a cold pack wrapped in a dry cloth over the area for up to 20 minutes. Avoid direct skin contact with ice. Stop if skin becomes numb or painful.",
+            "de": "Lege zur Linderung für bis zu 20 Minuten ein in trockenes Tuch eingeschlagenes Kühlpack auf. Eis darf die Haut nicht direkt berühren. Bei Taubheit oder Schmerz abbrechen."
+          }
+        },
+        {
+          "id": "step-5",
+          "title": {
+            "en": "Recheck",
+            "de": "Erneut beobachten"
+          },
+          "text": {
+            "en": "Ask whether pain is easing or increasing. Compare warmth and sensation in the toes without moving the joint. Tell a clinician about deterioration.",
+            "de": "Erfrage, ob der Schmerz nachlässt oder zunimmt. Vergleiche Wärme und Gefühl der Zehen, ohne das Gelenk zu bewegen. Melde eine Verschlechterung."
+          }
+        },
+        {
+          "id": "step-6",
+          "title": {
+            "en": "Arrange safe transport",
+            "de": "Sicheren Transport klären"
+          },
+          "text": {
+            "en": "If they cannot use the foot or there is marked pain or swelling, arrange medical assessment. Do not resume a hike to test whether the injury is minor.",
+            "de": "Bei fehlender Belastbarkeit, ausgeprägtem Schmerz oder Schwellung eine Untersuchung veranlassen. Setze eine Wanderung nicht als Belastungstest fort."
+          }
+        }
+      ],
+      "supplies": [],
+      "checklist": [],
+      "questions": [],
+      "references": [
+        "ankle-sprain"
+      ],
+      "tags": {
+        "en": [],
+        "de": []
+      },
+      "illustration_id": "ankle-sprain"
+    },
+    {
+      "id": "cold-exposure",
+      "title": {
+        "en": "Suspected hypothermia",
+        "de": "Verdacht auf Unterkühlung"
+      },
+      "summary": {
+        "en": "Cold exposure followed by confusion, slurred speech, shivering or unusual drowsiness can signal hypothermia. Shivering may cease as the person deteriorates.",
+        "de": "Nach Kälteeinwirkung können Verwirrung, verwaschene Sprache, Zittern oder auffällige Schläfrigkeit auf Unterkühlung hindeuten. Bei Verschlechterung kann das Zittern aufhören."
+      },
+      "mode": "emergency",
+      "safety": {
+        "en": "EU emergency number 112; elsewhere use the local number. Follow dispatcher instructions.",
+        "de": "EU-Notruf 112, andernorts die örtliche Notrufnummer. Folge den Anweisungen der Leitstelle."
+      },
+      "steps": [
+        {
+          "id": "step-1",
+          "title": {
+            "en": "Call for help",
+            "de": "Hilfe rufen"
+          },
+          "text": {
+            "en": "Call emergency services when hypothermia is suspected. Give location, weather and access information. Keep the phone available for instructions.",
+            "de": "Rufe bei Verdacht auf Unterkühlung den Rettungsdienst. Nenne Standort, Witterung und Zugang. Halte das Telefon für Rückfragen bereit."
+          }
+        },
+        {
+          "id": "step-2",
+          "title": {
+            "en": "Shelter gently",
+            "de": "Schonend schützen"
+          },
+          "text": {
+            "en": "Shelter from wind and rain without endangering yourself. Handle the person gently and limit their exertion. Insulate them from cold ground.",
+            "de": "Schütze vor Wind und Regen, ohne dich zu gefährden. Bewege die Person schonend, vermeide Anstrengung und isoliere sie vom kalten Boden."
+          }
+        },
+        {
+          "id": "step-3",
+          "title": {
+            "en": "Replace wet layers",
+            "de": "Nässe begrenzen"
+          },
+          "text": {
+            "en": "In shelter, replace wet clothing with dry layers if possible without unnecessary movement or exposure. Cover the head while keeping the face clear.",
+            "de": "Ersetze im Schutz nasse Kleidung durch trockene Schichten, soweit ohne unnötige Bewegung oder Auskühlung möglich. Decke den Kopf ab und halte das Gesicht frei."
+          }
+        },
+        {
+          "id": "step-4",
+          "title": {
+            "en": "Warm gradually",
+            "de": "Allmählich wärmen"
+          },
+          "text": {
+            "en": "Use dry blankets, sleeping bags or spare clothing. Avoid rubbing limbs, hot baths, direct heat and alcohol.",
+            "de": "Nutze trockene Decken, Schlafsäcke oder Ersatzkleidung. Vermeide Reiben der Gliedmaßen, heiße Bäder, direkte Hitze und Alkohol."
+          }
+        },
+        {
+          "id": "step-5",
+          "title": {
+            "en": "Monitor alertness",
+            "de": "Wachheit kontrollieren"
+          },
+          "text": {
+            "en": "Stay with the person and check breathing. Do not give food or drink if they are drowsy, confused or cannot swallow normally.",
+            "de": "Bleibe bei der Person und beobachte die Atmung. Bei Schläfrigkeit, Verwirrung oder gestörtem Schlucken nichts zu essen oder zu trinken geben."
+          }
+        },
+        {
+          "id": "step-6",
+          "title": {
+            "en": "Report changes",
+            "de": "Veränderungen melden"
+          },
+          "text": {
+            "en": "Tell the operator if responsiveness or breathing changes. Follow resuscitation instructions immediately if breathing is absent or abnormal. Record the exposure time for handover.",
+            "de": "Melde veränderte Ansprechbarkeit oder Atmung. Folge bei fehlender oder ungewöhnlicher Atmung sofort den Wiederbelebungsanweisungen. Halte die Dauer der Kälteeinwirkung zur Übergabe fest."
+          }
+        }
+      ],
+      "supplies": [],
+      "checklist": [],
+      "questions": [],
+      "references": [
+        "cold-exposure"
+      ],
+      "tags": {
+        "en": [],
+        "de": []
+      },
+      "illustration_id": "cold-exposure"
+    },
+    {
+      "id": "head-impact",
+      "title": {
+        "en": "Head injury after an impact",
+        "de": "Kopfverletzung nach einem Aufprall"
+      },
+      "summary": {
+        "en": "A head injury can be serious with little visible damage. Symptoms can develop later. A model of the head cannot assess the brain, skull or neck.",
+        "de": "Eine Kopfverletzung kann bei kaum sichtbaren Zeichen schwer sein. Beschwerden können später auftreten. Ein Kopfmodell beurteilt weder Gehirn noch Schädel oder Halswirbelsäule."
+      },
+      "mode": "emergency",
+      "safety": {
+        "en": "EU emergency number 112; elsewhere use the local number. Follow dispatcher instructions.",
+        "de": "EU-Notruf 112, andernorts die örtliche Notrufnummer. Folge den Anweisungen der Leitstelle."
+      },
+      "steps": [
+        {
+          "id": "step-1",
+          "title": {
+            "en": "Pause and assess",
+            "de": "Anhalten und ansprechen"
+          },
+          "text": {
+            "en": "Stop the activity. Ask the person what happened and whether they remember it. If they do not respond, call for emergency help immediately and check normal breathing.",
+            "de": "Beende die Aktivität. Frage nach dem Geschehen und Erinnerungslücken. Bei fehlender Reaktion sofort den Notruf veranlassen und normale Atmung prüfen."
+          }
+        },
+        {
+          "id": "step-2",
+          "title": {
+            "en": "Recognise danger",
+            "de": "Warnzeichen erkennen"
+          },
+          "text": {
+            "en": "Call emergency services for loss of consciousness, difficulty staying awake, seizure, weakness, worsening confusion or repeated vomiting after an impact.",
+            "de": "Bei Bewusstlosigkeit, Schwierigkeiten wach zu bleiben, Krampfanfall, Schwäche, zunehmender Verwirrung oder wiederholtem Erbrechen nach Aufprall den Notruf wählen."
+          }
+        },
+        {
+          "id": "step-3",
+          "title": {
+            "en": "Limit movement",
+            "de": "Bewegung begrenzen"
+          },
+          "text": {
+            "en": "After a serious fall or suspected neck injury, ask the person to keep still. Move only for immediate danger or to protect breathing, following the operator.",
+            "de": "Bitte nach schwerem Sturz oder bei Verdacht auf Halsverletzung um Ruhighalten. Bewege nur bei unmittelbarer Gefahr oder zur Atemwegssicherung nach Anleitung der Leitstelle."
+          }
+        },
+        {
+          "id": "step-4",
+          "title": {
+            "en": "Comfort the person",
+            "de": "Betreuen"
+          },
+          "text": {
+            "en": "Stay close. For a minor bump a cold pack wrapped in cloth can ease local pain. Cooling never excludes a deeper injury.",
+            "de": "Bleibe bei der Person. Bei einer leichten Beule kann ein in Stoff eingeschlagenes Kühlpack örtliche Schmerzen lindern. Die Kühlung schließt eine tiefere Verletzung nicht aus."
+          }
+        },
+        {
+          "id": "step-5",
+          "title": {
+            "en": "Seek medical advice",
+            "de": "Ärztlichen Rat holen"
+          },
+          "text": {
+            "en": "Get prompt medical advice for a persistent headache, memory loss, vomiting or use of blood thinners. Avoid returning to sport or driving while symptoms persist.",
+            "de": "Hole bei anhaltenden Kopfschmerzen, Erinnerungslücke, Erbrechen oder Einnahme von Blutverdünnern zeitnah ärztlichen Rat. Bei Beschwerden weder Sport fortsetzen noch selbst fahren."
+          }
+        },
+        {
+          "id": "step-6",
+          "title": {
+            "en": "Arrange observation",
+            "de": "Beobachtung organisieren"
+          },
+          "text": {
+            "en": "Arrange for another adult to stay with the person and follow medical discharge instructions. Note the time of impact and any new symptoms; worsening signs require urgent help.",
+            "de": "Organisiere eine erwachsene Begleitperson und befolge ärztliche Entlassungshinweise. Notiere Zeitpunkt und neue Beschwerden. Bei Verschlechterung dringend Hilfe holen."
+          }
+        }
+      ],
+      "supplies": [],
+      "checklist": [],
+      "questions": [],
+      "references": [
+        "head-impact"
+      ],
+      "tags": {
+        "en": [],
+        "de": []
+      },
+      "illustration_id": "head-impact"
+    },
+    {
+      "id": "breathing-check",
+      "title": {
+        "en": "Unresponsive adult and breathing check",
+        "de": "Bewusstlose erwachsene Person und Atemkontrolle"
+      },
+      "summary": {
+        "en": "For an adult who does not respond. Occasional gasps are abnormal breathing. Place an emergency call on speaker immediately and follow the dispatcher.",
+        "de": "Für eine erwachsene Person ohne Reaktion. Einzelne schnappende Atemzüge sind keine normale Atmung. Sofort per Lautsprecher den Notruf wählen und der Leitstelle folgen."
+      },
+      "mode": "emergency",
+      "safety": {
+        "en": "EU emergency number 112; elsewhere use the local number. Follow dispatcher instructions.",
+        "de": "EU-Notruf 112, andernorts die örtliche Notrufnummer. Folge den Anweisungen der Leitstelle."
+      },
+      "steps": [
+        {
+          "id": "step-1",
+          "title": {
+            "en": "Check safety and response",
+            "de": "Sicherheit und Reaktion prüfen"
+          },
+          "text": {
+            "en": "Approach only if safe. Speak loudly and gently touch the shoulders. If there is no response shout for help.",
+            "de": "Nähere dich nur bei sicherer Umgebung. Sprich die Person laut an und berühre sie vorsichtig an den Schultern. Rufe bei fehlender Reaktion laut um Hilfe."
+          }
+        },
+        {
+          "id": "step-2",
+          "title": {
+            "en": "Make the emergency call",
+            "de": "Notruf veranlassen"
+          },
+          "text": {
+            "en": "Call immediately or send a named bystander to call and fetch an AED. Give the exact location, access point and that the adult is unresponsive.",
+            "de": "Rufe sofort an oder beauftrage eine konkrete Person mit Notruf und AED. Nenne den genauen Standort, den Zugang und die fehlende Reaktion."
+          }
+        },
+        {
+          "id": "step-3",
+          "title": {
+            "en": "Check for normal breathing",
+            "de": "Normale Atmung prüfen"
+          },
+          "text": {
+            "en": "Open the airway with head tilt and chin lift. Look for chest movement, listen and feel for breathing for no longer than ten seconds. Do not mistake gasps for normal breaths.",
+            "de": "Öffne den Atemweg durch Überstrecken des Kopfes und Anheben des Kinns. Sieh, höre und fühle höchstens zehn Sekunden nach normaler Atmung. Verwechsle Schnappatmung nicht mit normaler Atmung."
+          }
+        },
+        {
+          "id": "step-4",
+          "title": {
+            "en": "Absent or abnormal breathing",
+            "de": "Fehlende oder ungewöhnliche Atmung"
+          },
+          "text": {
+            "en": "Start chest compressions at the centre of the chest immediately. For an adult, compress 5–6 cm at 100–120 per minute with full release. Follow dispatcher and AED prompts; if trained and able, give 30 compressions to two breaths.",
+            "de": "Beginne sofort mit Herzdruckmassage in der Brustmitte. Drücke bei Erwachsenen 5–6 cm tief und 100–120 Mal pro Minute mit vollständiger Entlastung. Folge Leitstelle und AED. Wenn geschult und dazu in der Lage, gib nach 30 Kompressionen zwei Beatmungen."
+          }
+        },
+        {
+          "id": "step-5",
+          "title": {
+            "en": "Normal breathing",
+            "de": "Normale Atmung"
+          },
+          "text": {
+            "en": "For a non-traumatic collapse with normal breathing, turn the person onto their side, keep the airway open and the mouth angled down. With suspected trauma, follow the operator on airway and movement.",
+            "de": "Bei nicht unfallbedingtem Kollaps und normaler Atmung drehe die Person auf die Seite, halte den Atemweg frei und richte den Mund nach unten. Bei Unfallverdacht folge der Leitstelle zu Atemweg und Bewegung."
+          }
+        },
+        {
+          "id": "step-6",
+          "title": {
+            "en": "Keep checking",
+            "de": "Weiter beobachten"
+          },
+          "text": {
+            "en": "Watch for changes until help takes over. If normal breathing stops, roll onto the back and begin CPR immediately. Keep the speakerphone on.",
+            "de": "Beobachte bis zur Übernahme jede Veränderung. Hört die normale Atmung auf, drehe die Person auf den Rücken und beginne sofort mit der Wiederbelebung. Lass den Lautsprecher eingeschaltet."
+          }
+        }
+      ],
+      "supplies": [],
+      "checklist": [],
+      "questions": [],
+      "references": [
+        "breathing-check",
+        "bls-2025"
+      ],
+      "tags": {
+        "en": [],
+        "de": []
+      },
+      "illustration_id": "breathing-check"
+    }
+  ],
+  "clinical_context": {
+    "audience": {
+      "en": "Adult lay responders",
+      "de": "Erwachsene Ersthelfende"
+    },
+    "population": {
+      "en": "Adults only. Children, infants and pregnancy require separate guidance.",
+      "de": "Nur Erwachsene. Kinder, Säuglinge und Schwangerschaft erfordern eigene Anleitungen."
+    },
+    "jurisdiction": {
+      "en": "European field settings. EU emergency number 112; otherwise use the local emergency number.",
+      "de": "Europa. EU-Notruf 112, andernorts örtliche Notrufnummer."
+    },
+    "source_edition": {
+      "en": "British Red Cross adult first aid and 2025 resuscitation guidance, checked 2 December 2026.",
+      "de": "Erste Hilfe für Erwachsene des Britischen Roten Kreuzes und Reanimationsleitlinien 2025, geprüft am 2. Dezember 2026."
+    }
+  }
+}

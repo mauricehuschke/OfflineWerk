@@ -1,0 +1,228 @@
+{
+  "dataset": "BodyParts3D 3.0 (20110915)",
+  "creator": "The Database Center for Life Science",
+  "license": "CC BY-SA 2.1 JP",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.1/jp/",
+  "dataset_doi": "https://doi.org/10.18908/lsdba.nbdc00837-000",
+  "paper": "https://doi.org/10.1093/nar/gkn613",
+  "stl_repository": "https://github.com/Kevin-Mattheus-Moerman/BodyParts3D",
+  "stl_revision": "2c83c698788cff57f6317bddcf712e7acfbea7d8",
+  "parts": [
+    {
+      "id": "FMA23464",
+      "name": "right radius",
+      "sha": "29b54b23f1f432d314508be0473e6970f9cfa5f9",
+      "path": "assets/BodyParts3D_data/stl/FMA23464.stl",
+      "triangles": 2804,
+      "sha256": "23eed49ade9f558406782b47decee325d12ee9e1d5ef661a051a0516a142dfa3"
+    },
+    {
+      "id": "FMA23467",
+      "name": "right ulna",
+      "sha": "15651f87e6bcf0be87e966f764747d52c547ede4",
+      "path": "assets/BodyParts3D_data/stl/FMA23467.stl",
+      "triangles": 3592,
+      "sha256": "c6074d69a2ccbcef6db2fb8bf758b44a5f6438b035da3399d6efb41b9d759a03"
+    },
+    {
+      "id": "FMA24435",
+      "name": "right scaphoid",
+      "sha": "dafaffd4d82cb715e841cf0b2c42f8b140785cef",
+      "path": "assets/BodyParts3D_data/stl/FMA24435.stl",
+      "triangles": 1074,
+      "sha256": "106d5be5a72229257a9ba41a543a4f42d18eae0513b45e0cd21e8e34d62518b6"
+    },
+    {
+      "id": "FMA24437",
+      "name": "right lunate",
+      "sha": "c2d354860b3581f85685af4c930ffff62c747c0d",
+      "path": "assets/BodyParts3D_data/stl/FMA24437.stl",
+      "triangles": 864,
+      "sha256": "4b35077cf6a5711e1dfdd39a07734d792f0c84ce19b3b8cc942e2ad4838ef8ea"
+    },
+    {
+      "id": "FMA24439",
+      "name": "right triquetral",
+      "sha": "988746e8455f1d5eaf8a34ac5d624eff294a4240",
+      "path": "assets/BodyParts3D_data/stl/FMA24439.stl",
+      "triangles": 704,
+      "sha256": "bb2139a7289e784de0ff2db5e1adcc9bd8f5c9c0d4418c0b885d379c97e8e319"
+    },
+    {
+      "id": "FMA24441",
+      "name": "right pisiform",
+      "sha": "cc198a4cb5a3dd996201336cc6c5608de11438fa",
+      "path": "assets/BodyParts3D_data/stl/FMA24441.stl",
+      "triangles": 396,
+      "sha256": "1357a32fd5fc1bb826a122dc67f5c795644516300ce53aae6e9b106da1997a19"
+    },
+    {
+      "id": "FMA24477",
+      "name": "right tibia",
+      "sha": "7a2fa6a0f11114aca91c81d6cb803a83166ff212",
+      "path": "assets/BodyParts3D_data/stl/FMA24477.stl",
+      "triangles": 6850,
+      "sha256": "93c9c1b04dff757fc170e7e6bdd682f94816579c18c2fe0aa2170371c24635c2"
+    },
+    {
+      "id": "FMA24480",
+      "name": "right fibula",
+      "sha": "1b59a40b7e964041b7d268261cce8de167ec11b1",
+      "path": "assets/BodyParts3D_data/stl/FMA24480.stl",
+      "triangles": 4622,
+      "sha256": "972e74cb7f9d774c8dbf477542414acba7d02358fb090726a1ec2ffa57a44357"
+    },
+    {
+      "id": "FMA24482",
+      "name": "right talus",
+      "sha": "10a6989a33c467d9be9a5971d0f73464c13d3181",
+      "path": "assets/BodyParts3D_data/stl/FMA24482.stl",
+      "triangles": 5962,
+      "sha256": "625cc6b5432ab75846d6c63db6f762ebe2e0dfa17eee25066945d88a4e62fa50"
+    },
+    {
+      "id": "FMA24497",
+      "name": "right calcaneus",
+      "sha": "bc30e4e07fb116e43aed2041c696bfa2db81d679",
+      "path": "assets/BodyParts3D_data/stl/FMA24497.stl",
+      "triangles": 5448,
+      "sha256": "77d434acd7647cccecd7aaa0b7cb1e8e2565063e4980d9dc72895b7574db5803"
+    },
+    {
+      "id": "FMA52734",
+      "name": "frontal bone",
+      "sha": "8a66e501e3c68978f02160e01c889951d7d46bec",
+      "path": "assets/BodyParts3D_data/stl/FMA52734.stl",
+      "triangles": 33062,
+      "sha256": "0791c2e2dde886005d3d5997b75a05353d3ae20d908fc74ab820a58520d26f46"
+    },
+    {
+      "id": "FMA52735",
+      "name": "occipital bone",
+      "sha": "f9a6e3b328d87cb4b23fb13dc349729e0a09b42e",
+      "path": "assets/BodyParts3D_data/stl/FMA52735.stl",
+      "triangles": 27812,
+      "sha256": "22467369bae988b5afc2699c631f3ae0d2db2ef65a624ccb5c6a259d767415b5"
+    },
+    {
+      "id": "FMA52738",
+      "name": "right temporal bone",
+      "sha": "e7cb05be6c937bab7305ed2e6e1cb6c4419e5be6",
+      "path": "assets/BodyParts3D_data/stl/FMA52738.stl",
+      "triangles": 11274,
+      "sha256": "c4d134473a62f43ab18efa415f394ff6c01a07ca14664a640a4ba787eaa6cadc"
+    },
+    {
+      "id": "FMA52739",
+      "name": "left temporal bone",
+      "sha": "e77a132baf36f50aca75cc3e5a633d37dc22277b",
+      "path": "assets/BodyParts3D_data/stl/FMA52739.stl",
+      "triangles": 11208,
+      "sha256": "c42357deb26fb0468d7a2f4b471e7e7d8e7363cc5abe7e6d90e982c3d1ae449f"
+    },
+    {
+      "id": "FMA52748",
+      "name": "mandible",
+      "sha": "44cd7a3eb5ac445cb19c15cf3f6245b04f49d707",
+      "path": "assets/BodyParts3D_data/stl/FMA52748.stl",
+      "triangles": 21658,
+      "sha256": "e0321ce797a06e8e14fea22261084262cf28099172224e22f44a60d66c42a888"
+    },
+    {
+      "id": "FMA52788",
+      "name": "right parietal bone",
+      "sha": "a54c4dd2536da789db79bdb7c9d09c9e96ab8186",
+      "path": "assets/BodyParts3D_data/stl/FMA52788.stl",
+      "triangles": 29734,
+      "sha256": "b2bb58e09216066e45af9d74894b8974cbe84bc3a0fa4db5b614670272d5c428"
+    },
+    {
+      "id": "FMA52789",
+      "name": "left parietal bone",
+      "sha": "96f326c0523c23df6912ca4f660e5dd3ffc03527",
+      "path": "assets/BodyParts3D_data/stl/FMA52789.stl",
+      "triangles": 30250,
+      "sha256": "fbff8a906a4a96ff287b842c5a14ebbee2d96c2df6d554608861b011836a1346"
+    },
+    {
+      "id": "FMA52892",
+      "name": "right zygomatic bone",
+      "sha": "7b5756fe4f180355e37d4e3be17ee9cf48ad8da4",
+      "path": "assets/BodyParts3D_data/stl/FMA52892.stl",
+      "triangles": 4612,
+      "sha256": "a7af6f93c52cd816c3b5f134811ebe1cba5766e0ab170747cff37c089cbcc001"
+    },
+    {
+      "id": "FMA52893",
+      "name": "left zygomatic bone",
+      "sha": "1d4d13f8208c15374863646307fcfcd6c6f09144",
+      "path": "assets/BodyParts3D_data/stl/FMA52893.stl",
+      "triangles": 4560,
+      "sha256": "a47bff85f4f2fbde1ed67cdb79688414616f9ca05187425bc2ffa1b841295feb"
+    },
+    {
+      "id": "FMA53649",
+      "name": "right maxilla",
+      "sha": "bfb0c6f1dab1a1c638436192b4e420b4ec54ee5a",
+      "path": "assets/BodyParts3D_data/stl/FMA53649.stl",
+      "triangles": 14148,
+      "sha256": "a83de38623317730c5f6c47be8c98b1fd7780b23317d09ca35e1f4f0735dd02e"
+    },
+    {
+      "id": "FMA53650",
+      "name": "left maxilla",
+      "sha": "f4b524215c9910f08b6ff9cffa4e8d422a37144b",
+      "path": "assets/BodyParts3D_data/stl/FMA53650.stl",
+      "triangles": 14506,
+      "sha256": "875a8fafabc5df5c11d9cdc6c99ac37326c7f77c5ab5987e8d5b3d00e0d8b907"
+    },
+    {
+      "id": "FMA7333",
+      "name": "upper lobe of right lung",
+      "sha": "6b6ab7170fdab5d9cc05dd52e2a8ae7755cbb8bc",
+      "path": "assets/BodyParts3D_data/stl/FMA7333.stl",
+      "triangles": 30398,
+      "sha256": "cd168d6c22d10dcb5e8be3ec88e9a97b33a261fc3e8195001daaac32d964a177"
+    },
+    {
+      "id": "FMA7337",
+      "name": "lower lobe of right lung",
+      "sha": "832f3b88cb7abd290ccae5d489fd6d479f5b29f2",
+      "path": "assets/BodyParts3D_data/stl/FMA7337.stl",
+      "triangles": 65592,
+      "sha256": "cfb1641ad8443abd6da3919d3f7565f7d119dc740b7cf91d51d17ae9f2f67eda"
+    },
+    {
+      "id": "FMA7370",
+      "name": "upper lobe of left lung",
+      "sha": "ca16cd931f65eba1d91e448c2c39663a748211b3",
+      "path": "assets/BodyParts3D_data/stl/FMA7370.stl",
+      "triangles": 40652,
+      "sha256": "d5e0401182d8af9e9b05f4cac7eb4f728598650645370a15eec83ea1598b7e24"
+    },
+    {
+      "id": "FMA7371",
+      "name": "lower lobe of left lung",
+      "sha": "2c70e46d2a33605a6c63e9716c99181cc5df8436",
+      "path": "assets/BodyParts3D_data/stl/FMA7371.stl",
+      "triangles": 44288,
+      "sha256": "17419dd2f9d837e162286b8545308893a9377e1f410c6e3c6385b45f1a6e90a3"
+    },
+    {
+      "id": "FMA7383",
+      "name": "middle lobe of lung",
+      "sha": "1435b5d093a9d2ae21bd8087f7cbc69f4b8472d6",
+      "path": "assets/BodyParts3D_data/stl/FMA7383.stl",
+      "triangles": 23478,
+      "sha256": "a12839911dd06f97d21f716d717a207ad0237dc602ce2ad2ad53fbcd402d4673"
+    },
+    {
+      "id": "FMA7394",
+      "name": "trachea",
+      "sha": "11da4939cdfdbef4906c4648f18f99d2229eed09",
+      "path": "assets/BodyParts3D_data/stl/FMA7394.stl",
+      "triangles": 13870,
+      "sha256": "6cc38ce5ad2602ba214ef47e9bc94f7f44ef650772258caeee7060e20f6deda0"
+    }
+  ]
+}

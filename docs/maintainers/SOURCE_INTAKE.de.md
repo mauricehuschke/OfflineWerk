@@ -6,7 +6,7 @@ Ein Vorschau-Image kann gebaut werden, bevor alle externen Quellarchive gesammel
 
 ## Was bereits gesammelt wird
 
-Der Komponentenbuilder erzeugt das genaue `offlinewerk-components-source.tar.xz` für alle 17 Pakete, mit Dateihashes, Quellversion und Hash des Quellbaums. Der Imageexport prüft jede installierte Komponente gegen diesen Nachweis und kopiert das tatsächliche Archiv.
+Der Komponentenbuilder erzeugt das genaue `offlinewerk-components-source.tar.xz` für alle 18 Pakete, mit Dateihashes, Quellversion und Hash des Quellbaums. Der Imageexport prüft jede installierte Komponente gegen diesen Nachweis und kopiert das tatsächliche Archiv.
 
 Die APT-Sammlung lädt die genauen Quellpaketversionen zu den installierten Debian-/Raspberry-Pi-Paketen und bewahrt deren Copyright-Hinweise auf. Nur ausdrücklich deklarierte OfflineWerk-Binärpakete werden von der APT-Sammlung ausgenommen; dafür ist ihr genauer eigener Quellnachweis erforderlich. Ein unbekanntes Paket kann diese Ausnahme nicht mit einem `offlinewerk-`-Präfix beanspruchen.
 

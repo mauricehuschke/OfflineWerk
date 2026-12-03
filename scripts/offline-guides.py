@@ -56,6 +56,48 @@ def page(body, *, title, language="en", download=False):
             + body + "</main></html>\n")
 
 
+def field_book(root, language):
+    """Build the disk-independent reading copy from the exact four shipped packs."""
+    escape = html.escape
+    def text(value):
+        return escape(value[language])
+
+    pictures = root / "src/offlinewerk/static/field"
+    art = json.loads((root / "src/offlinewerk/field-scenes.json").read_bytes())
+    def figure(path, caption):
+        data = base64.b64encode(path.read_bytes()).decode("ascii")
+        return f'<figure><img loading="lazy" src="data:image/jpeg;base64,{data}" alt="{escape(caption, quote=True)}"><figcaption>{escape(caption)}</figcaption></figure>'
+
+    output = []
+    for stem in ("preparedness-basics", "outdoors-basics", "repair-basics", "nature-europe"):
+        pack = json.loads((root / "catalogs/instructions" / (stem + ".json")).read_bytes())
+        if pack["safety_class"] != "nonclinical":
+            raise ValueError("Only nonclinical bundled editions belong in the static fieldbook.")
+        output.append("<h2>" + text(pack["title"]) + "</h2><p>" + text(pack["summary"]) + "</p>")
+        output.append("<ul>" + "".join(f'<li><a href="#{escape(item["id"], quote=True)}">{text(item["title"])}</a></li>' for item in pack["lessons"]) + "</ul>")
+        refs = {item["id"]: item for item in pack["references"]}
+        for lesson in pack["lessons"]:
+            output.append(f'<section id="{escape(lesson["id"], quote=True)}"><h3>{text(lesson["title"])}</h3>')
+            output.append("<p>" + text(lesson["summary"]) + "</p><p><strong>" + text(lesson["safety"]) + "</strong></p>")
+            items = lesson["supplies"]
+            if items:
+                output.append("<ul>" + "".join("<li>" + text(i["text"]) + "</li>" for i in items) + "</ul>")
+            identity = lesson["illustration_id"]
+            output.append(figure(pictures / (identity + ".jpg"), lesson["title"][language]))
+            plate = art[identity].get("plate")
+            if plate:
+                output.append(figure(pictures / ("plate-" + plate["id"] + ".jpg"), plate["caption"][language] + " · Edward Step (1895)"))
+            output.append("<ol>" + "".join("<li><strong>" + text(row["title"]) + "</strong><p>" + text(row["text"]) + "</p></li>" for row in lesson["steps"]) + "</ol>")
+            for item in lesson["checklist"]:
+                output.append("<p>☐ " + text(item["text"]) + "</p>")
+            for question in lesson["questions"]:
+                answer = next(option for option in question["options"] if option["id"] == question["answer"])
+                output.append("<details><summary>" + text(question["prompt"]) + "</summary><p>" + text(answer["text"]) + " " + text(question["explanation"]) + "</p></details>")
+            output.append("<p>" + escape(pack["version"]) + " · " + text(pack["review"]["note"]) + "</p>")
+            output.append("<ul>" + "".join('<li><a href="' + escape(refs[key]["url"], quote=True) + '">' + text(refs[key]["title"]) + "</a> · " + escape(refs[key]["checked_at"]) + "</li>" for key in lesson["references"]) + "</ul></section>")
+    return "".join(output)
+
+
 def render(root, output, *, download=False):
     import markdown
     root, output = Path(root).resolve(), Path(output)
@@ -96,6 +138,8 @@ def render(root, output, *, download=False):
         body = markdown.markdown(source.read_text(encoding="utf-8"), extensions=["tables", "fenced_code", "toc"],
                                  extension_configs={"toc": {"slugify": lambda value, _: re.sub(r"[^\w -]", "", value.lower()).replace(" ", "-")}})
         body = re.sub(r'(\b(?:href|src)=")([^"]*)"', rewrite_link, body)
+        if relative in ("docs/FIELD_GUIDES.md", "docs/FIELD_GUIDES.de.md"):
+            body += field_book(root, language)
         (output / name).write_text(page(body, title=source.stem, language=language, download=download), encoding="utf-8")
     # Referenced build policies/scripts are displayed as escaped text, never
     # executable assets. This keeps local links usable through a HTML-only help

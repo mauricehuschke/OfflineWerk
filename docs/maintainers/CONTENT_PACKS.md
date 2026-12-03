@@ -9,14 +9,16 @@ current independent review policy for clinical material. It never imports code,
 arbitrary 3D models or public keys from a content pack.
 
 The user workflow is described in [the instruction guide](../INSTRUCTIONS.md).
-The supplied originals contain three packs, ten lessons and 44 practical steps.
+The supplied originals contain four packs, thirteen practical guides with 78 steps and twelve species profiles.
 They are not independently certified specialist material. No clinical pack or
 production reviewer key is supplied.
+
+Seven clinical drafts with 42 steps are held in `docs/maintainers/review-inputs/first-aid-field.json` outside the installable practice packs. Rebuild the 32 studies from the repository root with Blender 5 and `blender -b --factory-startup --python-exit-code 5 --python scripts/blender-field-guides.py`. Compare the native file, GLB and rendered image to the sources and specialist review before release. See the [fieldbook](../FIELD_GUIDES.md) for credits.
 
 ## Content schema and immutable editions
 
 Use a content component ID beginning with `guide-`, one of `preparedness`,
-`outdoors`, `repair` or `first-aid` as its `app_id`, and a new version whenever
+`outdoors`, `repair`, `nature` or `first-aid` as its `app_id`, and a new version whenever
 any byte of the released edition changes. Keep `pack.json` inside the component
 ZIP. Its IDs and version must match the signed component catalog. Each pack
 includes:
@@ -26,9 +28,9 @@ includes:
 - references with HTTPS URLs and check dates, authorship, a complete license
   notice and a review deadline;
 - `safety_class`, with `clinical` mandatory for `first-aid` and `nonclinical`
-  required for the other three applications;
+  required for the other four applications;
 - `mode: learning` or, for authenticated clinical packs only, `mode: emergency`;
-- optional allowlisted `scene_id` and `scene_step` values;
+- optional allowlisted `scene_id`, `scene_step` and `illustration_id` values;
 - for clinical packs, bilingual `clinical_context` fields: `audience`,
   `jurisdiction`, `population` including exclusions, and `source_edition`.
 

@@ -115,7 +115,7 @@ sudo ./scripts/build-raspberry-pi.sh \
   --packages /srv/offlinewerk/packages
 ```
 
-Alle 17 deklarierten Pakete müssen vorhanden sein und ihren erfassten Bytes entsprechen.
+Alle 18 deklarierten Pakete müssen vorhanden sein und ihren erfassten Bytes entsprechen.
 Die alte Form `--deb` mit einem Einzelpaket wird seit 0.2.0 abgewiesen.
 Optional nimmt `--profile /absoluter/pfad/raspberrypi-arm64.json` ein anderes
 bewusst überprüftes Boardprofil an. Mit
@@ -227,7 +227,7 @@ erzwingt APT-Signatur-/Gültigkeitsprüfung und liest `${source:Package}` sowie
 Neu-Buildsuffix `+b1` nicht fälschlich als Quellversion übernommen. Für jede
 benötigte Version muss anschließend die passende `.dsc` vorhanden sein.
 Fehlende Quellversionen werden nicht durch neuere Versionen ersetzt. Nur die
-17 ausdrücklich deklarierten OfflineWerk-Pakete sind ausgenommen; ihr genaues
+18 ausdrücklich deklarierten OfflineWerk-Pakete sind ausgenommen; ihr genaues
 korrespondierendes Quellarchiv samt Nachweis ist dafür erforderlich. Ein Präfix
 allein befreit kein unbekanntes Paket von der Quellpflicht.
 

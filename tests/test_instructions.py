@@ -94,10 +94,10 @@ class InstructionTests(VolumeFixture):
         return {'completed_steps':[item['id'] for item in lesson['steps']],'checked_items':[item['id'] for item in lesson['checklist']],
                 'answers':{item['id']:item['answer'] for item in lesson['questions']},'note':'My own practice note'}
 
-    def test_explicit_install_has_ten_real_bilingual_lessons_and_fixed_hashes(self):
+    def test_explicit_install_has_thirteen_real_bilingual_lessons_and_fixed_hashes(self):
         self.assertEqual(self.library.catalog('preparedness')['packs'],[])
         self.assertEqual(list(self.storage.safe_path('apps/preparedness/packs').iterdir()),[])
-        result=self.library.install_bundled();self.assertEqual(len(result['installed']),3)
+        result=self.library.install_bundled();self.assertEqual(len(result['installed']),4)
         counts=[]
         for app in ('preparedness','outdoors','repair'):
             en=self.library.catalog(app,'en');de=self.library.catalog(app,'de')
@@ -108,7 +108,7 @@ class InstructionTests(VolumeFixture):
                 self.assertGreaterEqual(len(lesson['steps']),4)
                 self.assertGreater(sum(len(step['text']) for step in lesson['steps']),500)
                 self.assertEqual(lesson['review']['status'],'original-practice-guide')
-        self.assertEqual(sum(counts),10)
+        self.assertEqual(sum(counts),13)
         self.assertFalse(result['clinical_pack_included'])
         self.assertEqual(self.library.catalog('first-aid')['packs'],[])
 
@@ -126,7 +126,7 @@ class InstructionTests(VolumeFixture):
         saved=self.library.save_progress(component,lesson_id,self.progress_data(lesson),0)
         self.assertTrue(saved['data']['practice_complete'])
         self.assert_code('revision_conflict',self.library.save_progress,component,lesson_id,self.progress_data(lesson),0)
-        self.assertEqual(len(self.library.install_bundled()['retained']),3)
+        self.assertEqual(len(self.library.install_bundled()['retained']),4)
         self.assertEqual(self.library.lesson(component,lesson_id)['progress']['data']['note'],'My own practice note')
         self.assertEqual(AppState(self.storage,'preparedness').search('My own practice')[0]['kind'],'guide-progress')
 
@@ -140,19 +140,19 @@ class InstructionTests(VolumeFixture):
     def test_new_version_does_not_overwrite_old_personal_notes_or_bootstrap_downgrade(self):
         self.library.install_bundled();component='guide-preparedness-basics';id='household-outage-plan'
         lesson=self.library.lesson(component,id);self.library.save_progress(component,id,self.progress_data(lesson),0)
-        pack=self.pack();pack['version']='1.1.0';pack['lessons'][0]['steps'][0]['text']['en']+=' Added test-edition text.'
+        pack=self.pack();pack['version']='1.2.0';pack['lessons'][0]['steps'][0]['text']['en']+=' Added test-edition text.'
         self.activate(pack)
         current=self.library.lesson(component,id)
-        self.assertEqual(current['version'],'1.1.0');self.assertEqual(current['progress']['revision'],0)
+        self.assertEqual(current['version'],'1.2.0');self.assertEqual(current['progress']['revision'],0)
         self.library.save_progress(component,id,{**self.progress_data(current),'note':'Current note'},0)
         notes={row['data']['note'] for row in self.library.history('preparedness')['records']}
         self.assertEqual(notes,{'Current note','My own practice note'})
-        self.library.install_bundled();self.assertEqual(self.library.lesson(component,id)['version'],'1.1.0')
+        self.library.install_bundled();self.assertEqual(self.library.lesson(component,id)['version'],'1.2.0')
 
     def test_signed_withdrawal_blocks_reads_and_reinstallation(self):
         self.library.install_bundled();component='guide-outdoors-basics'
         folder=self.base/'withdrawal';folder.mkdir()
-        signed={'schema_version':1,'repository':REPOSITORY,'channel':'content-stable','sequence':1,'issued_at':self.now-10,'expires_at':self.now+3600,'components':[],'revoked':[{'id':component,'version':'1.0.0','type':'content'}]}
+        signed={'schema_version':1,'repository':REPOSITORY,'channel':'content-stable','sequence':1,'issued_at':self.now-10,'expires_at':self.now+3600,'components':[],'revoked':[{'id':component,'version':BUNDLED[component]['version'],'type':'content'}]}
         (folder/'catalog.json').write_bytes(canonical({'signed':signed,'signatures':[{'key_id':self.publisher_id,'signature':base64.b64encode(self.publisher.sign(canonical(signed))).decode()}]}))
         self.updater.apply_bundle(folder)
         self.assert_code('component_revoked',self.library.lesson,component,'overhand-knot-practice')
@@ -263,7 +263,7 @@ class InstructionTests(VolumeFixture):
         replies=[];manager=SimpleNamespace(storage=lambda:self.storage,start_action=lambda kind,callback:callback())
         handler=SimpleNamespace(server=SimpleNamespace(manager=manager),_json=lambda code,value:replies.append((code,value)))
         self.assertTrue(instruction_http.post(handler,'/api/instructions/install-bundled',{}))
-        self.assertEqual(len(replies[-1][1]['installed']),3)
+        self.assertEqual(len(replies[-1][1]['installed']),4)
         component='guide-preparedness-basics';id='household-outage-plan'
         self.assertTrue(instruction_http.get(handler,'/api/instructions/lesson',{'component':[component],'lesson':[id]}))
         lesson=replies[-1][1]

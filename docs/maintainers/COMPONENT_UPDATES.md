@@ -17,7 +17,7 @@ JavaScript, shell scripts, HTML, native executables or arbitrary migration hooks
 selector or incompatible schema change is rejected. Recovery
 resumes activation; it never restores an old personal database automatically.
 
-The [component package pipeline](COMPONENT_PACKAGES.md) produces 17 independent
+The [component package pipeline](COMPONENT_PACKAGES.md) produces 18 independent
 Debian packages with disjoint ownership. The [publisher](PUBLISHING.md) prepares
 cumulative app/engine/content catalogs, signs them with explicitly configured
 keys and publishes immutable GitHub assets plus stable channel aliases. No

@@ -39,7 +39,7 @@ class PlatformTests(VolumeFixture):
         return sources, cloud
 
     def test_registry_and_unavailable_status_need_no_disk(self):
-        self.assertEqual(len(registry()), 10)
+        self.assertEqual(len(registry()), 11)
         self.assertEqual(registry("de")[1]["title"], "Dateien")
         self.assertEqual(registry("en")[1]["title"], "Files")
         state = AppPlatform(None).status()
@@ -62,7 +62,7 @@ class PlatformTests(VolumeFixture):
         self.seed_legacy()
         before = self.files()
         result = self.platform.migrate()
-        self.assertEqual(result["application_databases"], 10)
+        self.assertEqual(result["application_databases"], 11)
         self.assertEqual(result["legacy_json_files"], 2)
         for path, data in before.items():
             self.assertEqual(self.storage.safe_path(path).read_bytes(), data, path)

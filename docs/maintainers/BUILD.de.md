@@ -175,7 +175,7 @@ Ein erfolgreicher Lauf erzeugt das echte ISO beziehungsweise Pi-Abbild und:
 | `guide/` | Englische und deutsche Anwenderanleitungen als HTML und Markdown |
 | `metadata/` | Paketbestand, Runtime-Nachweis und Build-Eingaben |
 | `sources/` | Eigene Quellen und eingesammelte Betriebssystemquellen |
-| `packages/` | Alle 17 unabhängig versionierten Debian-Komponentenpakete |
+| `packages/` | Alle 18 unabhängig versionierten Debian-Komponentenpakete |
 | `SOURCES.md`, `SOURCES.de.md` | Lizenz- und Quellenstatus auf Englisch und Deutsch |
 
 `metadata/branding.json` protokolliert Abbildeinstellungen und Ressourcenhashes,
@@ -195,7 +195,7 @@ abbild, nicht GitHubs automatisch erzeugtes ZIP des Quellcodes.
 
 `collect-apt-sources.py` sammelt die exakten Quellen der tatsächlich installierten
 APT-Pakete und deren Copyright-Hinweise. Ein fehlendes Quellpaket gleicher Version
-führt zum Abbruch. Die 17 ausdrücklich deklarierten OfflineWerk-Pakete sind an
+führt zum Abbruch. Die 18 ausdrücklich deklarierten OfflineWerk-Pakete sind an
 ihren genauen mitgelieferten Komponenten-Quellstand gebunden. Bei PCs läuft die zusätzliche
 Sammlung nach Fertigstellung des ISO und vergrößert daher das installierte System
 nicht. Die von live-build erzeugten Quellarchive werden zusätzlich aufbewahrt.

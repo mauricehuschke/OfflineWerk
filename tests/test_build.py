@@ -20,7 +20,7 @@ DOCS = importlib.util.module_from_spec(DOC_SPEC)
 DOC_SPEC.loader.exec_module(DOCS)
 EXPECTED_COMPONENTS = {
     'core', 'dashboard', 'files', 'knowledge', 'maps', 'media', 'cloud',
-    'preparedness', 'outdoors', 'repair', 'first-aid', 'content', 'library',
+    'preparedness', 'outdoors', 'repair', 'first-aid', 'nature', 'content', 'library',
     'cloud-sync', 'photo-import', 'guides', 'scene3d',
 }
 
@@ -66,15 +66,15 @@ class BuildContractTests(unittest.TestCase):
             self.assertEqual(state['mode'], 'installed')
             self.assertEqual(state['unavailable'], [])
             self.assertEqual({item['id'] for item in state['components']}, EXPECTED_COMPONENTS)
-            self.assertEqual(len(state['components']), 17)
+            self.assertEqual(len(state['components']), 18)
             self.assertTrue(all(item['package_installed'] and item['mode'] == 'installed'
                                 for item in state['components']))
             frontend = inventory.frontend()
-            self.assertEqual(len(frontend), 12)
+            self.assertEqual(len(frontend), 13)
             by_view = {item['view_id']: item for item in frontend}
             self.assertEqual(set(by_view), {
                 'dashboard', 'files', 'knowledge', 'maps', 'media', 'cloud',
-                'preparedness', 'outdoors', 'repair', 'first-aid', 'imports', 'three',
+                'preparedness', 'outdoors', 'repair', 'first-aid', 'nature', 'imports', 'three',
             })
             self.assertTrue(by_view['dashboard']['standalone'])
             self.assertEqual(by_view['imports']['entrypoint'], '/import-view.js')
@@ -278,6 +278,8 @@ class BuildContractTests(unittest.TestCase):
                 'usr/share/doc/offlinewerk/docs/maintainers/DOCKER_BUILD.md',
                 'usr/share/doc/offlinewerk/docs/maintainers/DOCKER_BUILD.de.md',
                 'usr/share/doc/offlinewerk/docs/COMAPS.md',
+                'usr/share/doc/offlinewerk/catalogs/instructions/nature-europe.json',
+                'usr/share/offlinewerk/catalogs/instructions/nature-europe.json',
                 'usr/share/doc/offlinewerk/catalogs/README.md',
                 'usr/share/doc/offlinewerk/catalogs/README.de.md',
             ]:

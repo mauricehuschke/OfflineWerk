@@ -1,0 +1,29 @@
+{
+  "book": "Edward Step, Wayside and Woodland Blossoms, Frederick Warne & Co., 1895",
+  "edition": "https://www.gutenberg.org/ebooks/59035",
+  "rights": "Public-domain historical illustrations",
+  "repo": "GITenberg/Wayside-and-Woodland-Blossoms-A-Pocket-Guide-to-British-Wild-flowers-for-the-Country-Rambler_59035",
+  "sha": "205d92cc14222b9319a873befdfefd5f0cf4fb93",
+  "results": [
+    {
+      "id": "122",
+      "sha": "cb1890797f73a1fdf1c24bdea7de6de1935cb15b",
+      "path": "59035-h/images/i_122.jpg"
+    },
+    {
+      "id": "047",
+      "sha": "3a9e3172274a8c754609c7528174e165976ccb93",
+      "path": "59035-h/images/i_047.jpg"
+    },
+    {
+      "id": "016",
+      "sha": "63d0859877c18273665f9a7765104576f74af64a",
+      "path": "59035-h/images/i_016.jpg"
+    },
+    {
+      "id": "128",
+      "sha": "99a8e7e41092d225c75208024adc70bc29468ec9",
+      "path": "59035-h/images/i_128.jpg"
+    }
+  ]
+}

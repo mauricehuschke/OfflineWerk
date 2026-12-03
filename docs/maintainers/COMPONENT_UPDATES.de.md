@@ -19,7 +19,7 @@ Schema 1. Unbekannte Selektoren und inkompatible Schemaänderungen werden abgele
 Die Wiederaufnahme setzt Aktivierung fort; sie
 stellt nie automatisch eine alte persönliche Datenbank zurück.
 
-Die [Komponentenpaketierung](COMPONENT_PACKAGES.de.md) erzeugt 17 unabhängige
+Die [Komponentenpaketierung](COMPONENT_PACKAGES.de.md) erzeugt 18 unabhängige
 Debian-Pakete mit eindeutiger Dateizuordnung. Der [Publisher](PUBLISHING.de.md)
 bereitet kumulative App-/Engine-/Inhaltskataloge vor, signiert sie mit ausdrücklich
 eingerichteten Schlüsseln und veröffentlicht unveränderliche GitHub-Artefakte

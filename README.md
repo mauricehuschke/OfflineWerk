@@ -6,7 +6,7 @@ English | [Deutsch](README.de.md)
 
 OfflineWerk brings your collections into one local dashboard. Prepare them while you have a connection, then read, listen, watch and work without public internet. The programs live on the system drive; your documents, downloaded collections, app records and media stay on a separate external HDD or SSD.
 
-> **Preview 0.2.1:** there is currently no installation image approved through testing on real hardware available to download. The screenshots below show the actual running preview with generated demonstration data; their collections and device state belong to that demonstration.
+> **Preview 0.2.2.** The screenshots show version 0.2.1 running with demonstration data. An installation image verified on real hardware is still pending.
 
 ![OfflineWerk overview in English, with data-drive status, saved-record search and application cards](docs/images/apps/dashboard.png)
 
@@ -71,7 +71,7 @@ A new OAuth authorization uses a second trusted computer with a browser and rclo
 | **Try it:** agree where your household will meet during a disruption, then record your own arrangements while working through the lesson. | **Try it:** go through your own tent equipment before a trip, tick off practised steps and record what you still need to pack. |
 | [Read and practise the lessons](docs/INSTRUCTIONS.md) | [Use the outdoor lessons and illustrations](docs/INSTRUCTIONS.md) |
 
-Choose **Install bundled practice guides** in Preparedness, Outdoors or Repair and energy. This installs the **three included packs with ten bilingual lessons and 44 steps** onto your data drive, without a download. You can search within the current app, answer questions, save your progress and revisit notes from previous editions.
+Choose **Install bundled practice guides** to install four bilingual packs on the data drive. They include 13 practical guides with 78 steps and twelve European species profiles. The apps save your answers, progress and notes from earlier editions. The [offline fieldbook](docs/FIELD_GUIDES.md) describes the coverage, illustrations and limits.
 
 The included lessons are original drafts awaiting independent subject-matter review. A saved checklist records your practice; it does not certify a safe structure or permission to light a fire. The stock-rotation lesson helps you organise your own checks and notes.
 

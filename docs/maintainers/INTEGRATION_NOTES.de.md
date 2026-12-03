@@ -11,7 +11,7 @@ eigenen Dateien**. Solange Internet verfügbar ist, lassen sich neue Inhalte
 vorbereiten. Bereits geprüfte Fassungen bleiben bei fehlgeschlagenen Updates erhalten.
 
 **Stand: Entwicklungsvorschau 0.2.0, kein abgenommenes Rettungs- oder Navigationssystem.**
-Der Quellbaum enthält eine Verwaltungsanwendung, Tests, 17 baubare Komponentenpakete
+Der Quellbaum enthält eine Verwaltungsanwendung, Tests, 18 baubare Komponentenpakete
 und PC-/Pi-Buildkonfigurationen. Tatsächliche lokale Browsertests sind bestanden;
 ein vollständiger Systemimagebau, der Weltkartendownload, der ausgelieferte Desktop und die Abnahme auf dem X270
 sind noch auszuführen. Diese Grenzen sind in [RELEASE_GATES](../RELEASE_GATES.de.md)
@@ -129,7 +129,7 @@ Beispiel ist nur eine lokale Laufwerkszuordnung, keine Datenbank.
 bash scripts/build-deb.sh dist
 ```
 
-Verwende ein neues oder leeres Verzeichnis `dist`. Der Befehl erzeugt alle 17
+Verwende ein neues oder leeres Verzeichnis `dist`. Der Befehl erzeugt alle 18
 getrennt versionierten Pakete, `packages.json` und ihr genaues Quellarchiv ohne
 root oder Netzwerkzugriff. [Komponentenpakete](COMPONENT_PACKAGES.de.md) erklärt
 Zuständigkeiten und signierte Bündel für unabhängige Updates.

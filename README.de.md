@@ -6,7 +6,7 @@
 
 OfflineWerk bringt deine Sammlungen in ein lokales Dashboard. Solange eine Verbindung besteht, bereitest du sie vor. Danach kannst du ohne öffentliches Internet lesen, hören, schauen und arbeiten. Die Programme liegen auf dem Systemlaufwerk; Dokumente, heruntergeladene Sammlungen, App-Einträge und Medien bleiben auf einer getrennten externen HDD oder SSD.
 
-> **Vorabversion 0.2.1:** Es gibt derzeit noch kein auf echter Hardware freigegebenes Installationsabbild zum Herunterladen. Die folgenden Screenshots zeigen die tatsächlich laufende Vorabversion mit erzeugten Beispieldaten; ihre Sammlungen und Gerätezustände gehören zu dieser Demonstration.
+> **Vorabversion 0.2.2.** Die Screenshots stammen aus der laufenden Version 0.2.1 mit Beispieldaten. Ein auf echter Hardware abgenommenes Installationsabbild steht noch aus.
 
 ![OfflineWerk-Übersicht auf Deutsch mit Datenplattenstatus, Suche nach gespeicherten Einträgen und Anwendungskarten](docs/images/apps/dashboard.de.png)
 
@@ -71,7 +71,7 @@ Eine neue OAuth-Anmeldung verwendet einen zweiten vertrauenswürdigen Rechner mi
 | **Ausprobieren:** Vereinbare, wo sich dein Haushalt bei einer Störung trifft, und halte eure eigenen Absprachen beim Durchgehen der Anleitung fest. | **Ausprobieren:** Gehe vor einer Tour deine eigene Zeltausrüstung durch, markiere geübte Schritte und notiere, was du noch einpacken musst. |
 | [Anleitungen lesen und üben](docs/INSTRUCTIONS.de.md) | [Outdoor-Lektionen und Abbildungen nutzen](docs/INSTRUCTIONS.de.md) |
 
-Wähle in Vorsorge, Draußen oder Reparatur und Energie **Mitgelieferte Übungsanleitungen installieren**. Damit werden die **drei enthaltenen Pakete mit zehn zweisprachigen Lektionen und 44 Schritten** ohne Download auf deiner Datenplatte eingerichtet. Du kannst innerhalb der aktuellen App suchen, Fragen beantworten, Fortschritt speichern und Notizen aus früheren Ausgaben erneut öffnen.
+Wähle **Mitgelieferte Übungsanleitungen installieren**, um vier zweisprachige Pakete auf der Datenplatte einzurichten. Sie umfassen 13 praktische Anleitungen mit 78 Schritten sowie zwölf europäische Artensteckbriefe. Die Apps speichern deine Antworten, deinen Fortschritt und frühere Notizen. Das [Offline-Feldbuch](docs/FIELD_GUIDES.de.md) beschreibt Inhalt, Abbildungen und fachliche Grenzen.
 
 Die enthaltenen Lektionen sind eigene Entwürfe; eine unabhängige Fachprüfung steht aus. Eine gespeicherte Checkliste hält deine Übung fest. Sie bestätigt keine sichere Konstruktion und erlaubt kein Feuer. Die Anleitung zur Vorratsrotation hilft dir, deine eigenen Kontrollen und Notizen zu organisieren.
 

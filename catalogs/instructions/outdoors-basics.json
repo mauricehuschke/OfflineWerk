@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "guide-outdoors-basics",
   "app_id": "outdoors",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "safety_class": "nonclinical",
   "title": {
     "en": "Shelter, cord and permitted fire practice",
@@ -23,15 +23,15 @@
     "authors": [
       "OfflineWerk contributors"
     ],
-    "created_at": "2026-12-01",
+    "created_at": "2026-12-02",
     "note": {
-      "en": "Original bilingual learning text and exercises. Linked sources support specific safety constraints; their pages and images are not redistributed.",
-      "de": "Eigene zweisprachige Lerntexte und Übungen. Verlinkte Quellen stützen einzelne Sicherheitsgrenzen; ihre Seiten und Bilder werden nicht weiterverteilt."
+      "en": "Original bilingual OfflineWerk field edition. Linked third-party material serves as a reference.",
+      "de": "Eigene zweisprachige Feldausgabe von OfflineWerk. Verlinktes Fremdmaterial dient als Quelle."
     }
   },
   "review": {
     "status": "original-draft",
-    "reviewed_at": "2026-12-01",
+    "reviewed_at": "2026-12-02",
     "review_due": "2027-12-01",
     "note": {
       "en": "Original practice guide with paired English/German drafting review. Independent subject-specialist review is pending. No clinical approval or practical certification is claimed.",
@@ -160,6 +160,28 @@
             "en": "Identify an appropriate permanent building or other locally recommended shelter before a storm develops. If thunder or dangerous weather approaches, abandon the setup exercise and follow current local safety directions. Record why a rejected location was unsuitable.",
             "de": "Bestimme vor einer Wetterverschlechterung ein geeignetes festes Gebäude oder eine örtlich empfohlene Schutzmöglichkeit. Brich bei Gewitter oder gefährlichem Wetter die Aufbauübung ab und befolge aktuelle örtliche Sicherheitshinweise. Notiere die Gründe gegen verworfene Plätze."
           }
+        },
+        {
+          "id": "exit",
+          "title": {
+            "en": "Walk the exit",
+            "de": "Ausgang abgehen"
+          },
+          "text": {
+            "en": "From the proposed sleeping place walk to the agreed exit in daylight. Check where the path narrows or becomes slippery and point it out to everyone.",
+            "de": "Gehe bei Tageslicht vom Schlafplatz zum vereinbarten Ausgang. Zeige allen, wo es eng oder rutschig wird."
+          }
+        },
+        {
+          "id": "recheck",
+          "title": {
+            "en": "Reassess before dark",
+            "de": "Vor Dunkelheit erneut prüfen"
+          },
+          "text": {
+            "en": "Recheck wind, overhead branches and water runoff before dark. If the site has changed, leave while the route is still usable.",
+            "de": "Prüfe vor der Dunkelheit Wind, Äste und abfließendes Wasser erneut. Hat sich der Platz verändert, verlasse ihn, solange der Weg nutzbar ist."
+          }
         }
       ],
       "supplies": [
@@ -238,7 +260,8 @@
           "Lagerplatz"
         ]
       },
-      "scene_id": "shelter-frame"
+      "scene_id": "shelter-frame",
+      "illustration_id": "choose-a-shelter-site"
     },
     {
       "id": "tent-and-tarp-practice",
@@ -315,6 +338,17 @@
             "de": "Gehe mit deiner Hilfsperson um die Unterkunft. Prüft Befestigungen, Ausgang, Stoffabstände und Lüftung. Notiere Schwierigkeiten vor dem Abbau in umgekehrter Reihenfolge. Trockne und reinige nach Vorgabe, zähle jeden Hering und lass keine Leine zurück."
           },
           "scene_step": "overview"
+        },
+        {
+          "id": "strike",
+          "title": {
+            "en": "Take it down in order",
+            "de": "Geordnet abbauen"
+          },
+          "text": {
+            "en": "With the shelter unoccupied, follow the maker's dismantling order. Control loose fabric in wind. Count pegs and poles, dry the cover and record damage before repacking.",
+            "de": "Baue die leere Unterkunft nach Herstellervorgabe ab. Halte lose Bahnen im Wind fest. Zähle Heringe und Stangen, trockne die Abdeckung und notiere Schäden."
+          }
         }
       ],
       "supplies": [
@@ -409,7 +443,8 @@
           "Unterschlupf"
         ]
       },
-      "scene_id": "shelter-frame"
+      "scene_id": "shelter-frame",
+      "illustration_id": "tent-and-tarp-practice"
     },
     {
       "id": "overhand-knot-practice",
@@ -474,6 +509,28 @@
             "de": "Ziehe behutsam an beiden Enden, bis sich der Knoten ohne Belastung zusammenlegt. Vergleiche die Kreuzungen mit dem Bild, lockere und löse ihn. Wiederhole mit umgedrehter Schnur, bis du die Teile ohne Bild benennen kannst."
           },
           "scene_step": "ends"
+        },
+        {
+          "id": "trace",
+          "title": {
+            "en": "Trace the path",
+            "de": "Verlauf nachfahren"
+          },
+          "text": {
+            "en": "Lay the cord on a contrasting table. Follow one end through the crossing with a finger; turn it over and repeat. If it differs from the intended path, untie it.",
+            "de": "Lege die Schnur auf einen kontrastreichen Tisch. Fahre vom Ende durch die Kreuzung, drehe die Schnur um und wiederhole. Löse sie bei abweichendem Verlauf."
+          }
+        },
+        {
+          "id": "release",
+          "title": {
+            "en": "Untie and repeat",
+            "de": "Lösen und wiederholen"
+          },
+          "text": {
+            "en": "Undo the unloaded knot by hand. Repeat slowly from the opposite end and check both ends stay visible. Keep this practice cord away from safety equipment.",
+            "de": "Löse den unbelasteten Knoten von Hand. Beginne langsam vom anderen Ende und prüfe, ob beide Enden sichtbar bleiben. Bewahre die Übungsschnur getrennt von Sicherungsausrüstung auf."
+          }
         }
       ],
       "supplies": [
@@ -549,7 +606,8 @@
           "Schnur"
         ]
       },
-      "scene_id": "knot-overhand"
+      "scene_id": "knot-overhand",
+      "illustration_id": "overhand-knot-practice"
     },
     {
       "id": "permitted-small-campfire",
@@ -734,7 +792,149 @@
           "Lagerfeuer",
           "Löschen"
         ]
-      }
+      },
+      "illustration_id": "permitted-small-campfire"
+    },
+    {
+      "id": "route-card",
+      "title": {
+        "en": "Leave a route and return plan",
+        "de": "Touren- und Rückkehrplan hinterlegen"
+      },
+      "summary": {
+        "en": "Leave a paper route card with a person who will notice a missed return. Practise on a familiar short route before a remote trip.",
+        "de": "Hinterlege einen Tourenzettel bei einer Person, die eine ausbleibende Rückmeldung bemerkt. Übe an einer vertrauten kurzen Strecke vor einer abgelegenen Tour."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Use a familiar permitted route. Check the current forecast and access before leaving. Keep a safe alternative if the route closes.",
+        "de": "Nutze einen vertrauten erlaubten Weg. Prüfe vor dem Start Wetter und Zugang. Plane für eine Sperrung eine sichere Alternative."
+      },
+      "steps": [
+        {
+          "id": "step-1",
+          "title": {
+            "en": "Mark the route",
+            "de": "Route markieren"
+          },
+          "text": {
+            "en": "Mark the start, finish, direction of travel and identifiable junctions on a map. Include the map name and edition so your contact can follow the same route offline.",
+            "de": "Trage Start, Ziel, Laufrichtung und erkennbare Abzweige in eine Karte ein. Nenne Kartenname und Ausgabe, damit deine Kontaktperson die Strecke offline nachvollziehen kann."
+          }
+        },
+        {
+          "id": "step-2",
+          "title": {
+            "en": "List alternatives",
+            "de": "Alternativen festhalten"
+          },
+          "text": {
+            "en": "Mark a shorter return route and decision points. Include which paths you intend to avoid, especially where a similarly named junction could lead someone in the wrong direction.",
+            "de": "Markiere einen kürzeren Rückweg und Entscheidungspunkte. Vermerke zu meidende Wege, insbesondere wo ähnlich benannte Abzweige zu Missverständnissen führen."
+          }
+        },
+        {
+          "id": "step-3",
+          "title": {
+            "en": "Set a time plan",
+            "de": "Zeitplan vereinbaren"
+          },
+          "text": {
+            "en": "Agree on a departure time, planned return, last check-in and an explicit time for escalation. Allow for the slowest person, daylight, breaks and the current forecast.",
+            "de": "Vereinbart Start, geplante Rückkehr, letzte Rückmeldung und einen konkreten Zeitpunkt zum Handeln. Beachtet langsamste Person, Tageslicht, Pausen und Wetterbericht."
+          }
+        },
+        {
+          "id": "step-4",
+          "title": {
+            "en": "Prepare the contact",
+            "de": "Kontaktperson einweisen"
+          },
+          "text": {
+            "en": "Write the group size, equipment, vehicle location and local rescue contact on the card. Agree what the contact should tell the emergency operator if the group is overdue.",
+            "de": "Notiere Gruppengröße, Ausrüstung, Fahrzeugstandort und örtlichen Rettungskontakt. Vereinbart, was die Kontaktperson der Leitstelle bei überfälliger Rückkehr mitteilt."
+          }
+        },
+        {
+          "id": "step-5",
+          "title": {
+            "en": "Test it without a signal",
+            "de": "Ohne Empfang testen"
+          },
+          "text": {
+            "en": "Open the downloaded area with connectivity turned off. Locate each decision point on the paper map as well. If the route cannot be followed independently, shorten or cancel it.",
+            "de": "Öffne das heruntergeladene Gebiet ohne Verbindung. Finde jeden Entscheidungspunkt auch auf der Papierkarte. Wenn die Route so nicht nachvollziehbar ist, verkürze sie oder sage ab."
+          }
+        },
+        {
+          "id": "step-6",
+          "title": {
+            "en": "Close the plan",
+            "de": "Tour abschließen"
+          },
+          "text": {
+            "en": "Report your safe return to the agreed contact and explicitly close the plan. Note where timing or signposts differed before using the route again.",
+            "de": "Melde der vereinbarten Person die sichere Rückkehr und schließe den Plan ausdrücklich ab. Notiere Zeit- oder Wegweiserabweichungen vor der nächsten Tour."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "kit",
+          "text": {
+            "en": "Paper map, pencil, offline map and trusted contact",
+            "de": "Papierkarte, Bleistift, Offlinekarte und Kontaktperson"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "result",
+          "text": {
+            "en": "My contact knows when and how to act.",
+            "de": "Meine Kontaktperson kennt Zeitpunkt und Vorgehen."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "decision",
+          "prompt": {
+            "en": "Who closes a route plan?",
+            "de": "Wer schließt den Tourenplan ab?"
+          },
+          "options": [
+            {
+              "id": "act",
+              "text": {
+                "en": "The group confirms its return to the agreed contact.",
+                "de": "Die Gruppe meldet der Kontaktperson ihre Rückkehr."
+              }
+            },
+            {
+              "id": "stop",
+              "text": {
+                "en": "A phone automatically shows everyone is safe.",
+                "de": "Ein Telefon bestätigt automatisch, dass alle sicher sind."
+              }
+            }
+          ],
+          "answer": "act",
+          "explanation": {
+            "en": "Use a familiar permitted route. Check the current forecast and access before leaving. Keep a safe alternative if the route closes.",
+            "de": "Nutze einen vertrauten erlaubten Weg. Prüfe vor dem Start Wetter und Zugang. Plane für eine Sperrung eine sichere Alternative."
+          }
+        }
+      ],
+      "references": [
+        "nps-campsite",
+        "nps-weather"
+      ],
+      "tags": {
+        "en": [],
+        "de": []
+      },
+      "illustration_id": "route-card"
     }
   ]
 }

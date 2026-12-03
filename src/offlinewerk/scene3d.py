@@ -14,6 +14,7 @@ import stat
 import tempfile
 
 from .errors import OfflineError
+from .field_art import ILLUSTRATIONS
 from .storage import fsync_directory, identifier
 
 THREE_VERSION = "0.180.0"
@@ -29,6 +30,8 @@ BUDGETS = {
     "shadows": False, "antialias": False, "continuous_animation": False,
 }
 STATIC_FILES = {
+    "/field-model.js": "field-model.js",
+    **{f"/field/{key}.glb": f"field/{key}.glb" for key in ILLUSTRATIONS},
     "/scene3d-view.js": "scene3d-view.js", "/scene3d-models.js": "scene3d-models.js",
     "/scene3d.css": "scene3d.css",
     **{f"/vendor/three/{THREE_VERSION}/{name}": f"vendor/three/{THREE_VERSION}/{name}"
@@ -105,14 +108,29 @@ _SCENES = {
                       ("down", "Down", "Unten", "downward", "nach unten"))],
     },
 }
-SCENE_IDS = tuple(_SCENES)
+SCENE_IDS = (*_SCENES, *ILLUSTRATIONS)
 
 
 def scene(identity, language="en"):
     if language not in ("en", "de"):
         raise OfflineError("Choose English or German.", "invalid_request")
-    if not isinstance(identity, str) or identity not in _SCENES:
+    if not isinstance(identity, str) or identity not in SCENE_IDS:
         raise OfflineError("This scene is not part of the installed renderer.", "not_found")
+    if identity in ILLUSTRATIONS:
+        entry = ILLUSTRATIONS[identity]
+        summary = entry['summary'][language]
+        title = entry['title'][language]
+        notice = ("Original study model. Dimensions and colours vary. No clinical or species-identification approval."
+                  if language == "en" else "Eigenes Studienmodell. Maße und Farben variieren. Keine medizinische oder bestimmungskundliche Freigabe.")
+        if entry.get('credit'):
+            notice = entry['credit'] + " · " + ("Adult reference anatomy; clinical review pending." if language == "en" else "Erwachsene Referenzanatomie; klinische Prüfung ausstehend.")
+        return {"id": identity, "title": title, "summary": summary, "notice": notice, "review": "unreviewed-study",
+                "version": SCENE_VERSION, "language": language, "asset_kind": "blender", "clinical_instruction": False,
+                "steps": [{"id": key, "title": en if language == "en" else de, "text": summary}
+                          for key, en, de in (("overview", "Oblique view", "Schrägansicht"),
+                                              ("side", "Side view", "Seitenansicht"), ("below", "Underside", "Unterseite"))] +
+                          [{"id": part["id"], "title": part["title"][language], "text": part["title"][language] + ". " + summary,
+                            "materials": part["materials"]} for part in entry.get("parts", [])]}
     value = copy.deepcopy(_SCENES[identity])
     for key in ("title", "summary", "notice"):
         value[key] = value[key][language]

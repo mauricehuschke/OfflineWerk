@@ -12,6 +12,8 @@ reviewed practical or medical guide. An installed guide can open the same viewer
 for a supported illustration; the guide remains responsible for its sources,
 license, review status and instructions.
 
+The [offline fieldbook](FIELD_GUIDES.md) describes 32 additional Blender studies covering every practical guide, species profile and the seven clinical review drafts. Four studies use registered anatomical surfaces from an adult reference body. Rotate, inspect the underside and select labeled parts in those four models. The rendered picture remains available without WebGL.
+
 ## Choose an illustration
 
 Use **Choose an illustration**, then select one of the inspection buttons below

@@ -11,7 +11,7 @@ that remains usable over time. New content can be prepared while internet
 access is available. Previously verified versions are preserved when updates fail.
 
 **Status: development preview 0.2.0, not an accepted rescue or navigation system.**
-The source tree contains a management application, tests, 17 buildable component
+The source tree contains a management application, tests, 18 buildable component
 packages, and PC/Pi build configurations. Real local browser checks have passed;
 a complete system-image build, the world map download, shipped desktop operation
 and acceptance testing on the X270 still need to be performed. These limits are detailed in
@@ -128,7 +128,7 @@ example is only a local drive mapping, not a database.
 bash scripts/build-deb.sh dist
 ```
 
-Use a new or empty `dist` directory. This creates all 17 separately versioned
+Use a new or empty `dist` directory. This creates all 18 separately versioned
 packages, `packages.json` and their exact source archive without root or network
 access. See [component packages](COMPONENT_PACKAGES.md) for ownership and signed
 independent-update bundles.

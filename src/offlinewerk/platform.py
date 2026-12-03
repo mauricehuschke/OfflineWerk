@@ -42,6 +42,7 @@ APPLICATIONS = (
     ("first-aid", "First aid", "Erste Hilfe", "First-aid library and review status", "Erste-Hilfe-Bibliothek und Prüfstatus", True, True),
     ("preparedness", "Preparedness", "Vorsorge", "Household plans and practical checklists", "Haushaltspläne und praktische Checklisten", True, True),
     ("outdoors", "Outdoors", "Draußen", "Practical outdoor learning", "Praktisches Lernen für unterwegs", True, True),
+    ("nature", "European nature fieldbook", "Europäisches Naturbuch", "Herbs, fruits, fungi and medicinal plants", "Wildkräuter, Früchte, Pilze und Heilpflanzen", True, True),
     ("repair", "Repair and energy", "Reparatur und Energie", "Equipment records and maintenance", "Geräteunterlagen und Wartung", True, True),
 )
 APP_IDS = tuple(item[0] for item in APPLICATIONS)
@@ -172,7 +173,8 @@ def _layout(storage, required=False):
     if value.get("data_layout_version") != LAYOUT_VERSION:
         raise OfflineError("This application cannot read or write the data layout.", "layout_incompatible")
     expected = {app_id: f"apps/{app_id}/state/state.sqlite" for app_id in APP_IDS}
-    if value.get("databases") != expected or value.get("state_schema_version") != STATE_SCHEMA_VERSION:
+    previous = {key: path for key, path in expected.items() if key != "nature"}
+    if value.get("databases") not in (expected, previous) or value.get("state_schema_version") != STATE_SCHEMA_VERSION:
         raise OfflineError("The declared application ownership is incompatible.", "layout_incompatible")
     return value
 
@@ -409,6 +411,9 @@ class AppPlatform:
             if layout is None:
                 return {**result, "data_layout_version": 1, "migration_required": True,
                         "error_code": "migration_required"}
+            if 'nature' not in layout['databases']:
+                return {**result, 'data_layout_version': LAYOUT_VERSION, 'migration_required': True,
+                        'error_code': 'migration_required'}
             for app_id in APP_IDS:
                 with contextlib.closing(_connect(self.storage, app_id)):
                     pass
@@ -432,7 +437,7 @@ class AppPlatform:
             app.update(readiness=readiness, database_ready=state["ready"],
                        content_readiness="not_assessed" if app["content_required"] else "not_required",
                        reason=app['component_error'] if not app['implemented'] else state["error_code"] if not state["ready"] else None)
-            if app['implemented'] and state['ready'] and app['id'] in {'preparedness', 'outdoors', 'repair', 'first-aid'}:
+            if app['implemented'] and state['ready'] and app['id'] in {'preparedness', 'outdoors', 'repair', 'first-aid', 'nature'}:
                 try:
                     from .optional import load_module
                     collection = load_module('instructions').InstructionLibrary(self.storage).catalog(app['id'], language)
@@ -586,12 +591,24 @@ class AppPlatform:
             if journal is not None:
                 self._validate_journal(journal)
             if layout is not None:
+                added = 'nature' not in layout['databases']
+                if added:
+                    # Only extend a recognised previous layout after checking its existing databases.
+                    for app_id in layout['databases']:
+                        with contextlib.closing(_connect(storage, app_id)):
+                            pass
+                    for suffix in ("state", "packs", "cache", "profiles", "exports", "logs"):
+                        _mkdir(storage, f"apps/nature/{suffix}")
+                    self._initialize_database('nature', {'migration_id': layout['migration_id'],
+                                                         'inventory': [], 'previous_attempts': []})
+                    layout['databases']['nature'] = 'apps/nature/state/state.sqlite'
+                    storage.atomic_json(storage.safe_path("layout.json"), layout)
                 for app_id in APP_IDS:
                     with contextlib.closing(_connect(storage, app_id)):
                         pass
                 if journal and journal["migration_id"] == layout.get("migration_id") and journal["stage"] != "committed":
                     self._advance(journal, "committed")
-                return {"ok": True, "already_current": True, "data_layout_version": LAYOUT_VERSION,
+                return {"ok": True, "already_current": not added, "data_layout_version": LAYOUT_VERSION,
                         "migration_id": layout.get("migration_id")}
             inventory = self._inventory()
             if journal and journal["inventory"] != inventory and not restart:

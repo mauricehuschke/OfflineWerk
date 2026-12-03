@@ -191,6 +191,8 @@ class Handler(BaseHTTPRequestHandler):
                             '/native-updates-view.js': 'native-updates-view.js'}
             if self.server.manager._maintenance:
                 static_paths['/'] = static_paths['/dashboard'] = 'maintenance.html'
+            from .field_art import PICTURES
+            static_paths.update(PICTURES)
             scene3d = None if self.server.manager._maintenance else load_module('scene3d', required=False)
             if scene3d is not None:
                 static_paths.update(scene3d.STATIC_FILES)
