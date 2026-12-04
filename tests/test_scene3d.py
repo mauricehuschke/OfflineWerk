@@ -20,7 +20,7 @@ from offlinewerk import scene3d
 class SceneMetadataTests(unittest.TestCase):
     def test_installed_scenes_are_bilingual_and_do_not_claim_medical_review(self):
         english, german = scene3d.catalog(), scene3d.catalog("de")
-        self.assertEqual(len(english["scenes"]), 4)
+        self.assertEqual(len(english["scenes"]), 36)
         self.assertFalse(english["hardware_acceptance"])
         for en, de in zip(english["scenes"], german["scenes"]):
             self.assertEqual(en["id"], de["id"])

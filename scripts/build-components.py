@@ -22,7 +22,7 @@ import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_ROOTS = ("README.md", "README.de.md", "AGENTS.md", "AGENTS.de.md", "LICENSE", "pyproject.toml", "src", "catalogs", "profiles", "docs", "scripts", "packaging", "live", "tests", "docker", "docker-compose.build.yml", ".dockerignore", ".gitattributes", ".gitignore")
+SOURCE_ROOTS = ("README.md", "README.de.md", "AGENTS.md", "AGENTS.de.md", "LICENSE", "pyproject.toml", "src", "artwork", "catalogs", "profiles", "docs", "scripts", "packaging", "live", "tests", "docker", "docker-compose.build.yml", ".dockerignore", ".gitattributes", ".gitignore")
 VERSION = re.compile(r"[0-9][0-9A-Za-z.+~:-]*\Z")
 IDENTIFIER = re.compile(r"[a-z][a-z0-9-]{0,63}\Z")
 INSTALLED_SCRIPTS = {"apply-image-branding.py", "component-release.py", "apply-memory-policy.py", "apply-update-trust.py", "component-inventory.py", "runtime-source-bundle.py", "accept-installed.py"}
@@ -338,6 +338,13 @@ def build(root, output):
                 docs = stage / "usr/share/doc" / component["package"]
                 docs.mkdir(parents=True, exist_ok=True)
                 copy_file(root / "LICENSE", docs / "copyright")
+                if component["id"] in {"core", "scene3d"}:
+                    for name in ("LICENSE.txt", "sources.json"):
+                        copy_file(root / "artwork/anatomy" / name, docs / ("bodyparts3d-" + name))
+                    copy_file(root / "artwork/botanical-plates.json", docs / "botanical-plates.json")
+                    with (docs / "copyright").open("a", encoding="utf-8") as text:
+                        text.write("\n" + (root / "artwork/anatomy/LICENSE.txt").read_text(encoding="utf-8"))
+                        text.write("Botanical comparison plates: Edward Step, Wayside and Woodland Blossoms (1895), public domain.\n")
                 if component["id"] == "scene3d":
                     vendor = root / "src/offlinewerk/static/vendor/three/0.180.0"
                     copy_file(vendor / "LICENSE", docs / "three-LICENSE")
@@ -349,8 +356,7 @@ def build(root, output):
                         copy_file(root / name, docs / name)
                     for name in ("docs", "profiles", "packaging", "scripts", "tests", "src"):
                         shutil.copytree(root / name, docs / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo"))
-                    for name in ("README.md", "README.de.md"):
-                        copy_file(root / "catalogs" / name, docs / "catalogs" / name)
+                    shutil.copytree(root / "catalogs", docs / "catalogs")
                     guide_module = load_script(root / "scripts/offline-guides.py", "offlinewerk_build_guides")
                     guide_module.render(root, stage / "usr/share/offlinewerk/guide")
                 manifest = component_manifest(component, definition, source)

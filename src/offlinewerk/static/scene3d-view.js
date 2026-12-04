@@ -31,7 +31,7 @@ async function localPanorama(identity,api,signal){
 }
 
 export async function mountScene(container,{sceneId='body-orientation',language='en',stepId,panoramaId,api,start3D=true}={}){
- if(!SCENE_IDS.includes(sceneId)||!['en','de'].includes(language)||typeof api!=='function'||panoramaId!==undefined&&(sceneId!=='panorama-grid'||!FILE_ID.test(panoramaId)))throw new Error('Invalid installed scene request.');
+ if(!/^[a-z][a-z0-9-]{0,63}$/.test(sceneId)||!['en','de'].includes(language)||typeof api!=='function'||panoramaId!==undefined&&(sceneId!=='panorama-grid'||!FILE_ID.test(panoramaId)))throw new Error('Invalid installed scene request.');
  const w=labels[language],metadata=await api('/api/3d/scenes/'+sceneId+'?lang='+language);
  if(!container.isConnected)throw new DOMException('The scene destination was closed.','AbortError');
  if(metadata.id!==sceneId||metadata.language!==language||metadata.clinical_instruction!==false||!Array.isArray(metadata.steps)||!metadata.steps.length||metadata.steps.length>12)throw new Error('Incompatible scene metadata.');
@@ -42,7 +42,18 @@ export async function mountScene(container,{sceneId='body-orientation',language=
  const stage=node('div',undefined,'ow3d-stage');stage.hidden=true;
  const controls=node('div',undefined,'ow3d-controls'),steps=node('div',undefined,'ow3d-steps');steps.setAttribute('role','group');steps.setAttribute('aria-label',w.step);
  const help=node('p',w.help,'ow3d-help');help.id=name+'-help';
- const fallback=node('div',undefined,'ow3d-fallback'),diagram=createDiagram(sceneId,metadata);fallback.append(node('h3',w.alternative),diagram.element);
+ const field = metadata.asset_kind === 'blender';
+ let diagram;
+ if (field) {
+   const picture = node('img', undefined, 'ow3d-flat-photo');
+   picture.src = '/field/' + sceneId + '.jpg';
+   picture.alt = metadata.title;
+   picture.width = 1600; picture.height = 1200;
+   diagram = {element: picture, highlight() {}};
+ } else {
+   diagram = createDiagram(sceneId, metadata);
+ }
+ const fallback=node('div',undefined,'ow3d-fallback');fallback.append(node('h3',w.alternative),diagram.element);
  const text=node('div',undefined,'ow3d-text'),stepTitle=node('h3'),stepText=node('p');text.append(stepTitle,stepText);
  const diagnostic=node('details'),diagnosticTitle=node('summary',w.diagnostics),diagnosticText=node('p',undefined,'ow3d-inspection');diagnostic.append(diagnosticTitle,diagnosticText);
  host.append(title,summary,notice,status,stage,controls,steps,help,text,fallback,diagnostic);
@@ -65,7 +76,7 @@ export async function mountScene(container,{sceneId='body-orientation',language=
  function resizeCanvas(){if(!renderer||!camera)return;const rect=stage.getBoundingClientRect();let width=Math.max(1,Math.min(BUDGETS.canvasDimension,Math.round(rect.width))),height=Math.max(1,Math.min(BUDGETS.canvasDimension,Math.round(rect.height)));if(width*height>BUDGETS.canvasPixels){const scale=Math.sqrt(BUDGETS.canvasPixels/(width*height));width=Math.floor(width*scale);height=Math.floor(height*scale);}renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();metrics.width=width;metrics.height=height;}
  function draw(){frame=0;if(disposed||mode!=='webgl'||lost||document.hidden||!visible)return;try{updateCamera();renderer.render(model.scene,camera);lastDraw=performance.now();const info=renderer.info;Object.assign(metrics,{frames:metrics.frames+1,drawCalls:info.render.calls,triangles:info.render.triangles,geometries:info.memory.geometries,textures:info.memory.textures});if(metrics.drawCalls>BUDGETS.drawCalls||metrics.triangles>BUDGETS.triangles||metrics.textures>BUDGETS.textureCount||metrics.width*metrics.height>BUDGETS.canvasPixels){release3D('budget');return;}diagnosticText.textContent=`${metrics.frames} ${w.frames} · ${metrics.drawCalls} ${w.calls} · ${metrics.triangles} ${w.triangles} · ${metrics.width} × ${metrics.height}`;}catch(_){release3D('failed');}}
  function move(dy,dp,dz){if(mode!=='webgl')return;yaw+=dy;pitch=Math.max(-1.35,Math.min(1.35,pitch+dp));if(sceneId==='panorama-grid')fov=Math.max(40,Math.min(100,fov+dz*5));else distance=Math.max(model.distance*.35,Math.min(model.distance*2,distance*Math.exp(dz*.12)));requestRender();}
- function setStep(identity){const selected=metadata.steps.find(item=>item.id===identity);if(!selected)throw new Error('Unknown inspection step.');step=identity;stepTitle.textContent=selected.title;stepText.textContent=selected.text;for(const [key,b]of stepButtons)b.setAttribute('aria-pressed',String(key===identity));diagram.highlight(identity);if(model){model.highlight(identity);target=model.target.clone();distance=model.distance;yaw=sceneId==='shelter-frame'?.55:0;pitch=sceneId==='panorama-grid'?0:.12;fov=75;if(sceneId==='body-orientation'){if(identity==='back')yaw=Math.PI;const focus={head:[2.68,1.9],trunk:[1.95,2.4],arms:[1.9,3.8],legs:[.85,2.6]}[identity];if(focus){target.y=focus[0];distance=focus[1];}}if(sceneId==='panorama-grid'){const direction={front:[0,0],right:[Math.PI/2,0],back:[Math.PI,0],left:[-Math.PI/2,0],up:[0,1.35],down:[0,-1.35]}[identity];[yaw,pitch]=direction;}requestRender();}}
+ function setStep(identity){const selected=metadata.steps.find(item=>item.id===identity);if(!selected)throw new Error('Unknown inspection step.');step=identity;stepTitle.textContent=selected.title;stepText.textContent=selected.text;for(const [key,b]of stepButtons)b.setAttribute('aria-pressed',String(key===identity));diagram.highlight(identity);if(model){model.highlight(field ? selected.materials || [] : identity);target=model.target.clone();distance=model.distance;yaw=sceneId==='shelter-frame'?.55:0;pitch=sceneId==='panorama-grid'?0:.12;fov=75;if(field){yaw=identity==='side'?Math.PI/2:.45;pitch=identity==='below'?-1.12:.45;}if(sceneId==='body-orientation'){if(identity==='back')yaw=Math.PI;const focus={head:[2.68,1.9],trunk:[1.95,2.4],arms:[1.9,3.8],legs:[.85,2.6]}[identity];if(focus){target.y=focus[0];distance=focus[1];}}if(sceneId==='panorama-grid'){const direction={front:[0,0],right:[Math.PI/2,0],back:[Math.PI,0],left:[-Math.PI/2,0],up:[0,1.35],down:[0,-1.35]}[identity];[yaw,pitch]=direction;}requestRender();}}
  function release3D(why='textReady'){
   epoch++;stopFrames();if(pendingContext){pendingContext.getExtension('WEBGL_lose_context')?.loseContext();pendingContext=null;}canvasLife?.abort();canvasLife=null;resize?.disconnect();resize=null;visibility?.disconnect();visibility=null;
   if(model){const released=model.dispose();metrics.disposedGeometries+=released.geometries;metrics.disposedMaterials+=released.materials;metrics.disposedTextures+=released.textures;model=null;}
@@ -81,8 +92,19 @@ export async function mountScene(container,{sceneId='body-orientation',language=
   try{
    THREE=await import('/vendor/three/0.180.0/three.module.min.js');
    if(disposed||epoch!==current||!host.isConnected){context.getExtension('WEBGL_lose_context')?.loseContext();if(!disposed&&epoch===current)release3D('closed');return;}
+   let fieldModel;
+   if (field) {
+     const {loadFieldModel} = await import('/field-model.js');
+     fieldModel = await loadFieldModel(THREE, sceneId, life.signal);
+     if (disposed || epoch !== current || !host.isConnected) {
+       fieldModel.dispose();
+       if (!disposed && epoch === current) release3D('closed');
+       return;
+     }
+   }
+   model = fieldModel || createModel(THREE, sceneId);
    renderer=new THREE.WebGLRenderer({canvas,context,alpha:false,antialias:false,powerPreference:'low-power'});pendingContext=null;renderer.setPixelRatio(BUDGETS.pixelRatio);renderer.shadowMap.enabled=false;renderer.outputColorSpace=THREE.SRGBColorSpace;
-   model=createModel(THREE,sceneId);camera=new THREE.PerspectiveCamera(45,1,.05,sceneId==='panorama-grid'?20:50);target=model.target.clone();
+   camera=new THREE.PerspectiveCamera(45,1,.05,sceneId==='panorama-grid'?20:50);target=model.target.clone();
    if(photo){const texture=new THREE.Texture(photo.image);texture.colorSpace=THREE.SRGBColorSpace;texture.generateMipmaps=false;texture.minFilter=THREE.LinearFilter;texture.magFilter=THREE.LinearFilter;texture.needsUpdate=true;model.panorama.material.vertexColors=false;model.panorama.material.map=texture;model.panorama.material.needsUpdate=true;model.panorama.userData.grid.visible=false;metrics.texturePixels=photo.meta.width*photo.meta.height;}
    canvasLife=new AbortController();const listen=(type,fn,options={})=>canvas.addEventListener(type,fn,{...options,signal:canvasLife.signal});
    listen('webglcontextlost',event=>{event.preventDefault();lost=true;stopFrames();mode='context-lost';stage.hidden=true;fallback.hidden=false;setStatus('lost');syncControls();});
@@ -109,7 +131,7 @@ export default function registerThree(kit){
  const {ctx,local,el,api,showError}=kit;
  kit.register('three',async view=>{
   const data=await api('/api/3d/scenes?lang='+ctx.language),selection=el('label',local('Choose an illustration','Darstellung wählen')),select=el('select'),holder=el('div');select.setAttribute('aria-label',local('Choose an illustration','Darstellung wählen'));selection.append(select);view.append(el('p',local(labels.en.noHardware,labels.de.noHardware)),selection,holder);
-  const fragment=new URLSearchParams(location.hash.slice(1));for(const scene of data.scenes){const option=el('option',scene.title);option.value=scene.id;select.append(option);}select.value=SCENE_IDS.includes(fragment.get('scene'))?fragment.get('scene'):SCENE_IDS[0];
+  const fragment=new URLSearchParams(location.hash.slice(1));for(const scene of data.scenes){const option=el('option',scene.title);option.value=scene.id;select.append(option);}select.value=data.scenes.some(item=>item.id===fragment.get('scene'))?fragment.get('scene'):SCENE_IDS[0];
   let controller=null,generation=0;async function show(){const version=++generation;controller?.dispose();const target=el('div');holder.replaceChildren(target);const imageId=select.value==='panorama-grid'&&FILE_ID.test(fragment.get('panorama')||'')?fragment.get('panorama'):undefined;try{const next=await mountScene(target,{sceneId:select.value,language:ctx.language,panoramaId:imageId,api});if(version!==generation){next.dispose();target.remove();}else controller=next;}catch(error){if(version===generation&&error.name!=='AbortError')throw error;}}
   select.addEventListener('change',()=>show().catch(showError));await show();
  });

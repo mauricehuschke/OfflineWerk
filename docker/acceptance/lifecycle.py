@@ -90,17 +90,19 @@ def seed():
 def verify_personal():
     from offlinewerk.platform import APP_IDS, AppState
     store = storage()
-    for app in APP_IDS:
+    # A newly installed app has no personal record in the baseline.
+    baseline = read(DATA/'offlinewerk'/'layout.json')['databases']
+    for app in baseline:
         record = AppState(store, app).get_record('acceptance', 'preserve-me')
         if record['data'] != {'text': 'Synthetic personal record', 'app': app}:
             raise ValueError('A synthetic application record changed.')
-    return {'applications': len(APP_IDS), 'records_preserved': True}
+    return {'applications': len(baseline), 'records_preserved': True}
 
 
 def inventory():
-    from offlinewerk.runtime_components import snapshot
+    from offlinewerk.runtime_components import COMPONENT_IDS, snapshot
     value = snapshot()
-    if value.get('mode') != 'installed' or value.get('unavailable') or len(value.get('components', [])) != 17:
+    if value.get('mode') != 'installed' or value.get('unavailable') or {item['id'] for item in value.get('components', [])} != set(COMPONENT_IDS):
         raise ValueError('The actual installed component inventory is incomplete or invalid.')
     return {item['id']: item['version'] for item in value['components']}
 
@@ -196,8 +198,8 @@ def lifecycle():
             if path.stat().st_size != entry['bytes'] or sha(path) != entry['sha256']:
                 raise ValueError('Baseline package bytes differ from their build receipt.')
             paths.append(str(path)); names.append(name); old[entry['id']] = entry['version']
-        if len(paths) != 17 or 'core' not in old:
-            raise ValueError('Use a complete 17-package baseline.')
+        if set(old) != set(packages.get('required_image_components', [])) or 'core' not in old:
+            raise ValueError('Use the complete baseline package set declared by its build receipt.')
         report['baseline_receipt_sha256'] = sha('/baseline/packages.json')
         report['update_catalog_sha256'] = sha('/bundle/catalog.json')
         report['independent_trust_sha256'] = sha('/fixture-trust.json')
@@ -220,7 +222,7 @@ def lifecycle():
         targets = {entry['id']: entry for entry in signed['components']}
         changed_types = set()
         for ident, version in after.items():
-            if version != old[ident]:
+            if version != old.get(ident):
                 if ident not in targets or version != targets[ident]['version']:
                     raise ValueError('Installed version differs from signed target metadata.')
                 changed_types.add(targets[ident]['type'])

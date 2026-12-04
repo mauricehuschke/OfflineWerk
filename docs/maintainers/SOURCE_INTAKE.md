@@ -6,7 +6,7 @@ A preview image can be built before all external source archives are collected, 
 
 ## What is already collected
 
-The component builder creates the exact `offlinewerk-components-source.tar.xz` used by all 17 packages, with file hashes, source version and source-tree hash. The image exporter checks every installed component against that receipt and copies the actual archive.
+The component builder creates the exact `offlinewerk-components-source.tar.xz` used by all 18 packages, with file hashes, source version and source-tree hash. The image exporter checks every installed component against that receipt and copies the actual archive.
 
 The APT collector fetches the exact source package versions corresponding to installed Debian/Raspberry Pi packages and preserves their copyright notices. Only the explicitly declared OfflineWerk binary packages are excluded from APT fetching; their exact own-source receipt is required instead. An unknown package cannot claim that exclusion by using an `offlinewerk-` prefix.
 

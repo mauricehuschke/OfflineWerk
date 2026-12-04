@@ -50,7 +50,7 @@ def _spec(kind, app, *, dependencies=(), register=None, entrypoint=None,
 _COMPONENTS = {
     "core": _spec("core", "dashboard", files=(
         "__init__.py", "runtime_components.py", "server.py", "manager.py",
-        "platform.py", "components.py", "memory_policy.py")),
+        "platform.py", "field_art.py", "field-scenes.json", "components.py", "memory_policy.py")),
     "dashboard": _spec("application", "dashboard", entrypoint="/dashboard.js",
         standalone=True, files=("static/dashboard.html", "static/dashboard.css", "static/dashboard.js")),
     "files": _spec("application", "files", dependencies=("library",), register="media-view.js"),
@@ -64,6 +64,7 @@ _COMPONENTS = {
     "preparedness": _spec("application", "preparedness", dependencies=("guides",), register="instructions-view.js"),
     "outdoors": _spec("application", "outdoors", dependencies=("guides",), register="instructions-view.js"),
     "repair": _spec("application", "repair", dependencies=("guides",), register="instructions-view.js"),
+    "nature": _spec("application", "nature", dependencies=("guides",), register="instructions-view.js"),
     "first-aid": _spec("application", "first-aid", dependencies=("guides",), register="instructions-view.js"),
     "content": _spec("connector", "knowledge", files=("content.py", "catalog.py")),
     "library": _spec("connector", "media", files=("library.py", "media_http.py", "static/media-view.js")),
@@ -72,7 +73,7 @@ _COMPONENTS = {
     "photo-import": _spec("connector", "cloud", files=("photo_import.py", "import_http.py")),
     "guides": _spec("connector", "preparedness", files=("instructions.py", "instruction_http.py", "static/instructions-view.js")),
     "scene3d": _spec("connector", "dashboard", dependencies=("library",), entrypoint="/scene3d-view.js",
-        files=("scene3d.py", "static/scene3d-view.js", "static/scene3d-models.js", "static/scene3d.css",
+        files=("scene3d.py", "static/scene3d-view.js", "static/scene3d-models.js", "static/field-model.js", "static/scene3d.css",
                "static/vendor/three/0.180.0/PROVENANCE.json", "static/vendor/three/0.180.0/LICENSE",
                "static/vendor/three/0.180.0/three.module.min.js", "static/vendor/three/0.180.0/three.core.min.js")),
 }

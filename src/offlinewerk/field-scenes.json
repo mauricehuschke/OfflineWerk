@@ -1,0 +1,572 @@
+{
+  "choose-a-shelter-site": {
+    "title": {
+      "en": "Choose a place before building shelter",
+      "de": "Vor dem Aufbau einen geeigneten Platz wählen"
+    },
+    "summary": {
+      "en": "Practise assessing a permitted campsite and identifying an exit before unpacking.",
+      "de": "Übe die Beurteilung eines erlaubten Lagerplatzes und lege vor dem Auspacken den Rückweg fest."
+    },
+    "group": "outdoors"
+  },
+  "tent-and-tarp-practice": {
+    "title": {
+      "en": "Set up a tent or low practice tarp",
+      "de": "Zelt oder niedriges Übungstarp aufbauen"
+    },
+    "summary": {
+      "en": "Learn your own equipment in calm daylight, then inspect the cover, lines and ground together.",
+      "de": "Lerne deine Ausrüstung bei ruhigem Tageslicht kennen und prüfe anschließend Abdeckung, Leinen und Boden zusammen."
+    },
+    "group": "outdoors"
+  },
+  "overhand-knot-practice": {
+    "title": {
+      "en": "Practise an overhand knot on the table",
+      "de": "Einen Überhandknoten am Tisch üben"
+    },
+    "summary": {
+      "en": "Recognize a loop, crossing and tail with a short piece of soft cord.",
+      "de": "Erkenne Schlaufe, Kreuzung und Ende an einem kurzen weichen Stück Schnur."
+    },
+    "group": "outdoors"
+  },
+  "permitted-small-campfire": {
+    "title": {
+      "en": "Prepare, light and fully extinguish a small permitted fire",
+      "de": "Ein kleines erlaubtes Feuer vorbereiten, anzünden und vollständig löschen"
+    },
+    "summary": {
+      "en": "An adult-led practice at an authorized established fire ring, with water ready before ignition.",
+      "de": "Eine von Erwachsenen angeleitete Übung an einer freigegebenen bestehenden Feuerstelle mit Löschwasser vor dem Anzünden."
+    },
+    "group": "outdoors"
+  },
+  "route-card": {
+    "title": {
+      "en": "Leave a route and return plan",
+      "de": "Touren- und Rückkehrplan hinterlegen"
+    },
+    "summary": {
+      "en": "Leave a paper route card with a person who will notice a missed return. Practise on a familiar short route before a remote trip.",
+      "de": "Hinterlege einen Tourenzettel bei einer Person, die eine ausbleibende Rückmeldung bemerkt. Übe an einer vertrauten kurzen Strecke vor einer abgelegenen Tour."
+    },
+    "group": "outdoors"
+  },
+  "household-outage-plan": {
+    "title": {
+      "en": "Make a household outage plan",
+      "de": "Einen Haushaltsplan für Ausfälle erstellen"
+    },
+    "summary": {
+      "en": "Turn a list of essential everyday tasks into a plan you can use without the internet.",
+      "de": "Erstelle aus den wichtigen Alltagsaufgaben einen Plan, der ohne Internet nutzbar ist."
+    },
+    "group": "preparedness"
+  },
+  "contacts-and-meeting-points": {
+    "title": {
+      "en": "Keep contacts and meeting points usable",
+      "de": "Kontakte und Treffpunkte nutzbar halten"
+    },
+    "summary": {
+      "en": "Prepare a small paper contact card and a clear way to reunite if messages stop working.",
+      "de": "Bereite eine kleine Kontaktkarte aus Papier und einen klaren Treffplan bei Nachrichtenausfall vor."
+    },
+    "group": "preparedness"
+  },
+  "inventory-and-rotation": {
+    "title": {
+      "en": "Make a small rotating supply inventory",
+      "de": "Einen kleinen Vorrat mit Rotation erfassen"
+    },
+    "summary": {
+      "en": "Know what you already have, where it is and what needs replacing.",
+      "de": "Wisse, was vorhanden ist, wo es liegt und was ersetzt werden muss."
+    },
+    "group": "preparedness"
+  },
+  "water-stock": {
+    "title": {
+      "en": "Plan and rotate stored drinking water",
+      "de": "Trinkwasservorrat planen und rotieren"
+    },
+    "summary": {
+      "en": "Build a dated stock from sealed drinking water. Size it for your household and the number of outage days in your local preparedness plan.",
+      "de": "Lege einen datierten Vorrat aus verschlossenem Trinkwasser an. Richte die Menge nach deinem Haushalt und der Zahl der Ausfalltage im örtlichen Vorsorgeplan."
+    },
+    "group": "preparedness"
+  },
+  "fire-and-co-prevention": {
+    "title": {
+      "en": "Prepare light and warmth without improvised combustion",
+      "de": "Licht und Wärme ohne improvisierte Verbrennung vorbereiten"
+    },
+    "summary": {
+      "en": "Build a safer outage kit and identify equipment that needs professional setup.",
+      "de": "Stelle ein sichereres Ausfallset zusammen und erkenne Geräte, die fachgerechte Einrichtung benötigen."
+    },
+    "group": "repair"
+  },
+  "equipment-triage": {
+    "title": {
+      "en": "Inspect and document equipment safely",
+      "de": "Geräte sicher prüfen und dokumentieren"
+    },
+    "summary": {
+      "en": "Separate simple exterior checks from repairs that need qualified people.",
+      "de": "Trenne einfache äußere Prüfungen von Reparaturen, die Fachpersonal benötigen."
+    },
+    "group": "repair"
+  },
+  "small-device-energy-budget": {
+    "title": {
+      "en": "Estimate a small-device energy budget",
+      "de": "Energiebudget für kleine Geräte abschätzen"
+    },
+    "summary": {
+      "en": "Use watts and watt-hours to compare ordinary low-voltage device needs with a battery’s documented output.",
+      "de": "Vergleiche mit Watt und Wattstunden den Bedarf gewöhnlicher Kleinspannungsgeräte mit der dokumentierten Akkuabgabe."
+    },
+    "group": "repair"
+  },
+  "zipper-repair": {
+    "title": {
+      "en": "Free a trapped pack zipper",
+      "de": "Eingeklemmten Rucksackreißverschluss lösen"
+    },
+    "summary": {
+      "en": "Inspect a jammed zipper on an unloaded, ordinary equipment pouch. Use only gentle movement and stop if a tooth or slider is damaged.",
+      "de": "Untersuche einen klemmenden Reißverschluss an einer leeren gewöhnlichen Tasche. Bewege ihn vorsichtig und brich bei beschädigtem Zahn oder Schieber ab."
+    },
+    "group": "repair"
+  },
+  "wild-garlic": {
+    "title": {
+      "en": "Wild garlic · Allium ursinum",
+      "de": "Bärlauch · Allium ursinum"
+    },
+    "summary": {
+      "en": "Herbs · In damp deciduous woodland, observe several shoots from the edge of the path. Record whether each leaf has its own stalk. Mixed stands can conceal poisonous leaves.",
+      "de": "Kräuter · Beobachte in feuchtem Laubwald mehrere Triebe vom Weg aus. Halte fest, ob jedes Blatt einen eigenen Stiel hat. In Mischbeständen können giftige Blätter stehen."
+    },
+    "group": "nature"
+  },
+  "lily-valley": {
+    "title": {
+      "en": "Lily-of-the-valley · Convallaria majalis",
+      "de": "Maiglöckchen · Convallaria majalis"
+    },
+    "summary": {
+      "en": "Herbs · A woodland perennial can form patches. In spring check the base of an individual shoot without pulling it up.",
+      "de": "Kräuter · Die Waldstaude kann größere Bestände bilden. Betrachte im Frühjahr die Basis eines einzelnen Triebs, ohne ihn auszureißen."
+    },
+    "group": "nature",
+    "plate": {
+      "id": "016",
+      "caption": {
+        "en": "Lily-of-the-valley at left; Solomon’s seal at right.",
+        "de": "Maiglöckchen links, Vielblütige Weißwurz rechts."
+      }
+    }
+  },
+  "autumn-crocus": {
+    "title": {
+      "en": "Autumn crocus · Colchicum autumnale",
+      "de": "Herbstzeitlose · Colchicum autumnale"
+    },
+    "summary": {
+      "en": "Herbs · On a meadow, record the date before comparing photographs. Spring leaves and the autumn flower represent different stages of the same perennial.",
+      "de": "Kräuter · Notiere auf der Wiese das Datum vor dem Bildvergleich. Frühjahrsblätter und Herbstblüte zeigen verschiedene Entwicklungsstadien derselben Staude."
+    },
+    "group": "nature",
+    "plate": {
+      "id": "122",
+      "caption": {
+        "en": "Meadow saffron, showing different seasonal stages.",
+        "de": "Herbstzeitlose in verschiedenen Entwicklungsstadien."
+      }
+    }
+  },
+  "bilberry": {
+    "title": {
+      "en": "Bilberry · Vaccinium myrtillus",
+      "de": "Heidelbeere · Vaccinium myrtillus"
+    },
+    "summary": {
+      "en": "Fruits · Look for a low woody shrub on acidic heath or woodland soil. Photograph the whole growth habit before looking closely at a fruit.",
+      "de": "Früchte · Achte auf einen niedrigen Zwergstrauch auf saurem Heide- oder Waldboden. Fotografiere zuerst die Wuchsform, dann eine einzelne Frucht."
+    },
+    "group": "nature"
+  },
+  "nightshade": {
+    "title": {
+      "en": "Deadly nightshade · Atropa belladonna",
+      "de": "Schwarze Tollkirsche · Atropa belladonna"
+    },
+    "summary": {
+      "en": "Fruits · Look from the path at the whole herbaceous plant on woodland edges, in scrub or clearings. A single fruit gives no clue to the height or branching.",
+      "de": "Früchte · Sieh dir die ganze krautige Pflanze am Wald- oder Gebüschrand oder auf einer Lichtung vom Weg aus an. Eine einzelne Frucht zeigt weder Höhe noch Verzweigung."
+    },
+    "group": "nature"
+  },
+  "elder": {
+    "title": {
+      "en": "Black elder · Sambucus nigra",
+      "de": "Schwarzer Holunder · Sambucus nigra"
+    },
+    "summary": {
+      "en": "Fruits · Look for a woody, branching shrub or small tree in a hedge or at a woodland edge. Record whether the stems are woody; fruit colour alone hides important differences.",
+      "de": "Früchte · Suche in Hecken oder am Waldrand nach einem verzweigten Strauch oder kleinen Baum. Notiere, ob die Triebe verholzt sind. Die Fruchtfarbe verdeckt wichtige Unterschiede."
+    },
+    "group": "nature"
+  },
+  "bramble": {
+    "title": {
+      "en": "Blackberry group · Rubus fruticosus agg.",
+      "de": "Brombeergruppe · Rubus fruticosus agg."
+    },
+    "summary": {
+      "en": "Fruits · Follow an arching cane through a hedge or thicket with your eyes. Record whether the fruit is actually attached to that cane. Avoid reaching into prickles.",
+      "de": "Früchte · Verfolge einen überhängenden Trieb in einer Hecke mit den Augen. Prüfe, ob die Frucht tatsächlich an diesem Trieb sitzt. Greife nicht zwischen Stacheln."
+    },
+    "group": "nature"
+  },
+  "st-johns-wort": {
+    "title": {
+      "en": "Perforate St John's-wort · Hypericum perforatum",
+      "de": "Echtes Johanniskraut · Hypericum perforatum"
+    },
+    "summary": {
+      "en": "Herbal medicine · Look at open grassland and sunny margins during flowering. Note the place and season. A herbal product and a wild specimen are different objects to document.",
+      "de": "Pflanzenheilkunde · Beobachte zur Blüte offene Wiesen und sonnige Säume. Notiere Ort und Jahreszeit. Dokumentiere ein Arzneipräparat und einen Wildfund getrennt."
+    },
+    "group": "nature",
+    "plate": {
+      "id": "047",
+      "caption": {
+        "en": "St John’s-wort at left; hop trefoil at right.",
+        "de": "Echtes Johanniskraut links, Hopfenklee rechts."
+      }
+    }
+  },
+  "foxglove": {
+    "title": {
+      "en": "Foxglove · Digitalis purpurea",
+      "de": "Roter Fingerhut · Digitalis purpurea"
+    },
+    "summary": {
+      "en": "Herbal medicine · In open woodland and on disturbed ground, record whether you see a low leaf rosette or an upright flowering stem. These are different growth stages.",
+      "de": "Pflanzenheilkunde · Notiere in lichten Wäldern und auf gestörten Böden, ob du eine niedrige Blattrosette oder einen aufrechten Blütentrieb siehst. Das sind verschiedene Stadien."
+    },
+    "group": "nature"
+  },
+  "chanterelle": {
+    "title": {
+      "en": "Chanterelle · Cantharellus cibarius",
+      "de": "Echter Pfifferling · Cantharellus cibarius"
+    },
+    "summary": {
+      "en": "Fungi · Look on the woodland floor near living trees. Record whether the fruiting body grows from soil or appears attached to wood. Buried wood can mislead.",
+      "de": "Pilze · Beobachte den Waldboden bei lebenden Bäumen. Notiere, ob der Fruchtkörper auf Erde oder erkennbar an Holz wächst. Vergrabenes Holz kann täuschen."
+    },
+    "group": "nature",
+    "plate": {
+      "id": "128",
+      "caption": {
+        "en": "Chanterelle is figure D. Figures A–C are other fungi.",
+        "de": "Der Pfifferling ist Figur D. A bis C zeigen andere Pilze."
+      }
+    }
+  },
+  "fly-agaric": {
+    "title": {
+      "en": "Fly agaric · Amanita muscaria",
+      "de": "Fliegenpilz · Amanita muscaria"
+    },
+    "summary": {
+      "en": "Fungi · Look in woodland or heath with trees, often birch or conifers. Photograph a whole fruiting body and note the nearby trees and weather.",
+      "de": "Pilze · Beobachte Wald oder Heide mit Bäumen, oft Birken oder Nadelgehölzen. Fotografiere den ganzen Fruchtkörper und notiere Begleitbäume sowie Witterung."
+    },
+    "group": "nature",
+    "plate": {
+      "id": "128",
+      "caption": {
+        "en": "Fly agaric is figure A. Figures B–D are other fungi.",
+        "de": "Der Fliegenpilz ist Figur A. B bis D zeigen andere Pilze."
+      }
+    }
+  },
+  "deathcap": {
+    "title": {
+      "en": "Deathcap · Amanita phalloides",
+      "de": "Grüner Knollenblätterpilz · Amanita phalloides"
+    },
+    "summary": {
+      "en": "Fungi · Look in broadleaved woodland, often near oak or beech. A buried base, a broken stem or a young closed cap conceals important observations.",
+      "de": "Pilze · Beobachte Laubwald, häufig bei Eichen oder Buchen. Eine verdeckte Basis, ein abgebrochener Stiel oder ein junger geschlossener Hut verbergen wichtige Merkmale."
+    },
+    "group": "nature"
+  },
+  "severe-bleeding": {
+    "title": {
+      "en": "Dressing on a forearm",
+      "de": "Wundauflage am Unterarm"
+    },
+    "summary": {
+      "en": "External orientation model. Internal damage, tissue depth, circulation and the correct treatment cannot be read from this geometry.",
+      "de": "Modell zur äußeren Orientierung. Innere Schäden, Gewebetiefe, Durchblutung und die richtige Behandlung lassen sich an der Geometrie nicht ablesen."
+    },
+    "group": "first-aid"
+  },
+  "thermal-burn": {
+    "title": {
+      "en": "Cooling water above a forearm",
+      "de": "Kühlwasser über einem Unterarm"
+    },
+    "summary": {
+      "en": "External orientation model. Internal damage, tissue depth, circulation and the correct treatment cannot be read from this geometry.",
+      "de": "Modell zur äußeren Orientierung. Innere Schäden, Gewebetiefe, Durchblutung und die richtige Behandlung lassen sich an der Geometrie nicht ablesen."
+    },
+    "group": "first-aid"
+  },
+  "forearm-fracture": {
+    "title": {
+      "en": "Bones of the right forearm and wrist",
+      "de": "Knochen des rechten Unterarms und Handgelenks"
+    },
+    "summary": {
+      "en": "The radius and ulna reach from elbow to wrist. The selected carpal bones mark the wrist end. These surfaces show one adult reference anatomy without a fracture.",
+      "de": "Speiche und Elle reichen vom Ellenbogen zum Handgelenk. Ausgewählte Handwurzelknochen zeigen das handnahe Ende. Dargestellt ist die Anatomie eines erwachsenen Referenzkörpers ohne Bruch."
+    },
+    "group": "first-aid",
+    "credit": "BodyParts3D, © The Database Center for Life Science · CC BY-SA 2.1 JP · STL: Kevin-Mattheus-Moerman/BodyParts3D · OfflineWerk",
+    "parts": [
+      {
+        "id": "radius",
+        "title": {
+          "en": "Radius",
+          "de": "Speiche"
+        },
+        "materials": [
+          "FMA23464"
+        ]
+      },
+      {
+        "id": "ulna",
+        "title": {
+          "en": "Ulna",
+          "de": "Elle"
+        },
+        "materials": [
+          "FMA23467"
+        ]
+      },
+      {
+        "id": "carpus",
+        "title": {
+          "en": "Selected carpal bones",
+          "de": "Ausgewählte Handwurzelknochen"
+        },
+        "materials": [
+          "FMA24435",
+          "FMA24437",
+          "FMA24439",
+          "FMA24441"
+        ]
+      }
+    ]
+  },
+  "ankle-sprain": {
+    "title": {
+      "en": "Bony landmarks of the right ankle",
+      "de": "Knöcherne Orientierung am rechten Sprunggelenk"
+    },
+    "summary": {
+      "en": "The distal shafts of tibia and fibula border the talus; the calcaneus is below. The upper ends of the shafts are cropped. Ligaments, tenderness and swelling are outside this model.",
+      "de": "Die unteren Abschnitte von Schien- und Wadenbein umfassen das Sprungbein. Darunter liegt das Fersenbein. Die Schäfte sind oben gekürzt. Bänder, Druckschmerz und Schwellung sind hier nicht dargestellt."
+    },
+    "group": "first-aid",
+    "credit": "BodyParts3D, © The Database Center for Life Science · CC BY-SA 2.1 JP · STL: Kevin-Mattheus-Moerman/BodyParts3D · OfflineWerk",
+    "parts": [
+      {
+        "id": "tibia",
+        "title": {
+          "en": "Tibia",
+          "de": "Schienbein"
+        },
+        "materials": [
+          "FMA24477"
+        ]
+      },
+      {
+        "id": "fibula",
+        "title": {
+          "en": "Fibula",
+          "de": "Wadenbein"
+        },
+        "materials": [
+          "FMA24480"
+        ]
+      },
+      {
+        "id": "talus",
+        "title": {
+          "en": "Talus",
+          "de": "Sprungbein"
+        },
+        "materials": [
+          "FMA24482"
+        ]
+      },
+      {
+        "id": "calcaneus",
+        "title": {
+          "en": "Calcaneus",
+          "de": "Fersenbein"
+        },
+        "materials": [
+          "FMA24497"
+        ]
+      }
+    ]
+  },
+  "cold-exposure": {
+    "title": {
+      "en": "Insulation and dry cover",
+      "de": "Bodenisolierung und trockene Abdeckung"
+    },
+    "summary": {
+      "en": "External orientation model. Internal damage, tissue depth, circulation and the correct treatment cannot be read from this geometry.",
+      "de": "Modell zur äußeren Orientierung. Innere Schäden, Gewebetiefe, Durchblutung und die richtige Behandlung lassen sich an der Geometrie nicht ablesen."
+    },
+    "group": "first-aid"
+  },
+  "head-impact": {
+    "title": {
+      "en": "Selected adult skull bones",
+      "de": "Ausgewählte Schädelknochen eines Erwachsenen"
+    },
+    "summary": {
+      "en": "Compare the frontal, parietal, temporal and occipital bones with the upper and lower jaws. Teeth, brain and soft tissues are omitted. An external impact can cause injury with no corresponding surface sign.",
+      "de": "Vergleiche Stirn-, Scheitel-, Schläfen- und Hinterhauptbein mit Ober- und Unterkiefer. Zähne, Gehirn und Weichteile fehlen. Ein Aufprall kann auch ohne äußeres Zeichen zu einer Verletzung führen."
+    },
+    "group": "first-aid",
+    "credit": "BodyParts3D, © The Database Center for Life Science · CC BY-SA 2.1 JP · STL: Kevin-Mattheus-Moerman/BodyParts3D · OfflineWerk",
+    "parts": [
+      {
+        "id": "frontal",
+        "title": {
+          "en": "Frontal bone",
+          "de": "Stirnbein"
+        },
+        "materials": [
+          "FMA52734"
+        ]
+      },
+      {
+        "id": "parietal",
+        "title": {
+          "en": "Parietal bones",
+          "de": "Scheitelbeine"
+        },
+        "materials": [
+          "FMA52788",
+          "FMA52789"
+        ]
+      },
+      {
+        "id": "temporal",
+        "title": {
+          "en": "Temporal bones",
+          "de": "Schläfenbeine"
+        },
+        "materials": [
+          "FMA52738",
+          "FMA52739"
+        ]
+      },
+      {
+        "id": "occipital",
+        "title": {
+          "en": "Occipital bone",
+          "de": "Hinterhauptbein"
+        },
+        "materials": [
+          "FMA52735"
+        ]
+      },
+      {
+        "id": "jaw",
+        "title": {
+          "en": "Maxillae and mandible",
+          "de": "Ober- und Unterkiefer"
+        },
+        "materials": [
+          "FMA53649",
+          "FMA53650",
+          "FMA52748"
+        ]
+      },
+      {
+        "id": "zygomatic",
+        "title": {
+          "en": "Zygomatic bones",
+          "de": "Jochbeine"
+        },
+        "materials": [
+          "FMA52892",
+          "FMA52893"
+        ]
+      }
+    ]
+  },
+  "breathing-check": {
+    "title": {
+      "en": "Trachea and lobes of the lungs",
+      "de": "Luftröhre und Lungenlappen"
+    },
+    "summary": {
+      "en": "The right lung has three lobes, the left two. Follow the trachea above them. This static anatomy omits airflow, breathing effort, the diaphragm and chest movement.",
+      "de": "Die rechte Lunge hat drei Lappen, die linke zwei. Verfolge darüber die Luftröhre. Die ruhende Darstellung zeigt weder Luftstrom noch Atemarbeit, Zwerchfell oder Brustkorbbewegung."
+    },
+    "group": "first-aid",
+    "credit": "BodyParts3D, © The Database Center for Life Science · CC BY-SA 2.1 JP · STL: Kevin-Mattheus-Moerman/BodyParts3D · OfflineWerk",
+    "parts": [
+      {
+        "id": "trachea",
+        "title": {
+          "en": "Trachea",
+          "de": "Luftröhre"
+        },
+        "materials": [
+          "FMA7394"
+        ]
+      },
+      {
+        "id": "right-lung",
+        "title": {
+          "en": "Right lung",
+          "de": "Rechte Lunge"
+        },
+        "materials": [
+          "FMA7333",
+          "FMA7383",
+          "FMA7337"
+        ]
+      },
+      {
+        "id": "left-lung",
+        "title": {
+          "en": "Left lung",
+          "de": "Linke Lunge"
+        },
+        "materials": [
+          "FMA7370",
+          "FMA7371"
+        ]
+      }
+    ]
+  }
+}

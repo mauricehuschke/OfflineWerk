@@ -29,7 +29,7 @@ class SceneIntegrationTests(unittest.TestCase):
         self.assertEqual(self.request('/api/3d/scenes',token=False)[0],403)
         code,headers,data=self.request('/api/3d/scenes?lang=de')
         self.assertEqual(code,200)
-        self.assertEqual(len(json.loads(data)['scenes']),4)
+        self.assertEqual(len(json.loads(data)['scenes']),36)
         self.assertIn("script-src 'self'",headers['Content-Security-Policy'])
 
     def test_production_media_cookie_streams_only_the_bounded_panorama(self):

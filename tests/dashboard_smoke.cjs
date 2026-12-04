@@ -79,7 +79,7 @@ finally: server.server_close();fixture.doCleanups()
   await page.getByRole('heading',{name:'Release trust',exact:true}).waitFor();
   await page.getByText('Running from a source checkout. These declarations are not installed Debian package evidence.',{exact:true}).waitFor();
   await page.getByText('Show component versions',{exact:true}).click();
-  assert.equal(await page.locator('#view details li').count(),17);
+  assert.equal(await page.locator('#view details li').count(),18);
   assert.equal(await page.getByRole('button',{name:'Apply verified bundle',exact:true}).isDisabled(),true);
   await page.getByText('No approved publisher key is enrolled.',{exact:false}).waitFor();
   assert.equal(await page.getByLabel('Release channel',{exact:true}).inputValue(),'stable');

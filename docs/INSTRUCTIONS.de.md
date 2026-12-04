@@ -2,19 +2,15 @@
 
 [English](INSTRUCTIONS.md) | Deutsch
 
-OfflineWerk enthält zehn eigene zweisprachige Übungsanleitungen für
-Haushaltsvorsorge, Unterkunft und einfache Geräteplanung. Jede Anleitung bietet
-praktische Schritte, Materialliste, Checkliste, Kontrollfrage und Platz für
-eigene Notizen. Den vollständigen Text kannst du ohne Internetverbindung und
-ohne 3D-Grafik lesen und verwenden.
+Die Apps enthalten 13 praktische Anleitungen für Vorsorge, Draußen und Gerätekunde sowie zwölf europäische Artensteckbriefe. Schritte, Material, Prüffragen, Abbildungen und Quellen stehen lokal bereit. Das [Feldbuch](FIELD_GUIDES.de.md) erklärt die Merkmale und Grenzen der Abbildungen.
 
 ## Anleitungen auf der Datenplatte installieren
 
 1. Verbinde die registrierte Datenplatte und bereite unter **Datenplatte** die
    Anwendungsdaten vor. Siehe [Installation](INSTALL.de.md).
-2. Öffne im Dashboard **Vorsorge**, **Draußen** oder **Reparatur und Energie**.
+2. Öffne im Dashboard **Vorsorge**, **Draußen**, **Reparatur und Energie** oder das **Europäische Naturbuch**.
 3. Wähle **Mitgelieferte Übungsanleitungen installieren**. Dadurch werden die
-   drei enthaltenen Pakete auf deine Datenplatte kopiert. Es ist keine
+   vier enthaltenen Pakete auf deine Datenplatte kopiert. Es ist keine
    Internetverbindung nötig und nichts wird heruntergeladen.
 4. Öffne eine Anleitung. Wähle über die Dashboard-Sprachsteuerung Englisch oder
    Deutsch. Beide Sprachen sind in jeder Ausgabe enthalten.
@@ -28,11 +24,12 @@ Einträge und eine bereits installierte neuere Ausgabe.
 
 | Anwendung | Enthaltene Anleitungen |
 | --- | --- |
-| Vorsorge | Haushaltsplan für Ausfälle; Kontaktkarten und Treffpunkte; Bestand mit Vorratsrotation. |
-| Draußen | Erlaubten Unterkunftsplatz wählen; Zelt und niedriges Tarp aufbauen; Überhandknoten am Tisch üben; kleines erlaubtes Lagerfeuer vorbereiten, anzünden und vollständig löschen. |
-| Reparatur und Energie | Licht und Wärme ohne improvisierte Verbrennung; sichere äußere Geräteprüfung und Serviceunterlagen; Energiebudget für kleine Geräte mit Watt und Wattstunden abschätzen. |
+| Vorsorge | Haushaltsplan für Ausfälle; Kontaktkarten und Treffpunkte; Bestand mit Vorratsrotation; Trinkwasservorrat planen. |
+| Draußen | Erlaubten Unterkunftsplatz wählen; Zelt und niedriges Tarp aufbauen; Überhandknoten am Tisch üben; kleines erlaubtes Lagerfeuer vorbereiten, anzünden und vollständig löschen; Touren- und Rückkehrplan. |
+| Reparatur und Energie | Licht und Wärme ohne improvisierte Verbrennung; sichere äußere Geräteprüfung und Serviceunterlagen; Energiebudget für kleine Geräte mit Watt und Wattstunden abschätzen; einen Taschenreißverschluss prüfen. |
+| Europäisches Naturbuch | Zwölf Steckbriefe zu Kräutern, Früchten, Pilzen und Heilpflanzen mit sichtbaren Merkmalen und gefährlichen Doppelgängern. |
 
-Die Pakete enthalten 44 praktische Schritte. Es sind eigene Lerntexte; eine
+Die 13 praktischen Anleitungen enthalten 78 Schritte. Es sind eigene Lerntexte; eine
 unabhängige Fachprüfung steht noch aus. Eine abgeschlossene Checkliste hält
 deine Übung fest. Sie ist kein Befähigungsnachweis, keine Garantie für eine
 sichere Konstruktion und keine Erlaubnis für ein Feuer an einem bestimmten Ort
@@ -130,8 +127,7 @@ Grenzen beurteilen kannst.
 
 Öffne innerhalb einer Anleitung **Ausgabe, Quellen und Nutzungsrechte** für den
 vollständigen Lizenzhinweis und die Referenzen. Die eigenen mitgelieferten Texte
-stehen unter der MIT-Lizenz. Externe Referenzseiten und Bilder werden nicht
-mitgeliefert oder neu lizenziert. Ihre Links benötigen eine Verbindung, wenn du
+stehen unter der MIT-Lizenz. Die Bildnachweise zu historischen Tafeln und Referenzanatomie stehen im [Feldbuch](FIELD_GUIDES.de.md). Externe Referenzseiten verbleiben bei ihren Herausgebern. Ihre Links benötigen eine Verbindung, wenn du
 sie öffnest. Alle für die enthaltene Übung benötigten Schritte stehen bereits in
 der Offline-Anleitung.
 

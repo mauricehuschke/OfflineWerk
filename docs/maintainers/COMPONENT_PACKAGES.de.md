@@ -2,7 +2,7 @@
 
 [English](COMPONENT_PACKAGES.md) | Deutsch
 
-OfflineWerk 0.2.0 teilt das bisherige Anwendungspaket in **17 unabhängig versionierte Debian-Pakete** auf. Paketkennungen, Versionen, Dateizuständigkeiten und Vollständigkeitsanforderungen für Images stehen in [component-packages.json](../../profiles/component-packages.json). Programme bleiben auf dem Systemdatenträger; die Paketaufteilung verschiebt oder leert keine Anwendungsdatenbanken auf dem externen Datenträger.
+OfflineWerk 0.2.2 enthält **18 unabhängig versionierte Debian-Pakete**. Paketkennungen, Versionen, Dateizuständigkeiten und Vollständigkeitsanforderungen für Images stehen in [component-packages.json](../../profiles/component-packages.json). Programme bleiben auf dem Systemdatenträger; die Paketaufteilung verschiebt oder leert keine Anwendungsdatenbanken auf dem externen Datenträger.
 
 ## Paketzuständigkeiten
 
@@ -11,12 +11,12 @@ OfflineWerk 0.2.0 teilt das bisherige Anwendungspaket in **17 unabhängig versio
 | `core` | `offlinewerk` | Plattform, Einrichtung, Datenträger, Tresor, Updates, geschützte Hilfsprogramme, Systemgestaltung und alle Offline-Anleitungen |
 | `dashboard` | `offlinewerk-app-dashboard` | HTML, CSS und JavaScript der gemeinsamen Zentrale |
 | `files`, `knowledge`, `maps`, `media`, `cloud` | `offlinewerk-app-<id>` | Feste Anwendungseinstiege, anwendungsspezifische Oberflächen und native Starter |
-| `preparedness`, `outdoors`, `repair`, `first-aid` | `offlinewerk-app-<id>` | Getrennte Einstiege für Anleitungs-Apps; medizinische Inhalte benötigen weiterhin eine unabhängige Prüfung |
+| `preparedness`, `outdoors`, `repair`, `first-aid`, `nature` | `offlinewerk-app-<id>` | Getrennte Einstiege für Anleitungs-Apps; medizinische Inhalte benötigen weiterhin eine unabhängige Prüfung |
 | `content`, `library`, `cloud-sync`, `photo-import`, `guides`, `scene3d` | `offlinewerk-connector-<id>` | Gemeinsame Engines für Inhalte, Dateien/Medien, rclone, Takeout, Anleitungen und lokales Three.js |
 
 Gemeinsame Engines besitzen ihren Code jeweils genau einmal. Anwendungseinstiege registrieren bei der Engine ausschließlich ihre feste App. Ein Engine-Update kann deshalb mehrere Apps betreffen; unabhängige Versionen bedeuten keine vervielfachten Engines. Die 3D-Engine benötigt für Panoramen die Bibliotheks-Engine.
 
-Der Kern empfiehlt den vollständigen Komponentensatz. Jedes vollständige PC-/Pi-Abbild installiert alle 17 Pakete ausdrücklich und prüft sie. Ein allein installierter Kern kann Wartung und fehlende Komponenten anzeigen, bildet aber keinen vollständigen Offline-Stack.
+Der Kern empfiehlt den vollständigen Komponentensatz. Jedes vollständige PC-/Pi-Abbild installiert alle 18 Pakete ausdrücklich und prüft sie. Ein allein installierter Kern kann Wartung und fehlende Komponenten anzeigen, bildet aber keinen vollständigen Offline-Stack.
 
 ## Bauen und prüfen
 

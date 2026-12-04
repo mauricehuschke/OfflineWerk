@@ -23,10 +23,11 @@ import zlib
 
 from .components import ComponentUpdater, REPOSITORY, canonical, decode, _secure_location
 from .errors import OfflineError
+from .field_art import ILLUSTRATIONS
 from .platform import AppPlatform, AppState
 from .storage import fsync_directory, identifier
 
-APPS = {'preparedness', 'outdoors', 'repair', 'first-aid'}
+APPS = {'preparedness', 'outdoors', 'repair', 'first-aid', 'nature'}
 LANGUAGES = {'en', 'de'}
 LICENSES = {'MIT', 'CC0-1.0', 'CC-BY-4.0', 'CC-BY-SA-4.0'}
 REVIEW_ROLES = {'clinical', 'editorial', 'translation'}
@@ -42,7 +43,32 @@ SCENES = {
 }
 # Generated from the reviewed original bilingual JSON below catalogs/instructions.
 # Changing this allowlist requires an application/package update.
-BUNDLED = {'guide-preparedness-basics': {'file': 'preparedness-basics.json', 'app_id': 'preparedness', 'version': '1.0.0', 'sha256': '32236512750c47372e058c111e0ae0943f40680b17d86b1e56eb6c08939afabe'}, 'guide-outdoors-basics': {'file': 'outdoors-basics.json', 'app_id': 'outdoors', 'version': '1.0.0', 'sha256': 'ddbe81da0c51974bfcfc6b8e83f347b769d4e3eb9b31d68f8ef96201ba5a5b7f'}, 'guide-repair-basics': {'file': 'repair-basics.json', 'app_id': 'repair', 'version': '1.0.0', 'sha256': 'd5cb4ac0537e360cc392dbaf81ac36d17b12bd4876a7a2e1b9327e3de860c50e'}}
+BUNDLED = {'guide-nature-europe': {'file': 'nature-europe.json',
+                         'app_id': 'nature',
+                         'version': '1.0.0',
+                         'sha256': '1a790e06db85c65c05169de212cc51c1f979024fd49f4cf09d728e9226966f0f'},
+ 'guide-outdoors-basics': {'file': 'outdoors-basics.json',
+                           'app_id': 'outdoors',
+                           'version': '1.1.0',
+                           'sha256': '02c9ca99900fd296f74332e78ace2c8f054fa59cb83c8e2919b92a5b5933a91d'},
+ 'guide-preparedness-basics': {'file': 'preparedness-basics.json',
+                               'app_id': 'preparedness',
+                               'version': '1.1.0',
+                               'sha256': '1d640088c7e1299cd3a224de5c8948e6f07acf6490eba63fea6d29525a3feb89'},
+ 'guide-repair-basics': {'file': 'repair-basics.json',
+                         'app_id': 'repair',
+                         'version': '1.1.0',
+                         'sha256': 'ffab5f8f68ce3688099796b1093e3f6830232655a0ddadd9a5c0fa4d9f61d9e2'}}
+PREVIOUS_PINS = {'guide-outdoors-basics': {'1.0.0': 'ddbe81da0c51974bfcfc6b8e83f347b769d4e3eb9b31d68f8ef96201ba5a5b7f'},
+ 'guide-preparedness-basics': {'1.0.0': '32236512750c47372e058c111e0ae0943f40680b17d86b1e56eb6c08939afabe'},
+ 'guide-repair-basics': {'1.0.0': 'd5cb4ac0537e360cc392dbaf81ac36d17b12bd4876a7a2e1b9327e3de860c50e'}}
+
+
+def _check_pinned_digest(component, version, digest):
+    current = BUNDLED.get(component, {})
+    expected = current.get('sha256') if current.get('version') == version else PREVIOUS_PINS.get(component, {}).get(version)
+    if expected and expected != digest:
+        fail('The immutable bundled instruction edition has different bytes.', 'artifact_integrity')
 
 
 def fail(message, code='invalid_instruction_pack'):
@@ -131,7 +157,9 @@ def _validate_pack(pack):
         fail('A pack needs between one and 100 lessons.')
     ids = set()
     for lesson in pack['lessons']:
-        _keys(lesson, {'id','title','summary','mode','safety','supplies','steps','checklist','questions','references','tags'}, {'scene_id'})
+        _keys(lesson, {'id','title','summary','mode','safety','supplies','steps','checklist','questions','references','tags'}, {'scene_id','illustration_id'})
+        if 'illustration_id' in lesson and lesson['illustration_id'] not in ILLUSTRATIONS:
+            fail('Unknown packaged field illustration.')
         identifier(lesson['id'])
         if lesson['id'] in ids: fail('Duplicate lesson ID.')
         ids.add(lesson['id'])
@@ -298,9 +326,7 @@ def validate_instruction_payload(item, payload, *, review_trust=TRUST_PATH, trus
     pack = validate_pack(_decode(contents['pack.json']))
     if any(pack[key]!=item.get(key) for key in ('id','app_id','version')): fail('Instruction payload identity differs from its component.','artifact_integrity')
     digest = hashlib.sha256(contents['pack.json']).hexdigest()
-    pinned = BUNDLED.get(pack['id'])
-    if pinned and pack['version']==pinned['version'] and digest!=pinned['sha256']:
-        fail('The immutable bundled instruction edition has different bytes.','artifact_integrity')
+    _check_pinned_digest(pack['id'], pack['version'], digest)
     if pack['safety_class']=='clinical':
         if 'approvals.json' not in contents: fail('Independent clinical approval evidence is missing.','clinical_review_required')
         return verify_clinical_approvals(pack,digest,_decode(contents['approvals.json']),review_trust,trust_owner=trust_owner,now=now)
@@ -351,9 +377,7 @@ class InstructionLibrary:
         if 'pack.json' not in contents: fail('The instruction manifest is missing.', 'artifact_integrity')
         raw = contents['pack.json']; pack = validate_pack(_decode(raw)); digest = hashlib.sha256(raw).hexdigest()
         if any(pack[key] != record[key] for key in ('id','app_id','version')): fail('Instruction and component identities differ.', 'artifact_integrity')
-        pinned = BUNDLED.get(component_id)
-        if pinned and pack['version']==pinned['version'] and digest!=pinned['sha256']:
-            fail('The bundled immutable instruction edition was changed.', 'artifact_integrity')
+        _check_pinned_digest(component_id, pack['version'], digest)
         if pack['safety_class'] == 'clinical':
             if 'approvals.json' not in contents: fail('Independent clinical approval evidence is missing.', 'clinical_review_required')
             review = verify_clinical_approvals(pack, digest, _decode(contents['approvals.json']), self.review_trust, trust_owner=self.trust_owner, now=self._time())
@@ -386,7 +410,10 @@ class InstructionLibrary:
                 fail('Recover the pending component update first.', 'update_pending')
             for pack, raw in prepared:
                 if pack['id'] in state['installed']:
-                    self._pack(pack['id']); retained.append(pack['id']); continue
+                    active, _, _ = self._pack(pack['id'])
+                    if active['version'] not in PREVIOUS_PINS.get(pack['id'], {}):
+                        retained.append(pack['id'])
+                        continue
                 if any(entry['id'] == pack['id'] and entry['version'] == pack['version'] for entry in state['revoked']):
                     fail('This bundled instruction edition was withdrawn.', 'component_revoked')
                 archive = io.BytesIO()
@@ -444,6 +471,11 @@ class InstructionLibrary:
         result.update(component_id=pack['id'],app_id=pack['app_id'],version=pack['version'],pack_sha256=digest,review=review,
                       license=pack['license'],provenance=translate(pack['provenance']),review_note=pack['review']['note'][language],
                       source_details=[translate(source) for source in pack['references'] if source['id'] in lesson['references']])
+        art = ILLUSTRATIONS.get(lesson.get('illustration_id'), {})
+        if 'plate' in art:
+            result['plate'] = translate(art['plate'])
+        if 'credit' in art:
+            result['illustration_credit'] = art['credit']
         if 'clinical_context' in pack: result['clinical_context']=translate(pack['clinical_context'])
         result['progress'] = self.progress(component_id,lesson_id,pack=pack,digest=digest)
         return result

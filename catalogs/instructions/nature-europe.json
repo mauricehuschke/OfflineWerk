@@ -1,0 +1,1373 @@
+{
+  "schema_version": 1,
+  "id": "guide-nature-europe",
+  "app_id": "nature",
+  "version": "1.0.0",
+  "safety_class": "nonclinical",
+  "title": {
+    "en": "European nature fieldbook",
+    "de": "Europäisches Naturbuch"
+  },
+  "summary": {
+    "en": "Twelve field studies of herbs, fruits, fungi and medicinal plants. Local ranges, seasons and lookalikes vary across Europe.",
+    "de": "Zwölf Feldstudien zu Kräutern, Früchten, Pilzen und Heilpflanzen. Verbreitung, Jahreszeiten und Doppelgänger variieren innerhalb Europas."
+  },
+  "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/mauricehuschke/OfflineWerk/blob/main/LICENSE",
+    "attribution": "Original text and exercises: OfflineWerk contributors, 2026. Referenced organizations do not endorse this pack.",
+    "notice": "MIT License\n\nCopyright (c) 2026 OfflineWerk contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+  },
+  "provenance": {
+    "kind": "original",
+    "authors": [
+      "OfflineWerk contributors"
+    ],
+    "created_at": "2026-12-02",
+    "note": {
+      "en": "Original bilingual OfflineWerk field edition. Linked third-party material serves as a reference.",
+      "de": "Eigene zweisprachige Feldausgabe von OfflineWerk. Verlinktes Fremdmaterial dient als Quelle."
+    }
+  },
+  "review": {
+    "status": "original-draft",
+    "reviewed_at": "2026-12-02",
+    "review_due": "2027-12-01",
+    "note": {
+      "en": "Original practice guide with paired English/German drafting review. Independent subject-specialist review is pending. No clinical approval or practical certification is claimed.",
+      "de": "Eigene Übungsanleitung mit gemeinsamer Prüfung des englischen und deutschen Entwurfs. Unabhängige Fachprüfung steht aus. Keine medizinische Freigabe und kein praktischer Befähigungsnachweis."
+    }
+  },
+  "references": [
+    {
+      "id": "plants",
+      "title": {
+        "en": "BfR plant poisoning",
+        "de": "BfR zu Pflanzenvergiftungen"
+      },
+      "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/giftpflanzen-wie-kann-man-sich-schuetzen-und-was-ist-bei-einer-vergiftung-zu-tun",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "fungi",
+      "title": {
+        "en": "BfR mushroom poisoning",
+        "de": "BfR zu Pilzvergiftungen"
+      },
+      "url": "https://www.bfr.bund.de/presseinformation/pilze-verwechslungen-koennen-toedlich-enden-2026/",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "herbs",
+      "title": {
+        "en": "NHS herbal medicines and interactions",
+        "de": "NHS zu Pflanzenpräparaten und Wechselwirkungen"
+      },
+      "url": "https://www.nhs.uk/tests-and-treatments/herbal-medicines-and-complementary-therapies/",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "wild-garlic",
+      "title": {
+        "en": "Wild garlic · species reference",
+        "de": "Bärlauch · Artenporträt"
+      },
+      "url": "https://www.bfr.bund.de/presseinformation/baerlauch-vorsicht-vor-verwechslungen/",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "lily-valley",
+      "title": {
+        "en": "Lily-of-the-valley · species reference",
+        "de": "Maiglöckchen · Artenporträt"
+      },
+      "url": "https://www.bfr.bund.de/bfr-giftgarten/maigloeckchen/",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "autumn-crocus",
+      "title": {
+        "en": "Autumn crocus · species reference",
+        "de": "Herbstzeitlose · Artenporträt"
+      },
+      "url": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A533232-1",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "bilberry",
+      "title": {
+        "en": "Bilberry · species reference",
+        "de": "Heidelbeere · Artenporträt"
+      },
+      "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/bilberry/",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "nightshade",
+      "title": {
+        "en": "Deadly nightshade · species reference",
+        "de": "Schwarze Tollkirsche · Artenporträt"
+      },
+      "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/deadly-nightshade/",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "elder",
+      "title": {
+        "en": "Black elder · species reference",
+        "de": "Schwarzer Holunder · Artenporträt"
+      },
+      "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/elder/",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "bramble",
+      "title": {
+        "en": "Blackberry group · species reference",
+        "de": "Brombeergruppe · Artenporträt"
+      },
+      "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/bramble/",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "st-johns-wort",
+      "title": {
+        "en": "Perforate St John's-wort · species reference",
+        "de": "Echtes Johanniskraut · Artenporträt"
+      },
+      "url": "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/perforate-st-johns-wort",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "foxglove",
+      "title": {
+        "en": "Foxglove · species reference",
+        "de": "Roter Fingerhut · Artenporträt"
+      },
+      "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/foxglove/",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "chanterelle",
+      "title": {
+        "en": "Chanterelle · species reference",
+        "de": "Echter Pfifferling · Artenporträt"
+      },
+      "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/fungi-and-lichens/chanterelle/",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "fly-agaric",
+      "title": {
+        "en": "Fly agaric · species reference",
+        "de": "Fliegenpilz · Artenporträt"
+      },
+      "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/fungi-and-lichens/fly-agaric/",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    },
+    {
+      "id": "deathcap",
+      "title": {
+        "en": "Deathcap · species reference",
+        "de": "Grüner Knollenblätterpilz · Artenporträt"
+      },
+      "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/fungi-and-lichens/deathcap/",
+      "checked_at": "2026-12-02",
+      "use": "reference-only"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "wild-garlic",
+      "title": {
+        "en": "Wild garlic · Allium ursinum",
+        "de": "Bärlauch · Allium ursinum"
+      },
+      "summary": {
+        "en": "Herbs · In damp deciduous woodland, observe several shoots from the edge of the path. Record whether each leaf has its own stalk. Mixed stands can conceal poisonous leaves.",
+        "de": "Kräuter · Beobachte in feuchtem Laubwald mehrere Triebe vom Weg aus. Halte fest, ob jedes Blatt einen eigenen Stiel hat. In Mischbeständen können giftige Blätter stehen."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Observe in place. These selected studies cover neither all European species nor all lookalikes. Do not decide on eating or treatment from a model, colour, smell or taste. After suspected poisoning contact a local poison centre promptly; for breathing problems, collapse or other emergencies call 112 in the EU or the local emergency number elsewhere. Do not induce vomiting. Save remains, photographs, time and amount for professionals.",
+        "de": "Beobachte am Standort. Die Auswahl erfasst weder alle europäischen Arten noch alle Doppelgänger. Entscheide nicht anhand von Modell, Farbe, Geruch oder Kostprobe über Verzehr oder Behandlung. Bei Vergiftungsverdacht umgehend den örtlichen Giftnotruf kontaktieren. Bei Atemproblemen, Kollaps oder anderen Notfällen in der EU 112, andernorts die örtliche Notrufnummer wählen. Kein Erbrechen auslösen. Reste, Fotos, Zeitpunkt und Menge für Fachleute sichern."
+      },
+      "steps": [
+        {
+          "id": "habitat",
+          "title": {
+            "en": "Where to observe",
+            "de": "Fundort und Wuchs"
+          },
+          "text": {
+            "en": "In damp deciduous woodland, observe several shoots from the edge of the path. Record whether each leaf has its own stalk. Mixed stands can conceal poisonous leaves.",
+            "de": "Beobachte in feuchtem Laubwald mehrere Triebe vom Weg aus. Halte fest, ob jedes Blatt einen eigenen Stiel hat. In Mischbeständen können giftige Blätter stehen."
+          }
+        },
+        {
+          "id": "structure",
+          "title": {
+            "en": "Follow the structure",
+            "de": "Aufbau verfolgen"
+          },
+          "text": {
+            "en": "Follow one broad, pointed blade to its petiole. The soft blade narrows into that stalk. Two neighbouring leaves may belong to different plants.",
+            "de": "Verfolge eine breite, zugespitzte Spreite bis zu ihrem Stiel. Das weiche Blatt verschmälert sich zum Stiel. Zwei benachbarte Blätter können zu verschiedenen Pflanzen gehören."
+          }
+        },
+        {
+          "id": "stage",
+          "title": {
+            "en": "Compare the stage",
+            "de": "Entwicklungsstadium vergleichen"
+          },
+          "text": {
+            "en": "In flower, several stalks radiate from a single point and bear white, star-shaped flowers with six tepals. Before flowering this comparison is unavailable.",
+            "de": "Zur Blüte gehen mehrere Stiele von einem Punkt aus und tragen weiße, sternförmige Blüten mit sechs Blütenblättern. Vor der Blüte fehlt dieses Vergleichsmerkmal."
+          }
+        },
+        {
+          "id": "confusion",
+          "title": {
+            "en": "Dangerous confusion and limits",
+            "de": "Verwechslungen und Grenzen"
+          },
+          "text": {
+            "en": "Compare lily-of-the-valley and autumn crocus. Garlic odour can transfer to fingers from a previous leaf. Smell, location or a match to this model cannot clear a handful for eating.",
+            "de": "Vergleiche Maiglöckchen und Herbstzeitlose. Lauchgeruch kann von einem zuvor berührten Blatt an den Fingern haften. Geruch, Fundort oder Modellvergleich geben eine Handvoll Blätter nicht zum Essen frei."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "record",
+          "text": {
+            "en": "Notebook or camera and regional field guide",
+            "de": "Notizbuch oder Kamera und regionaler Naturführer"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "unknown",
+          "text": {
+            "en": "I recorded the location, date and features I could not see.",
+            "de": "Ich habe Ort, Datum und nicht erkennbare Merkmale notiert."
+          }
+        }
+      ],
+      "questions": [],
+      "references": [
+        "wild-garlic",
+        "plants"
+      ],
+      "tags": {
+        "en": [
+          "Allium ursinum",
+          "Herbs",
+          "Wild garlic"
+        ],
+        "de": [
+          "Allium ursinum",
+          "Kräuter",
+          "Bärlauch"
+        ]
+      },
+      "illustration_id": "wild-garlic"
+    },
+    {
+      "id": "lily-valley",
+      "title": {
+        "en": "Lily-of-the-valley · Convallaria majalis",
+        "de": "Maiglöckchen · Convallaria majalis"
+      },
+      "summary": {
+        "en": "Herbs · A woodland perennial can form patches. In spring check the base of an individual shoot without pulling it up.",
+        "de": "Kräuter · Die Waldstaude kann größere Bestände bilden. Betrachte im Frühjahr die Basis eines einzelnen Triebs, ohne ihn auszureißen."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Observe in place. These selected studies cover neither all European species nor all lookalikes. Do not decide on eating or treatment from a model, colour, smell or taste. After suspected poisoning contact a local poison centre promptly; for breathing problems, collapse or other emergencies call 112 in the EU or the local emergency number elsewhere. Do not induce vomiting. Save remains, photographs, time and amount for professionals.",
+        "de": "Beobachte am Standort. Die Auswahl erfasst weder alle europäischen Arten noch alle Doppelgänger. Entscheide nicht anhand von Modell, Farbe, Geruch oder Kostprobe über Verzehr oder Behandlung. Bei Vergiftungsverdacht umgehend den örtlichen Giftnotruf kontaktieren. Bei Atemproblemen, Kollaps oder anderen Notfällen in der EU 112, andernorts die örtliche Notrufnummer wählen. Kein Erbrechen auslösen. Reste, Fotos, Zeitpunkt und Menge für Fachleute sichern."
+      },
+      "steps": [
+        {
+          "id": "habitat",
+          "title": {
+            "en": "Where to observe",
+            "de": "Fundort und Wuchs"
+          },
+          "text": {
+            "en": "A woodland perennial can form patches. In spring check the base of an individual shoot without pulling it up.",
+            "de": "Die Waldstaude kann größere Bestände bilden. Betrachte im Frühjahr die Basis eines einzelnen Triebs, ohne ihn auszureißen."
+          }
+        },
+        {
+          "id": "structure",
+          "title": {
+            "en": "Follow the structure",
+            "de": "Aufbau verfolgen"
+          },
+          "text": {
+            "en": "Usually two broad, parallel-veined leaves rise together. Record their shared sheathing base as well as the blade shape.",
+            "de": "Meist entspringen zwei breite, parallelnervige Blätter gemeinsam. Dokumentiere den scheidigen Grund ebenso wie die Blattform."
+          }
+        },
+        {
+          "id": "stage",
+          "title": {
+            "en": "Compare the stage",
+            "de": "Entwicklungsstadium vergleichen"
+          },
+          "text": {
+            "en": "The nodding white bells hang along one side of the arching stalk. Later red berries can develop. Do not expect flowers and ripe fruit together.",
+            "de": "Die nickenden weißen Glöckchen hängen an einer Seite des gebogenen Stiels. Später können rote Beeren entstehen. Blüten und reife Früchte sind zu unterschiedlichen Zeiten zu sehen."
+          }
+        },
+        {
+          "id": "confusion",
+          "title": {
+            "en": "Dangerous confusion and limits",
+            "de": "Verwechslungen und Grenzen"
+          },
+          "text": {
+            "en": "The entire plant is poisonous. Young leaves resemble wild garlic and autumn crocus. Never put a leaf or berry in the mouth to compare it.",
+            "de": "Alle Pflanzenteile sind giftig. Junge Blätter ähneln Bärlauch und Herbstzeitlose. Nimm zum Vergleich weder Blatt noch Beere in den Mund."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "record",
+          "text": {
+            "en": "Notebook or camera and regional field guide",
+            "de": "Notizbuch oder Kamera und regionaler Naturführer"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "unknown",
+          "text": {
+            "en": "I recorded the location, date and features I could not see.",
+            "de": "Ich habe Ort, Datum und nicht erkennbare Merkmale notiert."
+          }
+        }
+      ],
+      "questions": [],
+      "references": [
+        "lily-valley",
+        "plants"
+      ],
+      "tags": {
+        "en": [
+          "Convallaria majalis",
+          "Herbs",
+          "Lily-of-the-valley"
+        ],
+        "de": [
+          "Convallaria majalis",
+          "Kräuter",
+          "Maiglöckchen"
+        ]
+      },
+      "illustration_id": "lily-valley"
+    },
+    {
+      "id": "autumn-crocus",
+      "title": {
+        "en": "Autumn crocus · Colchicum autumnale",
+        "de": "Herbstzeitlose · Colchicum autumnale"
+      },
+      "summary": {
+        "en": "Herbs · On a meadow, record the date before comparing photographs. Spring leaves and the autumn flower represent different stages of the same perennial.",
+        "de": "Kräuter · Notiere auf der Wiese das Datum vor dem Bildvergleich. Frühjahrsblätter und Herbstblüte zeigen verschiedene Entwicklungsstadien derselben Staude."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Observe in place. These selected studies cover neither all European species nor all lookalikes. Do not decide on eating or treatment from a model, colour, smell or taste. After suspected poisoning contact a local poison centre promptly; for breathing problems, collapse or other emergencies call 112 in the EU or the local emergency number elsewhere. Do not induce vomiting. Save remains, photographs, time and amount for professionals.",
+        "de": "Beobachte am Standort. Die Auswahl erfasst weder alle europäischen Arten noch alle Doppelgänger. Entscheide nicht anhand von Modell, Farbe, Geruch oder Kostprobe über Verzehr oder Behandlung. Bei Vergiftungsverdacht umgehend den örtlichen Giftnotruf kontaktieren. Bei Atemproblemen, Kollaps oder anderen Notfällen in der EU 112, andernorts die örtliche Notrufnummer wählen. Kein Erbrechen auslösen. Reste, Fotos, Zeitpunkt und Menge für Fachleute sichern."
+      },
+      "steps": [
+        {
+          "id": "habitat",
+          "title": {
+            "en": "Where to observe",
+            "de": "Fundort und Wuchs"
+          },
+          "text": {
+            "en": "On a meadow, record the date before comparing photographs. Spring leaves and the autumn flower represent different stages of the same perennial.",
+            "de": "Notiere auf der Wiese das Datum vor dem Bildvergleich. Frühjahrsblätter und Herbstblüte zeigen verschiedene Entwicklungsstadien derselben Staude."
+          }
+        },
+        {
+          "id": "structure",
+          "title": {
+            "en": "Follow the structure",
+            "de": "Aufbau verfolgen"
+          },
+          "text": {
+            "en": "Several broad, upright, strap-like leaves enclose one another in spring. A developing capsule may be visible among them. The spring shoot lacks the purple autumn flower.",
+            "de": "Im Frühjahr umfassen sich mehrere breite, aufrechte, bandförmige Blätter. Dazwischen kann die Fruchtkapsel stehen. Dem Frühjahrstrieb fehlt die violette Herbstblüte."
+          }
+        },
+        {
+          "id": "stage",
+          "title": {
+            "en": "Compare the stage",
+            "de": "Entwicklungsstadium vergleichen"
+          },
+          "text": {
+            "en": "The pale violet to pink flower normally appears without green leaves. Its six tepals surround six stamens. The model shows this flowering stage only.",
+            "de": "Die hellviolette bis rosa Blüte erscheint gewöhnlich ohne grüne Blätter. Ihre sechs Blütenblätter umgeben sechs Staubblätter. Das Modell zeigt ausschließlich dieses Stadium."
+          }
+        },
+        {
+          "id": "confusion",
+          "title": {
+            "en": "Dangerous confusion and limits",
+            "de": "Verwechslungen und Grenzen"
+          },
+          "text": {
+            "en": "Spring leaves can be mistaken for wild garlic. All parts are highly poisonous. Suspected ingestion warrants immediate poison-centre advice, even before symptoms.",
+            "de": "Frühjahrsblätter lassen sich mit Bärlauch verwechseln. Alle Teile sind stark giftig. Bei möglicher Aufnahme sofort den Giftnotruf kontaktieren, auch ohne Beschwerden."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "record",
+          "text": {
+            "en": "Notebook or camera and regional field guide",
+            "de": "Notizbuch oder Kamera und regionaler Naturführer"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "unknown",
+          "text": {
+            "en": "I recorded the location, date and features I could not see.",
+            "de": "Ich habe Ort, Datum und nicht erkennbare Merkmale notiert."
+          }
+        }
+      ],
+      "questions": [],
+      "references": [
+        "autumn-crocus",
+        "plants"
+      ],
+      "tags": {
+        "en": [
+          "Colchicum autumnale",
+          "Herbs",
+          "Autumn crocus"
+        ],
+        "de": [
+          "Colchicum autumnale",
+          "Kräuter",
+          "Herbstzeitlose"
+        ]
+      },
+      "illustration_id": "autumn-crocus"
+    },
+    {
+      "id": "bilberry",
+      "title": {
+        "en": "Bilberry · Vaccinium myrtillus",
+        "de": "Heidelbeere · Vaccinium myrtillus"
+      },
+      "summary": {
+        "en": "Fruits · Look for a low woody shrub on acidic heath or woodland soil. Photograph the whole growth habit before looking closely at a fruit.",
+        "de": "Früchte · Achte auf einen niedrigen Zwergstrauch auf saurem Heide- oder Waldboden. Fotografiere zuerst die Wuchsform, dann eine einzelne Frucht."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Observe in place. These selected studies cover neither all European species nor all lookalikes. Do not decide on eating or treatment from a model, colour, smell or taste. After suspected poisoning contact a local poison centre promptly; for breathing problems, collapse or other emergencies call 112 in the EU or the local emergency number elsewhere. Do not induce vomiting. Save remains, photographs, time and amount for professionals.",
+        "de": "Beobachte am Standort. Die Auswahl erfasst weder alle europäischen Arten noch alle Doppelgänger. Entscheide nicht anhand von Modell, Farbe, Geruch oder Kostprobe über Verzehr oder Behandlung. Bei Vergiftungsverdacht umgehend den örtlichen Giftnotruf kontaktieren. Bei Atemproblemen, Kollaps oder anderen Notfällen in der EU 112, andernorts die örtliche Notrufnummer wählen. Kein Erbrechen auslösen. Reste, Fotos, Zeitpunkt und Menge für Fachleute sichern."
+      },
+      "steps": [
+        {
+          "id": "habitat",
+          "title": {
+            "en": "Where to observe",
+            "de": "Fundort und Wuchs"
+          },
+          "text": {
+            "en": "Look for a low woody shrub on acidic heath or woodland soil. Photograph the whole growth habit before looking closely at a fruit.",
+            "de": "Achte auf einen niedrigen Zwergstrauch auf saurem Heide- oder Waldboden. Fotografiere zuerst die Wuchsform, dann eine einzelne Frucht."
+          }
+        },
+        {
+          "id": "structure",
+          "title": {
+            "en": "Follow the structure",
+            "de": "Aufbau verfolgen"
+          },
+          "text": {
+            "en": "Green, angular shoots bear small, finely toothed leaves. Follow a twig with its attached leaves and fruit so features from other plants do not enter the record.",
+            "de": "Grüne, kantige Triebe tragen kleine, fein gezähnte Blätter. Verfolge einen Zweig samt daran sitzenden Blättern und Früchten, damit keine Merkmale benachbarter Pflanzen ins Protokoll geraten."
+          }
+        },
+        {
+          "id": "stage",
+          "title": {
+            "en": "Compare the stage",
+            "de": "Entwicklungsstadium vergleichen"
+          },
+          "text": {
+            "en": "The blue-black fruit often has a waxy bloom and a small flattened crown at its end. These details vary or can be rubbed off.",
+            "de": "Die blauschwarze Frucht ist häufig bereift und trägt am Ende einen kleinen abgeflachten Kelchrest. Der Belag kann abgerieben sein."
+          }
+        },
+        {
+          "id": "confusion",
+          "title": {
+            "en": "Dangerous confusion and limits",
+            "de": "Verwechslungen und Grenzen"
+          },
+          "text": {
+            "en": "Deadly nightshade bears a conspicuous star-like calyx around a shiny fruit. Colour alone is particularly unreliable in shade. Leave a loose or unfamiliar fruit alone.",
+            "de": "Die Tollkirsche trägt einen auffälligen sternförmigen Kelch um die glänzende Frucht. Im Schatten täuscht die Farbe besonders leicht. Lass lose oder unbekannte Beeren liegen."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "record",
+          "text": {
+            "en": "Notebook or camera and regional field guide",
+            "de": "Notizbuch oder Kamera und regionaler Naturführer"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "unknown",
+          "text": {
+            "en": "I recorded the location, date and features I could not see.",
+            "de": "Ich habe Ort, Datum und nicht erkennbare Merkmale notiert."
+          }
+        }
+      ],
+      "questions": [],
+      "references": [
+        "bilberry",
+        "plants"
+      ],
+      "tags": {
+        "en": [
+          "Vaccinium myrtillus",
+          "Fruits",
+          "Bilberry"
+        ],
+        "de": [
+          "Vaccinium myrtillus",
+          "Früchte",
+          "Heidelbeere"
+        ]
+      },
+      "illustration_id": "bilberry"
+    },
+    {
+      "id": "nightshade",
+      "title": {
+        "en": "Deadly nightshade · Atropa belladonna",
+        "de": "Schwarze Tollkirsche · Atropa belladonna"
+      },
+      "summary": {
+        "en": "Fruits · Look from the path at the whole herbaceous plant on woodland edges, in scrub or clearings. A single fruit gives no clue to the height or branching.",
+        "de": "Früchte · Sieh dir die ganze krautige Pflanze am Wald- oder Gebüschrand oder auf einer Lichtung vom Weg aus an. Eine einzelne Frucht zeigt weder Höhe noch Verzweigung."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Observe in place. These selected studies cover neither all European species nor all lookalikes. Do not decide on eating or treatment from a model, colour, smell or taste. After suspected poisoning contact a local poison centre promptly; for breathing problems, collapse or other emergencies call 112 in the EU or the local emergency number elsewhere. Do not induce vomiting. Save remains, photographs, time and amount for professionals.",
+        "de": "Beobachte am Standort. Die Auswahl erfasst weder alle europäischen Arten noch alle Doppelgänger. Entscheide nicht anhand von Modell, Farbe, Geruch oder Kostprobe über Verzehr oder Behandlung. Bei Vergiftungsverdacht umgehend den örtlichen Giftnotruf kontaktieren. Bei Atemproblemen, Kollaps oder anderen Notfällen in der EU 112, andernorts die örtliche Notrufnummer wählen. Kein Erbrechen auslösen. Reste, Fotos, Zeitpunkt und Menge für Fachleute sichern."
+      },
+      "steps": [
+        {
+          "id": "habitat",
+          "title": {
+            "en": "Where to observe",
+            "de": "Fundort und Wuchs"
+          },
+          "text": {
+            "en": "Look from the path at the whole herbaceous plant on woodland edges, in scrub or clearings. A single fruit gives no clue to the height or branching.",
+            "de": "Sieh dir die ganze krautige Pflanze am Wald- oder Gebüschrand oder auf einer Lichtung vom Weg aus an. Eine einzelne Frucht zeigt weder Höhe noch Verzweigung."
+          }
+        },
+        {
+          "id": "structure",
+          "title": {
+            "en": "Follow the structure",
+            "de": "Aufbau verfolgen"
+          },
+          "text": {
+            "en": "Large pointed oval leaves surround the branching stem. Photograph the point where a berry attaches; the persistent calyx spreads around it in a five-pointed star.",
+            "de": "Große, zugespitzte eiförmige Blätter sitzen am verzweigten Stängel. Fotografiere den Fruchtansatz. Der bleibende Kelch umgibt die Beere als fünfzackiger Stern."
+          }
+        },
+        {
+          "id": "stage",
+          "title": {
+            "en": "Compare the stage",
+            "de": "Entwicklungsstadium vergleichen"
+          },
+          "text": {
+            "en": "Dull purple-brown bell-shaped flowers may precede the glossy black berries. Incomplete fruit or flower stages make comparison harder.",
+            "de": "Matt violettbraune Glockenblüten gehen den glänzend schwarzen Beeren voraus. Fehlende Blüten oder unvollständig entwickelte Früchte erschweren den Vergleich."
+          }
+        },
+        {
+          "id": "confusion",
+          "title": {
+            "en": "Dangerous confusion and limits",
+            "de": "Verwechslungen und Grenzen"
+          },
+          "text": {
+            "en": "Every part is poisonous. Dark berries may attract children or be confused with bilberries. A possible ingestion needs poison-centre advice immediately.",
+            "de": "Alle Teile sind giftig. Dunkle Beeren können Kinder anlocken oder mit Heidelbeeren verwechselt werden. Bei möglichem Verzehr sofort den Giftnotruf anrufen."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "record",
+          "text": {
+            "en": "Notebook or camera and regional field guide",
+            "de": "Notizbuch oder Kamera und regionaler Naturführer"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "unknown",
+          "text": {
+            "en": "I recorded the location, date and features I could not see.",
+            "de": "Ich habe Ort, Datum und nicht erkennbare Merkmale notiert."
+          }
+        }
+      ],
+      "questions": [],
+      "references": [
+        "nightshade",
+        "plants"
+      ],
+      "tags": {
+        "en": [
+          "Atropa belladonna",
+          "Fruits",
+          "Deadly nightshade"
+        ],
+        "de": [
+          "Atropa belladonna",
+          "Früchte",
+          "Schwarze Tollkirsche"
+        ]
+      },
+      "illustration_id": "nightshade"
+    },
+    {
+      "id": "elder",
+      "title": {
+        "en": "Black elder · Sambucus nigra",
+        "de": "Schwarzer Holunder · Sambucus nigra"
+      },
+      "summary": {
+        "en": "Fruits · Look for a woody, branching shrub or small tree in a hedge or at a woodland edge. Record whether the stems are woody; fruit colour alone hides important differences.",
+        "de": "Früchte · Suche in Hecken oder am Waldrand nach einem verzweigten Strauch oder kleinen Baum. Notiere, ob die Triebe verholzt sind. Die Fruchtfarbe verdeckt wichtige Unterschiede."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Observe in place. These selected studies cover neither all European species nor all lookalikes. Do not decide on eating or treatment from a model, colour, smell or taste. After suspected poisoning contact a local poison centre promptly; for breathing problems, collapse or other emergencies call 112 in the EU or the local emergency number elsewhere. Do not induce vomiting. Save remains, photographs, time and amount for professionals.",
+        "de": "Beobachte am Standort. Die Auswahl erfasst weder alle europäischen Arten noch alle Doppelgänger. Entscheide nicht anhand von Modell, Farbe, Geruch oder Kostprobe über Verzehr oder Behandlung. Bei Vergiftungsverdacht umgehend den örtlichen Giftnotruf kontaktieren. Bei Atemproblemen, Kollaps oder anderen Notfällen in der EU 112, andernorts die örtliche Notrufnummer wählen. Kein Erbrechen auslösen. Reste, Fotos, Zeitpunkt und Menge für Fachleute sichern."
+      },
+      "steps": [
+        {
+          "id": "habitat",
+          "title": {
+            "en": "Where to observe",
+            "de": "Fundort und Wuchs"
+          },
+          "text": {
+            "en": "Look for a woody, branching shrub or small tree in a hedge or at a woodland edge. Record whether the stems are woody; fruit colour alone hides important differences.",
+            "de": "Suche in Hecken oder am Waldrand nach einem verzweigten Strauch oder kleinen Baum. Notiere, ob die Triebe verholzt sind. Die Fruchtfarbe verdeckt wichtige Unterschiede."
+          }
+        },
+        {
+          "id": "structure",
+          "title": {
+            "en": "Follow the structure",
+            "de": "Aufbau verfolgen"
+          },
+          "text": {
+            "en": "Opposite compound leaves carry several serrated leaflets. Record a whole leaf together with the point where it joins the twig.",
+            "de": "Gegenständige, zusammengesetzte Blätter tragen mehrere gesägte Fiederblättchen. Dokumentiere ein ganzes Blatt mit seinem Ansatz am Zweig."
+          }
+        },
+        {
+          "id": "stage",
+          "title": {
+            "en": "Compare the stage",
+            "de": "Entwicklungsstadium vergleichen"
+          },
+          "text": {
+            "en": "Broad, relatively flat clusters of pale flowers precede drooping groups of dark fruits. Compare the branching of a fruit cluster with the simple stalk of a single berry.",
+            "de": "Breite, relativ flache, helle Blütenstände entwickeln sich zu überhängenden dunklen Fruchtständen. Vergleiche deren Verzweigung mit dem Stiel einer einzelnen Beere."
+          }
+        },
+        {
+          "id": "confusion",
+          "title": {
+            "en": "Dangerous confusion and limits",
+            "de": "Verwechslungen und Grenzen"
+          },
+          "text": {
+            "en": "Dwarf elder is a different, herbaceous species. Raw or unripe elder fruits can cause illness. This card provides no preparation or consumption clearance.",
+            "de": "Der krautige Zwergholunder ist eine andere Art. Rohe oder unreife Holunderfrüchte können Beschwerden verursachen. Diese Karte gibt keine Zubereitung oder Mahlzeit frei."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "record",
+          "text": {
+            "en": "Notebook or camera and regional field guide",
+            "de": "Notizbuch oder Kamera und regionaler Naturführer"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "unknown",
+          "text": {
+            "en": "I recorded the location, date and features I could not see.",
+            "de": "Ich habe Ort, Datum und nicht erkennbare Merkmale notiert."
+          }
+        }
+      ],
+      "questions": [],
+      "references": [
+        "elder",
+        "plants"
+      ],
+      "tags": {
+        "en": [
+          "Sambucus nigra",
+          "Fruits",
+          "Black elder"
+        ],
+        "de": [
+          "Sambucus nigra",
+          "Früchte",
+          "Schwarzer Holunder"
+        ]
+      },
+      "illustration_id": "elder"
+    },
+    {
+      "id": "bramble",
+      "title": {
+        "en": "Blackberry group · Rubus fruticosus agg.",
+        "de": "Brombeergruppe · Rubus fruticosus agg."
+      },
+      "summary": {
+        "en": "Fruits · Follow an arching cane through a hedge or thicket with your eyes. Record whether the fruit is actually attached to that cane. Avoid reaching into prickles.",
+        "de": "Früchte · Verfolge einen überhängenden Trieb in einer Hecke mit den Augen. Prüfe, ob die Frucht tatsächlich an diesem Trieb sitzt. Greife nicht zwischen Stacheln."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Observe in place. These selected studies cover neither all European species nor all lookalikes. Do not decide on eating or treatment from a model, colour, smell or taste. After suspected poisoning contact a local poison centre promptly; for breathing problems, collapse or other emergencies call 112 in the EU or the local emergency number elsewhere. Do not induce vomiting. Save remains, photographs, time and amount for professionals.",
+        "de": "Beobachte am Standort. Die Auswahl erfasst weder alle europäischen Arten noch alle Doppelgänger. Entscheide nicht anhand von Modell, Farbe, Geruch oder Kostprobe über Verzehr oder Behandlung. Bei Vergiftungsverdacht umgehend den örtlichen Giftnotruf kontaktieren. Bei Atemproblemen, Kollaps oder anderen Notfällen in der EU 112, andernorts die örtliche Notrufnummer wählen. Kein Erbrechen auslösen. Reste, Fotos, Zeitpunkt und Menge für Fachleute sichern."
+      },
+      "steps": [
+        {
+          "id": "habitat",
+          "title": {
+            "en": "Where to observe",
+            "de": "Fundort und Wuchs"
+          },
+          "text": {
+            "en": "Follow an arching cane through a hedge or thicket with your eyes. Record whether the fruit is actually attached to that cane. Avoid reaching into prickles.",
+            "de": "Verfolge einen überhängenden Trieb in einer Hecke mit den Augen. Prüfe, ob die Frucht tatsächlich an diesem Trieb sitzt. Greife nicht zwischen Stacheln."
+          }
+        },
+        {
+          "id": "structure",
+          "title": {
+            "en": "Follow the structure",
+            "de": "Aufbau verfolgen"
+          },
+          "text": {
+            "en": "Compound, toothed leaves grow on the canes. The number of leaflets varies within the aggregate. Prickles can be large and recurved.",
+            "de": "An den Trieben sitzen zusammengesetzte, gezähnte Blätter. Die Anzahl der Teilblättchen variiert in der Artengruppe. Stacheln können kräftig und rückwärts gekrümmt sein."
+          }
+        },
+        {
+          "id": "stage",
+          "title": {
+            "en": "Compare the stage",
+            "de": "Entwicklungsstadium vergleichen"
+          },
+          "text": {
+            "en": "The fruit consists of many small drupelets. Across the season their colour progresses from green through red to purple-black. Look at surface structure as well as colour.",
+            "de": "Die Frucht setzt sich aus vielen kleinen Steinfrüchtchen zusammen. Ihre Farbe wechselt von Grün über Rot zu Violettschwarz. Betrachte neben der Farbe auch den Aufbau."
+          }
+        },
+        {
+          "id": "confusion",
+          "title": {
+            "en": "Dangerous confusion and limits",
+            "de": "Verwechslungen und Grenzen"
+          },
+          "text": {
+            "en": "Bramble comprises many closely related forms. This overview cannot resolve local microspecies or rule out contamination, other fruits in a handful or access restrictions.",
+            "de": "Brombeeren umfassen viele verwandte Formen. Die Übersicht klärt weder regionale Kleinarten noch Verunreinigung, fremde Früchte in einer Handvoll oder Sammelverbote."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "record",
+          "text": {
+            "en": "Notebook or camera and regional field guide",
+            "de": "Notizbuch oder Kamera und regionaler Naturführer"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "unknown",
+          "text": {
+            "en": "I recorded the location, date and features I could not see.",
+            "de": "Ich habe Ort, Datum und nicht erkennbare Merkmale notiert."
+          }
+        }
+      ],
+      "questions": [],
+      "references": [
+        "bramble",
+        "plants"
+      ],
+      "tags": {
+        "en": [
+          "Rubus fruticosus agg.",
+          "Fruits",
+          "Blackberry group"
+        ],
+        "de": [
+          "Rubus fruticosus agg.",
+          "Früchte",
+          "Brombeergruppe"
+        ]
+      },
+      "illustration_id": "bramble"
+    },
+    {
+      "id": "st-johns-wort",
+      "title": {
+        "en": "Perforate St John's-wort · Hypericum perforatum",
+        "de": "Echtes Johanniskraut · Hypericum perforatum"
+      },
+      "summary": {
+        "en": "Herbal medicine · Look at open grassland and sunny margins during flowering. Note the place and season. A herbal product and a wild specimen are different objects to document.",
+        "de": "Pflanzenheilkunde · Beobachte zur Blüte offene Wiesen und sonnige Säume. Notiere Ort und Jahreszeit. Dokumentiere ein Arzneipräparat und einen Wildfund getrennt."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Observe in place. These selected studies cover neither all European species nor all lookalikes. Do not decide on eating or treatment from a model, colour, smell or taste. After suspected poisoning contact a local poison centre promptly; for breathing problems, collapse or other emergencies call 112 in the EU or the local emergency number elsewhere. Do not induce vomiting. Save remains, photographs, time and amount for professionals.",
+        "de": "Beobachte am Standort. Die Auswahl erfasst weder alle europäischen Arten noch alle Doppelgänger. Entscheide nicht anhand von Modell, Farbe, Geruch oder Kostprobe über Verzehr oder Behandlung. Bei Vergiftungsverdacht umgehend den örtlichen Giftnotruf kontaktieren. Bei Atemproblemen, Kollaps oder anderen Notfällen in der EU 112, andernorts die örtliche Notrufnummer wählen. Kein Erbrechen auslösen. Reste, Fotos, Zeitpunkt und Menge für Fachleute sichern."
+      },
+      "steps": [
+        {
+          "id": "habitat",
+          "title": {
+            "en": "Where to observe",
+            "de": "Fundort und Wuchs"
+          },
+          "text": {
+            "en": "Look at open grassland and sunny margins during flowering. Note the place and season. A herbal product and a wild specimen are different objects to document.",
+            "de": "Beobachte zur Blüte offene Wiesen und sonnige Säume. Notiere Ort und Jahreszeit. Dokumentiere ein Arzneipräparat und einen Wildfund getrennt."
+          }
+        },
+        {
+          "id": "structure",
+          "title": {
+            "en": "Follow the structure",
+            "de": "Aufbau verfolgen"
+          },
+          "text": {
+            "en": "Paired leaves have tiny translucent glands that may show up against light. They are much finer than the shape visible in the model.",
+            "de": "Die gegenständigen Blätter tragen winzige durchscheinende Drüsen, die im Gegenlicht sichtbar werden können. Sie sind feiner als die im Modell dargestellte Form."
+          }
+        },
+        {
+          "id": "stage",
+          "title": {
+            "en": "Compare the stage",
+            "de": "Entwicklungsstadium vergleichen"
+          },
+          "text": {
+            "en": "Yellow flowers usually have five petals and numerous stamens. Compare stem, leaves and flowers together, since other St John's-worts also have yellow flowers.",
+            "de": "Die gelben Blüten besitzen meist fünf Kronblätter und zahlreiche Staubblätter. Vergleiche Stängel, Blätter und Blüten gemeinsam, da auch andere Johanniskräuter gelb blühen."
+          }
+        },
+        {
+          "id": "confusion",
+          "title": {
+            "en": "Dangerous confusion and limits",
+            "de": "Verwechslungen und Grenzen"
+          },
+          "text": {
+            "en": "Traditional use does not establish a safe field dose. St John's-wort products can alter the effects of prescription medicines. Bring the product name to a pharmacist before use; avoid self-treatment from this card.",
+            "de": "Überlieferte Anwendung liefert keine sichere Dosis für einen Wildfund. Johanniskrautpräparate können die Wirkung verschriebener Medikamente verändern. Kläre vor der Anwendung den Produktnamen mit der Apotheke. Verwende die Karte nicht zur Selbstbehandlung."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "record",
+          "text": {
+            "en": "Notebook or camera and regional field guide",
+            "de": "Notizbuch oder Kamera und regionaler Naturführer"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "unknown",
+          "text": {
+            "en": "I recorded the location, date and features I could not see.",
+            "de": "Ich habe Ort, Datum und nicht erkennbare Merkmale notiert."
+          }
+        }
+      ],
+      "questions": [],
+      "references": [
+        "st-johns-wort",
+        "plants",
+        "herbs"
+      ],
+      "tags": {
+        "en": [
+          "Hypericum perforatum",
+          "Herbal medicine",
+          "Perforate St John's-wort"
+        ],
+        "de": [
+          "Hypericum perforatum",
+          "Pflanzenheilkunde",
+          "Echtes Johanniskraut"
+        ]
+      },
+      "illustration_id": "st-johns-wort"
+    },
+    {
+      "id": "foxglove",
+      "title": {
+        "en": "Foxglove · Digitalis purpurea",
+        "de": "Roter Fingerhut · Digitalis purpurea"
+      },
+      "summary": {
+        "en": "Herbal medicine · In open woodland and on disturbed ground, record whether you see a low leaf rosette or an upright flowering stem. These are different growth stages.",
+        "de": "Pflanzenheilkunde · Notiere in lichten Wäldern und auf gestörten Böden, ob du eine niedrige Blattrosette oder einen aufrechten Blütentrieb siehst. Das sind verschiedene Stadien."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Observe in place. These selected studies cover neither all European species nor all lookalikes. Do not decide on eating or treatment from a model, colour, smell or taste. After suspected poisoning contact a local poison centre promptly; for breathing problems, collapse or other emergencies call 112 in the EU or the local emergency number elsewhere. Do not induce vomiting. Save remains, photographs, time and amount for professionals.",
+        "de": "Beobachte am Standort. Die Auswahl erfasst weder alle europäischen Arten noch alle Doppelgänger. Entscheide nicht anhand von Modell, Farbe, Geruch oder Kostprobe über Verzehr oder Behandlung. Bei Vergiftungsverdacht umgehend den örtlichen Giftnotruf kontaktieren. Bei Atemproblemen, Kollaps oder anderen Notfällen in der EU 112, andernorts die örtliche Notrufnummer wählen. Kein Erbrechen auslösen. Reste, Fotos, Zeitpunkt und Menge für Fachleute sichern."
+      },
+      "steps": [
+        {
+          "id": "habitat",
+          "title": {
+            "en": "Where to observe",
+            "de": "Fundort und Wuchs"
+          },
+          "text": {
+            "en": "In open woodland and on disturbed ground, record whether you see a low leaf rosette or an upright flowering stem. These are different growth stages.",
+            "de": "Notiere in lichten Wäldern und auf gestörten Böden, ob du eine niedrige Blattrosette oder einen aufrechten Blütentrieb siehst. Das sind verschiedene Stadien."
+          }
+        },
+        {
+          "id": "structure",
+          "title": {
+            "en": "Follow the structure",
+            "de": "Aufbau verfolgen"
+          },
+          "text": {
+            "en": "The lower leaves are large and soft-haired with a textured surface. Photograph the base and underside in place where visible. The model cannot reproduce the feel of the hairs.",
+            "de": "Die unteren Blätter sind groß, weich behaart und deutlich geadert. Fotografiere Basis und Unterseite am Standort, soweit sichtbar. Das Modell vermittelt keine fühlbare Behaarung."
+          }
+        },
+        {
+          "id": "stage",
+          "title": {
+            "en": "Compare the stage",
+            "de": "Entwicklungsstadium vergleichen"
+          },
+          "text": {
+            "en": "Tubular pink-purple flowers usually hang to one side, with markings inside the throat. White-flowered forms exist. A plant without flowers lacks these clues.",
+            "de": "Rosa bis purpurne Röhrenblüten hängen meist zu einer Seite und tragen innen Flecken. Es gibt weiß blühende Formen. Bei blütenlosen Pflanzen fehlen diese Hinweise."
+          }
+        },
+        {
+          "id": "confusion",
+          "title": {
+            "en": "Dangerous confusion and limits",
+            "de": "Verwechslungen und Grenzen"
+          },
+          "text": {
+            "en": "Leaves have been mistaken for comfrey. Foxglove is highly poisonous, including the leaves. Historical medical use does not make wild material suitable for tea, poultices or wound care.",
+            "de": "Die Blätter wurden mit Beinwell verwechselt. Fingerhut ist einschließlich der Blätter stark giftig. Seine Medizingeschichte macht Wildmaterial weder für Tee noch für Umschläge oder Wundversorgung geeignet."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "record",
+          "text": {
+            "en": "Notebook or camera and regional field guide",
+            "de": "Notizbuch oder Kamera und regionaler Naturführer"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "unknown",
+          "text": {
+            "en": "I recorded the location, date and features I could not see.",
+            "de": "Ich habe Ort, Datum und nicht erkennbare Merkmale notiert."
+          }
+        }
+      ],
+      "questions": [],
+      "references": [
+        "foxglove",
+        "plants",
+        "herbs"
+      ],
+      "tags": {
+        "en": [
+          "Digitalis purpurea",
+          "Herbal medicine",
+          "Foxglove"
+        ],
+        "de": [
+          "Digitalis purpurea",
+          "Pflanzenheilkunde",
+          "Roter Fingerhut"
+        ]
+      },
+      "illustration_id": "foxglove"
+    },
+    {
+      "id": "chanterelle",
+      "title": {
+        "en": "Chanterelle · Cantharellus cibarius",
+        "de": "Echter Pfifferling · Cantharellus cibarius"
+      },
+      "summary": {
+        "en": "Fungi · Look on the woodland floor near living trees. Record whether the fruiting body grows from soil or appears attached to wood. Buried wood can mislead.",
+        "de": "Pilze · Beobachte den Waldboden bei lebenden Bäumen. Notiere, ob der Fruchtkörper auf Erde oder erkennbar an Holz wächst. Vergrabenes Holz kann täuschen."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Observe in place. These selected studies cover neither all European species nor all lookalikes. Do not decide on eating or treatment from a model, colour, smell or taste. After suspected poisoning contact a local poison centre promptly; for breathing problems, collapse or other emergencies call 112 in the EU or the local emergency number elsewhere. Do not induce vomiting. Save remains, photographs, time and amount for professionals.",
+        "de": "Beobachte am Standort. Die Auswahl erfasst weder alle europäischen Arten noch alle Doppelgänger. Entscheide nicht anhand von Modell, Farbe, Geruch oder Kostprobe über Verzehr oder Behandlung. Bei Vergiftungsverdacht umgehend den örtlichen Giftnotruf kontaktieren. Bei Atemproblemen, Kollaps oder anderen Notfällen in der EU 112, andernorts die örtliche Notrufnummer wählen. Kein Erbrechen auslösen. Reste, Fotos, Zeitpunkt und Menge für Fachleute sichern."
+      },
+      "steps": [
+        {
+          "id": "habitat",
+          "title": {
+            "en": "Where to observe",
+            "de": "Fundort und Wuchs"
+          },
+          "text": {
+            "en": "Look on the woodland floor near living trees. Record whether the fruiting body grows from soil or appears attached to wood. Buried wood can mislead.",
+            "de": "Beobachte den Waldboden bei lebenden Bäumen. Notiere, ob der Fruchtkörper auf Erde oder erkennbar an Holz wächst. Vergrabenes Holz kann täuschen."
+          }
+        },
+        {
+          "id": "structure",
+          "title": {
+            "en": "Follow the structure",
+            "de": "Aufbau verfolgen"
+          },
+          "text": {
+            "en": "Look underneath without tasting or cutting. The blunt, often forked ridges continue down the stalk. Record their shape from the side in addition to the cap from above.",
+            "de": "Betrachte die Unterseite ohne Kostprobe oder Anschnitt. Die stumpfen, oft gegabelten Leisten laufen am Stiel herab. Dokumentiere ihre Seitenansicht zusätzlich zur Hutoberseite."
+          }
+        },
+        {
+          "id": "stage",
+          "title": {
+            "en": "Compare the stage",
+            "de": "Entwicklungsstadium vergleichen"
+          },
+          "text": {
+            "en": "A mature cap may be funnel-like with an uneven, wavy margin. Young or weather-damaged specimens can lack the typical outline. Yellow is shared by many fungi.",
+            "de": "Reife Hüte können trichterförmig sein und einen welligen Rand tragen. Bei jungen oder verwitterten Exemplaren kann die typische Form fehlen. Viele Pilze sind gelb."
+          }
+        },
+        {
+          "id": "confusion",
+          "title": {
+            "en": "Dangerous confusion and limits",
+            "de": "Verwechslungen und Grenzen"
+          },
+          "text": {
+            "en": "The false chanterelle and toxic jack-o'-lantern mushrooms are important comparisons. A screen cannot verify an entire collection. Have the actual specimens examined locally before any food use.",
+            "de": "Falscher Pfifferling und giftige Ölbaumpilze sind wichtige Vergleichsgruppen. Ein Bildschirm prüft kein Sammelgut. Lass vor jeder Speisenutzung die tatsächlichen Fruchtkörper örtlich fachkundig prüfen."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "record",
+          "text": {
+            "en": "Notebook or camera and regional field guide",
+            "de": "Notizbuch oder Kamera und regionaler Naturführer"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "unknown",
+          "text": {
+            "en": "I recorded the location, date and features I could not see.",
+            "de": "Ich habe Ort, Datum und nicht erkennbare Merkmale notiert."
+          }
+        }
+      ],
+      "questions": [],
+      "references": [
+        "chanterelle",
+        "fungi"
+      ],
+      "tags": {
+        "en": [
+          "Cantharellus cibarius",
+          "Fungi",
+          "Chanterelle"
+        ],
+        "de": [
+          "Cantharellus cibarius",
+          "Pilze",
+          "Echter Pfifferling"
+        ]
+      },
+      "illustration_id": "chanterelle"
+    },
+    {
+      "id": "fly-agaric",
+      "title": {
+        "en": "Fly agaric · Amanita muscaria",
+        "de": "Fliegenpilz · Amanita muscaria"
+      },
+      "summary": {
+        "en": "Fungi · Look in woodland or heath with trees, often birch or conifers. Photograph a whole fruiting body and note the nearby trees and weather.",
+        "de": "Pilze · Beobachte Wald oder Heide mit Bäumen, oft Birken oder Nadelgehölzen. Fotografiere den ganzen Fruchtkörper und notiere Begleitbäume sowie Witterung."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Observe in place. These selected studies cover neither all European species nor all lookalikes. Do not decide on eating or treatment from a model, colour, smell or taste. After suspected poisoning contact a local poison centre promptly; for breathing problems, collapse or other emergencies call 112 in the EU or the local emergency number elsewhere. Do not induce vomiting. Save remains, photographs, time and amount for professionals.",
+        "de": "Beobachte am Standort. Die Auswahl erfasst weder alle europäischen Arten noch alle Doppelgänger. Entscheide nicht anhand von Modell, Farbe, Geruch oder Kostprobe über Verzehr oder Behandlung. Bei Vergiftungsverdacht umgehend den örtlichen Giftnotruf kontaktieren. Bei Atemproblemen, Kollaps oder anderen Notfällen in der EU 112, andernorts die örtliche Notrufnummer wählen. Kein Erbrechen auslösen. Reste, Fotos, Zeitpunkt und Menge für Fachleute sichern."
+      },
+      "steps": [
+        {
+          "id": "habitat",
+          "title": {
+            "en": "Where to observe",
+            "de": "Fundort und Wuchs"
+          },
+          "text": {
+            "en": "Look in woodland or heath with trees, often birch or conifers. Photograph a whole fruiting body and note the nearby trees and weather.",
+            "de": "Beobachte Wald oder Heide mit Bäumen, oft Birken oder Nadelgehölzen. Fotografiere den ganzen Fruchtkörper und notiere Begleitbäume sowie Witterung."
+          }
+        },
+        {
+          "id": "structure",
+          "title": {
+            "en": "Follow the structure",
+            "de": "Aufbau verfolgen"
+          },
+          "text": {
+            "en": "The cap is often red to orange with pale veil remnants. Rain can remove patches and the colour may fade. Absence of white spots excludes nothing on its own.",
+            "de": "Der Hut ist oft rot bis orange mit hellen Hüllresten. Regen kann Flocken abwaschen und die Farbe kann verblassen. Fehlende weiße Punkte schließen für sich allein nichts aus."
+          }
+        },
+        {
+          "id": "stage",
+          "title": {
+            "en": "Compare the stage",
+            "de": "Entwicklungsstadium vergleichen"
+          },
+          "text": {
+            "en": "Observe pale gills, the stem ring and the expanded base with remnants of the veil. The buried base may be invisible; record that observation as missing.",
+            "de": "Achte auf helle Lamellen, Stielring und verdickte Basis mit Hüllresten. Die Basis kann im Boden verborgen sein. Vermerke dieses Merkmal dann als unbekannt."
+          }
+        },
+        {
+          "id": "confusion",
+          "title": {
+            "en": "Dangerous confusion and limits",
+            "de": "Verwechslungen und Grenzen"
+          },
+          "text": {
+            "en": "This mushroom is poisonous. Do not use colour, spots or apparent similarity to the illustration to separate edible species. Keep suspected material for the poison centre if exposure occurred.",
+            "de": "Dieser Pilz ist giftig. Farbe, Flocken oder Modellähnlichkeit trennen keine Speisepilze zuverlässig ab. Sichere bei möglicher Aufnahme Reste für den Giftnotruf."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "record",
+          "text": {
+            "en": "Notebook or camera and regional field guide",
+            "de": "Notizbuch oder Kamera und regionaler Naturführer"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "unknown",
+          "text": {
+            "en": "I recorded the location, date and features I could not see.",
+            "de": "Ich habe Ort, Datum und nicht erkennbare Merkmale notiert."
+          }
+        }
+      ],
+      "questions": [],
+      "references": [
+        "fly-agaric",
+        "fungi"
+      ],
+      "tags": {
+        "en": [
+          "Amanita muscaria",
+          "Fungi",
+          "Fly agaric"
+        ],
+        "de": [
+          "Amanita muscaria",
+          "Pilze",
+          "Fliegenpilz"
+        ]
+      },
+      "illustration_id": "fly-agaric"
+    },
+    {
+      "id": "deathcap",
+      "title": {
+        "en": "Deathcap · Amanita phalloides",
+        "de": "Grüner Knollenblätterpilz · Amanita phalloides"
+      },
+      "summary": {
+        "en": "Fungi · Look in broadleaved woodland, often near oak or beech. A buried base, a broken stem or a young closed cap conceals important observations.",
+        "de": "Pilze · Beobachte Laubwald, häufig bei Eichen oder Buchen. Eine verdeckte Basis, ein abgebrochener Stiel oder ein junger geschlossener Hut verbergen wichtige Merkmale."
+      },
+      "mode": "learning",
+      "safety": {
+        "en": "Observe in place. These selected studies cover neither all European species nor all lookalikes. Do not decide on eating or treatment from a model, colour, smell or taste. After suspected poisoning contact a local poison centre promptly; for breathing problems, collapse or other emergencies call 112 in the EU or the local emergency number elsewhere. Do not induce vomiting. Save remains, photographs, time and amount for professionals.",
+        "de": "Beobachte am Standort. Die Auswahl erfasst weder alle europäischen Arten noch alle Doppelgänger. Entscheide nicht anhand von Modell, Farbe, Geruch oder Kostprobe über Verzehr oder Behandlung. Bei Vergiftungsverdacht umgehend den örtlichen Giftnotruf kontaktieren. Bei Atemproblemen, Kollaps oder anderen Notfällen in der EU 112, andernorts die örtliche Notrufnummer wählen. Kein Erbrechen auslösen. Reste, Fotos, Zeitpunkt und Menge für Fachleute sichern."
+      },
+      "steps": [
+        {
+          "id": "habitat",
+          "title": {
+            "en": "Where to observe",
+            "de": "Fundort und Wuchs"
+          },
+          "text": {
+            "en": "Look in broadleaved woodland, often near oak or beech. A buried base, a broken stem or a young closed cap conceals important observations.",
+            "de": "Beobachte Laubwald, häufig bei Eichen oder Buchen. Eine verdeckte Basis, ein abgebrochener Stiel oder ein junger geschlossener Hut verbergen wichtige Merkmale."
+          }
+        },
+        {
+          "id": "structure",
+          "title": {
+            "en": "Follow the structure",
+            "de": "Aufbau verfolgen"
+          },
+          "text": {
+            "en": "The cap may be olive-green, yellowish or very pale. Look below it for white gills. Colour alone cannot distinguish this potentially fatal species from pale edible mushrooms.",
+            "de": "Der Hut kann olivgrün, gelblich oder sehr blass sein. Betrachte darunter die weißen Lamellen. Farbe allein unterscheidet diese lebensgefährliche Art nicht von hellen Speisepilzen."
+          }
+        },
+        {
+          "id": "stage",
+          "title": {
+            "en": "Compare the stage",
+            "de": "Entwicklungsstadium vergleichen"
+          },
+          "text": {
+            "en": "A skirt-like ring can occur on the stem. The swollen base sits in a sack-like volva, often hidden by soil. A missing view of the base leaves the comparison open.",
+            "de": "Am Stiel kann ein häutiger Ring sitzen. Die verdickte Basis steckt in einer sackartigen Scheide, oft unter Erde verborgen. Ohne Sicht auf die Basis bleibt der Vergleich offen."
+          }
+        },
+        {
+          "id": "confusion",
+          "title": {
+            "en": "Dangerous confusion and limits",
+            "de": "Verwechslungen und Grenzen"
+          },
+          "text": {
+            "en": "Confusion with edible mushrooms can be fatal. Symptoms may be delayed. Following possible ingestion contact a poison centre immediately, retain meal remnants and do not wait for illness.",
+            "de": "Eine Verwechslung mit Speisepilzen kann tödlich enden. Beschwerden können verzögert einsetzen. Nach möglichem Verzehr sofort den Giftnotruf kontaktieren, Speisereste sichern und nicht auf Beschwerden warten."
+          }
+        }
+      ],
+      "supplies": [
+        {
+          "id": "record",
+          "text": {
+            "en": "Notebook or camera and regional field guide",
+            "de": "Notizbuch oder Kamera und regionaler Naturführer"
+          }
+        }
+      ],
+      "checklist": [
+        {
+          "id": "unknown",
+          "text": {
+            "en": "I recorded the location, date and features I could not see.",
+            "de": "Ich habe Ort, Datum und nicht erkennbare Merkmale notiert."
+          }
+        }
+      ],
+      "questions": [],
+      "references": [
+        "deathcap",
+        "fungi"
+      ],
+      "tags": {
+        "en": [
+          "Amanita phalloides",
+          "Fungi",
+          "Deathcap"
+        ],
+        "de": [
+          "Amanita phalloides",
+          "Pilze",
+          "Grüner Knollenblätterpilz"
+        ]
+      },
+      "illustration_id": "deathcap"
+    }
+  ]
+}

@@ -2,18 +2,14 @@
 
 English | [Deutsch](INSTRUCTIONS.de.md)
 
-OfflineWerk includes ten original bilingual practice guides for household
-preparedness, shelter and simple equipment planning. Each guide has practical
-steps, a material list, a checklist, a knowledge check and space for your notes.
-You can read and use the complete text without an internet connection or 3D
-graphics.
+The apps contain 13 practical guides for preparedness, outdoor activities and equipment, plus twelve European species profiles. Steps, supplies, questions, illustrations and references are available locally. The [fieldbook](FIELD_GUIDES.md) explains the features and limits of the illustrations.
 
 ## Install the guides on your data drive
 
 1. Connect the registered data drive and prepare application data under
    **Data drive**. See [installation](INSTALL.md).
-2. Open **Preparedness**, **Outdoors** or **Repair and energy** in the dashboard.
-3. Select **Install bundled practice guides**. This copies the three supplied
+2. Open **Preparedness**, **Outdoors**, **Repair and energy** or the **European nature fieldbook** in the dashboard.
+3. Select **Install bundled practice guides**. This copies the four supplied
    packs to your data drive. It needs no internet connection and downloads
    nothing.
 4. Open a lesson. Select English or German using the dashboard language control.
@@ -27,11 +23,12 @@ again preserves your records and an already installed newer edition.
 
 | Application | Included lessons |
 | --- | --- |
-| Preparedness | A household outage plan; contact cards and meeting points; an inventory with stock rotation. |
-| Outdoors | Choosing a permitted shelter site; tent and low tarp setup; an overhand-knot table exercise; preparation, lighting and complete extinguishing of a small permitted campfire. |
-| Repair and energy | Light and warmth without improvised combustion; safe exterior equipment inspection and service records; a small-device energy estimate using watts and watt-hours. |
+| Preparedness | A household outage plan; contact cards and meeting points; an inventory with stock rotation; planning household drinking-water reserves. |
+| Outdoors | Choosing a permitted shelter site; tent and low tarp setup; an overhand-knot table exercise; preparation, lighting and complete extinguishing of a small permitted campfire; route and return plans. |
+| Repair and energy | Light and warmth without improvised combustion; safe exterior equipment inspection and service records; a small-device energy estimate using watts and watt-hours; inspecting a bag zipper. |
+| European nature fieldbook | Twelve species profiles covering herbs, fruit, fungi and medicinal plants, with visible features and dangerous lookalikes. |
 
-The packs contain 44 practical steps. They are original learning material with
+The 13 practical guides contain 78 steps. They are original learning material with
 independent specialist review still pending. Completing a checklist records your
 practice; it is not a qualification, a guarantee that a structure is safe, or
 permission to light a fire at a particular place today.
@@ -120,7 +117,7 @@ check dates, review state and references so that you can judge those limits.
 
 Open **Edition, sources and reuse rights** within a lesson for its full license
 notice and references. The original supplied text is distributed under the MIT
-license. External reference pages and images are not bundled or relicensed;
+license. Credits for the bundled historical plates and reference anatomy are listed in the [fieldbook](FIELD_GUIDES.md). External reference pages remain with their publishers;
 their links need a connection if you choose to open them. All steps necessary
 for the supplied exercise are already in the offline guide.
 

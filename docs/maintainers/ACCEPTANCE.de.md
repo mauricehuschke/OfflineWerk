@@ -72,7 +72,7 @@ beende die betreffende Arbeit regulär und wiederhole die Beobachtung.
 ## Tatsächliche Paketupdates in Docker prüfen
 
 Dieser Test verwendet echte APT-/dpkg-Installation und die **installierte**
-OfflineWerk-Updateengine. Übergib einen vollständigen älteren Bau mit 17 Paketen
+OfflineWerk-Updateengine. Übergib einen vollständigen älteren Paketbau
 und ein neueres signiertes Bundle mit höherer Kernversion, mindestens einer
 höheren App- und Engineversion sowie einem Inhaltspaket. Verwende beispielsweise
 den tatsächlichen `0.2.0`-Paketsatz als Ausgang für `0.2.1`. Zweimaliger Quellbau
@@ -120,7 +120,7 @@ dort einen anderen Rechner bezeichnen würden.
 
 Der Prüfer führt diese Schritte aus:
 
-1. Die Bytes der Ausgangspakete gegen den Baubeleg prüfen; alle 17 mit echtem
+1. Die Bytes der Ausgangspakete gegen den Baubeleg prüfen; alle mit echtem
    APT, Abhängigkeitsprüfung und `--no-download` installieren.
 2. Tatsächliche installierte Manifeste/dpkg-Versionen prüfen und synthetische
    Datensätze in jeder App-Datenbank sowie eine persönliche Prüfdatei anlegen.
@@ -132,7 +132,7 @@ Der Prüfer führt diese Schritte aus:
    Datensätze und unveränderte persönliche Datenbank-/Dateibytes bei gleichem
    Schema sowie aktivierte Inhaltspointer, Versionen und echte Nutzdatenhashes
    prüfen.
-6. Die 17 Pakete vollständig entfernen, dpkg prüfen und den Erhalt persönlicher
+6. Alle installierten OfflineWerk-Pakete vollständig entfernen, dpkg prüfen und den Erhalt persönlicher
    Datenbank-/Dateibytes bestätigen.
 
 Der Bericht benennt zwei Testgrenzen ausdrücklich: Physische ext4-/USB-

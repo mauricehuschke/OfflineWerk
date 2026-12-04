@@ -166,7 +166,7 @@ class InstalledInventoryTests(InventoryFixture):
         self.save("files", value)
         self.packages["offlinewerk-app-files"]["version"] = "0.2.9-1"
         versions = runtime.installed_versions()
-        self.assertEqual(len(versions), 17)
+        self.assertEqual(len(versions), 18)
         self.assertEqual(versions["files"]["version"], "0.2.9-1")
         entries = {row["view_id"]: row for row in runtime.frontend()}
         self.assertEqual(entries["files"]["entrypoint"], "/apps/files.js")
@@ -369,7 +369,7 @@ class SourceCheckoutTests(InventoryFixture):
         source, _ = self.source()
         state = runtime.snapshot()
         self.assertEqual(state["mode"], "source-checkout")
-        self.assertEqual(len(state["components"]), 17)
+        self.assertEqual(len(state["components"]), 18)
         self.assertFalse(any(entry["package_installed"] for entry in state["components"]))
         self.assertEqual(self.queries, [])
         self.assertTrue(all(entry["source"]["revision"] is None for entry in state["components"]))

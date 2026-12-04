@@ -12,6 +12,8 @@ ersetzen keine geprüfte praktische oder medizinische Anleitung. Eine installier
 Anleitung kann denselben Betrachter für eine unterstützte Darstellung öffnen;
 Quellen, Lizenz, Prüfstatus und Anweisungen bleiben Aufgabe der Anleitung.
 
+Das [Offline-Feldbuch](FIELD_GUIDES.de.md) beschreibt 32 weitere Blender-Studien, die jedes praktische Thema, jeden Artensteckbrief und die sieben medizinischen Prüfentwürfe begleiten. Vier Studien verwenden zugeordnete anatomische Oberflächen eines erwachsenen Referenzkörpers. Drehe sie, betrachte die Unterseite und wähle bei diesen vier Modellen beschriftete Teile. Das gerenderte Bild bleibt ohne WebGL lesbar.
+
 ## Eine Darstellung auswählen
 
 Verwende **Darstellung wählen** und anschließend eine der Schaltflächen unter

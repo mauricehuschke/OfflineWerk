@@ -1,7 +1,7 @@
 /* Data-only learning packs. Text, controls and notes work without WebGL. */
 export default function registerInstructions(kit) {
   const {register,api,ctx,local,el,field,card,button,notice,showError}=kit;
-  const apps=['preparedness','outdoors','repair','first-aid'];
+  const apps=['preparedness','outdoors','repair','first-aid','nature'];
   const language=()=>ctx.language;
   const query=values=>new URLSearchParams(values).toString();
   async function waitInstall(){
@@ -43,6 +43,11 @@ export default function registerInstructions(kit) {
       location.hash=query({app:appId,guide:component,lesson:id,mode:selectedMode});
     }
     function back(selectedMode=mode){location.hash=query({app:appId,mode:selectedMode});}
+    if (appId === 'nature') {
+      view.append(card(local('Observing European species','Arten in Europa beobachten'),
+        local('Twelve studies cover herbs, fruits, fungi and medicinal plants. Record the whole organism, habitat, date and missing features. Regional flora and dangerous lookalikes extend beyond this selection. Do not eat or use a specimen medicinally on the strength of a model.',
+        'Zwölf Feldstudien behandeln Wildkräuter, Früchte, Pilze und Heilpflanzen. Dokumentiere den ganzen Organismus, Standort, Datum und fehlende Merkmale. Die regionale Artenvielfalt und gefährliche Doppelgänger reichen über diese Auswahl hinaus. Ein Modellvergleich erlaubt weder Verzehr noch medizinische Anwendung.')));
+    }
     if(appId==='first-aid') {
       const tabs=el('nav');tabs.setAttribute('aria-label',local('First-aid view','Erste-Hilfe-Ansicht'));
       tabs.append(button(local('Learning','Lernen'),()=>back('learning'),mode!=='learning'),button(local('Emergency information','Notfallinformationen'),()=>back('emergency'),mode!=='emergency'));
@@ -52,12 +57,23 @@ export default function registerInstructions(kit) {
       if(mode==='emergency')help.setAttribute('role','note');view.append(help);
       view.append(el('p',local('No approved clinical pack is bundled. Installed editions remain unavailable until independent review evidence and integrity checks pass.','Es wird kein freigegebenes medizinisches Paket mitgeliefert. Installierte Ausgaben bleiben bis zu bestandenen unabhängigen Freigabe- und Inhaltsprüfungen gesperrt.')));
       if(mode==='learning') {
+        view.append(el('p', local('Seven adult first-aid drafts await independent review. Explore the anatomical and equipment models in Local 3D illustrations for orientation. They cannot establish injury type or severity.',
+          'Sieben Erste-Hilfe-Entwürfe für Erwachsene warten auf unabhängige Prüfung. Die Anatomie- und Ausrüstungsmodelle unter den lokalen 3D-Abbildungen dienen zur Orientierung. Verletzungsart und Schweregrad lassen sich damit nicht feststellen.')));
+        const atlas = el('a', local('Open first-aid models', 'Erste-Hilfe-Modelle öffnen'));
+        atlas.href = '#app=three&scene=severe-bleeding';
+        if (ctx.modules.three) view.append(atlas);
         const body=el('div');let controller=null,loading=false;
         view.append(button(local('Explore the schematic body orientation','Schematische Körperorientierung erkunden'),async()=>{if(loading)return;loading=true;try{if(controller){controller.dispose();controller=null;body.replaceChildren();}else controller=await scene(body,'body-orientation','overview');}finally{loading=false;}},true),body);
       }
     } else {
       const intro=card(local('Learn, practise and keep your own notes','Lernen, üben und eigene Notizen behalten'),local('Steps, checklists and knowledge checks are saved per content edition. A completed exercise is a personal record, not a practical qualification or permission for today’s conditions.','Schritte, Checklisten und Kontrollfragen werden je Inhaltsausgabe gespeichert. Eine fertige Übung ist ein persönlicher Eintrag, kein Befähigungsnachweis und keine Erlaubnis für heutige Bedingungen.'));
       intro.append(button(local('Install bundled practice guides','Mitgelieferte Übungsanleitungen installieren'),async()=>{await api('/api/instructions/install-bundled',{});notice(local('Guide installation started. Personal records remain separate.','Installation der Anleitungen gestartet. Persönliche Einträge bleiben getrennt.'));await waitInstall();await kit.render();},true));view.append(intro);
+    }
+    if (appId !== 'first-aid') {
+      const reading = el('a', local('Read the offline fieldbook', 'Offline-Feldbuch lesen'));
+      reading.href = '/guide/FIELD_GUIDES' + (language() === 'de' ? '.de' : '') + '.html';
+      const index = await api('/api/help/index').catch(() => null);
+      if (index?.pages?.some(page => page.url === reading.getAttribute('href'))) view.append(reading);
     }
     if(!ctx.platform?.ready){view.append(el('p',local('Connect the registered data drive and prepare application data to open guides or save notes.','Verbinde die registrierte Datenplatte und bereite Anwendungsdaten vor, um Anleitungen zu öffnen oder Notizen zu speichern.')));return;}
     const component=fragment.get('guide'),lessonId=fragment.get('lesson');
@@ -94,6 +110,40 @@ export default function registerInstructions(kit) {
     if(lesson.clinical_context){const scope=card(local('Approved scope','Freigegebener Umfang'));for(const [key,en,de] of [['audience','Intended reader','Zielgruppe'],['jurisdiction','Region','Region'],['population','People covered and exclusions','Einbezogene Personen und Ausschlüsse'],['source_edition','Clinical source edition','Medizinische Quellenausgabe']])scope.append(el('p',local(en,de)+': '+lesson.clinical_context[key]));view.append(scope);}
     const safety=card(local('Before you practise','Vor der Übung'),lesson.safety);safety.setAttribute('role','note');view.append(safety);
     if(lesson.supplies.length){const supplies=el('ul');for(const item of lesson.supplies)supplies.append(el('li',item.text));view.append(el('h3',local('You need','Du brauchst')),supplies);}
+    if (lesson.illustration_id) {
+      const figure = el('figure', undefined, 'field-study');
+      const picture = el('img');
+      picture.src = '/field/' + lesson.illustration_id + '.jpg';
+      picture.loading = 'lazy'; picture.width = 1600; picture.height = 1200;
+      picture.alt = lesson.title;
+      const caption = el('figcaption', local('Blender study model. Dimensions and colours vary.',
+        'Blender-Studienmodell. Maße und Farben variieren.'));
+      if (lesson.illustration_credit) caption.textContent = lesson.illustration_credit;
+      figure.append(picture, caption);
+      if (ctx.modules.three) {
+        const panel = el('div');
+        let opened = false;
+        const toggle = button(local('Inspect the model in 3D', 'Modell in 3D untersuchen'), async () => {
+          opened = !opened;
+          toggle.setAttribute('aria-expanded', String(opened));
+          if (opened) await scene(panel, lesson.illustration_id, 'overview');
+          else panel.replaceChildren();
+        }, true);
+        toggle.setAttribute('aria-expanded', 'false');
+        figure.append(toggle, panel);
+      }
+      view.append(figure);
+      if (lesson.plate) {
+        const plate = el('details'), label = el('summary', local('Compare historical botanical plate', 'Historische Naturtafel vergleichen'));
+        const original = el('img');
+        original.src = '/field/plate-' + lesson.plate.id + '.jpg';
+        original.alt = lesson.plate.caption; original.loading = 'lazy';
+        const study = el('figure', undefined, 'field-study');
+        study.append(original, el('figcaption', lesson.plate.caption + ' · Edward Step, Wayside and Woodland Blossoms (1895).'));
+        plate.append(label, study);
+        view.append(plate);
+      }
+    }
     let controller=null,sceneLoading=false;const graphic=el('div');
     async function focusScene(stepId){if(sceneLoading)return;sceneLoading=true;try{if(controller){if(stepId)controller.setStep(stepId);else{controller.dispose();controller=null;graphic.replaceChildren();}}else controller=await scene(graphic,lesson.scene_id,stepId);}finally{sceneLoading=false;}}
     if(lesson.scene_id){view.append(button(local('Show optional 3D illustration','Optionale 3D-Abbildung zeigen'),()=>focusScene(),true),graphic);}

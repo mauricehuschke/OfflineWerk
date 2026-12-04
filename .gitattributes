@@ -1,5 +1,7 @@
 # Shell scripts must remain executable text when checked out on Windows.
 * text=auto eol=lf
+*.blend -text
+*.glb -text
 *.png -text
 *.jpg -text
 *.jpeg -text

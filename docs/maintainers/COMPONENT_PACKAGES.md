@@ -2,7 +2,7 @@
 
 English | [Deutsch](COMPONENT_PACKAGES.de.md)
 
-OfflineWerk 0.2.0 splits the former application package into **17 independently versioned Debian packages**. The source of the package identities, versions, file ownership and image completeness requirements is [component-packages.json](../../profiles/component-packages.json). Programs remain on the system disk; this packaging change does not move or reset application databases on the external volume.
+OfflineWerk 0.2.2 contains **18 independently versioned Debian packages**. The source of the package identities, versions, file ownership and image completeness requirements is [component-packages.json](../../profiles/component-packages.json). Programs remain on the system disk; this packaging change does not move or reset application databases on the external volume.
 
 ## Package ownership
 
@@ -11,12 +11,12 @@ OfflineWerk 0.2.0 splits the former application package into **17 independently 
 | `core` | `offlinewerk` | Platform, setup, storage, vault, updates, protected helpers, system branding and all offline guides |
 | `dashboard` | `offlinewerk-app-dashboard` | Shared dashboard HTML, CSS and JavaScript |
 | `files`, `knowledge`, `maps`, `media`, `cloud` | `offlinewerk-app-<id>` | Fixed application entry modules, application-specific interfaces and native launchers |
-| `preparedness`, `outdoors`, `repair`, `first-aid` | `offlinewerk-app-<id>` | Separate guide application entry modules; clinical content still needs the independent review gate |
+| `preparedness`, `outdoors`, `repair`, `first-aid`, `nature` | `offlinewerk-app-<id>` | Separate guide application entry modules; clinical content still needs the independent review gate |
 | `content`, `library`, `cloud-sync`, `photo-import`, `guides`, `scene3d` | `offlinewerk-connector-<id>` | Shared content, file/media, rclone, Takeout, instruction and local Three.js engines |
 
 Shared engines own their code once. Application entry modules register only their fixed application with that engine. An engine update can therefore affect several applications; their independent versions do not imply duplicated engines. The 3D engine depends on the library engine for panoramas.
 
-The core recommends the complete component set. Every full PC/Pi image explicitly installs all 17 packages and verifies them. Installing only the core can expose maintenance and missing-component status, but does not constitute the full offline stack.
+The core recommends the complete component set. Every full PC/Pi image explicitly installs all 18 packages and verifies them. Installing only the core can expose maintenance and missing-component status, but does not constitute the full offline stack.
 
 ## Build and inspect
 
